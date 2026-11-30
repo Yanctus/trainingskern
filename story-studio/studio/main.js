@@ -477,8 +477,11 @@ ${e?.kind || s.stempel ? `<div class="stempel am-stempel" style="right:58px;top:
       seg.forEach((x, n) => { if (tl >= x.s) i = n; });
       return i < 0 ? 0 : steps[i].t0 + clamp01((tl - seg[i].s - seg[i].vor) / seg[i].a) * (steps[i].t1 - steps[i].t0);
     };
-    const dauer = tonAuf ? seg[seg.length - 1].e + (s.nachlauf ?? 0.4) : EIN + platz.dauer / tempo + AUS;
+    // "sofort": true: Titel, Tafel und Spieler stehen schon im ersten Bild (kein Einblenden), für Reels, die direkt mit der Übung beginnen
+    const VOR = s.sofort ? EIN : 0;
+    const dauer = (tonAuf ? seg[seg.length - 1].e + (s.nachlauf ?? 0.4) : EIN + platz.dauer / tempo + AUS) - VOR;
     return { el: node, ton: "dunkel", dauer, start(T) {
+      T -= VOR;
       if (tonAuf) {
         if (tonAuf.titel) klang(tonAuf.titel.datei, T + 0.3, { fest: true, ein: 0.01, aus: 0.08 });
         if (tonAuf.ansage) klang(tonAuf.ansage.datei, T + 0.3 + (tonAuf.titel?.dauer || 0) + 0.15, { fest: true, ein: 0.01, aus: 0.05 });
@@ -491,9 +494,9 @@ ${e?.kind || s.stempel ? `<div class="stempel am-stempel" style="right:58px;top:
       let gezeigt = -9;
       haken.push((zeit) => {
         const tl = zeit - T;
-        if (tl < -0.5 || tl > dauer + 0.6) return;
+        if (tl < -0.5 || tl > dauer + VOR + 0.6) return;
         const auf = smooth(clamp01((tl - 0.35) / 0.6));
-        const cur = tonAuf && tl < seg[0].s ? (platz.zeichne(0, auf, clamp01(tl / dauer)), -1) : platz.zeichne(spielzeit(tl), auf, clamp01(tl / dauer));
+        const cur = tonAuf && tl < seg[0].s ? (platz.zeichne(0, auf, clamp01(tl / (dauer + VOR))), -1) : platz.zeichne(spielzeit(tl), auf, clamp01(tl / (dauer + VOR)));
         if (cur !== gezeigt) {
           gezeigt = cur;
           karten.forEach((c, i) => { c.style.display = i === cur + 1 ? "grid" : "none"; });
@@ -554,7 +557,7 @@ ${e?.kind || s.stempel ? `<div class="stempel am-stempel" style="right:58px;top:
       let gezeigt = -9;
       haken.push((zeit) => {
         const tl = zeit - T;
-        if (tl < -0.5 || tl > dauer + 0.6) return;
+        if (tl < -0.5 || tl > dauer + VOR + 0.6) return;
         let cur = -1;
         seg.forEach((s0, i) => { if (tl >= s0) cur = i; });
         const werte = {};
