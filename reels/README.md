@@ -25,11 +25,15 @@ Das Ergebnis liegt in `out/<id>.mp4`, das erste Bild als `out/<id>_cover.jpg`.
   Aufnahme dafür: `python3 tts.py teaser`. Jeder Punkt erscheint, sobald sein Stichwort (`at`) gesprochen wird.
 - `assets/ink/`: Pinsel-Transition als transparente Bilder. `assets/outro.mp4`: Logo-Outro mit Originalton.
   Beides stammt aus dem Balljäger-Reel und lässt sich mit `python3 make_assets.py` neu ausschneiden.
+- `music` in `videos.json`: Musikbett (`file`) und Lautstärke (`volume`). Die Musik weicht der Stimme automatisch aus.
+  `assets/music.mp3` ist ein selbst erzeugter, lizenzfreier Beat (`python3 make_music.py`).
+  Eigene Musik: Datei unter demselben Namen ablegen oder den Pfad in `videos.json` ändern.
 - `save_prompt`: auf `true` setzen, dann kommt vor der Karte der gesprochene Speichern-Aufruf (rund 3 Sekunden länger).
 - Ohne `teaser`, `transition` oder `outro_clip` entfällt der jeweilige Teil.
 
 ## Hinweise
 
+- Nachlaufende Atmer am Ende der Karten-Aufnahme werden automatisch abgeschnitten (`voice_end` in `audio/*.json`).
 - `tts.py` verbraucht ElevenLabs-Zeichen. Ohne ID überspringt es Videos, für die es schon eine Aufnahme gibt.
 - Die Schnittzeiten der Abschnitte kommen aus den Zeitstempeln der Sprachaufnahme (`audio/<id>.json`).
 - Der Platz wird aus dem Quellvideo ausgeschnitten (`CROP` in `build.js`) und auf 1080 Pixel Breite vergrößert.

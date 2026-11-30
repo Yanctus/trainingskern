@@ -41,7 +41,7 @@ const fileUrl = f => 'file://' + f;
     v.segments = keep.map(i => ({ ...v.segments[i], start: i === 0 ? 0 : audio.segments[i].start + AUDIO_DELAY }));
     const voiceEnd = audio.segments[keep[keep.length - 1]].end;      // letztes gesprochenes Wort der Übung
     let end = voiceEnd + AUDIO_DELAY + TAIL;
-    let teaserVoiceAt = null, outroAt = null;
+    let teaserVoiceAt = null, teaserCut = null, outroAt = null;
 
     if (cfg.teaser) {
       const tv = readJson('audio/teaser.json');
@@ -51,7 +51,8 @@ const fileUrl = f => 'file://' + f;
       v.teaser = { ...cfg.teaser, at,
         bullets: cfg.teaser.bullets.map(b => ({ ...b, time: timeOf(b.at) })),
         footerTime: timeOf('alles auf') };
-      end = teaserVoiceAt + tv.end + 0.45;
+      teaserCut = (tv.voice_end || tv.end) + 0.05;                // dahinter kommt nur noch Atmen
+      end = teaserVoiceAt + teaserCut + 0.3;
     }
     if (outroDir) { outroAt = end; end += outroDur; }
     const total = end;
@@ -106,7 +107,7 @@ const fileUrl = f => 'file://' + f;
     const mixIn = ['[v1]'];
     if (teaserVoiceAt !== null) {
       inputs.push('-i', path.join(ROOT, 'audio', 'teaser.mp3'));
-      chains.push(`[${inputs.filter(x => x === '-i').length - 1}:a]loudnorm=I=-15:TP=-1.5:LRA=11,adelay=${ms(teaserVoiceAt)}:all=1[v2]`);
+      chains.push(`[${inputs.filter(x => x === '-i').length - 1}:a]atrim=0:${teaserCut.toFixed(3)},afade=t=out:st=${(teaserCut - 0.07).toFixed(3)}:d=0.07,loudnorm=I=-15:TP=-1.5:LRA=11,adelay=${ms(teaserVoiceAt)}:all=1[v2]`);
       mixIn.push('[v2]');
     }
     if (outroAt !== null) {
@@ -114,7 +115,16 @@ const fileUrl = f => 'file://' + f;
       chains.push(`[${inputs.filter(x => x === '-i').length - 1}:a]adelay=${ms(outroAt)}:all=1[v3]`);
       mixIn.push('[v3]');
     }
-    chains.push(`${mixIn.join('')}amix=inputs=${mixIn.length}:normalize=0,alimiter=limit=0.84:level=0,apad[a]`);
+    let voices = `${mixIn.join('')}amix=inputs=${mixIn.length}:normalize=0`;
+    if (cfg.music) {                                               // Musikbett, weicht der Stimme aus
+      inputs.push('-stream_loop', '-1', '-i', path.join(ROOT, cfg.music.file));
+      const mi = inputs.filter(x => x === '-i').length - 1;
+      chains.push(`${voices},asplit=2[vox][key]`);
+      chains.push(`[${mi}:a]atrim=0:${total.toFixed(3)},volume=${cfg.music.volume},afade=t=in:d=0.15,afade=t=out:st=${(total - 0.7).toFixed(3)}:d=0.7[m0]`);
+      chains.push(`[m0][key]sidechaincompress=threshold=0.04:ratio=3.5:attack=20:release=400[md]`);
+      voices = `[vox][md]amix=inputs=2:normalize=0`;
+    }
+    chains.push(`${voices},alimiter=limit=0.84:level=0,apad[a]`);
     ff([...inputs, '-filter_complex', chains.join(';'),
         '-map', '0:v', '-map', '[a]', '-t', total.toFixed(3),
         '-c:v', 'libx264', '-preset', 'slow', '-crf', '17', '-pix_fmt', 'yuv420p', '-profile:v', 'high', '-r', String(FPS),
