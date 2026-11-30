@@ -1,7 +1,7 @@
 # Reels-Kurzfassungen
 
 Baut aus einem vorhandenen Übungsvideo eine Kurzfassung nach dem neuen Bauplan:
-Hook im ersten Bild, drei bis vier Schritte, Speichern-Aufruf, 18 bis 21 Sekunden.
+Hook im ersten Bild, drei bis vier Schritte, Speichern-Aufruf, Schlusskarte mit Website, 23 bis 26 Sekunden.
 
 ## Ablauf
 
@@ -15,6 +15,9 @@ Hook im ersten Bild, drei bis vier Schritte, Speichern-Aufruf, 18 bis 21 Sekunde
 Das Ergebnis liegt in `out/<id>.mp4`, das erste Bild als `out/<id>_cover.jpg`.
 
 ## Hinweise
+
+- Die Schlusskarte (Text und Sprechzeile) steht einmal unter `outro` in `videos.json` und gilt für alle Videos.
+  Aufnahme dafür: `python3 tts.py outro`. Ohne `outro` endet das Video nach dem Speichern-Aufruf.
 
 - `tts.py` verbraucht ElevenLabs-Zeichen. Ohne ID überspringt es Videos, für die es schon eine Aufnahme gibt.
 - Die Schnittzeiten der Abschnitte kommen aus den Zeitstempeln der Sprachaufnahme (`audio/<id>.json`).

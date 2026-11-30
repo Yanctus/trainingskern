@@ -11,6 +11,7 @@ const TMP = process.env.REELS_TMP || path.join(ROOT, '.tmp');
 const FPS = 30;
 const AUDIO_DELAY = 0.08;   // Stimme setzt praktisch im ersten Bild ein
 const TAIL = 0.85;          // Nachlauf nach dem letzten Wort
+const OUTRO_GAP = 0.3;      // Pause zwischen Speichern-Aufruf und Abspann
 const CROP = { w: 720, h: 414, x: 0, y: 428 };   // Platz-Ausschnitt im Quellvideo (720x1280)
 
 const cfg = JSON.parse(fs.readFileSync(path.join(ROOT, 'videos.json'), 'utf8'));
@@ -22,8 +23,16 @@ const ff = args => execFileSync('ffmpeg', ['-v', 'error', '-y', ...args], { stdi
   for (const v of cfg.videos) {
     if (only.length && !only.includes(v.id)) continue;
     const audio = JSON.parse(fs.readFileSync(path.join(ROOT, 'audio', v.id + '.json'), 'utf8'));
-    const total = audio.end + AUDIO_DELAY + TAIL;
     v.segments.forEach((s, i) => { s.start = i === 0 ? 0 : audio.segments[i].start + AUDIO_DELAY; });
+    let total = audio.end + AUDIO_DELAY + TAIL;
+    let outroAt = null;
+    if (cfg.outro) {                      // gemeinsamer Abspann mit Website
+      const o = JSON.parse(fs.readFileSync(path.join(ROOT, 'audio', 'outro.json'), 'utf8'));
+      outroAt = audio.end + AUDIO_DELAY + OUTRO_GAP;
+      v.outro = cfg.outro;
+      v.segments.push({ outro: true, start: outroAt, src: v.segments[0].src });
+      total = outroAt + o.end + TAIL;
+    }
     v.segments.forEach((s, i) => { s.stop = i + 1 < v.segments.length ? v.segments[i + 1].start : total; });
 
     // 1) Quellbilder des Platzes
@@ -55,8 +64,14 @@ const ff = args => execFileSync('ffmpeg', ['-v', 'error', '-y', ...args], { stdi
     // 3) Video + Ton
     fs.mkdirSync(path.join(ROOT, 'out'), { recursive: true });
     const mp4 = path.join(ROOT, 'out', v.id + '.mp4');
-    ff(['-framerate', String(FPS), '-i', path.join(outDir, 'f_%05d.jpg'), '-i', path.join(ROOT, 'audio', v.id + '.mp3'),
-        '-filter_complex', `[1:a]adelay=${Math.round(AUDIO_DELAY * 1000)}:all=1,loudnorm=I=-15:TP=-1.5:LRA=11,apad[a]`,
+    const inputs = ['-framerate', String(FPS), '-i', path.join(outDir, 'f_%05d.jpg'), '-i', path.join(ROOT, 'audio', v.id + '.mp3')];
+    let mix = `[1:a]adelay=${Math.round(AUDIO_DELAY * 1000)}:all=1[m]`;
+    if (outroAt !== null) {
+      inputs.push('-i', path.join(ROOT, 'audio', 'outro.mp3'));
+      mix = `[1:a]adelay=${Math.round(AUDIO_DELAY * 1000)}:all=1[a1];[2:a]adelay=${Math.round(outroAt * 1000)}:all=1[a2];[a1][a2]amix=inputs=2:normalize=0[m]`;
+    }
+    ff([...inputs,
+        '-filter_complex', `${mix};[m]loudnorm=I=-15:TP=-1.5:LRA=11,apad[a]`,
         '-map', '0:v', '-map', '[a]', '-t', total.toFixed(3),
         '-c:v', 'libx264', '-preset', 'slow', '-crf', '17', '-pix_fmt', 'yuv420p', '-profile:v', 'high', '-r', String(FPS),
         '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-movflags', '+faststart', mp4]);

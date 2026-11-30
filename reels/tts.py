@@ -10,7 +10,11 @@ voice = cfg["voice"]
 only = set(sys.argv[1:])
 key = os.environ.get("ELEVENLABS_API_KEY", "dummy")
 
-for v in cfg["videos"]:
+jobs = list(cfg["videos"])
+if "outro" in cfg:
+    jobs.append({"id": "outro", "segments": [{"say": cfg["outro"]["say"]}]})
+
+for v in jobs:
     if only and v["id"] not in only:
         continue
     out_json = root / "audio" / f"{v['id']}.json"
