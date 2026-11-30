@@ -8,7 +8,7 @@ Die App selbst liegt bei Base44 (App „Trainingskern“), dieses Repo enthält 
 - Trainingskern gibt es (noch) nicht im App-Store, nur online unter trainingskern.de. Nichts schreiben, das nach Store-App klingt
   („Echte App“, „Jetzt laden“). Der Stempel auf dem Bildschirm heißt „Deutsches Audio“.
 - Keine Zahl der Übungen nennen. Geworben wird mit dem Nutzen: jede Übung animiert und eingesprochen, fertige Trainingspläne.
-- Instagram-Konto: @trainingskern. Nichts veröffentlichen ohne ausdrückliches Okay.
+- Instagram-Konto: **@trainings.kern** (mit Punkt, laut Insights bestätigt am 30.11.2026). Nichts veröffentlichen ohne ausdrückliches Okay.
 - Intros und Grafik im Stil der App (Papier, Tafel, Neon und Orange auf Schwarz), nicht als Realfilm.
 - Keine generierten Kindergesichter, keine fremden Markenlogos in Clips.
 
