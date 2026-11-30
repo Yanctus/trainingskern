@@ -1,7 +1,12 @@
 # Reels-Kurzfassungen
 
-Baut aus einem vorhandenen Übungsvideo eine Kurzfassung nach dem neuen Bauplan:
-Hook im ersten Bild, drei bis vier Schritte, Speichern-Aufruf, Schlusskarte mit Website, 23 bis 26 Sekunden.
+Baut aus einem vorhandenen Übungsvideo eine Kurzfassung von 27 bis 30 Sekunden:
+
+1. Hook im ersten Bild, die Übung läuft sofort
+2. drei bis vier Schritte, auf die Stimme geschnitten
+3. Pinsel-Transition
+4. Karte „Mehr auf trainingskern.de“ mit drei Punkten
+5. Logo-Outro
 
 ## Ablauf
 
@@ -14,13 +19,19 @@ Hook im ersten Bild, drei bis vier Schritte, Speichern-Aufruf, Schlusskarte mit 
 
 Das Ergebnis liegt in `out/<id>.mp4`, das erste Bild als `out/<id>_cover.jpg`.
 
-## Hinweise
+## Gemeinsame Bausteine
 
-- Die Schlusskarte (Text und Sprechzeile) steht einmal unter `outro` in `videos.json` und gilt für alle Videos.
-  Aufnahme dafür: `python3 tts.py outro`. Ohne `outro` endet das Video nach dem Speichern-Aufruf.
+- `teaser` in `videos.json`: Sprechzeile, Überschrift, Punkte und Fußzeile der Karte. Gilt für alle Videos.
+  Aufnahme dafür: `python3 tts.py teaser`. Jeder Punkt erscheint, sobald sein Stichwort (`at`) gesprochen wird.
+- `assets/ink/`: Pinsel-Transition als transparente Bilder. `assets/outro.mp4`: Logo-Outro mit Originalton.
+  Beides stammt aus dem Balljäger-Reel und lässt sich mit `python3 make_assets.py` neu ausschneiden.
+- `save_prompt`: auf `true` setzen, dann kommt vor der Karte der gesprochene Speichern-Aufruf (rund 3 Sekunden länger).
+- Ohne `teaser`, `transition` oder `outro_clip` entfällt der jeweilige Teil.
+
+## Hinweise
 
 - `tts.py` verbraucht ElevenLabs-Zeichen. Ohne ID überspringt es Videos, für die es schon eine Aufnahme gibt.
 - Die Schnittzeiten der Abschnitte kommen aus den Zeitstempeln der Sprachaufnahme (`audio/<id>.json`).
 - Der Platz wird aus dem Quellvideo ausgeschnitten (`CROP` in `build.js`) und auf 1080 Pixel Breite vergrößert.
-  Mit den Original-Renderings statt der Instagram-Fassungen wird das Bild schärfer.
-- Voraussetzungen: Node mit Playwright (Chromium), ffmpeg, Python 3, curl.
+  Mit den Original-Renderings statt der Instagram-Fassungen wird das Bild schärfer; das gilt auch für das Outro.
+- Voraussetzungen: Node mit Playwright (Chromium), ffmpeg, Python 3 mit numpy und Pillow, curl.

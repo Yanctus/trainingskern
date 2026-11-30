@@ -11,8 +11,8 @@ only = set(sys.argv[1:])
 key = os.environ.get("ELEVENLABS_API_KEY", "dummy")
 
 jobs = list(cfg["videos"])
-if "outro" in cfg:
-    jobs.append({"id": "outro", "segments": [{"say": cfg["outro"]["say"]}]})
+if "teaser" in cfg:
+    jobs.append({"id": "teaser", "segments": [{"say": cfg["teaser"]["say"]}]})
 
 for v in jobs:
     if only and v["id"] not in only:
@@ -37,5 +37,5 @@ for v in jobs:
     for p in parts:
         segs.append({"start": starts[pos], "end": ends[pos + len(p) - 1]})
         pos += len(p) + 1
-    out_json.write_text(json.dumps({"text": text, "chars": len(text), "segments": segs, "end": ends[-1]}, indent=1), encoding="utf-8")
+    out_json.write_text(json.dumps({"text": text, "chars": len(text), "segments": segs, "end": ends[-1], "char_starts": starts}, indent=1), encoding="utf-8")
     print(v["id"], len(text), "Zeichen,", round(ends[-1], 2), "s", [round(s["start"], 2) for s in segs])

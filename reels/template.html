@@ -8,7 +8,7 @@
 :root{--bg:#1e1e1b;--ink:#f3f1eb;--lime:#d0fb00;--orange:#ff4900;--dark:#17180c;--mute:#3e3e3b}
 html,body{margin:0;width:1080px;height:1920px;background:var(--bg);overflow:hidden}
 #stage{position:relative;width:1080px;height:1920px;font-family:Archivo,sans-serif;color:var(--ink);font-stretch:125%}
-#logo{position:absolute;left:72px;top:250px;display:flex;align-items:center;gap:12px;height:66px;padding:0 20px 0 8px;border:2px solid #77776f;background:#131311;box-shadow:7px 7px 0 var(--orange)}
+#logo{position:absolute;left:72px;top:250px;display:flex;align-items:center;gap:12px;height:66px;padding:0 20px 0 8px;border:2px solid #77776f;background:#131311;box-shadow:7px 7px 0 var(--orange);z-index:3}
 #logo img{width:52px;height:52px;display:block}
 #logo span{font-weight:900;font-size:30px;letter-spacing:.05em}
 #logo b{color:var(--orange)}
@@ -21,17 +21,27 @@ html,body{margin:0;width:1080px;height:1920px;background:var(--bg);overflow:hidd
 #pitch{position:absolute;left:0;top:690px;width:1080px;height:621px;-webkit-mask-image:linear-gradient(#0000 0,#000 3%,#000 93%,#0000 100%);mask-image:linear-gradient(#0000 0,#000 3%,#000 93%,#0000 100%)}
 #pitch img{width:1080px;height:621px;display:block}
 #cap{position:absolute;left:72px;top:1332px;width:940px;display:flex;gap:28px;align-items:flex-start}
-#num{flex:none;width:96px;height:96px;background:var(--lime);color:var(--dark);font-weight:900;font-size:60px;display:flex;align-items:center;justify-content:center;box-shadow:6px 6px 0 var(--orange)}
+#num,.box{flex:none;width:96px;height:96px;background:var(--lime);color:var(--dark);font-weight:900;font-size:60px;display:flex;align-items:center;justify-content:center;box-shadow:6px 6px 0 var(--orange)}
 #num svg{width:46px;height:46px}
 #captext{font-weight:800;font-stretch:112%;font-size:52px;line-height:1.13;letter-spacing:.03em;text-transform:uppercase;padding-top:3px}
 #cap.cta{background:var(--lime);color:var(--dark);width:880px;padding:26px 28px;align-items:center;box-shadow:8px 8px 0 var(--orange);transform-origin:0 50%}
 #cap.cta #num{background:var(--dark);color:var(--lime);box-shadow:none}
-#cap.site #captext small{display:block;font-size:31px;line-height:1.2;letter-spacing:.04em;font-weight:800}
-#cap.site #captext strong{display:block;font-size:56px;line-height:1.12;font-weight:900;font-stretch:125%;letter-spacing:-.01em;margin:4px 0 2px}
-#cap.site #num svg{width:54px;height:54px}
 #dashes{position:absolute;left:72px;top:1534px;display:flex;gap:10px}
 .dash{width:58px;height:8px;background:var(--mute)}
 .dash.on{background:var(--lime)}
+/* Karte "Mehr auf der Seite" */
+#teaser{position:absolute;inset:0;background:var(--bg);display:none;z-index:2}
+#thead{position:absolute;left:72px;top:400px;transform-origin:0 60%}
+#tlist{position:absolute;left:72px;top:690px;width:940px;margin:0;padding:0;list-style:none}
+#tlist li{display:flex;gap:28px;align-items:center;margin-bottom:44px;min-height:96px}
+#tlist .box{width:84px;height:84px}
+#tlist .box svg{width:48px;height:48px}
+#tlist .txt{font-weight:800;font-stretch:112%;font-size:50px;line-height:1.13;letter-spacing:.03em;text-transform:uppercase}
+#tfoot{position:absolute;left:72px;top:1215px;display:flex;align-items:center;gap:24px;background:var(--lime);color:var(--dark);padding:24px 34px 22px 28px;box-shadow:8px 8px 0 var(--orange);font-weight:900;font-size:54px;letter-spacing:.02em;text-transform:uppercase;transform-origin:0 50%}
+#tfoot svg{width:56px;height:56px}
+#ink,#full{position:absolute;left:0;top:0;width:1080px;height:1920px;display:none}
+#ink{z-index:5}
+#full{z-index:6}
 </style>
 </head>
 <body>
@@ -42,56 +52,84 @@ html,body{margin:0;width:1080px;height:1920px;background:var(--bg);overflow:hidd
   <div id="pitch"><img id="frame" alt=""></div>
   <div id="cap"><div id="num"></div><div id="captext"></div></div>
   <div id="dashes"></div>
+  <div id="teaser"><div id="thead"></div><ul id="tlist"></ul><div id="tfoot"></div></div>
+  <img id="ink" alt=""><img id="full" alt="">
 </div>
 <script>
 const $ = id => document.getElementById(id);
 const ease = x => 1 - Math.pow(1 - Math.min(1, Math.max(0, x)), 3);
 const ICON_PLAY = '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M6 3.5v17l14-8.5z"/></svg>';
-const ICON_GO = '<svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="square" d="M4 12h14M12 5l7 7-7 7"/></svg>';
 const ICON_SAVE = '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M5 2h14v20l-7-5.2L5 22z"/></svg>';
+const ICON_GO = '<svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="square" d="M4 12h14M12 5l7 7-7 7"/></svg>';
+const ICON_OK = '<svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="square" d="M4.5 12.5l5 5 10-11"/></svg>';
 let V, shown = -1;
+const headline = lines => lines.map((l, i) => `<div class="hl${i === lines.length - 1 ? ' mark' : ''}"><span>${l}</span></div>`).join('');
+const fitText = (el, max) => { let size = max; const w = () => { el.style.fontSize = size + 'px'; return el.getBoundingClientRect().width; }; while (w() > 940 && size > 40) size -= 2; };
+const show = (img, url) => {
+  if (!url) { img.style.display = 'none'; return Promise.resolve(); }
+  img.style.display = 'block';
+  if (img.dataset.u === url) return Promise.resolve();
+  img.dataset.u = url; img.src = url;
+  return img.decode();
+};
 
 window.setup = async v => {
   V = v;
   $('tag').textContent = v.tag;
   $('meta').textContent = v.meta;
-  $('hook').innerHTML = v.hook.map((l, i) => `<div class="hl${i === v.hook.length - 1 ? ' mark' : ''}"><span>${l}</span></div>`).join('');
+  $('hook').innerHTML = headline(v.hook);
+  if (v.teaser) {
+    $('thead').innerHTML = headline(v.teaser.headline);
+    $('tlist').innerHTML = v.teaser.bullets.map(b => `<li><div class="box">${ICON_OK}</div><div class="txt">${b.text}</div></li>`).join('');
+    $('tfoot').innerHTML = ICON_GO + `<span>${v.teaser.footer}</span>`;
+    $('teaser').style.display = 'block';
+  }
   await document.fonts.ready;
-  let size = v.hook.length > 2 ? 84 : 108;   // drei Zeilen müssen über dem Platz bleiben
-  const fit = () => { $('hook').style.fontSize = size + 'px'; return $('hook').getBoundingClientRect().width; };
-  while (fit() > 940 && size > 40) size -= 2;
+  fitText($('hook'), v.hook.length > 2 ? 84 : 108);   // drei Zeilen müssen über dem Platz bleiben
+  if (v.teaser) { fitText($('thead'), 100); $('teaser').style.display = 'none'; }
   const steps = v.segments.filter(s => s.caption).length;
   $('dashes').innerHTML = '<div class="dash"></div>'.repeat(steps);
 };
 
-window.setTime = (t, frameUrl) => {
+// urls: {pitch, ink, flip, full}
+window.setTime = (t, urls) => {
   // Hook: sofort voll sichtbar, federt nur kurz nach
   $('hook').style.transform = `scale(${1 + 0.07 * (1 - ease(t / 0.35))})`;
-  // aktuelles Segment
   let i = 0;
   while (i + 1 < V.segments.length && t >= V.segments[i + 1].start - 0.1) i++;
   const s = V.segments[i];
   if (i !== shown) {
     shown = i;
     const step = V.segments.slice(0, i + 1).filter(x => x.caption).length;
-    $('cap').className = s.outro ? 'cta site' : (s.cta ? 'cta' : '');
-    $('num').innerHTML = s.outro ? ICON_GO : (s.cta ? ICON_SAVE : (s.caption ? step : ICON_PLAY));
-    if (s.outro) $('captext').innerHTML = `<small>${V.outro.line1}</small><strong>${V.outro.line2}</strong><small>${V.outro.line3}</small>`;
-    else $('captext').textContent = s.cta ? 'Speichern fürs nächste Training' : (s.caption || 'So läuft’s');
+    $('cap').className = s.cta ? 'cta' : '';
+    $('num').innerHTML = s.cta ? ICON_SAVE : (s.caption ? step : ICON_PLAY);
+    $('captext').textContent = s.cta ? 'Speichern fürs nächste Training' : (s.caption || 'So läuft’s');
     [...$('dashes').children].forEach((d, k) => d.classList.toggle('on', k < step));
   }
   const local = i === 0 ? 1 : (t - (s.start - 0.1)) / 0.22;
   const e = ease(local);
   $('cap').style.opacity = e;
-  const pulse = s.cta && !s.outro ? 1 + 0.025 * Math.sin((t - s.start) * 7) : 1;
+  const pulse = s.cta ? 1 + 0.025 * Math.sin((t - s.start) * 7) : 1;
   $('cap').style.transform = `translateY(${(1 - e) * 26}px) scale(${pulse})`;
   $('num').style.transform = `scale(${1 + 0.22 * (1 - ease(local * 0.8))})`;
-  // Platz-Animation
-  const img = $('frame');
-  if (img.dataset.u === frameUrl) return Promise.resolve();
-  img.dataset.u = frameUrl;
-  img.src = frameUrl;
-  return img.decode();
+
+  // Karte "Mehr auf der Seite"
+  const T = V.teaser;
+  const on = T && t >= T.at;
+  $('teaser').style.display = on ? 'block' : 'none';
+  if (on) {
+    $('thead').style.transform = `scale(${1 + 0.07 * (1 - ease((t - T.at) / 0.4))})`;
+    [...$('tlist').children].forEach((li, k) => {
+      const b = ease((t - (T.bullets[k].time - 0.12)) / 0.25);
+      li.style.opacity = b;
+      li.style.transform = `translateX(${(1 - b) * -40}px)`;
+    });
+    const f = ease((t - (T.footerTime - 0.1)) / 0.25);
+    $('tfoot').style.opacity = f;
+    $('tfoot').style.transform = `translateY(${(1 - f) * 26}px) scale(${1 + 0.025 * Math.sin(Math.max(0, t - T.footerTime) * 7)})`;
+  }
+  $('ink').style.transform = urls.flip ? 'scaleX(-1)' : 'none';
+  return Promise.all([show($('frame'), urls.pitch), show($('ink'), urls.ink), show($('full'), urls.full)]);
 };
 </script>
 </body>
