@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<style>
+@font-face{font-family:Archivo;src:url(fonts/archivo-latin-DY7AcnAa.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%}
+@font-face{font-family:Archivo;src:url(fonts/archivo-latin-ext-7khWdh9v.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%;unicode-range:U+100-2BA,U+2BD-2C5,U+2C7-2CC,U+2CE-2D7,U+2DD-2FF,U+304,U+308,U+329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+:root{--bg:#1e1e1b;--ink:#f3f1eb;--lime:#d0fb00;--orange:#ff4900;--dark:#17180c;--mute:#3e3e3b}
+html,body{margin:0;width:1080px;height:1920px;background:var(--bg);overflow:hidden}
+#stage{position:relative;width:1080px;height:1920px;font-family:Archivo,sans-serif;color:var(--ink);font-stretch:125%}
+#logo{position:absolute;left:72px;top:250px;display:flex;align-items:center;gap:12px;height:66px;padding:0 20px 0 8px;border:2px solid #77776f;background:#131311;box-shadow:7px 7px 0 var(--orange)}
+#logo img{width:52px;height:52px;display:block}
+#logo span{font-weight:900;font-size:30px;letter-spacing:.05em}
+#logo b{color:var(--orange)}
+#tagrow{position:absolute;left:72px;top:352px;display:flex;align-items:center;gap:22px;white-space:nowrap}
+#tag{background:var(--lime);color:var(--dark);font-weight:900;font-size:30px;letter-spacing:.08em;padding:9px 16px 7px;text-transform:uppercase}
+#meta{font-weight:700;font-size:28px;letter-spacing:.2em;color:#e8e8e1;text-transform:uppercase}
+#hook{position:absolute;left:72px;top:430px;transform-origin:0 60%}
+.hl{font-weight:900;text-transform:uppercase;line-height:1.06;white-space:nowrap;letter-spacing:-.012em}
+.hl.mark span{display:inline-block;background:var(--lime);color:var(--dark);font-style:italic;padding:.02em .16em 0;margin-left:-.06em;transform:skewX(-5deg)}
+#pitch{position:absolute;left:0;top:690px;width:1080px;height:621px;-webkit-mask-image:linear-gradient(#0000 0,#000 3%,#000 93%,#0000 100%);mask-image:linear-gradient(#0000 0,#000 3%,#000 93%,#0000 100%)}
+#pitch img{width:1080px;height:621px;display:block}
+#cap{position:absolute;left:72px;top:1332px;width:940px;display:flex;gap:28px;align-items:flex-start}
+#num{flex:none;width:96px;height:96px;background:var(--lime);color:var(--dark);font-weight:900;font-size:60px;display:flex;align-items:center;justify-content:center;box-shadow:6px 6px 0 var(--orange)}
+#num svg{width:46px;height:46px}
+#captext{font-weight:800;font-stretch:112%;font-size:52px;line-height:1.13;letter-spacing:.03em;text-transform:uppercase;padding-top:3px}
+#cap.cta{background:var(--lime);color:var(--dark);width:880px;padding:26px 28px;align-items:center;box-shadow:8px 8px 0 var(--orange);transform-origin:0 50%}
+#cap.cta #num{background:var(--dark);color:var(--lime);box-shadow:none}
+#dashes{position:absolute;left:72px;top:1534px;display:flex;gap:10px}
+.dash{width:58px;height:8px;background:var(--mute)}
+.dash.on{background:var(--lime)}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="logo"><img src="fonts/logo512.png" alt=""><span>TRAININGSKERN<b>.</b></span></div>
+  <div id="tagrow"><div id="tag"></div><div id="meta"></div></div>
+  <div id="hook"></div>
+  <div id="pitch"><img id="frame" alt=""></div>
+  <div id="cap"><div id="num"></div><div id="captext"></div></div>
+  <div id="dashes"></div>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const ease = x => 1 - Math.pow(1 - Math.min(1, Math.max(0, x)), 3);
+const ICON_PLAY = '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M6 3.5v17l14-8.5z"/></svg>';
+const ICON_SAVE = '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M5 2h14v20l-7-5.2L5 22z"/></svg>';
+let V, shown = -1;
+
+window.setup = async v => {
+  V = v;
+  $('tag').textContent = v.tag;
+  $('meta').textContent = v.meta;
+  $('hook').innerHTML = v.hook.map((l, i) => `<div class="hl${i === v.hook.length - 1 ? ' mark' : ''}"><span>${l}</span></div>`).join('');
+  await document.fonts.ready;
+  let size = v.hook.length > 2 ? 84 : 108;   // drei Zeilen müssen über dem Platz bleiben
+  const fit = () => { $('hook').style.fontSize = size + 'px'; return $('hook').getBoundingClientRect().width; };
+  while (fit() > 940 && size > 40) size -= 2;
+  const steps = v.segments.filter(s => s.caption).length;
+  $('dashes').innerHTML = '<div class="dash"></div>'.repeat(steps);
+};
+
+window.setTime = (t, frameUrl) => {
+  // Hook: sofort voll sichtbar, federt nur kurz nach
+  $('hook').style.transform = `scale(${1 + 0.07 * (1 - ease(t / 0.35))})`;
+  // aktuelles Segment
+  let i = 0;
+  while (i + 1 < V.segments.length && t >= V.segments[i + 1].start - 0.1) i++;
+  const s = V.segments[i];
+  if (i !== shown) {
+    shown = i;
+    const step = V.segments.slice(0, i + 1).filter(x => x.caption).length;
+    $('cap').className = s.cta ? 'cta' : '';
+    $('num').innerHTML = s.cta ? ICON_SAVE : (s.caption ? step : ICON_PLAY);
+    $('captext').textContent = s.cta ? 'Speichern fürs nächste Training' : (s.caption || 'So läuft’s');
+    [...$('dashes').children].forEach((d, k) => d.classList.toggle('on', k < step));
+  }
+  const local = i === 0 ? 1 : (t - (s.start - 0.1)) / 0.22;
+  const e = ease(local);
+  $('cap').style.opacity = e;
+  const pulse = s.cta ? 1 + 0.025 * Math.sin((t - s.start) * 7) : 1;
+  $('cap').style.transform = `translateY(${(1 - e) * 26}px) scale(${pulse})`;
+  $('num').style.transform = `scale(${1 + 0.22 * (1 - ease(local * 0.8))})`;
+  // Platz-Animation
+  const img = $('frame');
+  if (img.dataset.u === frameUrl) return Promise.resolve();
+  img.dataset.u = frameUrl;
+  img.src = frameUrl;
+  return img.decode();
+};
+</script>
+</body>
+</html>
