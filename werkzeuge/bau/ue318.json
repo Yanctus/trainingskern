@@ -1,0 +1,857 @@
+{
+ "title": "Passzirkel um drei Stangen",
+ "code": "UE-318",
+ "kind": "Übungsform",
+ "focuses": [
+  "Passspiel",
+  "Erwärmung",
+  "Ballannahme"
+ ],
+ "age_groups": [
+  "C-Jugend",
+  "B-Jugend"
+ ],
+ "altersbereiche": [
+  "U15-U17"
+ ],
+ "duration_minutes": 10,
+ "players_min": 6,
+ "players_max": 8,
+ "field_size": "14 x 18 m",
+ "description": "Ein Passzirkel zum Aufwärmen mit einem Dummy in der Mitte und drei Stangen. Der Ball läuft vom Start über den Dummy auf die eine Seite, mit zwei Doppelpässen um die Stangen nach vorn und auf der anderen Seite wieder raus. Der Letzte dribbelt mit Tempo zurück zum Start. Nach jeder Aktion rückt jeder eine Station weiter.",
+ "organisation": [
+  "Aufbauen: Ein Feld von 14 mal 18 Metern. In der Mitte steht ein Dummy. An beiden Seiten und vorn am anderen Ende steht je eine Stange. Ein Hütchen markiert den Start.",
+  "Verteilen: Je ein Spieler steht am Dummy und an den drei Stangen. Die anderen stehen mit Ball am Start. Der Trainer steht mit Ersatzbällen am Rand.",
+  "Ablauf: Doppelpass mit dem Spieler am Dummy, dann raus auf die erste Seite. Ablage nach innen und Doppelpass um die Stange dort. Weiter nach vorn, Doppelpass um die vordere Stange, Pass auf die andere Seite. Der Spieler dort dribbelt außen an der Stange vorbei zurück zum Start.",
+  "Wechsel: Jeder rückt nach seiner Aktion eine Station weiter, vom Start zum Dummy, dann auf die erste Seite, nach vorn und auf die andere Seite. Dribbelt der Letzte zurück, startet der Nächste."
+ ],
+ "organisation_show": [
+  "lines",
+  "cones",
+  "players",
+  "balls,arrows"
+ ],
+ "coaching_points": [
+  "Flach und mit Druck passen",
+  "Außen offen stehen und mit Tempo rausgehen",
+  "Doppelpass mit einem Kontakt, genau in den Lauf",
+  "Nach dem Pass sofort nachrücken"
+ ],
+ "materials": [
+  "1 Dummy",
+  "3 Stangen",
+  "3 Hütchen",
+  "Viele Bälle"
+ ],
+ "access": "abo",
+ "hidden": true,
+ "wartet_auf_ton": true,
+ "say_intro": "Passzirkel um drei Stangen. Zum Aufwärmen läuft der Ball einmal durch alle Stationen, mit zwei Doppelpässen um die Stangen. Der Letzte dribbelt zurück, und jeder rückt eine Station weiter.",
+ "board": {
+  "lines": [
+   {
+    "type": "rect",
+    "x": 14,
+    "y": 4,
+    "w": 70,
+    "h": 47
+   }
+  ],
+  "goals": [],
+  "cones": [
+   {
+    "x": 49.0,
+    "y": 27.0,
+    "color": "orange",
+    "shape": "stange",
+    "id": "d"
+   },
+   {
+    "x": 64.4,
+    "y": 12.5,
+    "color": "orange",
+    "shape": "stange",
+    "id": "p1"
+   },
+   {
+    "x": 75.6,
+    "y": 27.0,
+    "color": "orange",
+    "shape": "stange",
+    "id": "p2"
+   },
+   {
+    "x": 61.6,
+    "y": 42.5,
+    "color": "orange",
+    "shape": "stange",
+    "id": "p3"
+   },
+   {
+    "x": 21.7,
+    "y": 28.6,
+    "color": "orange",
+    "id": "h0"
+   }
+  ],
+  "players": [
+   {
+    "id": "n6",
+    "team": "a",
+    "x": 23.8,
+    "y": 23.2,
+    "label": "6"
+   },
+   {
+    "id": "n7",
+    "team": "a",
+    "x": 19.6,
+    "y": 39.2,
+    "label": "7"
+   },
+   {
+    "id": "n10",
+    "team": "a",
+    "x": 47.6,
+    "y": 31.2,
+    "label": "10"
+   },
+   {
+    "id": "n8",
+    "team": "a",
+    "x": 60.2,
+    "y": 7.7,
+    "label": "8"
+   },
+   {
+    "id": "n9",
+    "team": "a",
+    "x": 79.1,
+    "y": 23.2,
+    "label": "9"
+   },
+   {
+    "id": "n11",
+    "team": "a",
+    "x": 61.6,
+    "y": 47.8,
+    "label": "11"
+   },
+   {
+    "id": "T",
+    "team": "c",
+    "x": 40,
+    "y": 55.3,
+    "label": "T"
+   }
+  ],
+  "balls": [
+   {
+    "id": "b1",
+    "x": 24.4,
+    "y": 23.8
+   },
+   {
+    "id": "b2",
+    "x": 20.2,
+    "y": 39.8
+   },
+   {
+    "id": "s1",
+    "x": 43.5,
+    "y": 55.8
+   },
+   {
+    "id": "s2",
+    "x": 46,
+    "y": 55.8
+   }
+  ],
+  "dims": [
+   {
+    "x1": 14,
+    "y1": 58.6,
+    "x2": 84,
+    "y2": 58.6,
+    "text": "18 m"
+   },
+   {
+    "x1": 92,
+    "y1": 4,
+    "x2": 92,
+    "y2": 51,
+    "text": "14 m"
+   }
+  ],
+  "steps": [
+   {
+    "label": "Doppelpass am Dummy",
+    "say": "Spieler sechs startet am Hütchen. Er spielt flach zu Spieler zehn am Dummy, und der lässt den Ball direkt zurückprallen.",
+    "moves": [
+     {
+      "who": "b1",
+      "to": [
+       48.2,
+       31.8
+      ],
+      "type": "pass"
+     },
+     {
+      "who": "b1",
+      "to": [
+       24.4,
+       23.8
+      ],
+      "type": "pass",
+      "after": true
+     }
+    ]
+   },
+   {
+    "label": "Raus auf die Seite",
+    "say": "Jetzt geht der Ball raus zu Spieler acht an der Seite. Spieler zehn löst sich schon vom Dummy und kommt ihm entgegen.",
+    "moves": [
+     {
+      "who": "b1",
+      "to": [
+       60.8,
+       8.3
+      ],
+      "type": "pass"
+     },
+     {
+      "who": "n10",
+      "to": [
+       54.6,
+       30.7
+      ],
+      "type": "lauf",
+      "delay": 0.3
+     },
+     {
+      "who": "n10",
+      "to": [
+       58.8,
+       23.2
+      ],
+      "type": "lauf",
+      "after": true
+     }
+    ]
+   },
+   {
+    "label": "Doppelpass um die erste Stange",
+    "say": "Spieler acht legt nach innen ab und läuft außen an der Stange vorbei. Spieler zehn spielt ihm den Ball mit einem Kontakt in den Lauf. Spieler sechs rückt vom Start zum Dummy nach.",
+    "moves": [
+     {
+      "who": "b1",
+      "to": [
+       59.4,
+       23.8
+      ],
+      "type": "pass"
+     },
+     {
+      "who": "n8",
+      "to": [
+       68.6,
+       7.7
+      ],
+      "type": "lauf",
+      "delay": 0.2
+     },
+     {
+      "who": "n8",
+      "to": [
+       72.8,
+       9.9
+      ],
+      "type": "lauf",
+      "after": true
+     },
+     {
+      "who": "b1",
+      "to": [
+       73.4,
+       10.5
+      ],
+      "type": "pass",
+      "delay": 0.9
+     },
+     {
+      "who": "n6",
+      "to": [
+       47.6,
+       31.2
+      ],
+      "type": "lauf",
+      "delay": 0.4
+     }
+    ]
+   },
+   {
+    "label": "Doppelpass um die vordere Stange",
+    "say": "Weiter nach vorn zu Spieler neun. Der legt kurz zurück und dreht um die Stange Richtung Spieler elf. Spieler acht ist nachgelaufen und spielt ihm den Ball wieder in den Lauf.",
+    "moves": [
+     {
+      "who": "b1",
+      "to": [
+       79.7,
+       23.8
+      ],
+      "type": "pass"
+     },
+     {
+      "who": "n8",
+      "to": [
+       68.6,
+       19.0
+      ],
+      "type": "lauf",
+      "delay": 0.2
+     },
+     {
+      "who": "b1",
+      "to": [
+       69.2,
+       19.6
+      ],
+      "type": "pass",
+      "after": true
+     },
+     {
+      "who": "n9",
+      "to": [
+       81.9,
+       29.6
+      ],
+      "type": "lauf",
+      "delay": 0.9
+     },
+     {
+      "who": "n9",
+      "to": [
+       73.5,
+       35.0
+      ],
+      "type": "lauf",
+      "after": true
+     },
+     {
+      "who": "b1",
+      "to": [
+       74.1,
+       35.6
+      ],
+      "type": "pass",
+      "delay": 1.7
+     },
+     {
+      "who": "n10",
+      "to": [
+       60.2,
+       7.7
+      ],
+      "type": "lauf",
+      "delay": 0.5
+     }
+    ]
+   },
+   {
+    "label": "Raus zur Seite, mit Ball zurück",
+    "say": "Spieler neun spielt raus zu Spieler elf. Der nimmt den Ball außen an der Stange mit und dribbelt mit Tempo zurück zum Start.",
+    "moves": [
+     {
+      "who": "b1",
+      "to": [
+       62.2,
+       48.4
+      ],
+      "type": "pass"
+     },
+     {
+      "who": "n11",
+      "to": [
+       51.8,
+       49.4
+      ],
+      "type": "dribbling",
+      "after": true,
+      "ball": "b1"
+     },
+     {
+      "who": "n11",
+      "to": [
+       24.5,
+       24.3
+      ],
+      "type": "dribbling",
+      "after": true,
+      "ball": "b1"
+     }
+    ]
+   },
+   {
+    "label": "Weiterrücken, der Nächste startet",
+    "say": "Der Ball ist wieder am Start, die Runde ist durch. Spieler acht rückt nach vorn, Spieler neun auf die andere Seite. Und Spieler sieben ist schon dran. Er startet, sobald Spieler elf losdribbelt.",
+    "moves": [
+     {
+      "who": "n8",
+      "to": [
+       79.1,
+       23.2
+      ],
+      "type": "lauf"
+     },
+     {
+      "who": "n9",
+      "to": [
+       70.0,
+       44.6
+      ],
+      "type": "lauf"
+     },
+     {
+      "who": "n9",
+      "to": [
+       61.6,
+       47.8
+      ],
+      "type": "lauf",
+      "after": true
+     },
+     {
+      "who": "b2",
+      "to": [
+       48.2,
+       31.8
+      ],
+      "type": "pass",
+      "delay": 0.3
+     },
+     {
+      "who": "b2",
+      "to": [
+       20.2,
+       39.8
+      ],
+      "type": "pass",
+      "after": true
+     }
+    ]
+   }
+  ]
+ },
+ "versions": [
+  {
+   "label": "Coaching-Punkt",
+   "say": "Jetzt zum Coaching-Punkt: Außen offen annehmen und mit Tempo raus.",
+   "title": "Offen annehmen, Tempo raus",
+   "text": "Der Spieler an der letzten Stange steht seitlich und schaut zum Ball. Er nimmt den Pass mit dem hinteren Fuß an. So dreht er in einer Bewegung auf und geht mit dem ersten Kontakt Richtung Start.",
+   "board": {
+    "players": [
+     {
+      "id": "n6",
+      "team": "a",
+      "x": 47.6,
+      "y": 31.2,
+      "label": "6"
+     },
+     {
+      "id": "n7",
+      "team": "a",
+      "x": 19.6,
+      "y": 39.2,
+      "label": "7"
+     },
+     {
+      "id": "n10",
+      "team": "a",
+      "x": 60.2,
+      "y": 7.7,
+      "label": "10"
+     },
+     {
+      "id": "n8",
+      "team": "a",
+      "x": 68.6,
+      "y": 19.0,
+      "label": "8"
+     },
+     {
+      "id": "n9",
+      "team": "a",
+      "x": 73.5,
+      "y": 35.0,
+      "label": "9"
+     },
+     {
+      "id": "n11",
+      "team": "a",
+      "x": 61.6,
+      "y": 47.8,
+      "label": "11"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 40,
+      "y": 55.3,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b1",
+      "x": 74.1,
+      "y": 35.6
+     },
+     {
+      "id": "b2",
+      "x": 20.2,
+      "y": 39.8
+     },
+     {
+      "id": "s1",
+      "x": 43.5,
+      "y": 55.8
+     },
+     {
+      "id": "s2",
+      "x": 46,
+      "y": 55.8
+     }
+    ],
+    "steps": [
+     {
+      "label": "Seitlich stehen, Blick zum Ball",
+      "say": "Spieler elf steht seitlich an der Stange und schaut zu Spieler neun. Der Pass kommt flach auf seinen hinteren Fuß.",
+      "moves": [
+       {
+        "who": "n11",
+        "to": [
+         73.5,
+         35.0
+        ],
+        "type": "blick"
+       },
+       {
+        "who": "b1",
+        "to": [
+         62.2,
+         48.4
+        ],
+        "type": "pass",
+        "after": true
+       }
+      ]
+     },
+     {
+      "label": "Aufdrehen und los",
+      "say": "Erst jetzt dreht er auf, der Blick geht Richtung Start. Der erste Kontakt führt außen an der Stange vorbei, dann zieht er das Tempo an bis zum Starthütchen.",
+      "moves": [
+       {
+        "who": "n11",
+        "to": [
+         39.2,
+         40.3
+        ],
+        "type": "blick",
+        "von": [
+         73.5,
+         35.0
+        ],
+        "dauer": 1.3
+       },
+       {
+        "who": "n11",
+        "to": [
+         39.2,
+         40.3
+        ],
+        "type": "dreh",
+        "delay": 0.4,
+        "bend": -1
+       },
+       {
+        "who": "n11",
+        "to": [
+         51.8,
+         49.4
+        ],
+        "type": "dribbling",
+        "after": true,
+        "ball": "b1"
+       },
+       {
+        "who": "n11",
+        "to": [
+         24.5,
+         24.3
+        ],
+        "type": "dribbling",
+        "after": true,
+        "ball": "b1"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "label": "Steigerung",
+   "say": "Und jetzt die Steigerung: Eine neue Passfolge, und am Ende geht der Ball steil durch die Gasse.",
+   "title": "Steilpass durch die Gasse",
+   "text": "Der Ball geht vom Start direkt raus auf die erste Seite. Der Spieler am Dummy täuscht kurz an, löst sich und bekommt die Ablage in der Mitte. Er spielt vor zur Spitze, und von dort kommt der Steilpass durch die Hütchengasse. Der Spieler auf der anderen Seite läuft in den Ball und dribbelt zum Start.",
+   "board": {
+    "players": [
+     {
+      "id": "n6",
+      "team": "a",
+      "x": 23.8,
+      "y": 23.2,
+      "label": "6"
+     },
+     {
+      "id": "n7",
+      "team": "a",
+      "x": 19.6,
+      "y": 39.2,
+      "label": "7"
+     },
+     {
+      "id": "n10",
+      "team": "a",
+      "x": 47.6,
+      "y": 31.2,
+      "label": "10"
+     },
+     {
+      "id": "n8",
+      "team": "a",
+      "x": 60.2,
+      "y": 7.7,
+      "label": "8"
+     },
+     {
+      "id": "n9",
+      "team": "a",
+      "x": 79.1,
+      "y": 23.2,
+      "label": "9"
+     },
+     {
+      "id": "n11",
+      "team": "a",
+      "x": 61.6,
+      "y": 47.8,
+      "label": "11"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 40,
+      "y": 55.3,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b1",
+      "x": 24.4,
+      "y": 23.8
+     },
+     {
+      "id": "b2",
+      "x": 20.2,
+      "y": 39.8
+     },
+     {
+      "id": "s1",
+      "x": 43.5,
+      "y": 55.8
+     },
+     {
+      "id": "s2",
+      "x": 46,
+      "y": 55.8
+     }
+    ],
+    "steps": [
+     {
+      "label": "Nach außen, antäuschen, Ablage",
+      "say": "Spieler sechs spielt direkt raus zu Spieler acht. Spieler zehn täuscht einen Schritt zum Ball an, geht dann weg vom Dummy nach vorn und bekommt von ihm die Ablage.",
+      "moves": [
+       {
+        "who": "b1",
+        "to": [
+         60.8,
+         8.3
+        ],
+        "type": "pass"
+       },
+       {
+        "who": "n10",
+        "to": [
+         40.6,
+         31.2
+        ],
+        "type": "lauf",
+        "delay": 0.2
+       },
+       {
+        "who": "n10",
+        "to": [
+         51.8,
+         32.8
+        ],
+        "type": "lauf",
+        "after": true
+       },
+       {
+        "who": "n10",
+        "to": [
+         59.5,
+         27.5
+        ],
+        "type": "lauf",
+        "after": true
+       },
+       {
+        "who": "b1",
+        "to": [
+         60.1,
+         28.1
+        ],
+        "type": "pass",
+        "delay": 1.9
+       }
+      ]
+     },
+     {
+      "label": "Pass zur Spitze",
+      "say": "Vorn kommt Spieler neun um die Stange herum und zeigt sich. Spieler zehn spielt ihn flach an.",
+      "moves": [
+       {
+        "who": "n9",
+        "to": [
+         81.9,
+         29.6
+        ],
+        "type": "lauf"
+       },
+       {
+        "who": "n9",
+        "to": [
+         73.5,
+         34.4
+        ],
+        "type": "lauf",
+        "after": true
+       },
+       {
+        "who": "b1",
+        "to": [
+         74.1,
+         35.0
+        ],
+        "type": "pass",
+        "delay": 0.9
+       }
+      ]
+     },
+     {
+      "label": "Steil durch die Gasse",
+      "say": "Jetzt kommt der Steilpass genau zwischen den beiden Hütchen durch. Spieler elf startet außen, läuft in den Ball und dribbelt zurück zum Start. Dann beginnt Spieler sieben.",
+      "moves": [
+       {
+        "who": "n11",
+        "to": [
+         50.4,
+         49.9
+        ],
+        "type": "lauf"
+       },
+       {
+        "who": "n11",
+        "to": [
+         35.7,
+         45.1
+        ],
+        "type": "lauf",
+        "after": true
+       },
+       {
+        "who": "b1",
+        "to": [
+         36.3,
+         45.7
+        ],
+        "type": "pass",
+        "delay": 0.4
+       },
+       {
+        "who": "n11",
+        "to": [
+         24.5,
+         24.3
+        ],
+        "type": "dribbling",
+        "after": true,
+        "ball": "b1"
+       }
+      ]
+     }
+    ],
+    "cones": [
+     {
+      "x": 49.0,
+      "y": 27.0,
+      "color": "orange",
+      "shape": "stange",
+      "id": "d"
+     },
+     {
+      "x": 64.4,
+      "y": 12.5,
+      "color": "orange",
+      "shape": "stange",
+      "id": "p1"
+     },
+     {
+      "x": 75.6,
+      "y": 27.0,
+      "color": "orange",
+      "shape": "stange",
+      "id": "p2"
+     },
+     {
+      "x": 61.6,
+      "y": 42.5,
+      "color": "orange",
+      "shape": "stange",
+      "id": "p3"
+     },
+     {
+      "x": 21.7,
+      "y": 28.6,
+      "color": "orange",
+      "id": "h0"
+     },
+     {
+      "x": 50.4,
+      "y": 36.6,
+      "color": "neon",
+      "id": "g1"
+     },
+     {
+      "x": 51.8,
+      "y": 45.7,
+      "color": "neon",
+      "id": "g2"
+     }
+    ]
+   }
+  }
+ ]
+}

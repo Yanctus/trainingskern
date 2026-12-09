@@ -12,7 +12,9 @@ Der Nutzer ist Norman (Vereinskern). Der App-Code liegt in Base44, nicht in dies
 
 ## Feste Regeln
 
-- Nichts veröffentlichen ohne Normans OK. Kein Pull Request, außer er bittet darum.
+- Fertige, geprüfte Arbeit darf direkt veröffentlicht werden (Normans Freigabe vom 9.12.2026),
+  aber nur, wenn kein anderer Chat halbfertige Arbeit im Code hat. Kein Pull Request, außer er bittet darum.
+- Sparsam mit Guthaben: keine Videos und keine Extra-Dateien, nur nötige Prüfungen.
 - Daten-Änderungen gelten sofort. Code-Änderungen erst, wenn Norman in Base44 veröffentlicht.
 - Nach Code-Änderungen: eslint (0 Fehler) → `npm run build` → Base44-Checkpoint.
 - Nie löschen, nur ausblenden (`hidden` bei Einheiten, `ausgeblendet` bei Plänen).
@@ -31,8 +33,13 @@ Der Nutzer ist Norman (Vereinskern). Der App-Code liegt in Base44, nicht in dies
 - Keine Übung doppelt innerhalb einer Saison.
 - Einheiten mit Tag „Einzeltraining" oder „Torwart" nie für Mannschaften vorschlagen.
   Art „Taktik" bleibt aus Plänen heraus.
-- Sprechtexte: „Spieler neun", nicht „Neon neun" oder „der Neuner".
-  Positionswörter (Sechser, Achter, Zehner) sind in Taktik-Übungen in Ordnung.
+- Sprechtexte in Fußballsprache: kein „Spieler acht", nie „die Acht". Positionsnamen, wo die Rolle
+  echt ist (der Sechser, der Achter, der Neuner, der Zehner, Innenverteidiger, Außenverteidiger,
+  Rechtsaußen/Linksaußen, der Torwart; nie „der Siebener"/„der Elfer"), sonst Rolle oder Ort
+  („der Erste", „der Nächste", „sein Partner", „der Verteidiger"). Teams: „Team Neon", „Team Rot".
+- Dummys immer als Dummy zeichnen (`shape: "dummy"`), nie als Stange oder Hütchen.
+- Neue Einheiten bleiben ausgeblendet (`hidden` + `wartet_auf_ton`), bis sie eingesprochen sind.
+- Altersbereiche: U9-U11, U12-U14, U15-U17, U18+ (U18+ = A-Jugend und Amateure).
 - Wörter in der Oberfläche: „Plan übernehmen", „Plan beenden", „Pause einlegen"
   (im Code heißt es weiter Abo: `PlanAbo`, `planAbonnieren`).
 

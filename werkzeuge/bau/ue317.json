@@ -1,0 +1,866 @@
+{
+ "title": "Durch den Druck nach vorn",
+ "code": "UE-317",
+ "kind": "Spielform",
+ "focuses": [
+  "Passspiel",
+  "Zusammenspiel",
+  "Torschuss"
+ ],
+ "age_groups": [
+  "C-Jugend",
+  "B-Jugend"
+ ],
+ "altersbereiche": [
+  "U15-U17"
+ ],
+ "duration_minutes": 15,
+ "players_min": 12,
+ "players_max": 12,
+ "field_size": "25 x 40 m",
+ "description": "Fünf gegen fünf plus Torhüter auf einem schmalen, langen Feld. Team Neon baut vom Torwart aus auf, Team Rot läuft früh an. Hinter der Kette von Team Rot ist viel Platz, zur Seite kaum. Wer den Druck überspielt und einen Mitspieler in der Tiefe findet, kommt zum Abschluss.",
+ "organisation": [
+  "Aufbauen: Ein Feld von 25 mal 40 Metern mit Mittellinie. Auf jeder Grundlinie steht ein großes Tor.",
+  "Verteilen: Team Neon und Team Rot spielen mit je fünf Feldspielern, in jedem Tor steht ein Torwart. Alle Feldspieler stehen zu Beginn in der Hälfte von Team Neon. Der Trainer steht mit Bällen am Rand.",
+  "Ablauf: Der Torwart links eröffnet für Team Neon. Team Neon spielt sich durch das Anlaufen und sucht den Pass in die Tiefe. Dann geht es ohne Pause zum Abschluss aufs andere Tor. Erobert Team Rot den Ball, greift es sofort selbst an.",
+  "Wertung und Wechsel: Jeder Treffer gibt einen Punkt. Nach einem Treffer oder wenn der Torwart den Ball hält, eröffnet der Torwart auf der anderen Seite, und das andere Team baut auf."
+ ],
+ "organisation_show": [
+  "lines",
+  "cones",
+  "players",
+  "balls,arrows"
+ ],
+ "coaching_points": [
+  "Kopf hoch, wo ist der Platz hinter der Kette?",
+  "Nach vorn spielen, wenig Kontakte",
+  "Ruhig bleiben, wenn der Gegner anläuft",
+  "Den freien Mann finden und anspielen"
+ ],
+ "materials": [
+  "2 große Tore",
+  "6 Hütchen",
+  "Leibchen in zwei Farben",
+  "Viele Bälle"
+ ],
+ "access": "abo",
+ "hidden": true,
+ "wartet_auf_ton": true,
+ "say_intro": "Durch den Druck nach vorn. Fünf gegen fünf plus Torhüter auf einem schmalen, langen Feld. Team Neon baut hinten auf, Team Rot läuft an, und hinter der Kette wartet der Platz für den Angriff.",
+ "board": {
+  "lines": [
+   {
+    "type": "rect",
+    "x": 9,
+    "y": 4,
+    "w": 80,
+    "h": 47
+   },
+   {
+    "type": "line",
+    "x1": 49.0,
+    "y1": 4,
+    "x2": 49.0,
+    "y2": 51,
+    "dashed": true
+   }
+  ],
+  "goals": [
+   {
+    "x": 9,
+    "y": 27.5,
+    "side": "left",
+    "size": "gross"
+   },
+   {
+    "x": 89,
+    "y": 27.5,
+    "side": "right",
+    "size": "gross"
+   }
+  ],
+  "cones": [
+   {
+    "x": 9,
+    "y": 4,
+    "color": "orange"
+   },
+   {
+    "x": 89,
+    "y": 4,
+    "color": "orange"
+   },
+   {
+    "x": 9,
+    "y": 51,
+    "color": "orange"
+   },
+   {
+    "x": 89,
+    "y": 51,
+    "color": "orange"
+   },
+   {
+    "x": 49.0,
+    "y": 4,
+    "color": "orange"
+   },
+   {
+    "x": 49.0,
+    "y": 51,
+    "color": "orange"
+   }
+  ],
+  "players": [
+   {
+    "id": "k1",
+    "team": "t",
+    "x": 11.4,
+    "y": 27.5,
+    "label": "TW"
+   },
+   {
+    "id": "n5",
+    "team": "a",
+    "x": 20.2,
+    "y": 7.8,
+    "label": "5"
+   },
+   {
+    "id": "n4",
+    "team": "a",
+    "x": 20.2,
+    "y": 36.0,
+    "label": "4"
+   },
+   {
+    "id": "n6",
+    "team": "a",
+    "x": 37.8,
+    "y": 24.2,
+    "label": "6"
+   },
+   {
+    "id": "n10",
+    "team": "a",
+    "x": 46.1,
+    "y": 7.8,
+    "label": "10"
+   },
+   {
+    "id": "n8",
+    "team": "a",
+    "x": 49.3,
+    "y": 49.1,
+    "label": "8"
+   },
+   {
+    "id": "k2",
+    "team": "t",
+    "x": 85.0,
+    "y": 27.5,
+    "label": "TW"
+   },
+   {
+    "id": "r2",
+    "team": "b",
+    "x": 55.1,
+    "y": 15.8,
+    "label": "2"
+   },
+   {
+    "id": "r3",
+    "team": "b",
+    "x": 46.6,
+    "y": 32.2,
+    "label": "3"
+   },
+   {
+    "id": "r7",
+    "team": "b",
+    "x": 58.3,
+    "y": 41.1,
+    "label": "7"
+   },
+   {
+    "id": "r9",
+    "team": "b",
+    "x": 29.0,
+    "y": 16.2,
+    "label": "9"
+   },
+   {
+    "id": "r11",
+    "team": "b",
+    "x": 29.0,
+    "y": 43.9,
+    "label": "11"
+   },
+   {
+    "id": "T",
+    "team": "c",
+    "x": 40,
+    "y": 55.3,
+    "label": "T"
+   }
+  ],
+  "balls": [
+   {
+    "id": "b1",
+    "x": 10.4,
+    "y": 28.1
+   },
+   {
+    "id": "s1",
+    "x": 43.5,
+    "y": 55.8
+   },
+   {
+    "id": "s2",
+    "x": 46,
+    "y": 55.8
+   }
+  ],
+  "dims": [
+   {
+    "x1": 9,
+    "y1": 58.6,
+    "x2": 89,
+    "y2": 58.6,
+    "text": "40 m"
+   }
+  ],
+  "steps": [
+   {
+    "label": "Der Torwart eröffnet",
+    "say": "Der Torwart links hat den Ball, Team Neon baut auf. Er spielt flach zu Spieler fünf an die Seite. Spieler neun läuft sofort an.",
+    "moves": [
+     {
+      "who": "b1",
+      "to": [
+       19.2,
+       8.3
+      ],
+      "type": "pass"
+     },
+     {
+      "who": "r9",
+      "to": [
+       25.8,
+       14.3
+      ],
+      "type": "lauf",
+      "delay": 0.3
+     }
+    ]
+   },
+   {
+    "label": "Quer auf die freie Seite",
+    "say": "Auf dieser Seite wird es eng. Also geht der Ball quer zu Spieler vier, der auf der anderen Seite Zeit hat. Spieler elf kommt zu spät.",
+    "moves": [
+     {
+      "who": "b1",
+      "to": [
+       19.2,
+       36.5
+      ],
+      "type": "pass"
+     },
+     {
+      "who": "r11",
+      "to": [
+       24.2,
+       42.5
+      ],
+      "type": "lauf",
+      "delay": 0.4
+     },
+     {
+      "who": "r9",
+      "to": [
+       25.0,
+       18.1
+      ],
+      "type": "lauf",
+      "delay": 0.4
+     }
+    ]
+   },
+   {
+    "label": "Kopf hoch, steil in die Tiefe",
+    "say": "Spieler vier hebt den Kopf und sieht den Platz hinter der Kette. Vorn löst sich Spieler zehn im Rücken von Spieler zwei. Der Pass kommt flach durch die Mitte, genau in seinen Lauf.",
+    "moves": [
+     {
+      "who": "n4",
+      "to": [
+       47.4,
+       28.4
+      ],
+      "type": "blick"
+     },
+     {
+      "who": "n10",
+      "to": [
+       58.6,
+       9.6
+      ],
+      "type": "lauf",
+      "delay": 0.3
+     },
+     {
+      "who": "n10",
+      "to": [
+       63.4,
+       21.9
+      ],
+      "type": "lauf",
+      "after": true
+     },
+     {
+      "who": "b1",
+      "to": [
+       62.4,
+       22.4
+      ],
+      "type": "pass",
+      "delay": 1.0
+     }
+    ]
+   },
+   {
+    "label": "Abschluss: Punkt",
+    "say": "Spieler zehn nimmt den Ball mit und schießt flach ins Eck. Das gibt einen Punkt für Team Neon. Danach eröffnet der Torwart rechts, und Team Rot baut auf.",
+    "moves": [
+     {
+      "who": "n10",
+      "to": [
+       74.6,
+       22.8
+      ],
+      "type": "dribbling",
+      "ball": "b1"
+     },
+     {
+      "who": "b1",
+      "to": [
+       89.5,
+       22.8
+      ],
+      "type": "pass",
+      "after": true
+     },
+     {
+      "who": "r2",
+      "to": [
+       66.6,
+       18.1
+      ],
+      "type": "lauf",
+      "delay": 0.2
+     },
+     {
+      "who": "r3",
+      "to": [
+       61.8,
+       30.3
+      ],
+      "type": "lauf",
+      "delay": 0.2
+     },
+     {
+      "who": "n8",
+      "to": [
+       71.4,
+       42.5
+      ],
+      "type": "lauf",
+      "delay": 0.2
+     },
+     {
+      "who": "r7",
+      "to": [
+       65.0,
+       37.8
+      ],
+      "type": "lauf",
+      "delay": 0.4
+     }
+    ]
+   }
+  ]
+ },
+ "versions": [
+  {
+   "label": "Coaching-Punkt",
+   "say": "Jetzt zum Coaching-Punkt: Platz schaffen für den Mitspieler.",
+   "title": "Platz schaffen in der Mitte",
+   "text": "Spieler fünf geht breit und bekommt den Ball vom Torwart. Spieler zehn läuft nach außen und zieht seinen Gegner mit. In die Lücke kommt Spieler sechs, dreht auf und spielt sofort nach vorn.",
+   "board": {
+    "players": [
+     {
+      "id": "k1",
+      "team": "t",
+      "x": 11.4,
+      "y": 27.5,
+      "label": "TW"
+     },
+     {
+      "id": "n5",
+      "team": "a",
+      "x": 20.2,
+      "y": 7.8,
+      "label": "5"
+     },
+     {
+      "id": "n4",
+      "team": "a",
+      "x": 20.2,
+      "y": 36.0,
+      "label": "4"
+     },
+     {
+      "id": "n6",
+      "team": "a",
+      "x": 37.8,
+      "y": 24.2,
+      "label": "6"
+     },
+     {
+      "id": "n10",
+      "team": "a",
+      "x": 46.1,
+      "y": 7.8,
+      "label": "10"
+     },
+     {
+      "id": "n8",
+      "team": "a",
+      "x": 49.3,
+      "y": 49.1,
+      "label": "8"
+     },
+     {
+      "id": "k2",
+      "team": "t",
+      "x": 85.0,
+      "y": 27.5,
+      "label": "TW"
+     },
+     {
+      "id": "r2",
+      "team": "b",
+      "x": 55.1,
+      "y": 15.8,
+      "label": "2"
+     },
+     {
+      "id": "r3",
+      "team": "b",
+      "x": 46.6,
+      "y": 32.2,
+      "label": "3"
+     },
+     {
+      "id": "r7",
+      "team": "b",
+      "x": 58.3,
+      "y": 41.1,
+      "label": "7"
+     },
+     {
+      "id": "r9",
+      "team": "b",
+      "x": 29.0,
+      "y": 16.2,
+      "label": "9"
+     },
+     {
+      "id": "r11",
+      "team": "b",
+      "x": 29.0,
+      "y": 43.9,
+      "label": "11"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 40,
+      "y": 55.3,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b1",
+      "x": 10.4,
+      "y": 28.1
+     },
+     {
+      "id": "s1",
+      "x": 43.5,
+      "y": 55.8
+     },
+     {
+      "id": "s2",
+      "x": 46,
+      "y": 55.8
+     }
+    ],
+    "steps": [
+     {
+      "label": "Breit gehen, wegziehen",
+      "say": "Spieler fünf geht ganz nach außen, und der Torwart spielt ihn an. Gleichzeitig läuft Spieler zehn zur Seite weg. Spieler zwei geht mit, in der Mitte ist jetzt Platz.",
+      "moves": [
+       {
+        "who": "n5",
+        "to": [
+         17.0,
+         5.9
+        ],
+        "type": "lauf"
+       },
+       {
+        "who": "b1",
+        "to": [
+         16.0,
+         6.4
+        ],
+        "type": "pass",
+        "delay": 0.4
+       },
+       {
+        "who": "n10",
+        "to": [
+         57.0,
+         5.9
+        ],
+        "type": "lauf",
+        "delay": 0.3
+       },
+       {
+        "who": "r2",
+        "to": [
+         61.0,
+         13.9
+        ],
+        "type": "lauf",
+        "delay": 0.6
+       },
+       {
+        "who": "r9",
+        "to": [
+         23.4,
+         19.0
+        ],
+        "type": "lauf",
+        "delay": 0.5
+       }
+      ]
+     },
+     {
+      "label": "Spieler sechs kommt in die Lücke",
+      "say": "Spieler sechs sieht das und läuft in den freien Raum. Er schaut zum Ball, und Spieler fünf spielt ihn flach an.",
+      "moves": [
+       {
+        "who": "n6",
+        "to": [
+         44.2,
+         20.0
+        ],
+        "type": "lauf"
+       },
+       {
+        "who": "n6",
+        "to": [
+         17.0,
+         5.9
+        ],
+        "type": "blick",
+        "delay": 0.7
+       },
+       {
+        "who": "b1",
+        "to": [
+         43.2,
+         20.5
+        ],
+        "type": "pass",
+        "after": true
+       }
+      ]
+     },
+     {
+      "label": "Aufdrehen und nach vorn",
+      "say": "Jetzt erst dreht er auf, der Blick geht nach vorn. Auf der anderen Seite startet Spieler acht hinter die Kette, und der Ball kommt in seinen Lauf.",
+      "moves": [
+       {
+        "who": "n6",
+        "to": [
+         65.6,
+         43.1
+        ],
+        "type": "blick",
+        "von": [
+         17.0,
+         5.9
+        ],
+        "dauer": 1.3
+       },
+       {
+        "who": "n6",
+        "to": [
+         65.6,
+         43.1
+        ],
+        "type": "dreh",
+        "delay": 0.4
+       },
+       {
+        "who": "n8",
+        "to": [
+         66.6,
+         42.5
+        ],
+        "type": "lauf",
+        "delay": 0.8
+       },
+       {
+        "who": "b1",
+        "to": [
+         65.6,
+         43.1
+        ],
+        "type": "pass",
+        "after": true
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "label": "Coaching-Punkt",
+   "say": "Der zweite Coaching-Punkt: Außen annehmen, abspielen und hinterlaufen.",
+   "title": "Außen frei, hinterlaufen",
+   "text": "Ist außen Platz, bietet sich Spieler vier dort an. Nach seinem Pass bleibt er nicht stehen, er läuft außen an Spieler acht vorbei. So bekommt er den Ball an der Grundlinie wieder und kann flach in die Mitte flanken.",
+   "board": {
+    "players": [
+     {
+      "id": "k1",
+      "team": "t",
+      "x": 12.2,
+      "y": 27.5,
+      "label": "TW"
+     },
+     {
+      "id": "n5",
+      "team": "a",
+      "x": 21.5,
+      "y": 7.8,
+      "label": "5"
+     },
+     {
+      "id": "n4",
+      "team": "a",
+      "x": 18.3,
+      "y": 47.2,
+      "label": "4"
+     },
+     {
+      "id": "n6",
+      "team": "a",
+      "x": 41.0,
+      "y": 27.5,
+      "label": "6"
+     },
+     {
+      "id": "n8",
+      "team": "a",
+      "x": 58.9,
+      "y": 43.5,
+      "label": "8"
+     },
+     {
+      "id": "n10",
+      "team": "a",
+      "x": 57.3,
+      "y": 11.5,
+      "label": "10"
+     },
+     {
+      "id": "k2",
+      "team": "t",
+      "x": 85.0,
+      "y": 27.5,
+      "label": "TW"
+     },
+     {
+      "id": "r2",
+      "team": "b",
+      "x": 66.3,
+      "y": 19.5,
+      "label": "2"
+     },
+     {
+      "id": "r3",
+      "team": "b",
+      "x": 50.3,
+      "y": 35.5,
+      "label": "3"
+     },
+     {
+      "id": "r7",
+      "team": "b",
+      "x": 73.0,
+      "y": 35.5,
+      "label": "7"
+     },
+     {
+      "id": "r9",
+      "team": "b",
+      "x": 30.1,
+      "y": 18.1,
+      "label": "9"
+     },
+     {
+      "id": "r11",
+      "team": "b",
+      "x": 26.9,
+      "y": 39.2,
+      "label": "11"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 40,
+      "y": 55.3,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b1",
+      "x": 17.3,
+      "y": 47.8
+     },
+     {
+      "id": "s1",
+      "x": 43.5,
+      "y": 55.8
+     },
+     {
+      "id": "s2",
+      "x": 46,
+      "y": 55.8
+     }
+    ],
+    "steps": [
+     {
+      "label": "Außen annehmen, steil spielen",
+      "say": "Spieler vier hat außen Platz und den Ball. Er spielt steil zu Spieler acht und läuft sofort hinterher.",
+      "moves": [
+       {
+        "who": "b1",
+        "to": [
+         58.0,
+         44.0
+        ],
+        "type": "pass"
+       },
+       {
+        "who": "n4",
+        "to": [
+         44.2,
+         49.1
+        ],
+        "type": "lauf",
+        "delay": 0.3
+       }
+      ]
+     },
+     {
+      "label": "Außen vorbei",
+      "say": "Spieler sieben rückt auf Spieler acht. Dahinter ist die Bahn frei. Spieler vier läuft außen vorbei und bekommt den Ball in den Lauf. In der Mitte starten Spieler zehn und Spieler sechs.",
+      "moves": [
+       {
+        "who": "r7",
+        "to": [
+         63.4,
+         40.7
+        ],
+        "type": "lauf"
+       },
+       {
+        "who": "n4",
+        "to": [
+         73.0,
+         49.1
+        ],
+        "type": "lauf"
+       },
+       {
+        "who": "b1",
+        "to": [
+         72.0,
+         49.7
+        ],
+        "type": "pass",
+        "delay": 0.5
+       },
+       {
+        "who": "n10",
+        "to": [
+         77.8,
+         21.9
+        ],
+        "type": "lauf",
+        "delay": 0.6
+       },
+       {
+        "who": "n6",
+        "to": [
+         65.0,
+         31.3
+        ],
+        "type": "lauf",
+        "delay": 0.6
+       }
+      ]
+     },
+     {
+      "label": "Flanke und Abschluss: Punkt",
+      "say": "Kurz hochschauen, wer ist frei? Die Flanke kommt flach vor das Tor, Spieler zehn hält den Fuß hin, und das gibt einen Punkt für Team Neon.",
+      "moves": [
+       {
+        "who": "n4",
+        "to": [
+         74.6,
+         33.1
+        ],
+        "type": "blick"
+       },
+       {
+        "who": "b1",
+        "to": [
+         76.8,
+         22.4
+        ],
+        "type": "pass",
+        "after": true
+       },
+       {
+        "who": "b1",
+        "to": [
+         89.5,
+         22.8
+        ],
+        "type": "pass",
+        "after": true
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}
