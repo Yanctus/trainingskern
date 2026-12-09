@@ -1,0 +1,1275 @@
+{
+ "title": "Treffer zählt erst mit Hütchen",
+ "code": "UE-428",
+ "kind": "Spielform",
+ "focuses": [
+  "Umschalten",
+  "Schnelligkeit",
+  "Koordination"
+ ],
+ "age_groups": [
+  "A-Jugend",
+  "Amateure"
+ ],
+ "altersbereiche": [
+  "U18+"
+ ],
+ "tags": [
+  "Vorbereitung"
+ ],
+ "duration_minutes": 15,
+ "players_min": 12,
+ "players_max": 15,
+ "field_size": "18 x 25 m",
+ "description": "Drei Teams auf einem geteilten Feld. In der einen Hälfte spielen Team Neon und Team Rot vier gegen vier auf zwei Minitore, in der anderen läuft das dritte Team durch einen Parcours mit Leiter, Hürden und Ringen. Wer trifft, sprintet sofort in den Parcours und holt ein Hütchen aus dem Stangenviereck in der Mitte. Fängt ihn ein Spieler aus dem Parcours vorher, zählt der Treffer nicht.",
+ "organisation": [
+  "Aufbauen: Ein Feld von 18 mal 25 Metern mit einer Mittellinie. Die eine Hälfte ist das Spielfeld mit zwei Minitoren. In der anderen liegen eine Leiter, sechs Minihürden und vier Ringe. In ihrer Mitte bilden vier Stangen ein Viereck, darin liegen acht Hütchen.",
+  "Verteilen: Drei Teams mit je vier Spielern. Team Neon und Team Rot spielen vier gegen vier, das dritte Team läuft durch den Parcours. Der Trainer steht mit Bällen an der Mittellinie.",
+  "Ablauf: Das dritte Team läuft im Kreis durch Leiter, Hürden und Ringe. Wer im Spiel trifft, sprintet in den Parcours und holt ein Hütchen aus dem Viereck. Die Spieler im Parcours versuchen, ihn vorher zu fangen. Im Viereck und auf dem Rückweg ist er sicher. Der Trainer spielt sofort den nächsten Ball ein.",
+  "Wertung und Wechsel: Jedes Hütchen am eigenen Tor gibt einen Punkt. Wird der Torschütze gefangen, zählt sein Treffer nicht. Nach zwei Minuten geht das Team mit weniger Hütchen in den Parcours, das dritte Team spielt."
+ ],
+ "organisation_show": [
+  "lines",
+  "cones",
+  "players",
+  "balls,arrows"
+ ],
+ "coaching_points": [
+  "Nach dem Treffer sofort umschalten und lossprinten",
+  "Kopf hoch: Wo ist die Lücke zwischen den Fängern?",
+  "Im Parcours wach bleiben, der Nächste am Mann fängt",
+  "Ball weg? Sofort nachsetzen und zurücklaufen"
+ ],
+ "materials": [
+  "2 Minitore",
+  "4 Stangen",
+  "1 Koordinationsleiter",
+  "6 Minihürden",
+  "4 Ringe",
+  "8 Hütchen",
+  "Leibchen in drei Farben",
+  "Viele Bälle"
+ ],
+ "access": "abo",
+ "hidden": true,
+ "wartet_auf_ton": true,
+ "say_intro": "Treffer zählt erst mit Hütchen. Vier gegen vier auf zwei Minitore, und nebenan läuft das dritte Team durch den Parcours. Wer trifft, sprintet rüber und holt ein Hütchen aus der Mitte. Wird er vorher gefangen, zählt der Treffer nicht.",
+ "board": {
+  "lines": [
+   {
+    "type": "rect",
+    "x": 9,
+    "y": 4,
+    "w": 80,
+    "h": 47
+   },
+   {
+    "type": "line",
+    "x1": 49,
+    "y1": 4,
+    "x2": 49,
+    "y2": 51,
+    "dashed": true
+   }
+  ],
+  "goals": [
+   {
+    "x": 69,
+    "y": 4,
+    "side": "top"
+   },
+   {
+    "x": 69,
+    "y": 51,
+    "side": "bottom"
+   }
+  ],
+  "cones": [
+   {
+    "x": 21.5,
+    "y": 17,
+    "color": "orange",
+    "shape": "stange"
+   },
+   {
+    "x": 38,
+    "y": 17,
+    "color": "orange",
+    "shape": "stange"
+   },
+   {
+    "x": 21.5,
+    "y": 38,
+    "color": "orange",
+    "shape": "stange"
+   },
+   {
+    "x": 38,
+    "y": 38,
+    "color": "orange",
+    "shape": "stange"
+   },
+   {
+    "x": 29,
+    "y": 46.5,
+    "color": "orange",
+    "shape": "leiter"
+   },
+   {
+    "x": 39,
+    "y": 8.5,
+    "color": "orange",
+    "shape": "huerde"
+   },
+   {
+    "x": 35.5,
+    "y": 8.5,
+    "color": "orange",
+    "shape": "huerde"
+   },
+   {
+    "x": 32,
+    "y": 8.5,
+    "color": "orange",
+    "shape": "huerde"
+   },
+   {
+    "x": 28.5,
+    "y": 8.5,
+    "color": "orange",
+    "shape": "huerde"
+   },
+   {
+    "x": 25,
+    "y": 8.5,
+    "color": "orange",
+    "shape": "huerde"
+   },
+   {
+    "x": 21.5,
+    "y": 8.5,
+    "color": "orange",
+    "shape": "huerde"
+   },
+   {
+    "x": 13.5,
+    "y": 18,
+    "color": "orange",
+    "shape": "ring"
+   },
+   {
+    "x": 16.5,
+    "y": 23.5,
+    "color": "orange",
+    "shape": "ring"
+   },
+   {
+    "x": 13.5,
+    "y": 29,
+    "color": "orange",
+    "shape": "ring"
+   },
+   {
+    "x": 16.5,
+    "y": 34.5,
+    "color": "orange",
+    "shape": "ring"
+   },
+   {
+    "x": 33.5,
+    "y": 29.5,
+    "color": "neon",
+    "id": "k1"
+   },
+   {
+    "x": 26,
+    "y": 22.5,
+    "color": "neon",
+    "id": "k2"
+   },
+   {
+    "x": 31,
+    "y": 22,
+    "color": "neon",
+    "id": "k3"
+   },
+   {
+    "x": 28.5,
+    "y": 26.5,
+    "color": "neon",
+    "id": "k4"
+   },
+   {
+    "x": 25,
+    "y": 30,
+    "color": "neon",
+    "id": "k5"
+   },
+   {
+    "x": 30,
+    "y": 31.5,
+    "color": "neon",
+    "id": "k6"
+   },
+   {
+    "x": 34,
+    "y": 25,
+    "color": "neon",
+    "id": "k7"
+   },
+   {
+    "x": 27.5,
+    "y": 34,
+    "color": "neon",
+    "id": "k8"
+   }
+  ],
+  "players": [
+   {
+    "id": "n6",
+    "team": "a",
+    "x": 69.5,
+    "y": 10,
+    "label": "6"
+   },
+   {
+    "id": "n3",
+    "team": "a",
+    "x": 52.5,
+    "y": 25,
+    "label": "3"
+   },
+   {
+    "id": "n7",
+    "team": "a",
+    "x": 86.5,
+    "y": 24,
+    "label": "7"
+   },
+   {
+    "id": "n9",
+    "team": "a",
+    "x": 78,
+    "y": 38,
+    "label": "9"
+   },
+   {
+    "id": "r8",
+    "team": "b",
+    "x": 61,
+    "y": 27,
+    "label": "8"
+   },
+   {
+    "id": "r5",
+    "team": "b",
+    "x": 78,
+    "y": 22,
+    "label": "5"
+   },
+   {
+    "id": "r2",
+    "team": "b",
+    "x": 61,
+    "y": 43,
+    "label": "2"
+   },
+   {
+    "id": "r4",
+    "team": "b",
+    "x": 69.5,
+    "y": 43,
+    "label": "4"
+   },
+   {
+    "id": "t10",
+    "team": "t",
+    "x": 17.5,
+    "y": 46.5,
+    "label": "10"
+   },
+   {
+    "id": "t11",
+    "team": "t",
+    "x": 44,
+    "y": 41,
+    "label": "11"
+   },
+   {
+    "id": "t12",
+    "team": "t",
+    "x": 43.5,
+    "y": 9,
+    "label": "12"
+   },
+   {
+    "id": "t14",
+    "team": "t",
+    "x": 14,
+    "y": 11.5,
+    "label": "14"
+   },
+   {
+    "id": "T",
+    "team": "c",
+    "x": 52.5,
+    "y": 55.3,
+    "label": "T"
+   }
+  ],
+  "balls": [
+   {
+    "id": "b1",
+    "x": 70.1,
+    "y": 10.6
+   },
+   {
+    "id": "s1",
+    "x": 56,
+    "y": 55.8
+   },
+   {
+    "id": "s2",
+    "x": 58.5,
+    "y": 55.8
+   }
+  ],
+  "steps": [
+   {
+    "label": "Vier gegen vier, nebenan der Parcours",
+    "say": "Team Neon und Team Rot spielen vier gegen vier auf die Minitore. Nebenan arbeitet das dritte Team. Durch die Leiter, an der Mittellinie hoch, über die Hürden und durch die Ringe. Immer im Kreis.",
+    "moves": [
+     {
+      "who": "b1",
+      "to": [
+       53.1,
+       25.6
+      ],
+      "type": "pass",
+      "delay": 0.6
+     },
+     {
+      "who": "r8",
+      "to": [
+       57.5,
+       27.5
+      ],
+      "type": "lauf",
+      "delay": 0.9
+     },
+     {
+      "who": "b1",
+      "to": [
+       70.1,
+       10.6
+      ],
+      "type": "pass",
+      "delay": 2.8
+     },
+     {
+      "who": "r8",
+      "to": [
+       61,
+       24
+      ],
+      "type": "lauf",
+      "delay": 3.1
+     },
+     {
+      "who": "t10",
+      "to": [
+       21,
+       46.5
+      ],
+      "type": "lauf",
+      "delay": 5.6
+     },
+     {
+      "who": "t10",
+      "to": [
+       37,
+       46.5
+      ],
+      "type": "lauf",
+      "after": true
+     },
+     {
+      "who": "t10",
+      "to": [
+       44,
+       41
+      ],
+      "type": "lauf",
+      "after": true
+     },
+     {
+      "who": "t11",
+      "to": [
+       43.5,
+       9
+      ],
+      "type": "lauf",
+      "delay": 6.0
+     },
+     {
+      "who": "t12",
+      "to": [
+       40.5,
+       8.5
+      ],
+      "type": "lauf",
+      "delay": 6.4
+     },
+     {
+      "who": "t12",
+      "to": [
+       20,
+       8.5
+      ],
+      "type": "lauf",
+      "after": true
+     },
+     {
+      "who": "t12",
+      "to": [
+       14,
+       11.5
+      ],
+      "type": "lauf",
+      "after": true
+     },
+     {
+      "who": "t14",
+      "to": [
+       13.5,
+       18
+      ],
+      "type": "lauf",
+      "delay": 6.8
+     },
+     {
+      "who": "t14",
+      "to": [
+       16.5,
+       23.5
+      ],
+      "type": "lauf",
+      "after": true
+     },
+     {
+      "who": "t14",
+      "to": [
+       13.5,
+       29
+      ],
+      "type": "lauf",
+      "after": true
+     },
+     {
+      "who": "t14",
+      "to": [
+       16.5,
+       34.5
+      ],
+      "type": "lauf",
+      "after": true
+     },
+     {
+      "who": "t14",
+      "to": [
+       17.5,
+       46.5
+      ],
+      "type": "lauf",
+      "after": true
+     }
+    ]
+   },
+   {
+    "label": "Treffer ins Minitor",
+    "say": "Jetzt geht's schnell. Neon spielt raus auf den Flügel und von da steil in die Spitze. Der Neuner schiebt ins Minitor ein. Der Treffer zählt aber noch nicht.",
+    "moves": [
+     {
+      "who": "b1",
+      "to": [
+       87.1,
+       24.6
+      ],
+      "type": "pass",
+      "delay": 1.2
+     },
+     {
+      "who": "r5",
+      "to": [
+       82,
+       20.5
+      ],
+      "type": "lauf",
+      "delay": 1.5
+     },
+     {
+      "who": "n9",
+      "to": [
+       78,
+       44
+      ],
+      "type": "lauf",
+      "delay": 2.6
+     },
+     {
+      "who": "b1",
+      "to": [
+       78.6,
+       44.6
+      ],
+      "type": "pass",
+      "delay": 3.2
+     },
+     {
+      "who": "b1",
+      "to": [
+       69.8,
+       52.4
+      ],
+      "type": "pass",
+      "delay": 5.6
+     }
+    ]
+   },
+   {
+    "label": "Sofort rüber in den Parcours",
+    "say": "Der Neuner schaltet sofort um und sprintet rüber in den Parcours. Der Nächste vom dritten Team will ihn fangen, kommt aber zu spät. Im Stangenviereck ist der Neuner sicher. Und der Trainer spielt schon den nächsten Ball zu Team Rot.",
+    "moves": [
+     {
+      "who": "n9",
+      "to": [
+       66,
+       36
+      ],
+      "type": "lauf",
+      "delay": 1.0
+     },
+     {
+      "who": "n9",
+      "to": [
+       50,
+       31
+      ],
+      "type": "lauf",
+      "after": true
+     },
+     {
+      "who": "n9",
+      "to": [
+       35.5,
+       30.5
+      ],
+      "type": "lauf",
+      "after": true
+     },
+     {
+      "who": "t10",
+      "to": [
+       46.5,
+       34.5
+      ],
+      "type": "lauf",
+      "delay": 2.7
+     },
+     {
+      "who": "t10",
+      "to": [
+       41.5,
+       33.5
+      ],
+      "type": "lauf",
+      "after": true
+     },
+     {
+      "who": "s1",
+      "to": [
+       61.6,
+       43.6
+      ],
+      "type": "pass",
+      "delay": 11.0
+     }
+    ]
+   },
+   {
+    "label": "Hütchen ans eigene Tor: Punkt",
+    "say": "Er schnappt sich ein Hütchen und läuft zurück. Fangen darf ihn jetzt keiner mehr. Das Hütchen legt er neben das eigene Tor, und das gibt einen Punkt für Team Neon. Rot greift mit dem neuen Ball schon an.",
+    "moves": [
+     {
+      "who": "n9",
+      "to": [
+       41,
+       19.5
+      ],
+      "type": "lauf",
+      "delay": 1.2,
+      "ball": "k1"
+     },
+     {
+      "who": "n9",
+      "to": [
+       63.5,
+       7
+      ],
+      "type": "lauf",
+      "after": true,
+      "ball": "k1"
+     },
+     {
+      "who": "s1",
+      "to": [
+       70.1,
+       43.6
+      ],
+      "type": "pass",
+      "delay": 9.5
+     },
+     {
+      "who": "r8",
+      "to": [
+       63,
+       34
+      ],
+      "type": "lauf",
+      "delay": 9.8
+     },
+     {
+      "who": "n6",
+      "to": [
+       68,
+       18
+      ],
+      "type": "lauf",
+      "delay": 10.0
+     }
+    ]
+   }
+  ],
+  "dims": [
+   {
+    "x1": 9,
+    "y1": 58.6,
+    "x2": 89,
+    "y2": 58.6,
+    "text": "25 m"
+   },
+   {
+    "x1": 94,
+    "y1": 4,
+    "x2": 94,
+    "y2": 51,
+    "text": "18 m"
+   }
+  ]
+ },
+ "versions": [
+  {
+   "label": "Coaching-Punkt",
+   "say": "Jetzt zum Coaching-Punkt: Erst die Lücke sehen, dann Vollgas.",
+   "title": "Lücke sehen, dann Vollgas",
+   "text": "Nach dem Treffer nicht blind losrennen. Kopf hoch: Wo stehen die Fänger, und wo ist die Lücke zwischen ihnen? Dann mit einem Antritt mitten durch. Im Stangenviereck ist der Torschütze sicher, und zurück läuft er frei.",
+   "board": {
+    "players": [
+     {
+      "id": "n6",
+      "team": "a",
+      "x": 69.5,
+      "y": 10,
+      "label": "6"
+     },
+     {
+      "id": "n3",
+      "team": "a",
+      "x": 52.5,
+      "y": 25,
+      "label": "3"
+     },
+     {
+      "id": "n7",
+      "team": "a",
+      "x": 86.5,
+      "y": 24,
+      "label": "7"
+     },
+     {
+      "id": "n9",
+      "team": "a",
+      "x": 78,
+      "y": 44,
+      "label": "9"
+     },
+     {
+      "id": "r8",
+      "team": "b",
+      "x": 61,
+      "y": 27,
+      "label": "8"
+     },
+     {
+      "id": "r5",
+      "team": "b",
+      "x": 78,
+      "y": 22,
+      "label": "5"
+     },
+     {
+      "id": "r2",
+      "team": "b",
+      "x": 61,
+      "y": 43,
+      "label": "2"
+     },
+     {
+      "id": "r4",
+      "team": "b",
+      "x": 69.5,
+      "y": 43,
+      "label": "4"
+     },
+     {
+      "id": "t10",
+      "team": "t",
+      "x": 17.5,
+      "y": 46.5,
+      "label": "10"
+     },
+     {
+      "id": "t11",
+      "team": "t",
+      "x": 44,
+      "y": 41,
+      "label": "11"
+     },
+     {
+      "id": "t12",
+      "team": "t",
+      "x": 43.5,
+      "y": 9,
+      "label": "12"
+     },
+     {
+      "id": "t14",
+      "team": "t",
+      "x": 14,
+      "y": 11.5,
+      "label": "14"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 52.5,
+      "y": 55.3,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b1",
+      "x": 69.8,
+      "y": 52.4
+     },
+     {
+      "id": "s1",
+      "x": 56,
+      "y": 55.8
+     },
+     {
+      "id": "s2",
+      "x": 58.5,
+      "y": 55.8
+     }
+    ],
+    "steps": [
+     {
+      "label": "Kopf hoch: Wo stehen die Fänger?",
+      "say": "Treffer für Neon, der Neuner läuft los. Aber nicht blind. Kopf hoch! An der Mittellinie kommen ihm zwei Fänger entgegen, von jeder Seite einer. Dazwischen ist die Lücke.",
+      "moves": [
+       {
+        "who": "n9",
+        "to": [
+         66,
+         36
+        ],
+        "type": "lauf",
+        "delay": 1.6
+       },
+       {
+        "who": "n9",
+        "to": [
+         57.5,
+         32
+        ],
+        "type": "lauf",
+        "after": true
+       },
+       {
+        "who": "t11",
+        "to": [
+         45.5,
+         38
+        ],
+        "type": "lauf",
+        "delay": 6.2
+       },
+       {
+        "who": "t12",
+        "to": [
+         45,
+         21.5
+        ],
+        "type": "lauf",
+        "delay": 6.5
+       }
+      ]
+     },
+     {
+      "label": "Antritt mitten durch",
+      "say": "Jetzt der Antritt, mit Vollgas mitten durch. Beide greifen ins Leere. Zwischen den Stangen ist er sicher.",
+      "moves": [
+       {
+        "who": "n9",
+        "to": [
+         50,
+         30.5
+        ],
+        "type": "lauf",
+        "delay": 0.8
+       },
+       {
+        "who": "n9",
+        "to": [
+         35.5,
+         30.5
+        ],
+        "type": "lauf",
+        "after": true
+       },
+       {
+        "who": "t11",
+        "to": [
+         43.5,
+         34
+        ],
+        "type": "lauf",
+        "delay": 1.6
+       },
+       {
+        "who": "t12",
+        "to": [
+         43.5,
+         26
+        ],
+        "type": "lauf",
+        "delay": 1.6
+       }
+      ]
+     },
+     {
+      "label": "Frei zurück: Punkt",
+      "say": "Hütchen nehmen und zurück. Auf dem Rückweg darf ihn keiner mehr fangen. Er legt das Hütchen ans eigene Tor, und das gibt einen Punkt für Team Neon.",
+      "moves": [
+       {
+        "who": "n9",
+        "to": [
+         41,
+         19.5
+        ],
+        "type": "lauf",
+        "delay": 1.0,
+        "ball": "k1"
+       },
+       {
+        "who": "n9",
+        "to": [
+         63.5,
+         7
+        ],
+        "type": "lauf",
+        "after": true,
+        "ball": "k1"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "label": "Steigerung",
+   "say": "Und jetzt die Steigerung: Statt Hütchen gibt's ein Eins gegen eins im Parcours.",
+   "title": "Eins gegen eins im Parcours",
+   "text": "Die Hütchen und die Ringe kommen raus, an die Grundlinie hinter dem Parcours kommt ein drittes Minitor. Wer im Spiel trifft, bekommt vom Trainer einen neuen Ball und geht ins Eins gegen eins gegen den nächsten Spieler aus dem Parcours. Trifft er auch dort, zählt sein Treffer. Verliert er den Ball oder schießt er vorbei, ist der Treffer weg.",
+   "board": {
+    "players": [
+     {
+      "id": "n6",
+      "team": "a",
+      "x": 69.5,
+      "y": 10,
+      "label": "6"
+     },
+     {
+      "id": "n3",
+      "team": "a",
+      "x": 52.5,
+      "y": 25,
+      "label": "3"
+     },
+     {
+      "id": "n7",
+      "team": "a",
+      "x": 86.5,
+      "y": 24,
+      "label": "7"
+     },
+     {
+      "id": "n9",
+      "team": "a",
+      "x": 78,
+      "y": 43,
+      "label": "9"
+     },
+     {
+      "id": "r8",
+      "team": "b",
+      "x": 61,
+      "y": 27,
+      "label": "8"
+     },
+     {
+      "id": "r5",
+      "team": "b",
+      "x": 78,
+      "y": 22,
+      "label": "5"
+     },
+     {
+      "id": "r2",
+      "team": "b",
+      "x": 61,
+      "y": 43,
+      "label": "2"
+     },
+     {
+      "id": "r4",
+      "team": "b",
+      "x": 69.5,
+      "y": 43,
+      "label": "4"
+     },
+     {
+      "id": "t10",
+      "team": "t",
+      "x": 17.5,
+      "y": 46.5,
+      "label": "10"
+     },
+     {
+      "id": "t11",
+      "team": "t",
+      "x": 38.5,
+      "y": 46.5,
+      "label": "11"
+     },
+     {
+      "id": "t12",
+      "team": "t",
+      "x": 43.5,
+      "y": 9,
+      "label": "12"
+     },
+     {
+      "id": "t14",
+      "team": "t",
+      "x": 16,
+      "y": 20,
+      "label": "14"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 52.5,
+      "y": 55.3,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b1",
+      "x": 78.6,
+      "y": 43.6
+     },
+     {
+      "id": "s1",
+      "x": 56,
+      "y": 55.8
+     },
+     {
+      "id": "s2",
+      "x": 58.5,
+      "y": 55.8
+     }
+    ],
+    "steps": [
+     {
+      "label": "Treffer, aber noch nicht sicher",
+      "say": "Der Neuner trifft ins Minitor. Sicher ist der Treffer damit noch nicht. Er sprintet rüber an die Mittellinie.",
+      "moves": [
+       {
+        "who": "b1",
+        "to": [
+         69.8,
+         52.4
+        ],
+        "type": "pass",
+        "delay": 0.5
+       },
+       {
+        "who": "n9",
+        "to": [
+         66,
+         36
+        ],
+        "type": "lauf",
+        "delay": 3.0
+       },
+       {
+        "who": "n9",
+        "to": [
+         46,
+         31
+        ],
+        "type": "lauf",
+        "after": true
+       }
+      ]
+     },
+     {
+      "label": "Neuer Ball vom Trainer",
+      "say": "Blick zum Trainer, und der spielt ihm einen neuen Ball zu. Aus dem Parcours kommt schon der Nächste und stellt sich ihm in den Weg.",
+      "moves": [
+       {
+        "who": "n9",
+        "to": [
+         52.5,
+         55.3
+        ],
+        "type": "blick",
+        "delay": 0.3
+       },
+       {
+        "who": "s1",
+        "to": [
+         46.6,
+         31.6
+        ],
+        "type": "pass",
+        "after": true
+       },
+       {
+        "who": "t14",
+        "to": [
+         28,
+         28
+        ],
+        "type": "lauf",
+        "delay": 4.2
+       }
+      ]
+     },
+     {
+      "label": "Aufdrehen und ins Duell",
+      "say": "Er dreht auf, der Blick geht nach vorn. Mit Tempo auf den Verteidiger zu, kurz antäuschen und außen an ihm vorbei.",
+      "moves": [
+       {
+        "who": "n9",
+        "to": [
+         28,
+         30
+        ],
+        "type": "blick",
+        "von": [
+         52.5,
+         55.3
+        ],
+        "dauer": 1.3
+       },
+       {
+        "who": "n9",
+        "to": [
+         28,
+         30
+        ],
+        "type": "dreh",
+        "delay": 0.4
+       },
+       {
+        "who": "n9",
+        "to": [
+         36,
+         30.5
+        ],
+        "type": "dribbling",
+        "after": true,
+        "ball": "s1"
+       },
+       {
+        "who": "n9",
+        "to": [
+         29,
+         35
+        ],
+        "type": "dribbling",
+        "after": true,
+        "ball": "s1"
+       },
+       {
+        "who": "n9",
+        "to": [
+         20.5,
+         30
+        ],
+        "type": "dribbling",
+        "after": true,
+        "ball": "s1"
+       },
+       {
+        "who": "t14",
+        "to": [
+         30.5,
+         30.5
+        ],
+        "type": "lauf",
+        "delay": 3.4
+       },
+       {
+        "who": "t14",
+        "to": [
+         25,
+         31
+        ],
+        "type": "lauf",
+        "after": true
+       }
+      ]
+     },
+     {
+      "label": "Abschluss: Treffer gesichert",
+      "say": "Abschluss ins Minitor an der Grundlinie. Jetzt erst zählt der Treffer, und das gibt einen Punkt für Team Neon. Hätte er das Duell verloren, wäre auch sein Treffer weg.",
+      "moves": [
+       {
+        "who": "s1",
+        "to": [
+         8.2,
+         27.8
+        ],
+        "type": "pass",
+        "delay": 0.4
+       }
+      ]
+     }
+    ],
+    "cones": [
+     {
+      "x": 21.5,
+      "y": 17,
+      "color": "orange",
+      "shape": "stange",
+      "id": "st1"
+     },
+     {
+      "x": 38,
+      "y": 17,
+      "color": "orange",
+      "shape": "stange",
+      "id": "st2"
+     },
+     {
+      "x": 21.5,
+      "y": 38,
+      "color": "orange",
+      "shape": "stange",
+      "id": "st3"
+     },
+     {
+      "x": 38,
+      "y": 38,
+      "color": "orange",
+      "shape": "stange",
+      "id": "st4"
+     },
+     {
+      "x": 29,
+      "y": 46.5,
+      "color": "orange",
+      "shape": "leiter",
+      "id": "le1"
+     },
+     {
+      "x": 39,
+      "y": 8.5,
+      "color": "orange",
+      "shape": "huerde",
+      "id": "hu1"
+     },
+     {
+      "x": 35.5,
+      "y": 8.5,
+      "color": "orange",
+      "shape": "huerde",
+      "id": "hu2"
+     },
+     {
+      "x": 32,
+      "y": 8.5,
+      "color": "orange",
+      "shape": "huerde",
+      "id": "hu3"
+     },
+     {
+      "x": 28.5,
+      "y": 8.5,
+      "color": "orange",
+      "shape": "huerde",
+      "id": "hu4"
+     },
+     {
+      "x": 25,
+      "y": 8.5,
+      "color": "orange",
+      "shape": "huerde",
+      "id": "hu5"
+     },
+     {
+      "x": 21.5,
+      "y": 8.5,
+      "color": "orange",
+      "shape": "huerde",
+      "id": "hu6"
+     }
+    ],
+    "goals": [
+     {
+      "x": 69,
+      "y": 4,
+      "side": "top"
+     },
+     {
+      "x": 69,
+      "y": 51,
+      "side": "bottom"
+     },
+     {
+      "x": 9,
+      "y": 27.5,
+      "side": "left"
+     }
+    ]
+   }
+  }
+ ]
+}

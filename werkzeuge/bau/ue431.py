@@ -35,7 +35,7 @@ T = h.P("T", "c", 80, 55.3, "T")       # unten an der Seitenlinie, kurz hinter d
 ERSATZ = [h.B("s1", 83.5, 55.8), h.B("s2", 86, 55.8)]
 POS = {"n1": (2.5, 32.5), "n5": (14, 22), "n4": (14, 43), "n3": (20, 7), "n2": (20, 58),
        "n6": (24, 32.5), "n10": (29, 21), "n8": (29, 44), "n9": (46, 32.5),
-       "r19": (19, 32.5), "r17": (27, 5), "r21": (27, 60), "r18": (34, 26), "r20": (34, 39),
+       "r19": (19, 32.5), "r17": (27, 5), "r21": (27, 60), "r18": (34, 24), "r20": (34, 39.5),
        "r14": (41, 24), "r16": (41, 41), "r12": (45, 7), "r13": (45, 58), "r15": (51.5, 32.5)}
 def sp(**k):
     d = dict(POS); d.update(k)
@@ -51,18 +51,17 @@ TORE = [F.tor()] + F.minitore(*MT)
 MT_OBEN, MT_UNTEN = X((55.6, MT[0])), X((55.6, MT[1]))   # Ball im Minitor
 DIMS = F.masslinie("55 m")
 # Fassung 1: ein roter Mittelfeldspieler fällt aus der Zone und wird zweiter Innenverteidiger
-V1 = dict(r15=(51.5, 22), r14=(41, 31))
-IV2 = (51.5, 43)
-# Fassung 2: der Sechser ist auf den Ballführenden rausgerückt
-FANG1 = (36, 27.6)
-FANG2 = (33, 36.8)
+V1 = dict(r15=(51.5, 22), r16=(51.5, 43), r14=(41, 31))
+FANG1 = (37, 27.3)     # dort läuft der Zehner in den Pass
+# Fassung 2: der Achter rückt raus, der rote Neuner fällt in seinen Rücken, der Sechser stellt den Passweg zu
+FANG2 = (30.6, 45)
 
 u = {"title": "Enger Dreierriegel im Zentrum", "code": "UE-431", "kind": "Spielform",
  "focuses": ["Verteidigen", "Umschalten", "Zusammenspiel"], "age_groups": ["A-Jugend", "Amateure"],
  "altersbereiche": ["U18+"], "duration_minutes": 15, "players_min": 19, "players_max": 19,
  "field_size": "65 x 55 m",
  "description": "Zehn Angreifer von Team Rot spielen gegen acht Feldspieler und den Torwart von Team Neon. Rot muss in der Mittelzone zweimal kombinieren, bevor es Richtung großes Tor weitergeht, und hat dort einen Mann mehr. Die drei Mittelfeldspieler von Neon stehen eng, einer geht drauf, zwei sichern. Holen sie den Ball, bleiben sechs Sekunden für den Konter auf zwei Minitore.",
- "organisation": ["Aufbauen: Ein Feld von 55 Metern Tiefe in voller Platzbreite, vom großen Tor bis kurz hinter die Mittellinie. Dort stehen auf der Grundlinie zwei Minitore. Zwischen Strafraum und Mittellinie ist eine Mittelzone von 25 mal 25 Metern mit Hütchen abgesteckt.",
+ "organisation": ["Aufbauen: Ein Feld von 55 Metern Tiefe in voller Platzbreite, vom großen Tor bis kurz hinter die Mittellinie. Dort stehen auf der Grundlinie zwei Minitore. Zwischen Strafraum und Mittellinie ist eine Mittelzone von 25 mal 25 Metern markiert.",
   "Verteilen: Team Neon mit Torwart, Viererkette, drei Mittelfeldspielern in der Zone und einem Neuner. Team Rot mit zehn Feldspielern, davon vier in der Zone, dazu ein Innenverteidiger, zwei Außenverteidiger, zwei Flügelspieler und ein Neuner. Der Trainer steht mit vielen Bällen an der Mittellinie.",
   "Ablauf: Jeder Angriff beginnt beim Trainer, er spielt einen Außenverteidiger von Rot an. Rot muss in der Zone zweimal kombinieren und greift dann das große Tor an. Die drei Mittelfeldspieler von Neon machen die Mitte eng und erobern den Ball. Danach kontert Neon sofort auf die Minitore.",
   "Wertung: Ein Treffer ins große Tor gibt einen Punkt für Team Rot. Trifft Team Neon nach dem Ballgewinn innerhalb von sechs Sekunden ein Minitor, gibt das einen Punkt für Team Neon. Danach bringt der Trainer sofort den nächsten Ball."],
@@ -79,22 +78,22 @@ u = {"title": "Enger Dreierriegel im Zentrum", "code": "UE-431", "kind": "Spielf
    S("Erster Pass in der Zone", "Zweimal muss Rot in der Zone kombinieren, erst dann darf es nach vorn gehen. Der erste Pass geht quer zum Nebenmann. Der Dreierriegel schiebt mit rüber, und keiner rennt raus.",
      zu("b1", POS["r14"], delay=5.4), lauf("n6", (26, 30.5), delay=8.0), lauf("n10", (30.5, 21.5), delay=8.2), lauf("n8", (30, 41), delay=8.4)),
    S("Zweiter Pass, jetzt wird's eng", "Jetzt der zweite Pass, steil auf den Roten zwischen den Linien. Das ist der Moment. Der Sechser sichert schräg dahinter, der Achter rückt ein.",
-     zu("b1", POS["r18"], delay=0.8), lauf("n6", (28.5, 28.5), delay=5.2), lauf("n8", (30, 37), delay=7.2)),
-   S("Der Zehner erobert den Ball", "Der Rote nimmt mit dem Rücken zu unserem Tor an und kann nicht aufdrehen. Der Zehner ist sofort dran und nimmt ihm den Ball ab.",
-     abnehmen("n10", "b1", delay=4.2)),
+     zu("b1", POS["r18"], delay=0.8), lauf("r14", (39.5, 30), delay=2.4), lauf("n6", (28.5, 28.5), delay=5.2), lauf("n8", (30, 37), delay=7.2)),
+   S("Der Zehner erobert den Ball", "Der Rote nimmt mit dem Rücken zu unserem Tor an und kann nicht aufdrehen. Der Zehner ist sofort dran, nimmt ihm den Ball ab und geht mit dem ersten Kontakt weg von ihm.",
+     abnehmen("n10", "b1", X((33.5, 17)), delay=4.2)),
    S("Kopf hoch, steil auf den Neuner", "Ab jetzt laufen die sechs Sekunden. Kopf hoch! Vorn startet der Neuner in den freien Raum, und der Zehner spielt ihn sofort steil an.",
-     schau("n10", (32.8, 24.2), (50.5, 15), delay=2.0), lauf("n9", (50.5, 15), delay=3.2), zu("b1", (50.5, 15), delay=6.0)),
+     schau("n10", (33.5, 17), (50.5, 15), delay=2.0), lauf("n9", (50.5, 15), delay=3.2), zu("b1", (50.5, 15), delay=6.0)),
    S("Ins Minitor: Punkt", "Der Neuner nimmt den Ball mit und schiebt ins Minitor ein. Das gibt einen Punkt für Team Neon. Danach spielt der Trainer den nächsten Ball wieder zu den Roten.",
      h.dr("n9", "b1", X((54, 13)), delay=0.3), h.ps("b1", MT_OBEN, after=True))],
   "dims": DIMS},
  "versions": [
   V("Steigerung", "Und jetzt die Steigerung: Ein roter Mittelfeldspieler baut hinten mit auf, in der Zone steht es drei gegen drei.", "Drei gegen drei in der Zone",
     "Ein Mittelfeldspieler von Team Rot fällt aus der Zone und wird zweiter Innenverteidiger. In der Zone ist es jetzt drei gegen drei. Das macht es den dreien von Neon erst einmal leichter, die Position zu halten und Pässe abzulaufen. Die Frage ist nur, wer auf den tiefen Roten rausrückt und wann. Die anderen zwei schließen hinter ihm.",
-    sp(**V1), [h.B("b1", *fu(V1["r15"]))] + ERSATZ,
-    [S("Zwei Rote bauen hinten auf", "Ein Roter fällt aus der Zone und stellt sich neben den Innenverteidiger. Der spielt ihm den Ball quer rüber. In der Zone steht es jetzt drei gegen drei.",
-       lauf("r16", IV2, delay=0.3), zu("b1", IV2, delay=4.0)),
+    sp(**V1), [h.B("b1", *fu(V1["r16"]))] + ERSATZ,
+    [S("Zwei Rote bauen hinten auf", "Hinten stehen jetzt zwei rote Innenverteidiger, einer von ihnen kommt aus der Zone. Sie spielen sich den Ball quer zu. In der Zone steht es damit drei gegen drei.",
+       zu("b1", V1["r15"], delay=5.6)),
      S("Pass in die Zone, Sechser rückt raus", "Der Ball kommt flach in die Zone auf den tiefen Roten. Wer geht drauf? Der Sechser, er steht am nächsten. Zehner und Achter rücken hinter ihm zusammen.",
-       zu("b1", V1["r14"], delay=0.4), lauf("n6", (37.5, 32), delay=3.8), lauf("n10", (29.5, 26), delay=6.4), lauf("n8", (29.5, 38.5), delay=6.6)),
+       zu("b1", V1["r14"], delay=0.4), lauf("n6", (37.5, 32.5), delay=3.8), lauf("n10", (31, 28.5), delay=6.4), lauf("n8", (30.5, 37), delay=6.6)),
      S("Pass nach vorn abgefangen", "Der Rote hat den Sechser im Nacken und muss schnell abspielen. Er will nach vorn auf seinen Mitspieler. Der Zehner hat es kommen sehen, startet in den Pass und hat den Ball.",
        zu("b1", FANG1, delay=6.0), lauf("n10", FANG1, delay=6.2)),
      S("Steil auf den Neuner: Punkt", "Kopf hoch und nach vorn. Der Neuner läuft dem Innenverteidiger in den Rücken und kriegt den Ball in den Lauf. Er schiebt ins Minitor ein. Punkt für Team Neon.",
@@ -102,16 +101,16 @@ u = {"title": "Enger Dreierriegel im Zentrum", "code": "UE-431", "kind": "Spielf
        h.dr("n9", "b1", X((54, 12.5)), delay=6.6), h.ps("b1", MT_OBEN, after=True))],
     dims=DIMS),
   V("Steigerung", "Und jetzt die zweite Steigerung: Der rote Neuner darf sich in den Rücken unserer drei fallen lassen.", "Neuner fällt in die Zone",
-    "Der Neuner von Team Rot darf sich jetzt in die Zone fallen lassen, in den Raum hinter den dreien von Neon. Rückt einer zur falschen Zeit raus, ist dieser Pass offen. Die drei müssen also klären, wer presst, wer absichert und wer den Passweg in den Rücken zustellt.",
+    "Der Neuner von Team Rot darf sich jetzt in die Zone fallen lassen, in den Raum hinter den dreien von Neon. Rückt einer zur falschen Zeit raus, ist dieser Pass offen. Die drei müssen also klären, wer presst, wer absichert und wer den Passweg in den Rücken zustellt. Hier rückt der Achter raus, und der Sechser sichert.",
     sp(), [h.B("b1", *fu(POS["r13"]))] + ERSATZ,
-    [S("Sechser rückt raus, Neuner kommt", "Der Ball geht wieder in die Zone, und der Sechser rückt raus auf den Ballführenden. Hinter ihm geht Raum auf. Genau da hinein lässt sich der rote Neuner fallen.",
-       zu("b1", POS["r16"], delay=0.4), lauf("n6", (37.5, 39), delay=2.6), lauf("r19", (26, 33), delay=6.2)),
-     S("Der Achter stellt den Passweg zu", "Jetzt müssen die anderen zwei mitdenken. Der Achter rückt nach innen, genau in den Passweg zum Neuner. Der Zehner schiebt nach und macht die Mitte zu.",
-       lauf("n8", (31.5, 37.8), delay=2.6), lauf("n10", (29, 26.5), delay=6.0)),
-     S("Pass auf den Neuner abgefangen", "Der Rote versucht es trotzdem und spielt flach auf seinen Neuner. Der Achter steht richtig. Ein Schritt nach vorn, und er hat den Ball.",
-       zu("b1", FANG2, delay=1.6), lauf("n8", FANG2, delay=1.8)),
-     S("Sofort nach vorn: Punkt", "Wieder zählen die sechs Sekunden. Der Achter schaut hoch und spielt steil auf unseren Neuner. Der zieht Richtung Minitor und trifft. Das gibt einen Punkt für Team Neon.",
-       schau("n8", FANG2, (50.5, 21), delay=2.0), lauf("n9", (50.5, 21), delay=2.4), zu("b1", (50.5, 21), delay=4.6),
-       h.dr("n9", "b1", X((54, 14)), delay=7.0), h.ps("b1", MT_OBEN, after=True))],
+    [S("Achter rückt raus, Neuner kommt", "Der rote Außenverteidiger hat den Ball, sein Mittelfeldspieler bietet sich an. Der Achter rückt auf ihn raus. In seinem Rücken wird Raum frei, und genau da hinein lässt sich der rote Neuner fallen.",
+       lauf("n8", (37.5, 43), delay=4.6), lauf("r19", (26, 41), delay=9.4)),
+     S("Der Sechser stellt den Passweg zu", "Wer sichert jetzt? Der Achter ist draußen, also schiebt der Sechser rüber, genau in den Passweg zum Neuner. Der Zehner rückt in die Mitte nach.",
+       lauf("n6", (30, 41.5), delay=2.6), lauf("n10", (28.5, 30), delay=7.2)),
+     S("Pass auf den Neuner abgefangen", "Der Außenverteidiger versucht es trotzdem und spielt flach auf seinen Neuner. Der Sechser steht richtig. Ein Schritt nach vorn, und er hat den Ball.",
+       zu("b1", FANG2, delay=1.8), lauf("n6", FANG2, delay=2.6)),
+     S("Sofort nach vorn: Punkt", "Wieder zählen die sechs Sekunden. Der Sechser schaut hoch und spielt steil auf unseren Neuner. Der zieht zum Minitor und trifft. Das gibt einen Punkt für Team Neon.",
+       schau("n6", FANG2, (50, 52), delay=1.8), lauf("n9", (50, 52), delay=2.2), zu("b1", (50, 52), delay=4.6),
+       h.dr("n9", "b1", X((54, 53)), delay=7.4), h.ps("b1", MT_UNTEN, after=True))],
     dims=DIMS)]}
 json.dump(u, open(sys.argv[1], "w"), ensure_ascii=False, indent=1)
