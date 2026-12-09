@@ -1,0 +1,1695 @@
+{
+ "title": "Direktpass, Pfiff, Sprint",
+ "code": "UE-427",
+ "kind": "Übungsform",
+ "focuses": [
+  "Passspiel",
+  "Schnelligkeit",
+  "Kondition"
+ ],
+ "age_groups": [
+  "A-Jugend",
+  "Amateure"
+ ],
+ "altersbereiche": [
+  "U18+"
+ ],
+ "tags": [
+  "Vorbereitung"
+ ],
+ "duration_minutes": 15,
+ "players_min": 8,
+ "players_max": 8,
+ "field_size": "25 x 25 m",
+ "description": "Acht Spieler arbeiten in zwei Bahnen. In jeder Bahn stehen zwei außen mit Ball und zwei innen, und jedes Paar spielt direkt hin und her. Auf den Pfiff drehen sich die Inneren um und sprinten zum Partner auf der anderen Seite, dort geht es sofort mit Direktpässen weiter. Auf Kommando tauschen Innere und Äußere die Rollen.",
+ "organisation": [
+  "Aufbauen: Ein Feld von 25 mal 25 Metern, der Länge nach in zwei Bahnen geteilt. Oben und unten trennt je eine Linie einen Streifen ab, das sind die vier Passzonen.",
+  "Verteilen: Vier Spieler pro Bahn, links Team Neon, rechts Team Rot. Je einer steht oben und unten mit Ball außerhalb des Feldes. Zwei stehen innen an den Linien, jeder mit dem Gesicht zu seinem Partner außen. Der Trainer steht mit Pfeife und Ersatzbällen am Rand.",
+  "Ablauf: Jedes Paar spielt mit einem Kontakt hin und her. Auf den Pfiff drehen sich die Inneren um, sprinten auf die andere Seite und spielen dort mit dem anderen Partner weiter. So geht es von Pfiff zu Pfiff.",
+  "Wechsel: Auf das Kommando Sprint und Wechsel sprinten die Inneren durchs Feld nach außen zum Ball auf der anderen Seite. Die Äußeren rücken rein und sind die neuen Sprinter. Nach einer festen Zeit gibt es zwei bis drei Minuten Pause, dann folgt der nächste Durchgang."
+ ],
+ "organisation_show": [
+  "lines",
+  "cones",
+  "players",
+  "balls,arrows"
+ ],
+ "coaching_points": [
+  "Flach und genau auf den Fuß, mit einem Kontakt",
+  "Beide Füße benutzen",
+  "Auf den Pfiff sofort drehen und lossprinten",
+  "Voll durchziehen bis zum Partner"
+ ],
+ "materials": [
+  "Bälle",
+  "2 Koordinationsleitern",
+  "6 Minihürden",
+  "Leibchen"
+ ],
+ "access": "abo",
+ "hidden": true,
+ "wartet_auf_ton": true,
+ "say_intro": "Direktpass, Pfiff, Sprint. Vier Paare spielen sich den Ball direkt zu. Auf den Pfiff drehen sich die Inneren um und sprinten zum Partner auf der anderen Seite. Dort geht es sofort weiter.",
+ "board": {
+  "lines": [
+   {
+    "type": "rect",
+    "x": 28,
+    "y": 6,
+    "w": 44,
+    "h": 44
+   },
+   {
+    "type": "line",
+    "x1": 50,
+    "y1": 6,
+    "x2": 50,
+    "y2": 50,
+    "dashed": true
+   },
+   {
+    "type": "line",
+    "x1": 28,
+    "y1": 15.2,
+    "x2": 72,
+    "y2": 15.2,
+    "dashed": true
+   },
+   {
+    "type": "line",
+    "x1": 28,
+    "y1": 40.8,
+    "x2": 72,
+    "y2": 40.8,
+    "dashed": true
+   }
+  ],
+  "goals": [],
+  "cones": [],
+  "players": [
+   {
+    "id": "n4",
+    "team": "a",
+    "x": 39,
+    "y": 3,
+    "label": "4"
+   },
+   {
+    "id": "n7",
+    "team": "a",
+    "x": 39,
+    "y": 18.5,
+    "label": "7"
+   },
+   {
+    "id": "n6",
+    "team": "a",
+    "x": 39,
+    "y": 37.5,
+    "label": "6"
+   },
+   {
+    "id": "n5",
+    "team": "a",
+    "x": 39,
+    "y": 53.5,
+    "label": "5"
+   },
+   {
+    "id": "r8",
+    "team": "b",
+    "x": 61,
+    "y": 3,
+    "label": "8"
+   },
+   {
+    "id": "r9",
+    "team": "b",
+    "x": 61,
+    "y": 18.5,
+    "label": "9"
+   },
+   {
+    "id": "r10",
+    "team": "b",
+    "x": 61,
+    "y": 37.5,
+    "label": "10"
+   },
+   {
+    "id": "r11",
+    "team": "b",
+    "x": 61,
+    "y": 53.5,
+    "label": "11"
+   },
+   {
+    "id": "T",
+    "team": "c",
+    "x": 15,
+    "y": 28,
+    "label": "T"
+   }
+  ],
+  "balls": [
+   {
+    "id": "b1",
+    "x": 39.6,
+    "y": 3.6
+   },
+   {
+    "id": "b2",
+    "x": 39.6,
+    "y": 54.1
+   },
+   {
+    "id": "b3",
+    "x": 61.6,
+    "y": 3.6
+   },
+   {
+    "id": "b4",
+    "x": 61.6,
+    "y": 54.1
+   },
+   {
+    "id": "s1",
+    "x": 18.5,
+    "y": 28.5
+   },
+   {
+    "id": "s2",
+    "x": 21,
+    "y": 28.5
+   }
+  ],
+  "steps": [
+   {
+    "label": "Vier Paare, immer direkt",
+    "say": "Vier Paare, vier Bälle. Die Äußeren spielen flach rein, und die Inneren lassen den Ball direkt zurückprallen. Hin und her, immer mit einem Kontakt.",
+    "moves": [
+     {
+      "who": "b1",
+      "to": [
+       39.6,
+       19.1
+      ],
+      "type": "pass",
+      "delay": 1.6
+     },
+     {
+      "who": "b1",
+      "to": [
+       39.6,
+       3.6
+      ],
+      "type": "pass",
+      "after": true
+     },
+     {
+      "who": "b1",
+      "to": [
+       39.6,
+       19.1
+      ],
+      "type": "pass",
+      "after": true
+     },
+     {
+      "who": "b1",
+      "to": [
+       39.6,
+       3.6
+      ],
+      "type": "pass",
+      "after": true
+     },
+     {
+      "who": "b2",
+      "to": [
+       39.6,
+       38.1
+      ],
+      "type": "pass",
+      "delay": 1.9000000000000001
+     },
+     {
+      "who": "b2",
+      "to": [
+       39.6,
+       54.1
+      ],
+      "type": "pass",
+      "after": true
+     },
+     {
+      "who": "b2",
+      "to": [
+       39.6,
+       38.1
+      ],
+      "type": "pass",
+      "after": true
+     },
+     {
+      "who": "b2",
+      "to": [
+       39.6,
+       54.1
+      ],
+      "type": "pass",
+      "after": true
+     },
+     {
+      "who": "b3",
+      "to": [
+       61.6,
+       19.1
+      ],
+      "type": "pass",
+      "delay": 2.2
+     },
+     {
+      "who": "b3",
+      "to": [
+       61.6,
+       3.6
+      ],
+      "type": "pass",
+      "after": true
+     },
+     {
+      "who": "b3",
+      "to": [
+       61.6,
+       19.1
+      ],
+      "type": "pass",
+      "after": true
+     },
+     {
+      "who": "b3",
+      "to": [
+       61.6,
+       3.6
+      ],
+      "type": "pass",
+      "after": true
+     },
+     {
+      "who": "b4",
+      "to": [
+       61.6,
+       38.1
+      ],
+      "type": "pass",
+      "delay": 2.5
+     },
+     {
+      "who": "b4",
+      "to": [
+       61.6,
+       54.1
+      ],
+      "type": "pass",
+      "after": true
+     },
+     {
+      "who": "b4",
+      "to": [
+       61.6,
+       38.1
+      ],
+      "type": "pass",
+      "after": true
+     },
+     {
+      "who": "b4",
+      "to": [
+       61.6,
+       54.1
+      ],
+      "type": "pass",
+      "after": true
+     }
+    ]
+   },
+   {
+    "label": "Pfiff: umdrehen und sprinten",
+    "say": "Dann pfeift der Trainer. Die vier Inneren drehen sich sofort um und sprinten auf die andere Seite. Die Bälle warten so lange außen.",
+    "moves": [
+     {
+      "who": "n7",
+      "to": [
+       39,
+       37.5
+      ],
+      "type": "dreh",
+      "delay": 1.6
+     },
+     {
+      "who": "n6",
+      "to": [
+       39,
+       18.5
+      ],
+      "type": "dreh",
+      "delay": 1.6
+     },
+     {
+      "who": "n7",
+      "to": [
+       39,
+       37.5
+      ],
+      "type": "lauf",
+      "bend": 3,
+      "delay": 3.0
+     },
+     {
+      "who": "n6",
+      "to": [
+       39,
+       18.5
+      ],
+      "type": "lauf",
+      "bend": 3,
+      "delay": 3.0
+     },
+     {
+      "who": "r9",
+      "to": [
+       61,
+       37.5
+      ],
+      "type": "dreh",
+      "delay": 1.7000000000000002
+     },
+     {
+      "who": "r10",
+      "to": [
+       61,
+       18.5
+      ],
+      "type": "dreh",
+      "delay": 1.7000000000000002
+     },
+     {
+      "who": "r9",
+      "to": [
+       61,
+       37.5
+      ],
+      "type": "lauf",
+      "bend": 3,
+      "delay": 3.1
+     },
+     {
+      "who": "r10",
+      "to": [
+       61,
+       18.5
+      ],
+      "type": "lauf",
+      "bend": 3,
+      "delay": 3.1
+     }
+    ]
+   },
+   {
+    "label": "Drüben sofort weiterpassen",
+    "say": "Drüben kommt gleich der erste Ball. Wieder direkt zurück, hin und her, obwohl der Puls oben ist. Beim nächsten Pfiff geht es genauso zurück.",
+    "moves": [
+     {
+      "who": "b1",
+      "to": [
+       39.6,
+       19.1
+      ],
+      "type": "pass",
+      "delay": 0.4
+     },
+     {
+      "who": "b1",
+      "to": [
+       39.6,
+       3.6
+      ],
+      "type": "pass",
+      "after": true
+     },
+     {
+      "who": "b1",
+      "to": [
+       39.6,
+       19.1
+      ],
+      "type": "pass",
+      "after": true
+     },
+     {
+      "who": "b1",
+      "to": [
+       39.6,
+       3.6
+      ],
+      "type": "pass",
+      "after": true
+     },
+     {
+      "who": "b2",
+      "to": [
+       39.6,
+       38.1
+      ],
+      "type": "pass",
+      "delay": 0.7
+     },
+     {
+      "who": "b2",
+      "to": [
+       39.6,
+       54.1
+      ],
+      "type": "pass",
+      "after": true
+     },
+     {
+      "who": "b2",
+      "to": [
+       39.6,
+       38.1
+      ],
+      "type": "pass",
+      "after": true
+     },
+     {
+      "who": "b2",
+      "to": [
+       39.6,
+       54.1
+      ],
+      "type": "pass",
+      "after": true
+     },
+     {
+      "who": "b3",
+      "to": [
+       61.6,
+       19.1
+      ],
+      "type": "pass",
+      "delay": 1.0
+     },
+     {
+      "who": "b3",
+      "to": [
+       61.6,
+       3.6
+      ],
+      "type": "pass",
+      "after": true
+     },
+     {
+      "who": "b3",
+      "to": [
+       61.6,
+       19.1
+      ],
+      "type": "pass",
+      "after": true
+     },
+     {
+      "who": "b3",
+      "to": [
+       61.6,
+       3.6
+      ],
+      "type": "pass",
+      "after": true
+     },
+     {
+      "who": "b4",
+      "to": [
+       61.6,
+       38.1
+      ],
+      "type": "pass",
+      "delay": 1.2999999999999998
+     },
+     {
+      "who": "b4",
+      "to": [
+       61.6,
+       54.1
+      ],
+      "type": "pass",
+      "after": true
+     },
+     {
+      "who": "b4",
+      "to": [
+       61.6,
+       38.1
+      ],
+      "type": "pass",
+      "after": true
+     },
+     {
+      "who": "b4",
+      "to": [
+       61.6,
+       54.1
+      ],
+      "type": "pass",
+      "after": true
+     }
+    ]
+   },
+   {
+    "label": "Sprint und Wechsel: Rollen tauschen",
+    "say": "Irgendwann ruft der Trainer: Sprint und Wechsel. Die Inneren sprinten durchs ganze Feld zum Ball auf der anderen Seite. Die Äußeren rücken rein und sind jetzt die Sprinter. Nach einer festen Zeit gibt es zwei bis drei Minuten Pause, dann kommt der nächste Durchgang.",
+    "moves": [
+     {
+      "who": "n6",
+      "to": [
+       39,
+       53.5
+      ],
+      "type": "lauf",
+      "bend": 4,
+      "delay": 3.4
+     },
+     {
+      "who": "n7",
+      "to": [
+       39,
+       3
+      ],
+      "type": "lauf",
+      "bend": 4,
+      "delay": 3.4
+     },
+     {
+      "who": "r9",
+      "to": [
+       61,
+       53.5
+      ],
+      "type": "lauf",
+      "bend": 4,
+      "delay": 3.5
+     },
+     {
+      "who": "r10",
+      "to": [
+       61,
+       3
+      ],
+      "type": "lauf",
+      "bend": 4,
+      "delay": 3.5
+     },
+     {
+      "who": "n4",
+      "to": [
+       39,
+       18.5
+      ],
+      "type": "lauf",
+      "bend": 2,
+      "delay": 4.5
+     },
+     {
+      "who": "n5",
+      "to": [
+       39,
+       37.5
+      ],
+      "type": "lauf",
+      "bend": 2,
+      "delay": 4.5
+     },
+     {
+      "who": "r8",
+      "to": [
+       61,
+       18.5
+      ],
+      "type": "lauf",
+      "bend": 2,
+      "delay": 4.6
+     },
+     {
+      "who": "r11",
+      "to": [
+       61,
+       37.5
+      ],
+      "type": "lauf",
+      "bend": 2,
+      "delay": 4.6
+     },
+     {
+      "who": "b1",
+      "to": [
+       39.6,
+       19.1
+      ],
+      "type": "pass",
+      "delay": 9.0
+     },
+     {
+      "who": "b1",
+      "to": [
+       39.6,
+       3.6
+      ],
+      "type": "pass",
+      "after": true
+     },
+     {
+      "who": "b2",
+      "to": [
+       39.6,
+       38.1
+      ],
+      "type": "pass",
+      "delay": 9.3
+     },
+     {
+      "who": "b2",
+      "to": [
+       39.6,
+       54.1
+      ],
+      "type": "pass",
+      "after": true
+     },
+     {
+      "who": "b3",
+      "to": [
+       61.6,
+       19.1
+      ],
+      "type": "pass",
+      "delay": 9.6
+     },
+     {
+      "who": "b3",
+      "to": [
+       61.6,
+       3.6
+      ],
+      "type": "pass",
+      "after": true
+     },
+     {
+      "who": "b4",
+      "to": [
+       61.6,
+       38.1
+      ],
+      "type": "pass",
+      "delay": 9.9
+     },
+     {
+      "who": "b4",
+      "to": [
+       61.6,
+       54.1
+      ],
+      "type": "pass",
+      "after": true
+     }
+    ]
+   }
+  ],
+  "dims": [
+   {
+    "x1": 28,
+    "y1": 58.6,
+    "x2": 72,
+    "y2": 58.6,
+    "text": "25 m"
+   },
+   {
+    "x1": 80,
+    "y1": 6,
+    "x2": 80,
+    "y2": 50,
+    "text": "25 m"
+   }
+  ]
+ },
+ "versions": [
+  {
+   "label": "Coaching-Punkt",
+   "say": "Jetzt zum Coaching-Punkt: Genau passen, mit einem Kontakt, und dabei miteinander reden.",
+   "title": "Genau passen, laut ansagen",
+   "text": "Direkt spielen klappt nur, wenn der Pass genau kommt. Flach, auf den Fuß und mit dem richtigen Tempo. Beide Füße benutzen, mal rechts, mal links. Dazu reden die Partner miteinander, beim Anspielen und beim Zurückspielen. Nach dem Sprint zählt der erste Pass am meisten, denn da ist der Kopf noch beim Laufen.",
+   "board": {
+    "players": [
+     {
+      "id": "n4",
+      "team": "a",
+      "x": 39,
+      "y": 3,
+      "label": "4"
+     },
+     {
+      "id": "n7",
+      "team": "a",
+      "x": 39,
+      "y": 18.5,
+      "label": "7"
+     },
+     {
+      "id": "n6",
+      "team": "a",
+      "x": 39,
+      "y": 37.5,
+      "label": "6"
+     },
+     {
+      "id": "n5",
+      "team": "a",
+      "x": 39,
+      "y": 53.5,
+      "label": "5"
+     },
+     {
+      "id": "r8",
+      "team": "b",
+      "x": 61,
+      "y": 3,
+      "label": "8"
+     },
+     {
+      "id": "r9",
+      "team": "b",
+      "x": 61,
+      "y": 18.5,
+      "label": "9"
+     },
+     {
+      "id": "r10",
+      "team": "b",
+      "x": 61,
+      "y": 37.5,
+      "label": "10"
+     },
+     {
+      "id": "r11",
+      "team": "b",
+      "x": 61,
+      "y": 53.5,
+      "label": "11"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 15,
+      "y": 28,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b1",
+      "x": 39.6,
+      "y": 3.6
+     },
+     {
+      "id": "b2",
+      "x": 39.6,
+      "y": 54.1
+     },
+     {
+      "id": "b3",
+      "x": 61.6,
+      "y": 3.6
+     },
+     {
+      "id": "b4",
+      "x": 61.6,
+      "y": 54.1
+     },
+     {
+      "id": "s1",
+      "x": 18.5,
+      "y": 28.5
+     },
+     {
+      "id": "s2",
+      "x": 21,
+      "y": 28.5
+     }
+    ],
+    "steps": [
+     {
+      "label": "Flach auf den Fuß, direkt zurück",
+      "say": "Der Pass kommt flach und genau auf den Fuß, sonst geht direkt gar nichts. Mal mit rechts, mal mit links. Und beide reden dabei, beim Anspielen und beim Zurückspielen.",
+      "moves": [
+       {
+        "who": "b1",
+        "to": [
+         39.6,
+         19.1
+        ],
+        "type": "pass",
+        "delay": 0.6
+       },
+       {
+        "who": "b1",
+        "to": [
+         39.6,
+         3.6
+        ],
+        "type": "pass",
+        "after": true
+       },
+       {
+        "who": "b1",
+        "to": [
+         39.6,
+         19.1
+        ],
+        "type": "pass",
+        "after": true
+       },
+       {
+        "who": "b1",
+        "to": [
+         39.6,
+         3.6
+        ],
+        "type": "pass",
+        "after": true
+       },
+       {
+        "who": "b1",
+        "to": [
+         39.6,
+         19.1
+        ],
+        "type": "pass",
+        "after": true
+       },
+       {
+        "who": "b1",
+        "to": [
+         39.6,
+         3.6
+        ],
+        "type": "pass",
+        "after": true
+       },
+       {
+        "who": "b2",
+        "to": [
+         39.6,
+         38.1
+        ],
+        "type": "pass",
+        "delay": 0.8999999999999999
+       },
+       {
+        "who": "b2",
+        "to": [
+         39.6,
+         54.1
+        ],
+        "type": "pass",
+        "after": true
+       },
+       {
+        "who": "b2",
+        "to": [
+         39.6,
+         38.1
+        ],
+        "type": "pass",
+        "after": true
+       },
+       {
+        "who": "b2",
+        "to": [
+         39.6,
+         54.1
+        ],
+        "type": "pass",
+        "after": true
+       },
+       {
+        "who": "b2",
+        "to": [
+         39.6,
+         38.1
+        ],
+        "type": "pass",
+        "after": true
+       },
+       {
+        "who": "b2",
+        "to": [
+         39.6,
+         54.1
+        ],
+        "type": "pass",
+        "after": true
+       },
+       {
+        "who": "b3",
+        "to": [
+         61.6,
+         19.1
+        ],
+        "type": "pass",
+        "delay": 1.2
+       },
+       {
+        "who": "b3",
+        "to": [
+         61.6,
+         3.6
+        ],
+        "type": "pass",
+        "after": true
+       },
+       {
+        "who": "b3",
+        "to": [
+         61.6,
+         19.1
+        ],
+        "type": "pass",
+        "after": true
+       },
+       {
+        "who": "b3",
+        "to": [
+         61.6,
+         3.6
+        ],
+        "type": "pass",
+        "after": true
+       },
+       {
+        "who": "b3",
+        "to": [
+         61.6,
+         19.1
+        ],
+        "type": "pass",
+        "after": true
+       },
+       {
+        "who": "b3",
+        "to": [
+         61.6,
+         3.6
+        ],
+        "type": "pass",
+        "after": true
+       },
+       {
+        "who": "b4",
+        "to": [
+         61.6,
+         38.1
+        ],
+        "type": "pass",
+        "delay": 1.5
+       },
+       {
+        "who": "b4",
+        "to": [
+         61.6,
+         54.1
+        ],
+        "type": "pass",
+        "after": true
+       },
+       {
+        "who": "b4",
+        "to": [
+         61.6,
+         38.1
+        ],
+        "type": "pass",
+        "after": true
+       },
+       {
+        "who": "b4",
+        "to": [
+         61.6,
+         54.1
+        ],
+        "type": "pass",
+        "after": true
+       },
+       {
+        "who": "b4",
+        "to": [
+         61.6,
+         38.1
+        ],
+        "type": "pass",
+        "after": true
+       },
+       {
+        "who": "b4",
+        "to": [
+         61.6,
+         54.1
+        ],
+        "type": "pass",
+        "after": true
+       }
+      ]
+     },
+     {
+      "label": "Nach dem Sprint: erster Pass genau",
+      "say": "Pfiff, umdrehen, Sprint. Jetzt wird es schwer, denn die Beine sind schnell und der Ball soll trotzdem ruhig bleiben. Kurz abbremsen, ansagen, und der erste Pass kommt wieder genau.",
+      "moves": [
+       {
+        "who": "n7",
+        "to": [
+         39,
+         37.5
+        ],
+        "type": "dreh",
+        "delay": 0.3
+       },
+       {
+        "who": "n6",
+        "to": [
+         39,
+         18.5
+        ],
+        "type": "dreh",
+        "delay": 0.3
+       },
+       {
+        "who": "n7",
+        "to": [
+         39,
+         37.5
+        ],
+        "type": "lauf",
+        "bend": 3,
+        "delay": 1.5
+       },
+       {
+        "who": "n6",
+        "to": [
+         39,
+         18.5
+        ],
+        "type": "lauf",
+        "bend": 3,
+        "delay": 1.5
+       },
+       {
+        "who": "r9",
+        "to": [
+         61,
+         37.5
+        ],
+        "type": "dreh",
+        "delay": 0.4
+       },
+       {
+        "who": "r10",
+        "to": [
+         61,
+         18.5
+        ],
+        "type": "dreh",
+        "delay": 0.4
+       },
+       {
+        "who": "r9",
+        "to": [
+         61,
+         37.5
+        ],
+        "type": "lauf",
+        "bend": 3,
+        "delay": 1.6
+       },
+       {
+        "who": "r10",
+        "to": [
+         61,
+         18.5
+        ],
+        "type": "lauf",
+        "bend": 3,
+        "delay": 1.6
+       },
+       {
+        "who": "b1",
+        "to": [
+         39.6,
+         19.1
+        ],
+        "type": "pass",
+        "delay": 8.4
+       },
+       {
+        "who": "b1",
+        "to": [
+         39.6,
+         3.6
+        ],
+        "type": "pass",
+        "after": true
+       },
+       {
+        "who": "b2",
+        "to": [
+         39.6,
+         38.1
+        ],
+        "type": "pass",
+        "delay": 8.700000000000001
+       },
+       {
+        "who": "b2",
+        "to": [
+         39.6,
+         54.1
+        ],
+        "type": "pass",
+        "after": true
+       },
+       {
+        "who": "b3",
+        "to": [
+         61.6,
+         19.1
+        ],
+        "type": "pass",
+        "delay": 9.0
+       },
+       {
+        "who": "b3",
+        "to": [
+         61.6,
+         3.6
+        ],
+        "type": "pass",
+        "after": true
+       },
+       {
+        "who": "b4",
+        "to": [
+         61.6,
+         38.1
+        ],
+        "type": "pass",
+        "delay": 9.3
+       },
+       {
+        "who": "b4",
+        "to": [
+         61.6,
+         54.1
+        ],
+        "type": "pass",
+        "after": true
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "label": "Steigerung",
+   "say": "Und jetzt die Steigerung: Auf dem Sprintweg liegt eine Leiter und stehen drei Hürden.",
+   "title": "Mit Leiter und Hürden",
+   "text": "In jeder Bahn liegt jetzt zwischen den Passzonen eine Leiter, daneben stehen drei Minihürden. Wer von oben nach unten sprintet, läuft durch die Leiter. Wer von unten nach oben sprintet, springt über die Hürden. Die Schritte bleiben kurz und schnell. Der Pass danach soll trotzdem genau kommen.",
+   "board": {
+    "players": [
+     {
+      "id": "n4",
+      "team": "a",
+      "x": 39,
+      "y": 3,
+      "label": "4"
+     },
+     {
+      "id": "n7",
+      "team": "a",
+      "x": 39,
+      "y": 18.5,
+      "label": "7"
+     },
+     {
+      "id": "n6",
+      "team": "a",
+      "x": 39,
+      "y": 37.5,
+      "label": "6"
+     },
+     {
+      "id": "n5",
+      "team": "a",
+      "x": 39,
+      "y": 53.5,
+      "label": "5"
+     },
+     {
+      "id": "r8",
+      "team": "b",
+      "x": 61,
+      "y": 3,
+      "label": "8"
+     },
+     {
+      "id": "r9",
+      "team": "b",
+      "x": 61,
+      "y": 18.5,
+      "label": "9"
+     },
+     {
+      "id": "r10",
+      "team": "b",
+      "x": 61,
+      "y": 37.5,
+      "label": "10"
+     },
+     {
+      "id": "r11",
+      "team": "b",
+      "x": 61,
+      "y": 53.5,
+      "label": "11"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 15,
+      "y": 28,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b1",
+      "x": 39.6,
+      "y": 3.6
+     },
+     {
+      "id": "b2",
+      "x": 39.6,
+      "y": 54.1
+     },
+     {
+      "id": "b3",
+      "x": 61.6,
+      "y": 3.6
+     },
+     {
+      "id": "b4",
+      "x": 61.6,
+      "y": 54.1
+     },
+     {
+      "id": "s1",
+      "x": 18.5,
+      "y": 28.5
+     },
+     {
+      "id": "s2",
+      "x": 21,
+      "y": 28.5
+     }
+    ],
+    "steps": [
+     {
+      "label": "Durch die Leiter, über die Hürden",
+      "say": "Wieder der Pfiff, wieder umdrehen. Aber jetzt läuft keiner mehr geradeaus. Wer von oben kommt, geht mit schnellen Schritten durch die Leiter. Wer von unten kommt, springt über die drei Hürden.",
+      "moves": [
+       {
+        "who": "n7",
+        "to": [
+         39,
+         37.5
+        ],
+        "type": "dreh",
+        "delay": 1.0
+       },
+       {
+        "who": "n6",
+        "to": [
+         39,
+         18.5
+        ],
+        "type": "dreh",
+        "delay": 1.0
+       },
+       {
+        "who": "r9",
+        "to": [
+         61,
+         37.5
+        ],
+        "type": "dreh",
+        "delay": 1.1
+       },
+       {
+        "who": "r10",
+        "to": [
+         61,
+         18.5
+        ],
+        "type": "dreh",
+        "delay": 1.1
+       },
+       {
+        "who": "n7",
+        "to": [
+         32.5,
+         19.5
+        ],
+        "type": "lauf",
+        "delay": 5.0
+       },
+       {
+        "who": "n7",
+        "to": [
+         32.5,
+         36.5
+        ],
+        "type": "lauf",
+        "after": true
+       },
+       {
+        "who": "r9",
+        "to": [
+         54.5,
+         19.5
+        ],
+        "type": "lauf",
+        "delay": 5.1
+       },
+       {
+        "who": "r9",
+        "to": [
+         54.5,
+         36.5
+        ],
+        "type": "lauf",
+        "after": true
+       },
+       {
+        "who": "n6",
+        "to": [
+         45.5,
+         36.5
+        ],
+        "type": "lauf",
+        "delay": 8.6
+       },
+       {
+        "who": "n6",
+        "to": [
+         45.5,
+         19.5
+        ],
+        "type": "lauf",
+        "after": true
+       },
+       {
+        "who": "r10",
+        "to": [
+         67.5,
+         36.5
+        ],
+        "type": "lauf",
+        "delay": 8.7
+       },
+       {
+        "who": "r10",
+        "to": [
+         67.5,
+         19.5
+        ],
+        "type": "lauf",
+        "after": true
+       }
+      ]
+     },
+     {
+      "label": "Raus aus dem Gerät, direkt weiter",
+      "say": "Raus aus der Leiter, runter von der letzten Hürde, und schon ist der Partner da. Der Ball kommt sofort, und wieder geht es direkt hin und her.",
+      "moves": [
+       {
+        "who": "n7",
+        "to": [
+         39,
+         37.5
+        ],
+        "type": "lauf",
+        "delay": 0.3
+       },
+       {
+        "who": "n6",
+        "to": [
+         39,
+         18.5
+        ],
+        "type": "lauf",
+        "delay": 0.3
+       },
+       {
+        "who": "r9",
+        "to": [
+         61,
+         37.5
+        ],
+        "type": "lauf",
+        "delay": 0.4
+       },
+       {
+        "who": "r10",
+        "to": [
+         61,
+         18.5
+        ],
+        "type": "lauf",
+        "delay": 0.4
+       },
+       {
+        "who": "b1",
+        "to": [
+         39.6,
+         19.1
+        ],
+        "type": "pass",
+        "delay": 3.6
+       },
+       {
+        "who": "b1",
+        "to": [
+         39.6,
+         3.6
+        ],
+        "type": "pass",
+        "after": true
+       },
+       {
+        "who": "b1",
+        "to": [
+         39.6,
+         19.1
+        ],
+        "type": "pass",
+        "after": true
+       },
+       {
+        "who": "b1",
+        "to": [
+         39.6,
+         3.6
+        ],
+        "type": "pass",
+        "after": true
+       },
+       {
+        "who": "b2",
+        "to": [
+         39.6,
+         38.1
+        ],
+        "type": "pass",
+        "delay": 3.9
+       },
+       {
+        "who": "b2",
+        "to": [
+         39.6,
+         54.1
+        ],
+        "type": "pass",
+        "after": true
+       },
+       {
+        "who": "b2",
+        "to": [
+         39.6,
+         38.1
+        ],
+        "type": "pass",
+        "after": true
+       },
+       {
+        "who": "b2",
+        "to": [
+         39.6,
+         54.1
+        ],
+        "type": "pass",
+        "after": true
+       },
+       {
+        "who": "b3",
+        "to": [
+         61.6,
+         19.1
+        ],
+        "type": "pass",
+        "delay": 4.2
+       },
+       {
+        "who": "b3",
+        "to": [
+         61.6,
+         3.6
+        ],
+        "type": "pass",
+        "after": true
+       },
+       {
+        "who": "b3",
+        "to": [
+         61.6,
+         19.1
+        ],
+        "type": "pass",
+        "after": true
+       },
+       {
+        "who": "b3",
+        "to": [
+         61.6,
+         3.6
+        ],
+        "type": "pass",
+        "after": true
+       },
+       {
+        "who": "b4",
+        "to": [
+         61.6,
+         38.1
+        ],
+        "type": "pass",
+        "delay": 4.5
+       },
+       {
+        "who": "b4",
+        "to": [
+         61.6,
+         54.1
+        ],
+        "type": "pass",
+        "after": true
+       },
+       {
+        "who": "b4",
+        "to": [
+         61.6,
+         38.1
+        ],
+        "type": "pass",
+        "after": true
+       },
+       {
+        "who": "b4",
+        "to": [
+         61.6,
+         54.1
+        ],
+        "type": "pass",
+        "after": true
+       }
+      ]
+     }
+    ],
+    "cones": [
+     {
+      "x": 32.5,
+      "y": 28,
+      "color": "orange",
+      "shape": "leiter_ou",
+      "id": "l1"
+     },
+     {
+      "x": 54.5,
+      "y": 28,
+      "color": "orange",
+      "shape": "leiter_ou",
+      "id": "l2"
+     },
+     {
+      "x": 45.5,
+      "y": 22.5,
+      "color": "orange",
+      "shape": "huerde_ou",
+      "id": "h11"
+     },
+     {
+      "x": 45.5,
+      "y": 28,
+      "color": "orange",
+      "shape": "huerde_ou",
+      "id": "h12"
+     },
+     {
+      "x": 45.5,
+      "y": 33.5,
+      "color": "orange",
+      "shape": "huerde_ou",
+      "id": "h13"
+     },
+     {
+      "x": 67.5,
+      "y": 22.5,
+      "color": "orange",
+      "shape": "huerde_ou",
+      "id": "h21"
+     },
+     {
+      "x": 67.5,
+      "y": 28,
+      "color": "orange",
+      "shape": "huerde_ou",
+      "id": "h22"
+     },
+     {
+      "x": 67.5,
+      "y": 33.5,
+      "color": "orange",
+      "shape": "huerde_ou",
+      "id": "h23"
+     }
+    ]
+   }
+  }
+ ]
+}

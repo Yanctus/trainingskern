@@ -72,8 +72,8 @@ u = {"title": "Direktpass, Pfiff, Sprint", "code": "UE-427", "kind": "Übungsfor
      *alle_paare(4, 0.4)),
    S("Sprint und Wechsel: Rollen tauschen", "Irgendwann ruft der Trainer: Sprint und Wechsel. Die Inneren sprinten durchs ganze Feld zum Ball auf der anderen Seite. Die Äußeren rücken rein und sind jetzt die Sprinter. Nach einer festen Zeit gibt es zwei bis drei Minuten Pause, dann kommt der nächste Durchgang.",
      mv("n6", [XN, BO], bend=4, delay=3.4), mv("n7", [XN, TO], bend=4, delay=3.4), mv("r9", [XR, BO], bend=4, delay=3.5), mv("r10", [XR, TO], bend=4, delay=3.5),
-     mv("n4", [XN, TI], bend=2, delay=7.4), mv("n5", [XN, BI], bend=2, delay=7.4), mv("r8", [XR, TI], bend=2, delay=7.5), mv("r11", [XR, BI], bend=2, delay=7.5),
-     *alle_paare(2, 10.6))],
+     mv("n4", [XN, TI], bend=2, delay=4.5), mv("n5", [XN, BI], bend=2, delay=4.5), mv("r8", [XR, TI], bend=2, delay=4.6), mv("r11", [XR, BI], bend=2, delay=4.6),
+     *alle_paare(2, 9.0))],
   "dims": DIMS},
  "versions": [
   V("Coaching-Punkt", "Jetzt zum Coaching-Punkt: Genau passen, mit einem Kontakt, und dabei miteinander reden.", "Genau passen, laut ansagen",

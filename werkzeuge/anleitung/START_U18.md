@@ -85,3 +85,8 @@ Die say-Texte NICHT auflisten.
   plus zehn (der rote Sechser die 16, die rote Spitze die 19). Im Text heißt er trotzdem „der rote Sechser“.
 - **Widerspricht sich das Original** (z. B. Wertung im PDF anders als im Ton): die Regel wählen, die zu Video und Ton passt,
   und den Widerspruch in der Berichtszeile nennen.
+- **Rückmeldung sparen:** Hänge deine Berichtszeile(n) selbst an
+  `/tmp/claude-0/-home-user-trainingskern/1b229cea-2a17-5087-b4c8-1331df587edd/scratchpad/u18/zeilen.txt` an (eine Zeile je Einheit,
+  Format wie oben, mit dem englischen Ordnernamen als Quelle) und deine runden.js-Zeile(n) an `…/scratchpad/u18/runden.txt`
+  (gleicher Ordner). Nur anhängen (`>>`), nichts überschreiben. In der Rückmeldung an mich dann nur noch: Codes, Titel,
+  Prüfergebnis in einem Satz, Annahmen, die Norman kennen sollte, und neue Werkzeug-Fehler.

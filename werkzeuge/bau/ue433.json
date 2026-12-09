@@ -1,0 +1,1076 @@
+{
+ "title": "Elf gegen elf, früh eng am Mann",
+ "code": "UE-433",
+ "kind": "Spielform",
+ "focuses": [
+  "Verteidigen",
+  "Umschalten",
+  "Zusammenspiel"
+ ],
+ "age_groups": [
+  "A-Jugend",
+  "Amateure"
+ ],
+ "altersbereiche": [
+  "U18+"
+ ],
+ "duration_minutes": 15,
+ "players_min": 22,
+ "players_max": 22,
+ "field_size": "65 x 45 m",
+ "description": "Elf gegen elf auf einem kurzen Feld in voller Platzbreite, beide Teams im 4-3-3. Wer aufbaut, bekommt einen Punkt, wenn alle drei Mittelfeldspieler in der Mittelzone am Ball waren. Das andere Mittelfeld muss deshalb früh eng an den Mann und darf niemanden aufdrehen lassen. So holt es sich den Ball im Zentrum und hat nur einen kurzen Weg zum Tor.",
+ "organisation": [
+  "Aufbauen: Ein Feld von 45 Metern Länge in voller Platzbreite, von Strafraum zu Strafraum, mit zwei großen Toren. In der Mitte ist eine Mittelzone markiert: Vor jedem Tor bleibt ein Streifen von 9 Metern frei, an beiden Seitenlinien ein Streifen von 14 Metern.",
+  "Verteilen: Zwei Teams mit je zehn Feldspielern und Torwart, beide im 4-3-3. Die Mittelzone zählt nur für die Wertung, alle dürfen sich frei bewegen. Der Trainer steht mit Bällen an der Seitenlinie.",
+  "Ablauf: Es wird frei gespielt, jeder Angriff beginnt beim Torwart. Das Team am Ball baut durch die Mitte auf und will alle drei Mittelfeldspieler in der Mittelzone ins Spiel bringen. Das andere Team geht früh eng an den Mann, stellt die Passwege zu und erobert den Ball im Zentrum. Danach schaltet es sofort um.",
+  "Wertung: Jeder Treffer gibt einen Punkt. Waren im Aufbau alle drei Mittelfeldspieler in der Mittelzone am Ball, gibt das ebenfalls einen Punkt. Nach einem Treffer oder wenn der Ball im Aus ist, geht es beim Torwart weiter."
+ ],
+ "organisation_show": [
+  "lines",
+  "cones",
+  "players",
+  "balls,arrows"
+ ],
+ "coaching_points": [
+  "Früh eng am Mann, keiner dreht auf",
+  "Erst Passweg zustellen, dann draufgehen",
+  "Schulterblick: Wer läuft in meinem Rücken?",
+  "Ball erobert? Sofort Richtung Tor"
+ ],
+ "materials": [
+  "2 große Tore",
+  "Hütchen für die Mittelzone",
+  "Leibchen in zwei Farben",
+  "Viele Bälle"
+ ],
+ "access": "abo",
+ "hidden": true,
+ "wartet_auf_ton": true,
+ "say_intro": "Elf gegen elf, früh eng am Mann. Gespielt wird von Strafraum zu Strafraum in voller Breite, beide Teams im Vier-drei-drei. Wer aufbaut, will alle drei Mittelfeldspieler in der Mittelzone an den Ball bringen, denn das gibt einen Punkt. Unser Mittelfeld will genau das verhindern und sich den Ball in der Mitte holen.",
+ "board": {
+  "massstab": "gross",
+  "lines": [
+   {
+    "type": "rect",
+    "x": 13.0,
+    "y": 3.0,
+    "w": 74.0,
+    "h": 49.0
+   },
+   {
+    "type": "zone",
+    "x": 27.8,
+    "y": 13.6,
+    "w": 44.4,
+    "h": 27.8
+   },
+   {
+    "type": "line",
+    "x1": 50.0,
+    "y1": 3,
+    "x2": 50.0,
+    "y2": 52,
+    "dashed": false
+   },
+   {
+    "type": "circle",
+    "x": 50.0,
+    "y": 27.5,
+    "r": 6.9
+   },
+   {
+    "type": "line",
+    "x1": 27.8,
+    "y1": 3,
+    "x2": 27.8,
+    "y2": 52,
+    "dashed": true
+   },
+   {
+    "type": "line",
+    "x1": 72.2,
+    "y1": 3,
+    "x2": 72.2,
+    "y2": 52,
+    "dashed": true
+   },
+   {
+    "type": "line",
+    "x1": 13,
+    "y1": 13.6,
+    "x2": 87,
+    "y2": 13.6,
+    "dashed": true
+   },
+   {
+    "type": "line",
+    "x1": 13,
+    "y1": 41.4,
+    "x2": 87,
+    "y2": 41.4,
+    "dashed": true
+   }
+  ],
+  "goals": [
+   {
+    "x": 13,
+    "y": 27.5,
+    "side": "left",
+    "size": "gross"
+   },
+   {
+    "x": 87,
+    "y": 27.5,
+    "side": "right",
+    "size": "gross"
+   }
+  ],
+  "cones": [],
+  "players": [
+   {
+    "id": "k1",
+    "team": "t",
+    "x": 17.1,
+    "y": 27.5,
+    "label": "TW"
+   },
+   {
+    "id": "n4",
+    "team": "a",
+    "x": 24.5,
+    "y": 21.1,
+    "label": "4"
+   },
+   {
+    "id": "n5",
+    "team": "a",
+    "x": 24.5,
+    "y": 33.9,
+    "label": "5"
+   },
+   {
+    "id": "n3",
+    "team": "a",
+    "x": 31.1,
+    "y": 9.8,
+    "label": "3"
+   },
+   {
+    "id": "n2",
+    "team": "a",
+    "x": 31.1,
+    "y": 45.2,
+    "label": "2"
+   },
+   {
+    "id": "r19",
+    "team": "b",
+    "x": 31.1,
+    "y": 27.5,
+    "label": "19"
+   },
+   {
+    "id": "r17",
+    "team": "b",
+    "x": 37.7,
+    "y": 12.8,
+    "label": "17"
+   },
+   {
+    "id": "r21",
+    "team": "b",
+    "x": 37.7,
+    "y": 42.2,
+    "label": "21"
+   },
+   {
+    "id": "n6",
+    "team": "a",
+    "x": 41.0,
+    "y": 27.5,
+    "label": "6"
+   },
+   {
+    "id": "n10",
+    "team": "a",
+    "x": 48.4,
+    "y": 18.1,
+    "label": "10"
+   },
+   {
+    "id": "n8",
+    "team": "a",
+    "x": 48.4,
+    "y": 35.4,
+    "label": "8"
+   },
+   {
+    "id": "r18",
+    "team": "b",
+    "x": 54.9,
+    "y": 19.6,
+    "label": "18"
+   },
+   {
+    "id": "r20",
+    "team": "b",
+    "x": 54.9,
+    "y": 36.9,
+    "label": "20"
+   },
+   {
+    "id": "r14",
+    "team": "b",
+    "x": 62.3,
+    "y": 27.5,
+    "label": "14"
+   },
+   {
+    "id": "r12",
+    "team": "b",
+    "x": 64.0,
+    "y": 7.5,
+    "label": "12"
+   },
+   {
+    "id": "r13",
+    "team": "b",
+    "x": 64.0,
+    "y": 47.5,
+    "label": "13"
+   },
+   {
+    "id": "n11",
+    "team": "a",
+    "x": 70.6,
+    "y": 12.8,
+    "label": "11"
+   },
+   {
+    "id": "n7",
+    "team": "a",
+    "x": 70.6,
+    "y": 42.2,
+    "label": "7"
+   },
+   {
+    "id": "n9",
+    "team": "a",
+    "x": 73.8,
+    "y": 27.5,
+    "label": "9"
+   },
+   {
+    "id": "r15",
+    "team": "b",
+    "x": 77.1,
+    "y": 16.2,
+    "label": "15"
+   },
+   {
+    "id": "r16",
+    "team": "b",
+    "x": 77.1,
+    "y": 38.8,
+    "label": "16"
+   },
+   {
+    "id": "k2",
+    "team": "t",
+    "x": 82.9,
+    "y": 27.5,
+    "label": "TW"
+   },
+   {
+    "id": "T",
+    "team": "c",
+    "x": 50,
+    "y": 55.3,
+    "label": "T"
+   }
+  ],
+  "balls": [
+   {
+    "id": "b1",
+    "x": 83.5,
+    "y": 28.1
+   },
+   {
+    "id": "s1",
+    "x": 53.5,
+    "y": 55.8
+   },
+   {
+    "id": "s2",
+    "x": 56,
+    "y": 55.8
+   }
+  ],
+  "steps": [
+   {
+    "label": "Rot baut auf, jeder nimmt seinen Mann",
+    "say": "Der rote Torwart eröffnet auf seinen Innenverteidiger. Rot will alle drei Mittelfeldspieler an den Ball bringen. Also nimmt sich jeder von unseren dreien seinen Mann. Unser Sechser schiebt hoch, und vorn läuft der Neuner an.",
+    "moves": [
+     {
+      "who": "b1",
+      "to": [
+       77.7,
+       16.8
+      ],
+      "type": "pass",
+      "delay": 0.6
+     },
+     {
+      "who": "n6",
+      "to": [
+       55.8,
+       27.5
+      ],
+      "type": "lauf",
+      "delay": 9.4
+     },
+     {
+      "who": "n9",
+      "to": [
+       71.4,
+       21.8
+      ],
+      "type": "lauf",
+      "delay": 11.2
+     }
+    ]
+   },
+   {
+    "label": "Der erste Rote ist am Ball",
+    "say": "Der erste rote Mittelfeldspieler kommt kurz und wird angespielt. Unser Zehner geht sofort mit und steht ihm im Rücken. Aufdrehen geht nicht, also lässt der Rote klatschen. Einer von dreien war am Ball.",
+    "moves": [
+     {
+      "who": "r18",
+      "to": [
+       61.5,
+       18.5
+      ],
+      "type": "lauf",
+      "delay": 0.6
+     },
+     {
+      "who": "b1",
+      "to": [
+       62.1,
+       19.1
+      ],
+      "type": "pass",
+      "delay": 2.2
+     },
+     {
+      "who": "n10",
+      "to": [
+       54.9,
+       17.7
+      ],
+      "type": "lauf",
+      "delay": 4.0
+     },
+     {
+      "who": "b1",
+      "to": [
+       77.7,
+       16.8
+      ],
+      "type": "pass",
+      "delay": 8.4
+     }
+    ]
+   },
+   {
+    "label": "Der zweite: Der rote Sechser",
+    "say": "Rot spielt quer zum anderen Innenverteidiger und sucht von dort den Sechser in der Mitte. Unser Sechser ist schon da und lässt ihn nicht aufdrehen. Wieder geht der Ball nur zurück. Zwei waren am Ball, einer fehlt noch.",
+    "moves": [
+     {
+      "who": "b1",
+      "to": [
+       77.7,
+       39.4
+      ],
+      "type": "pass",
+      "delay": 0.4
+     },
+     {
+      "who": "b1",
+      "to": [
+       62.9,
+       28.1
+      ],
+      "type": "pass",
+      "delay": 3.6
+     },
+     {
+      "who": "b1",
+      "to": [
+       77.7,
+       39.4
+      ],
+      "type": "pass",
+      "delay": 8.4
+     }
+    ]
+   },
+   {
+    "label": "Der dritte fehlt noch: Zweikampf",
+    "say": "Alle wissen, wer jetzt kommen muss, auch unser Achter. Der Pass geht auf den dritten Mittelfeldspieler. Der Achter ist mit der Annahme am Mann, nimmt ihm den Ball ab und geht mit dem ersten Kontakt nach vorn.",
+    "moves": [
+     {
+      "who": "b1",
+      "to": [
+       55.5,
+       37.5
+      ],
+      "type": "pass",
+      "delay": 3.2
+     },
+     {
+      "who": "n8",
+      "to": [
+       58.2,
+       31.6
+      ],
+      "type": "abnehmen",
+      "delay": 7.0,
+      "ball": "b1"
+     }
+    ]
+   },
+   {
+    "label": "Kopf hoch und steil: Punkt",
+    "say": "Ballgewinn mitten im Zentrum, und der Weg zum Tor ist kurz. Kopf hoch! Der Neuner startet zwischen die Innenverteidiger und bekommt den Ball in den Lauf. Er schiebt ein, und das gibt einen Punkt für Team Neon. Weiter geht's beim Torwart.",
+    "moves": [
+     {
+      "who": "n8",
+      "to": [
+       76.2,
+       30.3
+      ],
+      "type": "blick",
+      "delay": 3.2
+     },
+     {
+      "who": "n9",
+      "to": [
+       78.8,
+       30.1
+      ],
+      "type": "lauf",
+      "delay": 4.4
+     },
+     {
+      "who": "b1",
+      "to": [
+       79.4,
+       30.7
+      ],
+      "type": "pass",
+      "delay": 6.4
+     },
+     {
+      "who": "b1",
+      "to": [
+       87.6,
+       31.6
+      ],
+      "type": "pass",
+      "delay": 9.0
+     }
+    ]
+   }
+  ],
+  "dims": [
+   {
+    "x1": 13,
+    "y1": 58.6,
+    "x2": 87,
+    "y2": 58.6,
+    "text": "45 m"
+   }
+  ]
+ },
+ "versions": [
+  {
+   "label": "Steigerung",
+   "say": "Und jetzt die Steigerung: Ein Flügelspieler darf nach innen kommen, in den Rücken unseres Mittelfelds.",
+   "title": "Flügel kommt in die Tasche",
+   "text": "Ein Flügelspieler des Teams am Ball darf nach innen rücken und sich im Rücken der pressenden Mittelfeldspieler anbieten. Bekommt er dort den Ball und legt ihn mit einem Kontakt auf einen nachrückenden Mittelfeldspieler ab, gibt das einen Punkt. Einfach draufgehen reicht jetzt nicht mehr. Erst kommt der Blick über die Schulter, dann wird der Passweg zugestellt, und erst dann wird gepresst.",
+   "board": {
+    "players": [
+     {
+      "id": "k1",
+      "team": "t",
+      "x": 17.1,
+      "y": 27.5,
+      "label": "TW"
+     },
+     {
+      "id": "n4",
+      "team": "a",
+      "x": 24.5,
+      "y": 21.1,
+      "label": "4"
+     },
+     {
+      "id": "n5",
+      "team": "a",
+      "x": 24.5,
+      "y": 33.9,
+      "label": "5"
+     },
+     {
+      "id": "n3",
+      "team": "a",
+      "x": 31.1,
+      "y": 9.8,
+      "label": "3"
+     },
+     {
+      "id": "n2",
+      "team": "a",
+      "x": 31.1,
+      "y": 45.2,
+      "label": "2"
+     },
+     {
+      "id": "r19",
+      "team": "b",
+      "x": 31.1,
+      "y": 27.5,
+      "label": "19"
+     },
+     {
+      "id": "r17",
+      "team": "b",
+      "x": 37.7,
+      "y": 12.8,
+      "label": "17"
+     },
+     {
+      "id": "r21",
+      "team": "b",
+      "x": 37.7,
+      "y": 42.2,
+      "label": "21"
+     },
+     {
+      "id": "n6",
+      "team": "a",
+      "x": 41.0,
+      "y": 27.5,
+      "label": "6"
+     },
+     {
+      "id": "n10",
+      "team": "a",
+      "x": 48.4,
+      "y": 18.1,
+      "label": "10"
+     },
+     {
+      "id": "n8",
+      "team": "a",
+      "x": 48.4,
+      "y": 35.4,
+      "label": "8"
+     },
+     {
+      "id": "r18",
+      "team": "b",
+      "x": 54.9,
+      "y": 19.6,
+      "label": "18"
+     },
+     {
+      "id": "r20",
+      "team": "b",
+      "x": 54.9,
+      "y": 36.9,
+      "label": "20"
+     },
+     {
+      "id": "r14",
+      "team": "b",
+      "x": 62.3,
+      "y": 27.5,
+      "label": "14"
+     },
+     {
+      "id": "r12",
+      "team": "b",
+      "x": 64.0,
+      "y": 7.5,
+      "label": "12"
+     },
+     {
+      "id": "r13",
+      "team": "b",
+      "x": 64.0,
+      "y": 47.5,
+      "label": "13"
+     },
+     {
+      "id": "n11",
+      "team": "a",
+      "x": 70.6,
+      "y": 12.8,
+      "label": "11"
+     },
+     {
+      "id": "n7",
+      "team": "a",
+      "x": 70.6,
+      "y": 42.2,
+      "label": "7"
+     },
+     {
+      "id": "n9",
+      "team": "a",
+      "x": 73.8,
+      "y": 27.5,
+      "label": "9"
+     },
+     {
+      "id": "r15",
+      "team": "b",
+      "x": 77.1,
+      "y": 16.2,
+      "label": "15"
+     },
+     {
+      "id": "r16",
+      "team": "b",
+      "x": 77.1,
+      "y": 38.8,
+      "label": "16"
+     },
+     {
+      "id": "k2",
+      "team": "t",
+      "x": 82.9,
+      "y": 27.5,
+      "label": "TW"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 50,
+      "y": 55.3,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b1",
+      "x": 62.9,
+      "y": 28.1
+     },
+     {
+      "id": "s1",
+      "x": 53.5,
+      "y": 55.8
+     },
+     {
+      "id": "s2",
+      "x": 56,
+      "y": 55.8
+     }
+    ],
+    "steps": [
+     {
+      "label": "Der Flügel schleicht in die Tasche",
+      "say": "Der rote Sechser hat den Ball. Von außen kommt der Flügelspieler nach innen, genau in die Tasche hinter unserem Achter. Bekommt er dort den Ball und legt direkt auf einen Mittelfeldspieler ab, gibt das einen Punkt für Team Rot.",
+      "moves": [
+       {
+        "who": "r21",
+        "to": [
+         38.5,
+         35.0
+        ],
+        "type": "lauf",
+        "delay": 2.2
+       },
+       {
+        "who": "r20",
+        "to": [
+         48.4,
+         39.6
+        ],
+        "type": "lauf",
+        "delay": 8.6
+       }
+      ]
+     },
+     {
+      "label": "Schulterblick: Wer ist in meinem Rücken?",
+      "say": "Unser Achter rennt nicht blind los. Erst der Blick über die Schulter: Da ist einer in meinem Rücken. Also stellt er sich in den Passweg und nimmt den Flügelspieler in seinen Deckungsschatten. Unser Sechser macht Druck auf den Ball.",
+      "moves": [
+       {
+        "who": "n8",
+        "to": [
+         38.5,
+         35.0
+        ],
+        "type": "blick",
+        "delay": 2.2
+       },
+       {
+        "who": "n8",
+        "to": [
+         49.2,
+         32.8
+        ],
+        "type": "lauf",
+        "delay": 6.0
+       },
+       {
+        "who": "n6",
+        "to": [
+         54.9,
+         26.4
+        ],
+        "type": "lauf",
+        "delay": 10.6
+       }
+      ]
+     },
+     {
+      "label": "Pass in die Tasche abgefangen",
+      "say": "Der Rote versucht es trotzdem. Ein Schritt, und der Achter hat den Ball. Sofort raus auf den Flügel, und Neon greift an.",
+      "moves": [
+       {
+        "who": "b1",
+        "to": [
+         51.4,
+         31.7
+        ],
+        "type": "pass",
+        "delay": 0.6
+       },
+       {
+        "who": "n8",
+        "to": [
+         50.8,
+         31.1
+        ],
+        "type": "lauf",
+        "delay": 1.0
+       },
+       {
+        "who": "b1",
+        "to": [
+         71.2,
+         42.8
+        ],
+        "type": "pass",
+        "delay": 4.2
+       }
+      ]
+     }
+    ],
+    "dims": [
+     {
+      "x1": 13,
+      "y1": 58.6,
+      "x2": 87,
+      "y2": 58.6,
+      "text": "45 m"
+     }
+    ]
+   }
+  },
+  {
+   "label": "Steigerung",
+   "say": "Und jetzt die zweite Steigerung: Eine schnelle Verlagerung über die Mitte gibt jetzt einen Punkt.",
+   "title": "Seite zu, keine Verlagerung",
+   "text": "Wird ein Mittelfeldspieler in der Mitte angespielt und verlagert das Spiel schnell von einem Flügel auf den anderen, gibt das einen Punkt für sein Team. Das andere Team hält dagegen. Verhindert es dreißig Sekunden lang jede Verlagerung und jeden Ball in die Tiefe, gibt das einen Punkt für die Verteidiger. Dafür muss das Mittelfeld früh eng am Mann sein, zusammenbleiben und das Spiel auf einer Seite festhalten.",
+   "board": {
+    "players": [
+     {
+      "id": "k1",
+      "team": "t",
+      "x": 17.1,
+      "y": 27.5,
+      "label": "TW"
+     },
+     {
+      "id": "n4",
+      "team": "a",
+      "x": 24.5,
+      "y": 21.1,
+      "label": "4"
+     },
+     {
+      "id": "n5",
+      "team": "a",
+      "x": 24.5,
+      "y": 33.9,
+      "label": "5"
+     },
+     {
+      "id": "n3",
+      "team": "a",
+      "x": 31.1,
+      "y": 9.8,
+      "label": "3"
+     },
+     {
+      "id": "n2",
+      "team": "a",
+      "x": 31.1,
+      "y": 45.2,
+      "label": "2"
+     },
+     {
+      "id": "r19",
+      "team": "b",
+      "x": 31.1,
+      "y": 27.5,
+      "label": "19"
+     },
+     {
+      "id": "r17",
+      "team": "b",
+      "x": 37.7,
+      "y": 12.8,
+      "label": "17"
+     },
+     {
+      "id": "r21",
+      "team": "b",
+      "x": 37.7,
+      "y": 42.2,
+      "label": "21"
+     },
+     {
+      "id": "n6",
+      "team": "a",
+      "x": 41.0,
+      "y": 27.5,
+      "label": "6"
+     },
+     {
+      "id": "n10",
+      "team": "a",
+      "x": 48.4,
+      "y": 18.1,
+      "label": "10"
+     },
+     {
+      "id": "n8",
+      "team": "a",
+      "x": 48.4,
+      "y": 35.4,
+      "label": "8"
+     },
+     {
+      "id": "r18",
+      "team": "b",
+      "x": 54.9,
+      "y": 19.6,
+      "label": "18"
+     },
+     {
+      "id": "r20",
+      "team": "b",
+      "x": 54.9,
+      "y": 36.9,
+      "label": "20"
+     },
+     {
+      "id": "r14",
+      "team": "b",
+      "x": 62.3,
+      "y": 27.5,
+      "label": "14"
+     },
+     {
+      "id": "r12",
+      "team": "b",
+      "x": 64.0,
+      "y": 7.5,
+      "label": "12"
+     },
+     {
+      "id": "r13",
+      "team": "b",
+      "x": 64.0,
+      "y": 47.5,
+      "label": "13"
+     },
+     {
+      "id": "n11",
+      "team": "a",
+      "x": 70.6,
+      "y": 12.8,
+      "label": "11"
+     },
+     {
+      "id": "n7",
+      "team": "a",
+      "x": 70.6,
+      "y": 42.2,
+      "label": "7"
+     },
+     {
+      "id": "n9",
+      "team": "a",
+      "x": 73.8,
+      "y": 27.5,
+      "label": "9"
+     },
+     {
+      "id": "r15",
+      "team": "b",
+      "x": 77.1,
+      "y": 16.2,
+      "label": "15"
+     },
+     {
+      "id": "r16",
+      "team": "b",
+      "x": 77.1,
+      "y": 38.8,
+      "label": "16"
+     },
+     {
+      "id": "k2",
+      "team": "t",
+      "x": 82.9,
+      "y": 27.5,
+      "label": "TW"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 50,
+      "y": 55.3,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b1",
+      "x": 64.6,
+      "y": 8.1
+     },
+     {
+      "id": "s1",
+      "x": 53.5,
+      "y": 55.8
+     },
+     {
+      "id": "s2",
+      "x": 56,
+      "y": 55.8
+     }
+    ],
+    "steps": [
+     {
+      "label": "Ball außen, Neon schiebt rüber",
+      "say": "Der rote Außenverteidiger hat den Ball. Unser Flügelspieler stellt ihm den Weg nach vorn zu. Der rote Sechser bietet sich an, er will auf die andere Seite verlagern. Unser Sechser geht früh mit.",
+      "moves": [
+       {
+        "who": "n11",
+        "to": [
+         58.2,
+         9.4
+        ],
+        "type": "lauf",
+        "delay": 2.6
+       },
+       {
+        "who": "r14",
+        "to": [
+         64.0,
+         21.1
+        ],
+        "type": "lauf",
+        "delay": 5.4
+       },
+       {
+        "who": "n6",
+        "to": [
+         57.4,
+         23.0
+        ],
+        "type": "lauf",
+        "delay": 8.4
+       }
+      ]
+     },
+     {
+      "label": "Früh eng dran, kein Aufdrehen",
+      "say": "Der Pass kommt in die Mitte. Unser Sechser ist mit der Annahme da, und der Rote kann nicht aufdrehen. Die Verlagerung ist zu, der Ball muss zurück nach außen. Der Achter rückt dahinter ein.",
+      "moves": [
+       {
+        "who": "b1",
+        "to": [
+         64.6,
+         21.7
+        ],
+        "type": "pass",
+        "delay": 0.4
+       },
+       {
+        "who": "b1",
+        "to": [
+         64.6,
+         8.1
+        ],
+        "type": "pass",
+        "delay": 6.6
+       },
+       {
+        "who": "n8",
+        "to": [
+         49.2,
+         29.4
+        ],
+        "type": "lauf",
+        "delay": 8.8
+       }
+      ]
+     },
+     {
+      "label": "Seite zu, Rot kommt nicht rüber",
+      "say": "Rot versucht es hintenrum und spielt zurück zum Innenverteidiger. Der Neuner läuft sofort an und stellt den Querpass zu. Rot bleibt auf einer Seite eingesperrt. Hält Neon das dreißig Sekunden durch, gibt das einen Punkt für Team Neon.",
+      "moves": [
+       {
+        "who": "b1",
+        "to": [
+         77.7,
+         16.8
+        ],
+        "type": "pass",
+        "delay": 1.6
+       },
+       {
+        "who": "n9",
+        "to": [
+         75.5,
+         22.6
+        ],
+        "type": "lauf",
+        "delay": 4.2
+       }
+      ]
+     }
+    ],
+    "dims": [
+     {
+      "x1": 13,
+      "y1": 58.6,
+      "x2": 87,
+      "y2": 58.6,
+      "text": "45 m"
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -256,7 +256,7 @@ def regeln(u):
         # Inhaber 22.11.2026: Einzelne Spieler heißen immer „Spieler sieben“, nie „Neon sieben“ oder „Rot vier“
         # (die Nummern sind über beide Teams eindeutig). „Team Neon“/„Team Rot“ bleibt für das Team.
         m = re.search(r"(?<!Team )\b(Neon|Rot|Orange) (eins|zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn|elf|zwölf|"
-                      r"dreizehn|vierzehn|fünfzehn|sechzehn|siebzehn)\b(?! (Pässe|Pass|Punkte?|Minuten?|Sekunden?|Tore?|Meter|Kontakte?|mal)\b)", t)
+                      r"dreizehn|vierzehn|fünfzehn|sechzehn|siebzehn)\b(?! (Pässe|Pass|Punkte?|Minuten?|Sekunden?|Tore?|Meter|Kontakte?|mal|gegen|plus)\b)", t)
         if m:
             neu = "U18+" in (u.get("altersbereiche") or [])
             out.append(f"{where}: '{m.group(0)}' -> " + ("Rolle oder Position nennen" if neu else f"'Spieler {m.group(2)}'") + " (Spieler nie mit Teamfarbe ansprechen)")
