@@ -72,3 +72,12 @@ Die say-Texte NICHT auflisten.
   mit `massstab: "gross"` (Vorbilder: UE-417, UE-418, UE-419 mit `werkbank.py lesen` ansehen).
 - **Zonen:** farbige Zone für Spielfelder der Teams, gestrichelte Linie für reine Grenzen. Beides zusammen ist erlaubt.
 - Im Rohdaten-Ordner liegt zusätzlich `quelle.pdf` (das Original-PDF). Fehlt `video.mp4`, baust du nur aus dem PDF und sagst das in der Rückmeldung.
+- **Falscher Alarm „Ergebnis als Satz sprechen“:** `pruefen` schlägt bei jedem Satz an, der auf „Tor.“, „Punkt.“ oder
+  „Punkte.“ endet und kein „gibt“ enthält. Ist gar kein Ergebnis gemeint, den Satz einfach anders enden lassen
+  („… wird aufs Tor geschossen.“).
+- **Abstände:** Die 3D-Abstandsregel gilt für Startpositionen, auch zum Trainer am unteren Rand. Mit `massstab: "gross"`
+  reichen etwa 5,9 (quer) oder 11,2 (tief). Neutrale Figuren (`team: "t"`, z. B. Torhüter) zählen in der Linienprüfung
+  wie ein Dummy: Pässe nicht eng an ihnen vorbei legen.
+- `szene` schreibt seine Bilder in den Import-Ordner: eigene `szene-*.png` dort am Ende löschen. Sind die Kacheln zu
+  klein, einzelne Bilder mit ffmpeg größer herausschneiden (nach `/tmp/claude-0/`).
+- Der Schritt `vergleichen` nach dem Hochladen ist Pflicht: Der lange Text geht durch dich hindurch, dabei darf nichts verloren gehen.

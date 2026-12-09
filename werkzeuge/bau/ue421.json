@@ -1,0 +1,1265 @@
+{
+ "title": "Nach dem Treffer ins Duell",
+ "code": "UE-421",
+ "kind": "Spielform",
+ "focuses": [
+  "1 gegen 1",
+  "Umschalten",
+  "Kondition"
+ ],
+ "age_groups": [
+  "A-Jugend",
+  "Amateure"
+ ],
+ "altersbereiche": [
+  "U18+"
+ ],
+ "tags": [
+  "Vorbereitung"
+ ],
+ "duration_minutes": 15,
+ "players_min": 12,
+ "players_max": 12,
+ "field_size": "25 x 35 m",
+ "description": "Fünf gegen fünf auf zwei große Tore, jeder hat einen festen Gegenspieler. Nach jedem Treffer sprintet der Torschütze in den Streifen neben dem Hauptfeld und spielt dort eins gegen eins aufs Minitor, sein Gegenspieler verteidigt. Wer das Duell verliert, läuft außen eine halbe Runde ums Feld, und drinnen fehlt er so lange. Nach drei Treffern läuft das unterlegene Team eine ganze Runde.",
+ "organisation": [
+  "Aufbauen: Ein Feld von 25 mal 35 Metern mit zwei großen Toren. An einer Längsseite ist ein Streifen von etwa 7 Metern Breite abgeteilt, an seinen beiden Enden steht ein Minitor. Vor jedem Minitor liegt eine Endzone, gut 4 Meter tief. Außen an der Mitte beider Längsseiten steht ein Hütchen.",
+  "Verteilen: Team Neon und Team Rot spielen fünf gegen fünf, in jedem großen Tor steht ein Torwart. Jeder Feldspieler hat einen festen Gegenspieler. Der Trainer steht mit vielen Bällen außen am Streifen.",
+  "Ablauf: Freies Spiel im Hauptfeld. Nach einem Treffer sprintet der Torschütze in den Streifen, bekommt vom Trainer einen Ball und greift das Minitor in seiner Spielrichtung an. Sein Gegenspieler verteidigt, darf aber nicht in die Endzone zurückweichen. Zehn Sekunden hat der Angreifer. Im Hauptfeld läuft das Spiel so lange weiter.",
+  "Wertung und Wechsel: Jeder Treffer im Hauptfeld gibt einen Punkt. Trifft der Angreifer ins Minitor, spielt er sofort wieder mit, und der Verteidiger läuft außen eine halbe Runde bis zum Hütchen auf der anderen Seite. Trifft er in zehn Sekunden nicht, läuft er selbst. Fällt vorher im Hauptfeld ein Treffer, laufen beide. Nach drei Punkten läuft das andere Team eine ganze Runde, dann gibt es ein bis zwei Minuten Pause."
+ ],
+ "organisation_show": [
+  "lines",
+  "cones",
+  "players",
+  "balls,arrows"
+ ],
+ "coaching_points": [
+  "Dein Gegenspieler geht raus? Sofort hinterher",
+  "Im Duell mit Tempo auf den Verteidiger zu",
+  "Einer mehr? Kopf hoch und den freien Mann finden",
+  "Außen voll durchsprinten, drinnen wirst du gebraucht"
+ ],
+ "materials": [
+  "2 große Tore",
+  "2 Minitore",
+  "2 Hütchen",
+  "Leibchen in zwei Farben",
+  "Viele Bälle"
+ ],
+ "access": "abo",
+ "hidden": true,
+ "wartet_auf_ton": true,
+ "say_intro": "Nach dem Treffer ins Duell. Fünf gegen fünf auf zwei große Tore. Wer trifft, muss gleich danach im Streifen ins Eins-gegen-eins, und der Verlierer läuft außen ums Feld.",
+ "board": {
+  "lines": [
+   {
+    "type": "rect",
+    "x": 14,
+    "y": 7,
+    "w": 70,
+    "h": 43
+   },
+   {
+    "type": "zone",
+    "x": 14,
+    "y": 38.5,
+    "w": 70,
+    "h": 11.5
+   },
+   {
+    "type": "line",
+    "x1": 14,
+    "y1": 38.5,
+    "x2": 84,
+    "y2": 38.5,
+    "dashed": true
+   },
+   {
+    "type": "line",
+    "x1": 22.5,
+    "y1": 38.5,
+    "x2": 22.5,
+    "y2": 50,
+    "dashed": true
+   },
+   {
+    "type": "line",
+    "x1": 75.5,
+    "y1": 38.5,
+    "x2": 75.5,
+    "y2": 50,
+    "dashed": true
+   }
+  ],
+  "goals": [
+   {
+    "x": 14,
+    "y": 22.8,
+    "side": "left",
+    "size": "gross"
+   },
+   {
+    "x": 84,
+    "y": 22.8,
+    "side": "right",
+    "size": "gross"
+   },
+   {
+    "x": 14,
+    "y": 44.2,
+    "side": "left"
+   },
+   {
+    "x": 84,
+    "y": 44.2,
+    "side": "right"
+   }
+  ],
+  "cones": [
+   {
+    "x": 49,
+    "y": 5,
+    "color": "orange"
+   },
+   {
+    "x": 49,
+    "y": 52.3,
+    "color": "orange"
+   }
+  ],
+  "players": [
+   {
+    "id": "k1",
+    "team": "t",
+    "x": 16.5,
+    "y": 22.8,
+    "label": "TW"
+   },
+   {
+    "id": "k2",
+    "team": "t",
+    "x": 81.5,
+    "y": 22.8,
+    "label": "TW"
+   },
+   {
+    "id": "n4",
+    "team": "a",
+    "x": 24.8,
+    "y": 22,
+    "label": "4"
+   },
+   {
+    "id": "r14",
+    "team": "b",
+    "x": 33.1,
+    "y": 25,
+    "label": "14"
+   },
+   {
+    "id": "n6",
+    "team": "a",
+    "x": 41.4,
+    "y": 13,
+    "label": "6"
+   },
+   {
+    "id": "n8",
+    "team": "a",
+    "x": 41.4,
+    "y": 31,
+    "label": "8"
+   },
+   {
+    "id": "r16",
+    "team": "b",
+    "x": 49.7,
+    "y": 14,
+    "label": "16"
+   },
+   {
+    "id": "r18",
+    "team": "b",
+    "x": 49.7,
+    "y": 29.5,
+    "label": "18"
+   },
+   {
+    "id": "n7",
+    "team": "a",
+    "x": 58,
+    "y": 9.5,
+    "label": "7"
+   },
+   {
+    "id": "n9",
+    "team": "a",
+    "x": 58,
+    "y": 26,
+    "label": "9"
+   },
+   {
+    "id": "r17",
+    "team": "b",
+    "x": 66.3,
+    "y": 11.5,
+    "label": "17"
+   },
+   {
+    "id": "r19",
+    "team": "b",
+    "x": 66.3,
+    "y": 27.5,
+    "label": "19"
+   },
+   {
+    "id": "T",
+    "team": "c",
+    "x": 40,
+    "y": 55.3,
+    "label": "T"
+   }
+  ],
+  "balls": [
+   {
+    "id": "b1",
+    "x": 42.0,
+    "y": 13.6
+   },
+   {
+    "id": "b2",
+    "x": 40.6,
+    "y": 55.9
+   },
+   {
+    "id": "s1",
+    "x": 36.5,
+    "y": 55.8
+   },
+   {
+    "id": "s2",
+    "x": 34,
+    "y": 55.8
+   }
+  ],
+  "dims": [
+   {
+    "x1": 14,
+    "y1": 58.6,
+    "x2": 84,
+    "y2": 58.6,
+    "text": "35 m"
+   }
+  ],
+  "steps": [
+   {
+    "label": "Fünf gegen fünf, Neon kombiniert",
+    "say": "Fünf gegen fünf im Hauptfeld, jeder hat seinen festen Gegenspieler. Neon baut auf. Der Sechser spielt steil auf den Neuner. Der kommt kurz und lässt klatschen auf den Achter.",
+    "moves": [
+     {
+      "who": "n9",
+      "to": [
+       55,
+       23.5
+      ],
+      "type": "lauf",
+      "delay": 4.9
+     },
+     {
+      "who": "r19",
+      "to": [
+       61,
+       25.5
+      ],
+      "type": "lauf",
+      "delay": 5.2
+     },
+     {
+      "who": "n8",
+      "to": [
+       49,
+       22.5
+      ],
+      "type": "lauf",
+      "delay": 6.6
+     },
+     {
+      "who": "b1",
+      "to": [
+       55.6,
+       24.1
+      ],
+      "type": "pass",
+      "delay": 5.2
+     },
+     {
+      "who": "b1",
+      "to": [
+       49.6,
+       23.1
+      ],
+      "type": "pass",
+      "delay": 2.0,
+      "after": true
+     }
+    ]
+   },
+   {
+    "label": "Durchgesteckt, Abschluss: Punkt",
+    "say": "Der Neuner dreht ab und startet in die Tiefe. Der Achter steckt durch, und der Neuner schiebt flach ins Eck. Das gibt einen Punkt für Team Neon.",
+    "moves": [
+     {
+      "who": "n9",
+      "to": [
+       71,
+       19.5
+      ],
+      "type": "lauf",
+      "delay": 1.6
+     },
+     {
+      "who": "r19",
+      "to": [
+       68.5,
+       24
+      ],
+      "type": "lauf",
+      "delay": 2.0
+     },
+     {
+      "who": "b1",
+      "to": [
+       71.6,
+       20.1
+      ],
+      "type": "pass",
+      "delay": 2.4
+     },
+     {
+      "who": "b1",
+      "to": [
+       84.6,
+       18.8
+      ],
+      "type": "pass",
+      "delay": 1.0,
+      "after": true
+     }
+    ]
+   },
+   {
+    "label": "Torschütze und Gegenspieler raus",
+    "say": "Sofort sprintet der Torschütze raus in den Streifen, und sein Gegenspieler muss hinterher. Der Trainer spielt den neuen Ball rein. Drinnen holt der Torwart den Ball aus dem Netz. Weiter geht's, vier gegen vier.",
+    "moves": [
+     {
+      "who": "n9",
+      "to": [
+       53,
+       44.5
+      ],
+      "type": "lauf",
+      "delay": 0.5
+     },
+     {
+      "who": "r19",
+      "to": [
+       64,
+       44.5
+      ],
+      "type": "lauf",
+      "delay": 2.6
+     },
+     {
+      "who": "b2",
+      "to": [
+       53.6,
+       45.1
+      ],
+      "type": "pass",
+      "delay": 5.2
+     },
+     {
+      "who": "k2",
+      "to": [
+       83.2,
+       19.6
+      ],
+      "type": "lauf",
+      "delay": 7.2
+     },
+     {
+      "who": "b1",
+      "to": [
+       66.9,
+       12.1
+      ],
+      "type": "pass",
+      "delay": 0.6,
+      "after": true
+     }
+    ]
+   },
+   {
+    "label": "Eins gegen eins, zehn Sekunden",
+    "say": "Jetzt eins gegen eins aufs Minitor. Der Neuner geht mit Tempo auf den Verteidiger zu, legt den Ball an ihm vorbei und schiebt ins Minitor. Zehn Sekunden hat er dafür. Und der Verteidiger darf nicht in die Endzone vor dem Tor zurück, er muss vorher stören.",
+    "moves": [
+     {
+      "who": "n9",
+      "to": [
+       60,
+       45.5
+      ],
+      "type": "dribbling",
+      "delay": 2.2,
+      "ball": "b2"
+     },
+     {
+      "who": "r19",
+      "to": [
+       65.5,
+       46
+      ],
+      "type": "lauf",
+      "delay": 2.6
+     },
+     {
+      "who": "n9",
+      "to": [
+       67.5,
+       41.2
+      ],
+      "type": "dribbling",
+      "delay": 5.0,
+      "ball": "b2"
+     },
+     {
+      "who": "r19",
+      "to": [
+       71,
+       44.5
+      ],
+      "type": "lauf",
+      "delay": 5.5
+     },
+     {
+      "who": "n9",
+      "to": [
+       74,
+       42.5
+      ],
+      "type": "dribbling",
+      "delay": 6.3,
+      "ball": "b2"
+     },
+     {
+      "who": "b2",
+      "to": [
+       84.6,
+       44.2
+      ],
+      "type": "pass",
+      "after": true
+     },
+     {
+      "who": "k2",
+      "to": [
+       81.5,
+       22.8
+      ],
+      "type": "lauf",
+      "delay": 8.0
+     },
+     {
+      "who": "n7",
+      "to": [
+       62.5,
+       10
+      ],
+      "type": "lauf",
+      "delay": 8.5
+     },
+     {
+      "who": "b1",
+      "to": [
+       50.3,
+       30.1
+      ],
+      "type": "pass",
+      "delay": 9.5
+     }
+    ]
+   },
+   {
+    "label": "Verteidiger läuft die halbe Runde",
+    "say": "Getroffen. Der Neuner ist sofort wieder im Spiel. Sein Gegenspieler muss raus und läuft die halbe Runde, hinter dem Tor vorbei bis zum Hütchen auf der anderen Seite. Erst dort darf er wieder rein, so lange ist Neon einer mehr. Beim nächsten Treffer im Hauptfeld geht das nächste Paar in den Streifen.",
+    "moves": [
+     {
+      "who": "n9",
+      "to": [
+       66,
+       31
+      ],
+      "type": "lauf",
+      "delay": 1.0
+     },
+     {
+      "who": "r19",
+      "to": [
+       87,
+       48.5
+      ],
+      "type": "lauf",
+      "delay": 3.4
+     },
+     {
+      "who": "r19",
+      "to": [
+       92.5,
+       40
+      ],
+      "type": "lauf",
+      "after": true
+     },
+     {
+      "who": "r19",
+      "to": [
+       92.5,
+       8
+      ],
+      "type": "lauf",
+      "after": true
+     },
+     {
+      "who": "r19",
+      "to": [
+       88,
+       2.5
+      ],
+      "type": "lauf",
+      "after": true
+     },
+     {
+      "who": "r19",
+      "to": [
+       53.5,
+       2.5
+      ],
+      "type": "lauf",
+      "after": true
+     },
+     {
+      "who": "r19",
+      "to": [
+       52.5,
+       8.5
+      ],
+      "type": "lauf",
+      "after": true
+     },
+     {
+      "who": "n8",
+      "to": [
+       50,
+       25.5
+      ],
+      "type": "lauf",
+      "delay": 11.0
+     }
+    ]
+   }
+  ]
+ },
+ "versions": [
+  {
+   "label": "Coaching-Punkt",
+   "say": "Jetzt zum Coaching-Punkt: Fällt drinnen ein Treffer, bevor das Duell entschieden ist, laufen beide.",
+   "title": "Treffer drin, beide laufen",
+   "text": "Das Duell im Streifen läuft noch, da fällt im Hauptfeld ein Treffer. Damit ist das Duell sofort vorbei. Beide sprinten raus, jeder um seine Hälfte, und kommen am Hütchen auf der anderen Seite wieder rein. Wer sein Duell schnell entscheidet, spart sich den Lauf.",
+   "board": {
+    "players": [
+     {
+      "id": "k1",
+      "team": "t",
+      "x": 16.5,
+      "y": 22.8,
+      "label": "TW"
+     },
+     {
+      "id": "k2",
+      "team": "t",
+      "x": 81.5,
+      "y": 22.8,
+      "label": "TW"
+     },
+     {
+      "id": "n4",
+      "team": "a",
+      "x": 24.8,
+      "y": 20,
+      "label": "4"
+     },
+     {
+      "id": "r14",
+      "team": "b",
+      "x": 33.1,
+      "y": 15,
+      "label": "14"
+     },
+     {
+      "id": "n6",
+      "team": "a",
+      "x": 41.4,
+      "y": 17.5,
+      "label": "6"
+     },
+     {
+      "id": "n8",
+      "team": "a",
+      "x": 36.5,
+      "y": 33.5,
+      "label": "8"
+     },
+     {
+      "id": "r16",
+      "team": "b",
+      "x": 49.7,
+      "y": 16,
+      "label": "16"
+     },
+     {
+      "id": "r18",
+      "team": "b",
+      "x": 45,
+      "y": 33.2,
+      "label": "18"
+     },
+     {
+      "id": "n7",
+      "team": "a",
+      "x": 58,
+      "y": 20,
+      "label": "7"
+     },
+     {
+      "id": "r17",
+      "team": "b",
+      "x": 66.3,
+      "y": 12,
+      "label": "17"
+     },
+     {
+      "id": "n9",
+      "team": "a",
+      "x": 53.5,
+      "y": 45,
+      "label": "9"
+     },
+     {
+      "id": "r19",
+      "team": "b",
+      "x": 62,
+      "y": 44.5,
+      "label": "19"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 40,
+      "y": 55.3,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b1",
+      "x": 45.6,
+      "y": 33.8
+     },
+     {
+      "id": "b2",
+      "x": 54.1,
+      "y": 45.6
+     },
+     {
+      "id": "s1",
+      "x": 36.5,
+      "y": 55.8
+     },
+     {
+      "id": "s2",
+      "x": 34,
+      "y": 55.8
+     }
+    ],
+    "steps": [
+     {
+      "label": "Treffer im Hauptfeld: Punkt",
+      "say": "Im Streifen läuft das Duell noch, keiner kommt vorbei. Da spielt Team Rot im Hauptfeld steil auf seinen Stürmer, und der trifft. Das gibt einen Punkt für Team Rot.",
+      "moves": [
+       {
+        "who": "n9",
+        "to": [
+         56,
+         43.5
+        ],
+        "type": "dribbling",
+        "delay": 0.4,
+        "ball": "b2"
+       },
+       {
+        "who": "r19",
+        "to": [
+         61,
+         42.5
+        ],
+        "type": "lauf",
+        "delay": 0.7
+       },
+       {
+        "who": "r14",
+        "to": [
+         27,
+         12.5
+        ],
+        "type": "lauf",
+        "delay": 3.6
+       },
+       {
+        "who": "b1",
+        "to": [
+         27.6,
+         13.1
+        ],
+        "type": "pass",
+        "delay": 3.8
+       },
+       {
+        "who": "b1",
+        "to": [
+         13.4,
+         19.5
+        ],
+        "type": "pass",
+        "delay": 0.7,
+        "after": true
+       }
+      ]
+     },
+     {
+      "label": "Duell vorbei, beide laufen",
+      "say": "Damit ist das Duell vorbei. Der Ball geht zurück zum Trainer, und beide müssen raus. Jeder läuft um seine Hälfte, hinter dem Tor vorbei, und kommt am Hütchen auf der anderen Seite wieder rein.",
+      "moves": [
+       {
+        "who": "b2",
+        "to": [
+         40.6,
+         55.9
+        ],
+        "type": "pass",
+        "delay": 1.4
+       },
+       {
+        "who": "n9",
+        "to": [
+         30,
+         47
+        ],
+        "type": "lauf",
+        "delay": 2.6
+       },
+       {
+        "who": "n9",
+        "to": [
+         11.5,
+         48.5
+        ],
+        "type": "lauf",
+        "after": true
+       },
+       {
+        "who": "n9",
+        "to": [
+         5.5,
+         42
+        ],
+        "type": "lauf",
+        "after": true
+       },
+       {
+        "who": "n9",
+        "to": [
+         5.5,
+         8
+        ],
+        "type": "lauf",
+        "after": true
+       },
+       {
+        "who": "n9",
+        "to": [
+         10,
+         2.5
+        ],
+        "type": "lauf",
+        "after": true
+       },
+       {
+        "who": "n9",
+        "to": [
+         44.5,
+         2.5
+        ],
+        "type": "lauf",
+        "after": true
+       },
+       {
+        "who": "n9",
+        "to": [
+         45,
+         9.5
+        ],
+        "type": "lauf",
+        "after": true
+       },
+       {
+        "who": "r19",
+        "to": [
+         87,
+         48.5
+        ],
+        "type": "lauf",
+        "delay": 2.6
+       },
+       {
+        "who": "r19",
+        "to": [
+         92.5,
+         40
+        ],
+        "type": "lauf",
+        "after": true
+       },
+       {
+        "who": "r19",
+        "to": [
+         92.5,
+         8
+        ],
+        "type": "lauf",
+        "after": true
+       },
+       {
+        "who": "r19",
+        "to": [
+         88,
+         2.5
+        ],
+        "type": "lauf",
+        "after": true
+       },
+       {
+        "who": "r19",
+        "to": [
+         53.5,
+         2.5
+        ],
+        "type": "lauf",
+        "after": true
+       },
+       {
+        "who": "r19",
+        "to": [
+         53,
+         9.5
+        ],
+        "type": "lauf",
+        "after": true
+       }
+      ]
+     },
+     {
+      "label": "Das nächste Paar im Streifen",
+      "say": "Und schon ist das nächste Paar dran. Der rote Torschütze sprintet in den Streifen, sein Gegenspieler hinterher. Der Trainer spielt den Ball rein, und Rot greift jetzt das andere Minitor an.",
+      "moves": [
+       {
+        "who": "r14",
+        "to": [
+         30,
+         34
+        ],
+        "type": "lauf",
+        "delay": 1.4
+       },
+       {
+        "who": "r14",
+        "to": [
+         41,
+         44.5
+        ],
+        "type": "lauf",
+        "after": true
+       },
+       {
+        "who": "n4",
+        "to": [
+         32.5,
+         44.5
+        ],
+        "type": "lauf",
+        "delay": 3.0
+       },
+       {
+        "who": "b2",
+        "to": [
+         41.6,
+         45.1
+        ],
+        "type": "pass",
+        "delay": 6.0
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "label": "Coaching-Punkt",
+   "say": "Der zweite Coaching-Punkt: Drei Treffer entscheiden den Durchgang, und die Verlierer laufen eine ganze Runde.",
+   "title": "Drei Treffer, ganze Runde",
+   "text": "Wer zuerst drei Treffer im Hauptfeld hat, gewinnt den Durchgang. Das andere Team läuft sofort eine ganze Runde ums Feld, auf Zeit. Danach gibt es ein bis zwei Minuten Pause, dann startet der nächste Durchgang. Bis dahin gilt: Läuft ein Gegner noch außen, bist du mit deinem Team einer mehr. Kopf hoch und den freien Mann anspielen.",
+   "board": {
+    "players": [
+     {
+      "id": "k1",
+      "team": "t",
+      "x": 16.5,
+      "y": 22.8,
+      "label": "TW"
+     },
+     {
+      "id": "k2",
+      "team": "t",
+      "x": 81.5,
+      "y": 22.8,
+      "label": "TW"
+     },
+     {
+      "id": "n4",
+      "team": "a",
+      "x": 24.8,
+      "y": 22,
+      "label": "4"
+     },
+     {
+      "id": "r14",
+      "team": "b",
+      "x": 33.1,
+      "y": 25,
+      "label": "14"
+     },
+     {
+      "id": "n6",
+      "team": "a",
+      "x": 41.4,
+      "y": 13,
+      "label": "6"
+     },
+     {
+      "id": "n8",
+      "team": "a",
+      "x": 41.4,
+      "y": 31,
+      "label": "8"
+     },
+     {
+      "id": "r16",
+      "team": "b",
+      "x": 49.7,
+      "y": 10.5,
+      "label": "16"
+     },
+     {
+      "id": "r18",
+      "team": "b",
+      "x": 49.7,
+      "y": 26.5,
+      "label": "18"
+     },
+     {
+      "id": "n7",
+      "team": "a",
+      "x": 58,
+      "y": 9.5,
+      "label": "7"
+     },
+     {
+      "id": "n9",
+      "team": "a",
+      "x": 60,
+      "y": 27.5,
+      "label": "9"
+     },
+     {
+      "id": "r17",
+      "team": "b",
+      "x": 66.3,
+      "y": 11.5,
+      "label": "17"
+     },
+     {
+      "id": "r19",
+      "team": "b",
+      "x": 78,
+      "y": 2.5,
+      "label": "19"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 40,
+      "y": 55.3,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b1",
+      "x": 42.0,
+      "y": 31.6
+     },
+     {
+      "id": "s1",
+      "x": 36.5,
+      "y": 55.8
+     },
+     {
+      "id": "s2",
+      "x": 34,
+      "y": 55.8
+     }
+    ],
+    "steps": [
+     {
+      "label": "Einer mehr: Kopf hoch, freier Mann",
+      "say": "Es steht zwei zu zwei. Ein Roter läuft außen noch seine halbe Runde, also ist Neon einer mehr. Der Achter nimmt den Kopf hoch, sieht den freien Neuner und spielt ihn flach an.",
+      "moves": [
+       {
+        "who": "r19",
+        "to": [
+         62,
+         2.5
+        ],
+        "type": "lauf",
+        "delay": 1.6
+       },
+       {
+        "who": "n8",
+        "to": [
+         60,
+         27.5
+        ],
+        "type": "blick",
+        "delay": 5.6
+       },
+       {
+        "who": "b1",
+        "to": [
+         60.6,
+         28.1
+        ],
+        "type": "pass",
+        "delay": 0.6,
+        "after": true
+       }
+      ]
+     },
+     {
+      "label": "Dritter Treffer: Punkt",
+      "say": "Der Neuner zieht Richtung Tor, keiner stört ihn. Flach ins Eck. Das gibt den dritten Punkt für Team Neon, und der Durchgang ist entschieden.",
+      "moves": [
+       {
+        "who": "n9",
+        "to": [
+         70,
+         25
+        ],
+        "type": "dribbling",
+        "delay": 0.3,
+        "ball": "b1"
+       },
+       {
+        "who": "r17",
+        "to": [
+         71,
+         18.5
+        ],
+        "type": "lauf",
+        "delay": 0.8
+       },
+       {
+        "who": "r19",
+        "to": [
+         53.5,
+         2.5
+        ],
+        "type": "lauf",
+        "delay": 0.3
+       },
+       {
+        "who": "b1",
+        "to": [
+         84.6,
+         27
+        ],
+        "type": "pass",
+        "delay": 3.4
+       }
+      ]
+     },
+     {
+      "label": "Team Rot läuft die ganze Runde",
+      "say": "Team Rot muss sofort raus und läuft eine ganze Runde ums Feld, auf Zeit. Team Neon holt so lange Luft. Danach gibt's ein bis zwei Minuten Pause für alle, und der nächste Durchgang startet bei null.",
+      "moves": [
+       {
+        "who": "r19",
+        "to": [
+         10,
+         2.5
+        ],
+        "type": "lauf",
+        "delay": 0.8
+       },
+       {
+        "who": "r19",
+        "to": [
+         5.5,
+         8
+        ],
+        "type": "lauf",
+        "after": true
+       },
+       {
+        "who": "r19",
+        "to": [
+         5.5,
+         46
+        ],
+        "type": "lauf",
+        "after": true
+       },
+       {
+        "who": "r14",
+        "to": [
+         28,
+         2.5
+        ],
+        "type": "lauf",
+        "delay": 1.0
+       },
+       {
+        "who": "r14",
+        "to": [
+         10,
+         2.5
+        ],
+        "type": "lauf",
+        "after": true
+       },
+       {
+        "who": "r14",
+        "to": [
+         5.5,
+         8
+        ],
+        "type": "lauf",
+        "after": true
+       },
+       {
+        "who": "r14",
+        "to": [
+         5.5,
+         33
+        ],
+        "type": "lauf",
+        "after": true
+       },
+       {
+        "who": "r16",
+        "to": [
+         44,
+         2.5
+        ],
+        "type": "lauf",
+        "delay": 1.0
+       },
+       {
+        "who": "r16",
+        "to": [
+         10,
+         2.5
+        ],
+        "type": "lauf",
+        "after": true
+       },
+       {
+        "who": "r16",
+        "to": [
+         5.5,
+         8
+        ],
+        "type": "lauf",
+        "after": true
+       },
+       {
+        "who": "r16",
+        "to": [
+         5.5,
+         20
+        ],
+        "type": "lauf",
+        "after": true
+       },
+       {
+        "who": "r18",
+        "to": [
+         55.5,
+         2.5
+        ],
+        "type": "lauf",
+        "delay": 1.2
+       },
+       {
+        "who": "r18",
+        "to": [
+         22,
+         2.5
+        ],
+        "type": "lauf",
+        "after": true
+       },
+       {
+        "who": "r17",
+        "to": [
+         70,
+         2.5
+        ],
+        "type": "lauf",
+        "delay": 1.2
+       },
+       {
+        "who": "r17",
+        "to": [
+         34,
+         2.5
+        ],
+        "type": "lauf",
+        "after": true
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}
