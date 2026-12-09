@@ -258,5 +258,12 @@ def regeln(u):
         m = re.search(r"(?<!Team )\b(Neon|Rot|Orange) (eins|zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn|elf|zwölf|"
                       r"dreizehn|vierzehn|fünfzehn|sechzehn|siebzehn)\b(?! (Pässe|Pass|Punkte?|Minuten?|Sekunden?|Tore?|Meter|Kontakte?|mal)\b)", t)
         if m:
-            out.append(f"{where}: '{m.group(0)}' -> 'Spieler {m.group(2)}' (Spieler nie mit Teamfarbe ansprechen)")
+            neu = "U18+" in (u.get("altersbereiche") or [])
+            out.append(f"{where}: '{m.group(0)}' -> " + ("Rolle oder Position nennen" if neu else f"'Spieler {m.group(2)}'") + " (Spieler nie mit Teamfarbe ansprechen)")
+        # Inhaber 9.12.2026 (Fußballsprache, gilt für alles ab Plan U18+): kein „Spieler acht“, sondern Position oder Rolle.
+        if "U18+" in (u.get("altersbereiche") or []) and int(re.sub(r"\D", "", code or "0") or 0) >= 420:
+            m = re.search(r"\bSpieler (eins|zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn|elf|zwölf|dreizehn|vierzehn|"
+                          r"fünfzehn|sechzehn|siebzehn|achtzehn|neunzehn)\b", t)
+            if m:
+                out.append(f"{where}: '{m.group(0)}' -> Position oder Rolle nennen (der Sechser, der Erste, sein Partner)")
     return out

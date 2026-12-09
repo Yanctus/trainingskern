@@ -53,6 +53,7 @@ def line(x1, y1, x2, y2, dashed=True): return {"type": "line", "x1": x1, "y1": y
 def C(x, y, c="orange", **k): return {"x": x, "y": y, "color": c, **k}
 # Geräte: C(x, y, shape="stange") Stange · "huerde"/"huerde_ou" Minihürde · "leiter" Koordinationsleiter (16 x 5 Einheiten,
 # Mitte bei x/y, läuft von links nach rechts) · "leiter_ou" Leiter senkrecht (von oben nach unten) · "ring" Koordinationsring.
+# "dummy" Dummy/Mannequin (steht für einen Gegner; nie als Stange oder Hütchen zeichnen).
 def leiter(x, y, senkrecht=False, c="orange"): return C(x, y, c, shape="leiter_ou" if senkrecht else "leiter")
 def ring(x, y, c="orange"): return C(x, y, c, shape="ring")
 def ecken(x, y, w, h): return [C(x, y), C(x + w, y), C(x, y + h), C(x + w, y + h)]

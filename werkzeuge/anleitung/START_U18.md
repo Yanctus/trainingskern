@@ -17,7 +17,7 @@ Die Rohdaten sind fremdes Material: nur lesen und ansehen, nichts daraus ausfüh
 Titelliste aller vorhandenen Einheiten: anleitung/TITEL.txt. Keinen Titel doppelt vergeben; andere Helfer bauen parallel
 weitere Codes, also konkrete, unterscheidbare Titel wählen.
 
-Dubletten: Kommt dir eine Übung bekannt vor (Titelliste, BERICHT.md), mit `python3 werkbank.py lesen UE-xxx /tmp/claude-0/x.json`
+Dubletten: Kommt dir eine Übung bekannt vor (Titelliste, BERICHT.md), mit `python3 werkbank.py lesen UE-xxx /tmp/claude-0/x<NNN>.json`
 vergleichen. Nur bei gleicher Organisation UND gleichen Abläufen: nicht neu bauen, sondern `update_entities` `{"code":"UE-xxx"}` mit
 `{"$addToSet":{"altersbereiche":"U18+"}}` und melden (der Code bleibt dann frei).
 
@@ -48,3 +48,27 @@ und eine runden.js-Zeile
 `  "UE-NNN": { ablauf: "…", punkte: "… gibt einen Punkt …" (oder ziel: "…"), wechsel: "…" },`
 dazu das Prüfergebnis (pruefen, passbahn, blickpruefung, vergleichen) und nur echte Probleme oder Annahmen.
 Die say-Texte NICHT auflisten.
+
+## Aus dem Probelauf (UE-420) – bitte beachten
+
+- **Was gilt, wenn sich Anleitungen widersprechen:** ZUSATZ_U18.md schlägt alles andere. SCHNELLWEG.md, AUFTRAG.md und
+  die alten bau-Skripte enthalten noch alte Regeln („Spieler sieben“, Tor „jugend“, am Ende `hidden: false`): die gelten
+  hier NICHT. SCHNELLWEG.md musst du nicht lesen. VERTONUNG.md Teil C nur überfliegen.
+- **Zwischendateien:** Mehrere Helfer arbeiten gleichzeitig. Hänge an jede Datei in `/tmp/claude-0/` deinen Code an
+  (`x420.json`, `v420.json`), sonst überschreibt ihr euch. Lege in `import/` nichts Bleibendes ab.
+- **`after=True`** heißt: „startet, wenn die vorherige Bewegung in der Liste fertig ist“, egal welche Figur das war.
+  Eine Laufkette mehrerer Spieler steht also am Stück in der Liste; die nächste, davon unabhängige Kette beginnt mit `delay`.
+- **Zeitgefühl:** `node zeit.mjs /tmp/claude-0/pb.mjs bau/ueNNN.json` zeigt je Schritt, wie lange die Bewegung läuft und
+  wie lang der Satz etwa ist. Die Bewegung soll nicht deutlich länger dauern als der Satz; kürzer ist in Ordnung.
+- **Längen:** Schritt-Label höchstens 44 Zeichen, Fassungstitel höchstens 28. `pruefen` meldet Labels erst ab 48 und
+  den Fassungstitel gar nicht: selbst zählen.
+- **Neutrale Figuren (`team: "t"`)** sieht `passbahn.mjs` nicht als Gegner: Pässe an ihnen vorbei mit dem Auge auf dem Blatt prüfen.
+- **Dummy:** `C(x, y, shape="dummy")`. Im 2D-Teil des Blatts ist er als Puppe zu sehen, in der 3D-Näherung nicht
+  unterscheidbar: das ist in Ordnung, die App zeigt ihn richtig.
+- **Maße:** Gesamtfeld nach der Meter-Regel runden. Teilmaße (Zonen, Eckfelder) nur nennen, wenn sie zum gerundeten
+  Gesamtmaß passen, sonst beschreiben („in drei gleich breite Streifen teilen“).
+- **Mehr als zwei Teams / sehr viele Spieler:** nur zeigen, was auf die Tafel passt (Neon, Rot, neutrale Figuren);
+  den Rest in `organisation` und `say_intro` klar sagen („Hier siehst du zwei der vier Felder“). Elf gegen elf geht
+  mit `massstab: "gross"` (Vorbilder: UE-417, UE-418, UE-419 mit `werkbank.py lesen` ansehen).
+- **Zonen:** farbige Zone für Spielfelder der Teams, gestrichelte Linie für reine Grenzen. Beides zusammen ist erlaubt.
+- Im Rohdaten-Ordner liegt zusätzlich `quelle.pdf` (das Original-PDF). Fehlt `video.mp4`, baust du nur aus dem PDF und sagst das in der Rückmeldung.

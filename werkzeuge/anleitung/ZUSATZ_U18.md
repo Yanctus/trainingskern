@@ -36,7 +36,7 @@ Gilt für `say_intro`, `say`, `label`, `title`, `text`, `description`, `organisa
 - Die festen Anfänge bleiben: say_intro beginnt mit dem Titel; Fassungen „Jetzt zum Coaching-Punkt: …“, „Der zweite
   Coaching-Punkt: …“, „Und jetzt die Steigerung: …“, „Und jetzt die zweite Steigerung: …“. Letzter Grundform-Schritt sagt das
   Ergebnis und wer danach dran ist.
-- Stilvorbilder in der Datenbank (so klingen die Texte jetzt): `python3 werkbank.py lesen UE-300 UE-301 UE-387 /tmp/claude-0/v.json`
+- Stilvorbilder in der Datenbank (so klingen die Texte jetzt): `python3 werkbank.py lesen UE-300 UE-301 UE-387 /tmp/claude-0/v<NNN>.json`
   und dort `say_intro` und alle `say` lesen. Die Bauskripte bau/ue3xx.py zeigen noch den ALTEN Wortlaut („Spieler acht“): nur für
   die Technik als Vorbild nehmen, nicht für die Sprache.
 - Die Rückennummern auf den Figuren bleiben (Label „8“). Sie sollen zur Sprache passen: Wer „der Sechser“ heißt, trägt die 6.
