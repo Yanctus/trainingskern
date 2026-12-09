@@ -1,0 +1,861 @@
+{
+ "title": "Aufbau durch die Pressingzone",
+ "code": "UE-429",
+ "kind": "Spielform",
+ "focuses": [
+  "Passspiel",
+  "Zusammenspiel",
+  "Umschalten"
+ ],
+ "age_groups": [
+  "A-Jugend",
+  "Amateure"
+ ],
+ "altersbereiche": [
+  "U18+"
+ ],
+ "duration_minutes": 15,
+ "players_min": 10,
+ "players_max": 10,
+ "field_size": "35 x 40 m",
+ "description": "Team Neon baut vom Torwart aus auf, mit vier Verteidigern gegen drei rote Angreifer. Die Roten pressen nur in ihrer Zone in der Mitte und sollen den Pass durch die Zone verhindern. Dahinter warten der Sechser und der Achter: Kommt der Ball bei ihnen an, kombinieren sie direkt und schließen auf ein Minitor ab. Erobert Team Rot den Ball, kontert es drei gegen drei auf das große Tor.",
+ "organisation": [
+  "Aufbauen: Ein Feld von 35 mal 40 Metern. Unten steht ein großes Tor, oben stehen zwei Minitore. In der Mitte ist eine breite Zone markiert, links und rechts davon bleibt je ein schmaler Streifen frei.",
+  "Verteilen: Team Neon stellt den Torwart, zwei Innenverteidiger vor der Zone und zwei Außenverteidiger in den Streifen daneben. Der Sechser und der Achter warten hinter der Zone. Drei Spieler von Team Rot stehen in der Zone. Der Trainer steht mit Bällen am Rand.",
+  "Ablauf: Jeder Angriff beginnt beim Torwart. Die Abwehr lässt den Ball laufen, bis in der Zone eine Lücke aufgeht. Dann kommt der Pass durch die Zone auf den Sechser oder den Achter. Die beiden kombinieren direkt und schließen auf ein Minitor ab. Die Roten bleiben in ihrer Zone.",
+  "Wertung und Wechsel: Ein Treffer ins Minitor gibt einen Punkt für Team Neon. Erobert Team Rot den Ball, kontert es drei gegen drei aufs große Tor, und ein Treffer gibt einen Punkt für Team Rot. Nach einigen Minuten kommen drei neue Spieler in die Zone."
+ ],
+ "organisation_show": [
+  "lines",
+  "cones",
+  "players",
+  "balls,arrows"
+ ],
+ "coaching_points": [
+  "Geduld im Aufbau, bis die Lücke aufgeht",
+  "Kopf hoch: Wohin schiebt Rot, wo wird es frei?",
+  "Abstände und Winkel zum Mitspieler halten",
+  "Ist der Pass durch, sofort Tempo machen"
+ ],
+ "materials": [
+  "1 großes Tor",
+  "2 Minitore",
+  "4 Hütchen",
+  "Leibchen in zwei Farben",
+  "Viele Bälle"
+ ],
+ "access": "abo",
+ "hidden": true,
+ "wartet_auf_ton": true,
+ "say_intro": "Aufbau durch die Pressingzone. Team Neon baut vom Torwart aus auf, drei Rote pressen in ihrer Zone in der Mitte. Der Ball soll durch die Zone zum Sechser oder zum Achter, und die schließen auf die Minitore ab.",
+ "board": {
+  "lines": [
+   {
+    "type": "rect",
+    "x": 22,
+    "y": 4,
+    "w": 56,
+    "h": 48
+   },
+   {
+    "type": "zone",
+    "x": 30,
+    "y": 14,
+    "w": 40,
+    "h": 17.5,
+    "color": "orange"
+   },
+   {
+    "type": "rect",
+    "x": 30,
+    "y": 14,
+    "w": 40,
+    "h": 17.5,
+    "dashed": true
+   }
+  ],
+  "goals": [
+   {
+    "x": 50,
+    "y": 52,
+    "side": "bottom",
+    "size": "gross"
+   },
+   {
+    "x": 36,
+    "y": 4,
+    "side": "top"
+   },
+   {
+    "x": 64,
+    "y": 4,
+    "side": "top"
+   }
+  ],
+  "cones": [
+   {
+    "x": 22,
+    "y": 4,
+    "color": "orange"
+   },
+   {
+    "x": 78,
+    "y": 4,
+    "color": "orange"
+   },
+   {
+    "x": 22,
+    "y": 52,
+    "color": "orange"
+   },
+   {
+    "x": 78,
+    "y": 52,
+    "color": "orange"
+   }
+  ],
+  "players": [
+   {
+    "id": "n1",
+    "team": "a",
+    "x": 50,
+    "y": 49,
+    "label": "TW"
+   },
+   {
+    "id": "n4",
+    "team": "a",
+    "x": 37,
+    "y": 40,
+    "label": "4"
+   },
+   {
+    "id": "n5",
+    "team": "a",
+    "x": 62.5,
+    "y": 40,
+    "label": "5"
+   },
+   {
+    "id": "n3",
+    "team": "a",
+    "x": 26,
+    "y": 22.7,
+    "label": "3"
+   },
+   {
+    "id": "n2",
+    "team": "a",
+    "x": 75,
+    "y": 23.7,
+    "label": "2"
+   },
+   {
+    "id": "n8",
+    "team": "a",
+    "x": 41.5,
+    "y": 8,
+    "label": "8"
+   },
+   {
+    "id": "n6",
+    "team": "a",
+    "x": 60,
+    "y": 8,
+    "label": "6"
+   },
+   {
+    "id": "r9",
+    "team": "b",
+    "x": 50,
+    "y": 28.5,
+    "label": "9"
+   },
+   {
+    "id": "r7",
+    "team": "b",
+    "x": 36,
+    "y": 24,
+    "label": "7"
+   },
+   {
+    "id": "r11",
+    "team": "b",
+    "x": 64,
+    "y": 24,
+    "label": "11"
+   },
+   {
+    "id": "T",
+    "team": "c",
+    "x": 12,
+    "y": 43,
+    "label": "T"
+   }
+  ],
+  "balls": [
+   {
+    "id": "b1",
+    "x": 50.6,
+    "y": 49.6
+   },
+   {
+    "id": "s1",
+    "x": 15.6,
+    "y": 46.5
+   },
+   {
+    "id": "s2",
+    "x": 12,
+    "y": 46.5
+   }
+  ],
+  "steps": [
+   {
+    "label": "Der Torwart eröffnet",
+    "say": "Der Torwart hat den Ball und spielt flach raus auf den rechten Innenverteidiger. Die drei Roten schieben rüber. Raus aus ihrer Zone dürfen sie nicht.",
+    "moves": [
+     {
+      "who": "b1",
+      "to": [
+       63.1,
+       40.6
+      ],
+      "type": "pass",
+      "delay": 1.6
+     },
+     {
+      "who": "r9",
+      "to": [
+       54.5,
+       29.5
+      ],
+      "type": "lauf",
+      "delay": 4.6
+     },
+     {
+      "who": "r11",
+      "to": [
+       65.5,
+       27
+      ],
+      "type": "lauf",
+      "delay": 4.8
+     },
+     {
+      "who": "r7",
+      "to": [
+       39,
+       25
+      ],
+      "type": "lauf",
+      "delay": 5.0
+     }
+    ]
+   },
+   {
+    "label": "Geduldig von Seite zu Seite",
+    "say": "Durch die Mitte ist kein Weg, also Geduld. Quer rüber auf den linken Innenverteidiger, raus auf den Außenverteidiger und wieder zurück. Rot schiebt jedes Mal mit.",
+    "moves": [
+     {
+      "who": "b1",
+      "to": [
+       37.6,
+       40.6
+      ],
+      "type": "pass",
+      "delay": 2.8
+     },
+     {
+      "who": "r9",
+      "to": [
+       46,
+       30
+      ],
+      "type": "lauf",
+      "delay": 3.1
+     },
+     {
+      "who": "r7",
+      "to": [
+       35,
+       27
+      ],
+      "type": "lauf",
+      "delay": 3.2
+     },
+     {
+      "who": "r11",
+      "to": [
+       60,
+       25
+      ],
+      "type": "lauf",
+      "delay": 3.3
+     },
+     {
+      "who": "b1",
+      "to": [
+       26.6,
+       23.3
+      ],
+      "type": "pass",
+      "delay": 5.6
+     },
+     {
+      "who": "r7",
+      "to": [
+       31.5,
+       24
+      ],
+      "type": "lauf",
+      "delay": 5.9
+     },
+     {
+      "who": "r9",
+      "to": [
+       42.5,
+       28.5
+      ],
+      "type": "lauf",
+      "delay": 6.0
+     },
+     {
+      "who": "b1",
+      "to": [
+       37.6,
+       40.6
+      ],
+      "type": "pass",
+      "delay": 7.8
+     }
+    ]
+   },
+   {
+    "label": "Kopf hoch: Die Lücke ist auf",
+    "say": "Der rote Neuner rückt weit raus zur Ballseite. Kopf hoch! Zwischen ihm und dem Flügelspieler drüben ist die Lücke auf. Jetzt kommt der scharfe Pass durch die Zone, diagonal auf den Sechser.",
+    "moves": [
+     {
+      "who": "r9",
+      "to": [
+       40,
+       30.5
+      ],
+      "type": "lauf",
+      "delay": 0.4
+     },
+     {
+      "who": "n4",
+      "to": [
+       50.5,
+       22
+      ],
+      "type": "blick",
+      "delay": 3.2
+     },
+     {
+      "who": "b1",
+      "to": [
+       60.6,
+       8.6
+      ],
+      "type": "pass",
+      "delay": 8.6
+     }
+    ]
+   },
+   {
+    "label": "Direkt kombinieren: Punkt",
+    "say": "Der Sechser lässt direkt klatschen auf den Achter, und der schiebt mit dem ersten Kontakt ins Minitor. Das gibt einen Punkt für Team Neon. Der nächste Ball startet wieder beim Torwart.",
+    "moves": [
+     {
+      "who": "b1",
+      "to": [
+       42.1,
+       8.6
+      ],
+      "type": "pass",
+      "delay": 0.5
+     },
+     {
+      "who": "r11",
+      "to": [
+       58.5,
+       16
+      ],
+      "type": "lauf",
+      "delay": 0.6
+     },
+     {
+      "who": "b1",
+      "to": [
+       36.6,
+       3.4
+      ],
+      "type": "pass",
+      "delay": 3.4
+     }
+    ]
+   }
+  ],
+  "dims": [
+   {
+    "x1": 87,
+    "y1": 4,
+    "x2": 87,
+    "y2": 52,
+    "text": "40 m"
+   }
+  ]
+ },
+ "versions": [
+  {
+   "label": "Steigerung",
+   "say": "Und jetzt die Steigerung: Rot darf raus aus der Zone und überall pressen.",
+   "title": "Rot presst überall",
+   "text": "Die drei Roten dürfen ihre Zone jetzt verlassen und die Verteidiger anlaufen. Team Neon muss schneller spielen und sich früher anbieten. Wer zu lange wartet, verliert den Ball, und dann kontert Team Rot drei gegen drei auf das große Tor.",
+   "board": {
+    "players": [
+     {
+      "id": "n1",
+      "team": "a",
+      "x": 50,
+      "y": 49,
+      "label": "TW"
+     },
+     {
+      "id": "n4",
+      "team": "a",
+      "x": 37,
+      "y": 40,
+      "label": "4"
+     },
+     {
+      "id": "n5",
+      "team": "a",
+      "x": 62.5,
+      "y": 40,
+      "label": "5"
+     },
+     {
+      "id": "n3",
+      "team": "a",
+      "x": 26,
+      "y": 22.7,
+      "label": "3"
+     },
+     {
+      "id": "n2",
+      "team": "a",
+      "x": 75,
+      "y": 23.7,
+      "label": "2"
+     },
+     {
+      "id": "n8",
+      "team": "a",
+      "x": 41.5,
+      "y": 8,
+      "label": "8"
+     },
+     {
+      "id": "n6",
+      "team": "a",
+      "x": 60,
+      "y": 8,
+      "label": "6"
+     },
+     {
+      "id": "r9",
+      "team": "b",
+      "x": 50,
+      "y": 28.5,
+      "label": "9"
+     },
+     {
+      "id": "r7",
+      "team": "b",
+      "x": 36,
+      "y": 24,
+      "label": "7"
+     },
+     {
+      "id": "r11",
+      "team": "b",
+      "x": 64,
+      "y": 24,
+      "label": "11"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 12,
+      "y": 43,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b1",
+      "x": 50.6,
+      "y": 49.6
+     },
+     {
+      "id": "s1",
+      "x": 15.6,
+      "y": 46.5
+     },
+     {
+      "id": "s2",
+      "x": 12,
+      "y": 46.5
+     }
+    ],
+    "steps": [
+     {
+      "label": "Rot läuft an",
+      "say": "Der Torwart spielt auf den linken Innenverteidiger. Jetzt kommt der rote Neuner raus aus der Zone und läuft ihn im Bogen an. Die beiden anderen rücken nach.",
+      "moves": [
+       {
+        "who": "b1",
+        "to": [
+         37.6,
+         40.6
+        ],
+        "type": "pass",
+        "delay": 0.8
+       },
+       {
+        "who": "r9",
+        "to": [
+         47,
+         34
+        ],
+        "type": "lauf",
+        "delay": 3.6
+       },
+       {
+        "who": "r9",
+        "to": [
+         42.5,
+         36.5
+        ],
+        "type": "lauf",
+        "after": true
+       },
+       {
+        "who": "r7",
+        "to": [
+         31,
+         26.5
+        ],
+        "type": "lauf",
+        "delay": 8.0
+       },
+       {
+        "who": "r11",
+        "to": [
+         59,
+         31
+        ],
+        "type": "lauf",
+        "delay": 8.2
+       }
+      ]
+     },
+     {
+      "label": "Zu lange gewartet: Ball weg",
+      "say": "Der Innenverteidiger schaut zu lange. Der Neuner ist da und nimmt ihm den Ball ab.",
+      "moves": [
+       {
+        "who": "r9",
+        "type": "abnehmen",
+        "delay": 2.4,
+        "ball": "b1"
+       }
+      ]
+     },
+     {
+      "label": "Konter drei gegen drei: Punkt",
+      "say": "Sofort geht's aufs große Tor, drei gegen drei. Der Neuner zieht nach innen und legt quer. Der Flügelspieler schiebt ein, und das gibt einen Punkt für Team Rot.",
+      "moves": [
+       {
+        "who": "r9",
+        "to": [
+         43.5,
+         42.5
+        ],
+        "type": "dribbling",
+        "delay": 0.6,
+        "ball": "b1"
+       },
+       {
+        "who": "r11",
+        "to": [
+         58,
+         42
+        ],
+        "type": "lauf",
+        "delay": 0.8
+       },
+       {
+        "who": "r7",
+        "to": [
+         34,
+         37
+        ],
+        "type": "lauf",
+        "delay": 0.9
+       },
+       {
+        "who": "n5",
+        "to": [
+         51,
+         37
+        ],
+        "type": "lauf",
+        "delay": 1.2
+       },
+       {
+        "who": "b1",
+        "to": [
+         58.6,
+         42.6
+        ],
+        "type": "pass",
+        "delay": 4.6
+       },
+       {
+        "who": "b1",
+        "to": [
+         56.5,
+         53
+        ],
+        "type": "pass",
+        "delay": 6.6
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "label": "Steigerung",
+   "say": "Und jetzt die zweite Steigerung: Der Sechser darf sich in die Zone fallen lassen.",
+   "title": "Sechser kommt in die Zone",
+   "text": "Einer der beiden Mittelfeldspieler darf jetzt in die Zone kommen. Er löst sich in den Rücken der roten Angreifer und bietet sich dort kurz an. Mit dem ersten Kontakt dreht er auf und spielt den Achter frei. Als nächste Stufe dürfen sich beide Mittelfeldspieler fallen lassen.",
+   "board": {
+    "players": [
+     {
+      "id": "n1",
+      "team": "a",
+      "x": 50,
+      "y": 49,
+      "label": "TW"
+     },
+     {
+      "id": "n4",
+      "team": "a",
+      "x": 37,
+      "y": 40,
+      "label": "4"
+     },
+     {
+      "id": "n5",
+      "team": "a",
+      "x": 62.5,
+      "y": 40,
+      "label": "5"
+     },
+     {
+      "id": "n3",
+      "team": "a",
+      "x": 26,
+      "y": 22.7,
+      "label": "3"
+     },
+     {
+      "id": "n2",
+      "team": "a",
+      "x": 75,
+      "y": 23.7,
+      "label": "2"
+     },
+     {
+      "id": "n8",
+      "team": "a",
+      "x": 41.5,
+      "y": 8,
+      "label": "8"
+     },
+     {
+      "id": "n6",
+      "team": "a",
+      "x": 60,
+      "y": 8,
+      "label": "6"
+     },
+     {
+      "id": "r9",
+      "team": "b",
+      "x": 50,
+      "y": 28.5,
+      "label": "9"
+     },
+     {
+      "id": "r7",
+      "team": "b",
+      "x": 36,
+      "y": 24,
+      "label": "7"
+     },
+     {
+      "id": "r11",
+      "team": "b",
+      "x": 64,
+      "y": 24,
+      "label": "11"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 12,
+      "y": 43,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b1",
+      "x": 63.1,
+      "y": 40.6
+     },
+     {
+      "id": "s1",
+      "x": 15.6,
+      "y": 46.5
+     },
+     {
+      "id": "s2",
+      "x": 12,
+      "y": 46.5
+     }
+    ],
+    "steps": [
+     {
+      "label": "Der Sechser löst sich",
+      "say": "Der Ball läuft quer zum linken Innenverteidiger, und der rote Neuner schiebt mit. In seinem Rücken kommt der Sechser in die Zone.",
+      "moves": [
+       {
+        "who": "b1",
+        "to": [
+         37.6,
+         40.6
+        ],
+        "type": "pass",
+        "delay": 0.6
+       },
+       {
+        "who": "r9",
+        "to": [
+         40.5,
+         30.5
+        ],
+        "type": "lauf",
+        "delay": 2.6
+       },
+       {
+        "who": "n6",
+        "to": [
+         51,
+         21
+        ],
+        "type": "lauf",
+        "delay": 5.2
+       }
+      ]
+     },
+     {
+      "label": "Anbieten, Pass in den Fuß",
+      "say": "Der Sechser schaut zum Ball und zeigt an, dass er frei ist. Der Pass kommt flach am Neuner vorbei.",
+      "moves": [
+       {
+        "who": "n6",
+        "to": [
+         37,
+         40
+        ],
+        "type": "blick",
+        "delay": 0.3
+       },
+       {
+        "who": "b1",
+        "to": [
+         51.6,
+         21.6
+        ],
+        "type": "pass",
+        "after": true
+       }
+      ]
+     },
+     {
+      "label": "Aufdrehen, Achter trifft: Punkt",
+      "say": "Mit dem ersten Kontakt dreht er auf, der Blick geht nach vorn. Pass auf den Achter, und der schiebt direkt ins Minitor. Das gibt einen Punkt für Team Neon.",
+      "moves": [
+       {
+        "who": "n6",
+        "to": [
+         42.1,
+         8.6
+        ],
+        "type": "blick",
+        "von": [
+         37,
+         40
+        ],
+        "dauer": 1.3
+       },
+       {
+        "who": "n6",
+        "to": [
+         42.1,
+         8.6
+        ],
+        "type": "dreh",
+        "delay": 0.4
+       },
+       {
+        "who": "b1",
+        "to": [
+         42.1,
+         8.6
+        ],
+        "type": "pass",
+        "after": true
+       },
+       {
+        "who": "r11",
+        "to": [
+         57,
+         22.5
+        ],
+        "type": "lauf",
+        "delay": 1.0
+       },
+       {
+        "who": "b1",
+        "to": [
+         36.6,
+         3.4
+        ],
+        "type": "pass",
+        "delay": 5.6
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -81,3 +81,7 @@ Die say-Texte NICHT auflisten.
 - `szene` schreibt seine Bilder in den Import-Ordner: eigene `szene-*.png` dort am Ende löschen. Sind die Kacheln zu
   klein, einzelne Bilder mit ffmpeg größer herausschneiden (nach `/tmp/claude-0/`).
 - Der Schritt `vergleichen` nach dem Hochladen ist Pflicht: Der lange Text geht durch dich hindurch, dabei darf nichts verloren gehen.
+- **Nummern:** Team Neon trägt die Positionsnummern (der Sechser die 6, der Neuner die 9). Team Rot trägt dieselbe Rolle
+  plus zehn (der rote Sechser die 16, die rote Spitze die 19). Im Text heißt er trotzdem „der rote Sechser“.
+- **Widerspricht sich das Original** (z. B. Wertung im PDF anders als im Ton): die Regel wählen, die zu Video und Ton passt,
+  und den Widerspruch in der Berichtszeile nennen.

@@ -1,0 +1,1262 @@
+{
+ "title": "Fünf gegen fünf mit Außenzirkel",
+ "code": "UE-425",
+ "kind": "Spielform",
+ "focuses": [
+  "Kondition",
+  "Zusammenspiel",
+  "Koordination"
+ ],
+ "age_groups": [
+  "A-Jugend",
+  "Amateure"
+ ],
+ "altersbereiche": [
+  "U18+"
+ ],
+ "tags": [
+  "Vorbereitung"
+ ],
+ "duration_minutes": 15,
+ "players_min": 15,
+ "players_max": 18,
+ "field_size": "Kreis, 35 m Durchmesser",
+ "description": "Drei Teams zu je fünf Spielern in einem großen Kreis. Zwei spielen in der Mitte fünf gegen fünf auf zwei Minitore, ein Treffer zählt nur mit dem ersten Kontakt. Das dritte Team läuft außen auf dem Kreis einen Zirkel mit Hürden, Stangen, Dummy, Gehpause und Tempolauf. Wer einen Treffer kassiert, tauscht sofort mit dem Team außen.",
+ "organisation": [
+  "Aufbauen: Ein Kreis mit 35 Metern Durchmesser, in der Mitte ein Spielfeld von etwa 20 mal 20 Metern mit zwei Minitoren. Auf dem Kreis stehen vier Minihürden, vier Stangen, ein Dummy zwischen zwei Hütchen und vier Hütchen für die Gehpause.",
+  "Verteilen: Drei Teams mit je fünf Spielern. Team Neon und Team Rot spielen im Feld, das dritte Team verteilt sich außen auf dem Kreis. Der Trainer steht mit Bällen am Rand.",
+  "Ablauf: Im Feld läuft fünf gegen fünf, treffen darf man nur direkt. Außen geht es gegen den Uhrzeigersinn. Beidbeinig über die Hürden, Sprint, mit schnellen Schritten durch die Stangen, Sprint, seitlich am Dummy vorbei, gehen und im zügigen Tempo zurück zum Start.",
+  "Wechsel: Jeder Treffer gibt einen Punkt. Das Team, das ihn kassiert, tauscht sofort mit dem Team außen. Fällt länger kein Treffer, wechselt der Trainer ein Team aus. Gespielt wird über eine feste Zeit."
+ ],
+ "organisation_show": [
+  "lines",
+  "cones",
+  "players",
+  "balls,arrows"
+ ],
+ "coaching_points": [
+  "Breit stehen und den Ball schnell laufen lassen",
+  "Vor dem Minitor direkt abschließen",
+  "Eng verteidigen und Passwege zustellen",
+  "Außen sauber arbeiten und Abstand halten"
+ ],
+ "materials": [
+  "2 Minitore",
+  "4 Minihürden",
+  "4 Stangen",
+  "1 Dummy",
+  "6 Hütchen",
+  "Viele Bälle",
+  "Leibchen in drei Farben"
+ ],
+ "access": "abo",
+ "hidden": true,
+ "wartet_auf_ton": true,
+ "say_intro": "Fünf gegen fünf mit Außenzirkel. Drei Teams, zwei spielen in der Mitte auf Minitore, das dritte arbeitet außen auf dem Kreis. Wer einen Treffer kassiert, muss raus und tauscht mit dem Team außen.",
+ "board": {
+  "lines": [
+   {
+    "type": "circle",
+    "x": 50,
+    "y": 30,
+    "r": 27
+   },
+   {
+    "type": "rect",
+    "x": 33,
+    "y": 12.5,
+    "w": 34,
+    "h": 35.0
+   }
+  ],
+  "goals": [
+   {
+    "x": 50,
+    "y": 12.5,
+    "side": "top"
+   },
+   {
+    "x": 50,
+    "y": 47.5,
+    "side": "bottom"
+   }
+  ],
+  "cones": [
+   {
+    "x": 55.6,
+    "y": 56.4,
+    "color": "orange",
+    "shape": "huerde"
+   },
+   {
+    "x": 60.1,
+    "y": 55.0,
+    "color": "orange",
+    "shape": "huerde"
+   },
+   {
+    "x": 64.3,
+    "y": 52.9,
+    "color": "orange",
+    "shape": "huerde"
+   },
+   {
+    "x": 68.1,
+    "y": 50.1,
+    "color": "orange",
+    "shape": "huerde"
+   },
+   {
+    "x": 75.7,
+    "y": 21.7,
+    "color": "orange",
+    "shape": "stange"
+   },
+   {
+    "x": 73.8,
+    "y": 17.3,
+    "color": "orange",
+    "shape": "stange"
+   },
+   {
+    "x": 71.3,
+    "y": 13.4,
+    "color": "orange",
+    "shape": "stange"
+   },
+   {
+    "x": 68.1,
+    "y": 9.9,
+    "color": "orange",
+    "shape": "stange"
+   },
+   {
+    "x": 55.6,
+    "y": 3.6,
+    "color": "orange"
+   },
+   {
+    "x": 44.4,
+    "y": 3.6,
+    "color": "orange"
+   },
+   {
+    "x": 50,
+    "y": 7.3,
+    "color": "orange",
+    "shape": "dummy"
+   },
+   {
+    "x": 26.2,
+    "y": 25.8,
+    "color": "orange"
+   },
+   {
+    "x": 20.7,
+    "y": 24.8,
+    "color": "orange"
+   },
+   {
+    "x": 26.2,
+    "y": 34.2,
+    "color": "orange"
+   },
+   {
+    "x": 20.7,
+    "y": 35.2,
+    "color": "orange"
+   }
+  ],
+  "players": [
+   {
+    "id": "n4",
+    "team": "a",
+    "x": 35.5,
+    "y": 46,
+    "label": "4"
+   },
+   {
+    "id": "n7",
+    "team": "a",
+    "x": 35.5,
+    "y": 30.5,
+    "label": "7"
+   },
+   {
+    "id": "n8",
+    "team": "a",
+    "x": 64,
+    "y": 46,
+    "label": "8"
+   },
+   {
+    "id": "n9",
+    "team": "a",
+    "x": 44,
+    "y": 18.5,
+    "label": "9"
+   },
+   {
+    "id": "n10",
+    "team": "a",
+    "x": 52.5,
+    "y": 33,
+    "label": "10"
+   },
+   {
+    "id": "r2",
+    "team": "b",
+    "x": 35.5,
+    "y": 15,
+    "label": "2"
+   },
+   {
+    "id": "r3",
+    "team": "b",
+    "x": 64,
+    "y": 15,
+    "label": "3"
+   },
+   {
+    "id": "r5",
+    "team": "b",
+    "x": 64,
+    "y": 30.5,
+    "label": "5"
+   },
+   {
+    "id": "r6",
+    "team": "b",
+    "x": 44,
+    "y": 36.5,
+    "label": "6"
+   },
+   {
+    "id": "r11",
+    "team": "b",
+    "x": 52.5,
+    "y": 17.5,
+    "label": "11"
+   },
+   {
+    "id": "t12",
+    "team": "t",
+    "x": 49.1,
+    "y": 57.0,
+    "label": "12"
+   },
+   {
+    "id": "t13",
+    "team": "t",
+    "x": 73.8,
+    "y": 42.7,
+    "label": "13"
+   },
+   {
+    "id": "t14",
+    "team": "t",
+    "x": 76.7,
+    "y": 26.2,
+    "label": "14"
+   },
+   {
+    "id": "t15",
+    "team": "t",
+    "x": 26.2,
+    "y": 17.3,
+    "label": "15"
+   },
+   {
+    "id": "t16",
+    "team": "t",
+    "x": 25.9,
+    "y": 42.3,
+    "label": "16"
+   },
+   {
+    "id": "T",
+    "team": "c",
+    "x": 10.5,
+    "y": 30,
+    "label": "T"
+   }
+  ],
+  "balls": [
+   {
+    "id": "b1",
+    "x": 36.1,
+    "y": 46.6
+   },
+   {
+    "id": "s1",
+    "x": 14,
+    "y": 30.5
+   },
+   {
+    "id": "s2",
+    "x": 16.5,
+    "y": 30.5
+   }
+  ],
+  "steps": [
+   {
+    "label": "Fünf gegen fünf, Treffer nur direkt",
+    "say": "In der Mitte spielen Team Neon und Team Rot, fünf gegen fünf auf zwei Minitore. Neon lässt den Ball hinten laufen und spielt dann rein in die Mitte. Ein Treffer zählt nur mit dem ersten Kontakt.",
+    "moves": [
+     {
+      "who": "b1",
+      "to": [
+       64.6,
+       46.6
+      ],
+      "type": "pass",
+      "delay": 4.6
+     },
+     {
+      "who": "r6",
+      "to": [
+       47.5,
+       38.5
+      ],
+      "type": "lauf",
+      "delay": 5.0
+     },
+     {
+      "who": "r5",
+      "to": [
+       62,
+       34.5
+      ],
+      "type": "lauf",
+      "delay": 5.2
+     },
+     {
+      "who": "b1",
+      "to": [
+       53.1,
+       33.6
+      ],
+      "type": "pass",
+      "delay": 7.4
+     },
+     {
+      "who": "r6",
+      "to": [
+       48,
+       35.5
+      ],
+      "type": "lauf",
+      "delay": 7.9
+     },
+     {
+      "who": "r11",
+      "to": [
+       52.5,
+       21
+      ],
+      "type": "lauf",
+      "delay": 8.0
+     }
+    ]
+   },
+   {
+    "label": "Außen: Hürden, Sprint, Stangen",
+    "say": "Außen arbeitet das dritte Team, immer gegen den Uhrzeigersinn. Vom Start geht's beidbeinig über die vier Hürden. Dahinter wird gesprintet, und dann mit schnellen Schritten im Slalom durch die Stangen.",
+    "moves": [
+     {
+      "who": "t12",
+      "to": [
+       57.1,
+       56.0
+      ],
+      "type": "lauf",
+      "bend": 0.62,
+      "delay": 3.6
+     },
+     {
+      "who": "t12",
+      "to": [
+       64.6,
+       52.7
+      ],
+      "type": "lauf",
+      "bend": 0.62,
+      "after": true
+     },
+     {
+      "who": "t12",
+      "to": [
+       70.7,
+       47.4
+      ],
+      "type": "lauf",
+      "bend": 0.62,
+      "after": true
+     },
+     {
+      "who": "t14",
+      "to": [
+       78.2,
+       20.9
+      ],
+      "type": "lauf",
+      "delay": 7.2
+     },
+     {
+      "who": "t14",
+      "to": [
+       71.5,
+       18.5
+      ],
+      "type": "lauf",
+      "after": true
+     },
+     {
+      "who": "t14",
+      "to": [
+       73.3,
+       11.8
+      ],
+      "type": "lauf",
+      "after": true
+     },
+     {
+      "who": "t14",
+      "to": [
+       66.3,
+       11.9
+      ],
+      "type": "lauf",
+      "after": true
+     },
+     {
+      "who": "t14",
+      "to": [
+       65.5,
+       7.9
+      ],
+      "type": "lauf",
+      "after": true
+     },
+     {
+      "who": "t13",
+      "to": [
+       76.6,
+       34.7
+      ],
+      "type": "lauf",
+      "bend": 0.66,
+      "delay": 7.6
+     },
+     {
+      "who": "t13",
+      "to": [
+       76.7,
+       26.2
+      ],
+      "type": "lauf",
+      "bend": 0.66,
+      "after": true
+     }
+    ]
+   },
+   {
+    "label": "Seitlich am Dummy, dann Gehpause",
+    "say": "Nach den Stangen kommt der nächste Sprint, bis zum Hütchen. Von da geht's seitlich am Dummy vorbei zum zweiten Hütchen. Dahinter wird gegangen, das ist die Pause. Und das letzte Stück bis zum Start läuft jeder zügig, aber nicht im Sprint.",
+    "moves": [
+     {
+      "who": "t14",
+      "to": [
+       55.6,
+       3.6
+      ],
+      "type": "lauf",
+      "bend": 1.08,
+      "delay": 0.4
+     },
+     {
+      "who": "t14",
+      "to": [
+       44.4,
+       3.6
+      ],
+      "type": "lauf",
+      "after": true
+     },
+     {
+      "who": "t15",
+      "to": [
+       23.8,
+       23.5
+      ],
+      "type": "lauf",
+      "bend": 0.4,
+      "delay": 8.6
+     },
+     {
+      "who": "t15",
+      "to": [
+       23.0,
+       30.0
+      ],
+      "type": "lauf",
+      "bend": 0.4,
+      "after": true
+     },
+     {
+      "who": "t16",
+      "to": [
+       31.7,
+       49.9
+      ],
+      "type": "lauf",
+      "bend": 0.85,
+      "delay": 11.6
+     },
+     {
+      "who": "t16",
+      "to": [
+       39.7,
+       55.0
+      ],
+      "type": "lauf",
+      "bend": 0.85,
+      "after": true
+     },
+     {
+      "who": "t16",
+      "to": [
+       49.1,
+       57.0
+      ],
+      "type": "lauf",
+      "bend": 0.85,
+      "after": true
+     }
+    ]
+   },
+   {
+    "label": "Steil, Ablage, direkt rein: Punkt",
+    "say": "Zurück ins Feld. Der Zehner spielt steil auf den Neuner, und zwei Rote gehen drauf. Der Neuner legt quer ab. Der Zehner ist durchgelaufen und schiebt direkt ein. Das gibt einen Punkt für Team Neon.",
+    "moves": [
+     {
+      "who": "r6",
+      "to": [
+       44,
+       36.5
+      ],
+      "type": "lauf",
+      "delay": 0.3
+     },
+     {
+      "who": "b1",
+      "to": [
+       44.6,
+       19.1
+      ],
+      "type": "pass",
+      "delay": 1.6
+     },
+     {
+      "who": "n10",
+      "to": [
+       57,
+       22
+      ],
+      "type": "lauf",
+      "delay": 2.2
+     },
+     {
+      "who": "r11",
+      "to": [
+       47,
+       16
+      ],
+      "type": "lauf",
+      "delay": 2.6
+     },
+     {
+      "who": "r2",
+      "to": [
+       39.5,
+       16.5
+      ],
+      "type": "lauf",
+      "delay": 2.6
+     },
+     {
+      "who": "b1",
+      "to": [
+       57.6,
+       22.6
+      ],
+      "type": "pass",
+      "delay": 5.2
+     },
+     {
+      "who": "b1",
+      "to": [
+       51.5,
+       11.4
+      ],
+      "type": "pass",
+      "delay": 7.6
+     }
+    ]
+   },
+   {
+    "label": "Rot raus in den Zirkel, Dritte rein",
+    "say": "Der Punkt geht an Neon, also muss Team Rot raus in den Zirkel. Jeder steigt da ein, wo er aus dem Feld kommt. Das dritte Team kommt sofort rein. Der Trainer spielt den neuen Ball zu Neon, und weiter geht's.",
+    "moves": [
+     {
+      "who": "r2",
+      "to": [
+       29.3,
+       12.6
+      ],
+      "type": "lauf",
+      "delay": 2.6
+     },
+     {
+      "who": "r11",
+      "to": [
+       39.9,
+       5.0
+      ],
+      "type": "lauf",
+      "delay": 2.8
+     },
+     {
+      "who": "r3",
+      "to": [
+       62.7,
+       6.2
+      ],
+      "type": "lauf",
+      "delay": 3.0
+     },
+     {
+      "who": "r5",
+      "to": [
+       76.7,
+       33.8
+      ],
+      "type": "lauf",
+      "delay": 3.2
+     },
+     {
+      "who": "r6",
+      "to": [
+       35.7,
+       52.9
+      ],
+      "type": "lauf",
+      "delay": 3.4
+     },
+     {
+      "who": "t14",
+      "to": [
+       41,
+       15
+      ],
+      "type": "lauf",
+      "delay": 7.4
+     },
+     {
+      "who": "t15",
+      "to": [
+       41,
+       25
+      ],
+      "type": "lauf",
+      "delay": 7.6
+     },
+     {
+      "who": "t16",
+      "to": [
+       43.5,
+       50.5
+      ],
+      "type": "lauf",
+      "delay": 7.8
+     },
+     {
+      "who": "t16",
+      "to": [
+       42,
+       40.5
+      ],
+      "type": "lauf",
+      "after": true
+     },
+     {
+      "who": "t13",
+      "to": [
+       60,
+       27
+      ],
+      "type": "lauf",
+      "delay": 8.0
+     },
+     {
+      "who": "t12",
+      "to": [
+       60,
+       37
+      ],
+      "type": "lauf",
+      "delay": 8.2
+     },
+     {
+      "who": "s2",
+      "to": [
+       36.1,
+       31.1
+      ],
+      "type": "pass",
+      "delay": 10.4
+     }
+    ]
+   }
+  ],
+  "dims": [
+   {
+    "x1": 86,
+    "y1": 3,
+    "x2": 86,
+    "y2": 57,
+    "text": "35 m"
+   }
+  ]
+ },
+ "versions": [
+  {
+   "label": "Coaching-Punkt",
+   "say": "Jetzt zum Coaching-Punkt: Breit stehen und den Ball schnell laufen lassen.",
+   "title": "Breit stehen, direkt treffen",
+   "text": "Das Feld ist eng. Platz gibt es nur, wenn das Team am Ball die ganze Breite nutzt. Läuft der Ball schnell von einer Seite zur anderen, kommt die Abwehr nicht hinterher, und vor dem Minitor geht eine Lücke auf. Der Abschluss kommt direkt, also schon vor dem Pass wissen, wohin der Ball soll. Der Trainer legt vorher fest, ob nach einem oder nach zwei Treffern gewechselt wird.",
+   "board": {
+    "players": [
+     {
+      "id": "n4",
+      "team": "a",
+      "x": 35.5,
+      "y": 46,
+      "label": "4"
+     },
+     {
+      "id": "n7",
+      "team": "a",
+      "x": 35.5,
+      "y": 30.5,
+      "label": "7"
+     },
+     {
+      "id": "n8",
+      "team": "a",
+      "x": 64,
+      "y": 46,
+      "label": "8"
+     },
+     {
+      "id": "n9",
+      "team": "a",
+      "x": 44,
+      "y": 18.5,
+      "label": "9"
+     },
+     {
+      "id": "n10",
+      "team": "a",
+      "x": 52.5,
+      "y": 33,
+      "label": "10"
+     },
+     {
+      "id": "r2",
+      "team": "b",
+      "x": 35.5,
+      "y": 15,
+      "label": "2"
+     },
+     {
+      "id": "r3",
+      "team": "b",
+      "x": 64,
+      "y": 15,
+      "label": "3"
+     },
+     {
+      "id": "r5",
+      "team": "b",
+      "x": 64,
+      "y": 30.5,
+      "label": "5"
+     },
+     {
+      "id": "r6",
+      "team": "b",
+      "x": 44,
+      "y": 36.5,
+      "label": "6"
+     },
+     {
+      "id": "r11",
+      "team": "b",
+      "x": 52.5,
+      "y": 17.5,
+      "label": "11"
+     },
+     {
+      "id": "t12",
+      "team": "t",
+      "x": 49.1,
+      "y": 57.0,
+      "label": "12"
+     },
+     {
+      "id": "t13",
+      "team": "t",
+      "x": 73.8,
+      "y": 42.7,
+      "label": "13"
+     },
+     {
+      "id": "t14",
+      "team": "t",
+      "x": 76.7,
+      "y": 26.2,
+      "label": "14"
+     },
+     {
+      "id": "t15",
+      "team": "t",
+      "x": 26.2,
+      "y": 17.3,
+      "label": "15"
+     },
+     {
+      "id": "t16",
+      "team": "t",
+      "x": 25.9,
+      "y": 42.3,
+      "label": "16"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 10.5,
+      "y": 30,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b1",
+      "x": 64.6,
+      "y": 46.6
+     },
+     {
+      "id": "s1",
+      "x": 14,
+      "y": 30.5
+     },
+     {
+      "id": "s2",
+      "x": 16.5,
+      "y": 30.5
+     }
+    ],
+    "steps": [
+     {
+      "label": "Breit stehen, Rot nach links locken",
+      "say": "Neon steht breit, bis an die Linien. Der Ball geht hinten nach links und dann die Linie hoch. Team Rot schiebt mit rüber.",
+      "moves": [
+       {
+        "who": "b1",
+        "to": [
+         36.1,
+         46.6
+        ],
+        "type": "pass",
+        "delay": 2.4
+       },
+       {
+        "who": "r6",
+        "to": [
+         40.5,
+         37.5
+        ],
+        "type": "lauf",
+        "delay": 3.0
+       },
+       {
+        "who": "r5",
+        "to": [
+         56.5,
+         34.5
+        ],
+        "type": "lauf",
+        "delay": 3.2
+       },
+       {
+        "who": "r3",
+        "to": [
+         59,
+         17
+        ],
+        "type": "lauf",
+        "delay": 3.4
+       },
+       {
+        "who": "b1",
+        "to": [
+         36.1,
+         31.1
+        ],
+        "type": "pass",
+        "delay": 5.0
+       },
+       {
+        "who": "r2",
+        "to": [
+         36.5,
+         22
+        ],
+        "type": "lauf",
+        "delay": 5.4
+       },
+       {
+        "who": "r11",
+        "to": [
+         49.5,
+         19
+        ],
+        "type": "lauf",
+        "delay": 5.6
+       }
+      ]
+     },
+     {
+      "label": "Schnell rüber, direkt rein: Punkt",
+      "say": "Jetzt schnell auf die andere Seite. Der Ball geht in die Mitte zum Zehner und mit einem Kontakt weiter nach rechts. Dort ist der Mann von hinten nachgerückt und schießt direkt. Das gibt einen Punkt für Team Neon.",
+      "moves": [
+       {
+        "who": "n8",
+        "to": [
+         58.5,
+         24
+        ],
+        "type": "lauf",
+        "delay": 0.6
+       },
+       {
+        "who": "b1",
+        "to": [
+         53.1,
+         33.6
+        ],
+        "type": "pass",
+        "delay": 2.6
+       },
+       {
+        "who": "b1",
+        "to": [
+         59.1,
+         24.6
+        ],
+        "type": "pass",
+        "delay": 5.0
+       },
+       {
+        "who": "b1",
+        "to": [
+         52,
+         11.4
+        ],
+        "type": "pass",
+        "delay": 8.4
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "label": "Coaching-Punkt",
+   "say": "Der zweite Coaching-Punkt: Eng verteidigen und Passwege zustellen.",
+   "title": "Eng stehen, Pass abfangen",
+   "text": "Team Rot verteidigt als Block. Alle fünf schieben zur Ballseite und bleiben eng zusammen. So bleibt für Neon nur der Pass nach außen, der Weg in die Mitte ist zu. Kommt der Pass trotzdem, steht ein Roter schon im Passweg und fängt ihn ab. Dann geht es sofort nach vorn.",
+   "board": {
+    "players": [
+     {
+      "id": "n4",
+      "team": "a",
+      "x": 35.5,
+      "y": 46,
+      "label": "4"
+     },
+     {
+      "id": "n7",
+      "team": "a",
+      "x": 35.5,
+      "y": 30.5,
+      "label": "7"
+     },
+     {
+      "id": "n8",
+      "team": "a",
+      "x": 64,
+      "y": 46,
+      "label": "8"
+     },
+     {
+      "id": "n9",
+      "team": "a",
+      "x": 44,
+      "y": 18.5,
+      "label": "9"
+     },
+     {
+      "id": "n10",
+      "team": "a",
+      "x": 52.5,
+      "y": 33,
+      "label": "10"
+     },
+     {
+      "id": "r2",
+      "team": "b",
+      "x": 35.5,
+      "y": 15,
+      "label": "2"
+     },
+     {
+      "id": "r3",
+      "team": "b",
+      "x": 64,
+      "y": 15,
+      "label": "3"
+     },
+     {
+      "id": "r5",
+      "team": "b",
+      "x": 64,
+      "y": 30.5,
+      "label": "5"
+     },
+     {
+      "id": "r6",
+      "team": "b",
+      "x": 44,
+      "y": 36.5,
+      "label": "6"
+     },
+     {
+      "id": "r11",
+      "team": "b",
+      "x": 52.5,
+      "y": 17.5,
+      "label": "11"
+     },
+     {
+      "id": "t12",
+      "team": "t",
+      "x": 49.1,
+      "y": 57.0,
+      "label": "12"
+     },
+     {
+      "id": "t13",
+      "team": "t",
+      "x": 73.8,
+      "y": 42.7,
+      "label": "13"
+     },
+     {
+      "id": "t14",
+      "team": "t",
+      "x": 76.7,
+      "y": 26.2,
+      "label": "14"
+     },
+     {
+      "id": "t15",
+      "team": "t",
+      "x": 26.2,
+      "y": 17.3,
+      "label": "15"
+     },
+     {
+      "id": "t16",
+      "team": "t",
+      "x": 25.9,
+      "y": 42.3,
+      "label": "16"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 10.5,
+      "y": 30,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b1",
+      "x": 64.6,
+      "y": 46.6
+     },
+     {
+      "id": "s1",
+      "x": 14,
+      "y": 30.5
+     },
+     {
+      "id": "s2",
+      "x": 16.5,
+      "y": 30.5
+     }
+    ],
+    "steps": [
+     {
+      "label": "Rot schiebt eng zur Ballseite",
+      "say": "Neon spielt hinten nach links und dann die Linie hoch. Team Rot schiebt geschlossen mit und macht die Mitte dicht. Keiner läuft allein raus.",
+      "moves": [
+       {
+        "who": "b1",
+        "to": [
+         36.1,
+         46.6
+        ],
+        "type": "pass",
+        "delay": 0.6
+       },
+       {
+        "who": "r6",
+        "to": [
+         41,
+         34.5
+        ],
+        "type": "lauf",
+        "delay": 1.2
+       },
+       {
+        "who": "r5",
+        "to": [
+         56,
+         29.5
+        ],
+        "type": "lauf",
+        "delay": 1.4
+       },
+       {
+        "who": "r3",
+        "to": [
+         57,
+         18
+        ],
+        "type": "lauf",
+        "delay": 1.6
+       },
+       {
+        "who": "b1",
+        "to": [
+         36.1,
+         31.1
+        ],
+        "type": "pass",
+        "delay": 3.2
+       },
+       {
+        "who": "r2",
+        "to": [
+         37,
+         21
+        ],
+        "type": "lauf",
+        "delay": 3.6
+       },
+       {
+        "who": "r11",
+        "to": [
+         47,
+         21
+        ],
+        "type": "lauf",
+        "delay": 3.8
+       }
+      ]
+     },
+     {
+      "label": "Passweg zu, Ball abgefangen",
+      "say": "Der Pass in die Mitte auf den Zehner kommt trotzdem. Ein Roter steht schon im Passweg, macht einen Schritt und fängt den Ball ab.",
+      "moves": [
+       {
+        "who": "r6",
+        "to": [
+         44.5,
+         32.3
+        ],
+        "type": "lauf",
+        "delay": 3.2
+       },
+       {
+        "who": "b1",
+        "to": [
+         45.1,
+         32.9
+        ],
+        "type": "pass",
+        "delay": 3.4
+       }
+      ]
+     },
+     {
+      "label": "Sofort nach vorn, direkt: Punkt",
+      "say": "Jetzt geht's schnell. Er spielt sofort nach vorn, sein Mitspieler läuft in den Ball und schießt direkt ins Minitor. Das gibt einen Punkt für Team Rot, und Neon muss raus in den Zirkel.",
+      "moves": [
+       {
+        "who": "r5",
+        "to": [
+         56,
+         41
+        ],
+        "type": "lauf",
+        "delay": 1.0
+       },
+       {
+        "who": "b1",
+        "to": [
+         56.6,
+         41.6
+        ],
+        "type": "pass",
+        "delay": 1.6
+       },
+       {
+        "who": "n10",
+        "to": [
+         54.5,
+         37
+        ],
+        "type": "lauf",
+        "delay": 2.0
+       },
+       {
+        "who": "b1",
+        "to": [
+         51.5,
+         48.6
+        ],
+        "type": "pass",
+        "delay": 4.4
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

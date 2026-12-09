@@ -1,0 +1,857 @@
+{
+ "title": "Zu dritt die Zonen zumachen",
+ "code": "UE-438",
+ "kind": "Spielform",
+ "focuses": [
+  "Verteidigen",
+  "Passspiel",
+  "Zusammenspiel"
+ ],
+ "age_groups": [
+  "A-Jugend",
+  "Amateure"
+ ],
+ "altersbereiche": [
+  "U18+"
+ ],
+ "duration_minutes": 15,
+ "players_min": 8,
+ "players_max": 12,
+ "field_size": "18 x 18 m",
+ "description": "Drei gegen drei plus zwei Springer in einem kleinen Feld mit vier Zonen, an beiden Enden eine Endzone und an beiden Seiten eine Außenzone. Das Team am Ball will mit Hilfe der Springer in den Zonen angespielt werden, jede Zone gibt einen Punkt. Die drei Verteidiger verschieben als Block und entscheiden, welche Zone sie zumachen. Nach einem Ballgewinn greifen sie selbst an.",
+ "organisation": [
+  "Aufbauen: Ein Feld von 18 mal 18 Metern mit vier Hütchen an den Ecken. An beiden Enden eine Endzone über die ganze Breite markieren, etwa 3,5 Meter tief. An beiden Seitenlinien liegt auf halber Höhe eine Außenzone, etwa 4 Meter breit und 3,5 Meter tief.",
+  "Verteilen: Drei gegen drei in der Mitte, dazu zwei Springer, die immer mit dem Team am Ball spielen. Der Trainer steht mit Bällen an der Seite. Mit zehn Spielern geht es vier gegen vier, mit zwölf fünf gegen fünf.",
+  "Ablauf: Das Team am Ball greift eine Endzone an und kombiniert mit den Springern. Ein Punkt zählt nur, wenn ein Mitspieler den Ball in einer Zone annimmt. Nach der Endzone greift das Team sofort die andere Endzone an. Erobern die Verteidiger den Ball, greifen sie an.",
+  "Wertung: Jede Zone gibt einen Punkt, also Außenzone, zweite Außenzone und Endzone. Ein Angriff bringt so bis zu drei Punkte. Der Trainer zählt mit, nach einigen Minuten steht der Sieger fest."
+ ],
+ "organisation_show": [
+  "lines",
+  "cones",
+  "players",
+  "balls,arrows"
+ ],
+ "coaching_points": [
+  "Zu dritt schieben, keiner bleibt stehen",
+  "Einer presst, zwei sichern die Zonen",
+  "Lieber außen einen Punkt hergeben als die Endzone",
+  "Laut ansagen, wer rausgeht"
+ ],
+ "materials": [
+  "4 Hütchen",
+  "Markierungen für vier Zonen",
+  "Viele Bälle",
+  "Leibchen in drei Farben"
+ ],
+ "access": "abo",
+ "hidden": true,
+ "wartet_auf_ton": true,
+ "say_intro": "Zu dritt die Zonen zumachen. Drei gegen drei plus zwei Springer. An beiden Enden liegt eine Endzone, an beiden Seiten eine Außenzone. Wer in einer Zone angespielt wird, holt einen Punkt. Die drei Verteidiger müssen als Block verschieben und die Zonen schützen.",
+ "board": {
+  "lines": [
+   {
+    "type": "rect",
+    "x": 26,
+    "y": 4,
+    "w": 48,
+    "h": 48
+   },
+   {
+    "type": "zone",
+    "x": 26,
+    "y": 4,
+    "w": 48,
+    "h": 9.6
+   },
+   {
+    "type": "zone",
+    "x": 26,
+    "y": 42.4,
+    "w": 48,
+    "h": 9.6
+   },
+   {
+    "type": "zone",
+    "x": 26,
+    "y": 23.5,
+    "w": 10.5,
+    "h": 9.0
+   },
+   {
+    "type": "zone",
+    "x": 63.5,
+    "y": 23.5,
+    "w": 10.5,
+    "h": 9.0
+   },
+   {
+    "type": "line",
+    "x1": 26,
+    "y1": 13.6,
+    "x2": 74,
+    "y2": 13.6,
+    "dashed": true
+   },
+   {
+    "type": "line",
+    "x1": 26,
+    "y1": 42.4,
+    "x2": 74,
+    "y2": 42.4,
+    "dashed": true
+   }
+  ],
+  "goals": [],
+  "cones": [
+   {
+    "x": 26,
+    "y": 4,
+    "color": "orange"
+   },
+   {
+    "x": 74,
+    "y": 4,
+    "color": "orange"
+   },
+   {
+    "x": 26,
+    "y": 52,
+    "color": "orange"
+   },
+   {
+    "x": 74,
+    "y": 52,
+    "color": "orange"
+   }
+  ],
+  "players": [
+   {
+    "id": "n6",
+    "team": "a",
+    "x": 48,
+    "y": 40.5,
+    "label": "6"
+   },
+   {
+    "id": "n8",
+    "team": "a",
+    "x": 70.5,
+    "y": 37,
+    "label": "8"
+   },
+   {
+    "id": "n10",
+    "team": "a",
+    "x": 45,
+    "y": 17,
+    "label": "10"
+   },
+   {
+    "id": "f1",
+    "team": "t",
+    "x": 70.5,
+    "y": 19.5,
+    "label": "F"
+   },
+   {
+    "id": "f2",
+    "team": "t",
+    "x": 28,
+    "y": 35,
+    "label": "F"
+   },
+   {
+    "id": "r18",
+    "team": "b",
+    "x": 36.5,
+    "y": 30,
+    "label": "18"
+   },
+   {
+    "id": "r16",
+    "team": "b",
+    "x": 53.5,
+    "y": 25,
+    "label": "16"
+   },
+   {
+    "id": "r20",
+    "team": "b",
+    "x": 62,
+    "y": 28,
+    "label": "20"
+   },
+   {
+    "id": "T",
+    "team": "c",
+    "x": 17,
+    "y": 40,
+    "label": "T"
+   }
+  ],
+  "balls": [
+   {
+    "id": "b1",
+    "x": 48.6,
+    "y": 41.1
+   },
+   {
+    "id": "s1",
+    "x": 20.5,
+    "y": 40.5
+   },
+   {
+    "id": "s2",
+    "x": 13.5,
+    "y": 40.5
+   }
+  ],
+  "steps": [
+   {
+    "label": "Neon hat den Ball, Rot schiebt rüber",
+    "say": "Team Neon hat den Ball und will nach oben in die Endzone. Der Sechser spielt raus auf den Achter. Rot schiebt zu dritt rüber. Einer geht drauf, die anderen beiden sichern dahinter ab.",
+    "moves": [
+     {
+      "who": "b1",
+      "to": [
+       71.1,
+       37.6
+      ],
+      "type": "pass",
+      "delay": 4.0
+     },
+     {
+      "who": "r20",
+      "to": [
+       65.5,
+       33
+      ],
+      "type": "lauf",
+      "delay": 6.2
+     },
+     {
+      "who": "r16",
+      "to": [
+       57.5,
+       27
+      ],
+      "type": "lauf",
+      "delay": 8.6
+     },
+     {
+      "who": "r18",
+      "to": [
+       43,
+       29.5
+      ],
+      "type": "lauf",
+      "delay": 8.8
+     }
+    ]
+   },
+   {
+    "label": "Doppelpass in die Außenzone: Punkt",
+    "say": "Der Achter spielt hoch auf den Springer und läuft sofort in die Außenzone. Da kommt der Ball zurück. In der Außenzone angenommen, das gibt einen Punkt für Team Neon.",
+    "moves": [
+     {
+      "who": "b1",
+      "to": [
+       71.1,
+       20.1
+      ],
+      "type": "pass",
+      "delay": 0.4
+     },
+     {
+      "who": "n8",
+      "to": [
+       69,
+       28.5
+      ],
+      "type": "lauf",
+      "delay": 1.6
+     },
+     {
+      "who": "b1",
+      "to": [
+       69.6,
+       29.1
+      ],
+      "type": "pass",
+      "delay": 4.6
+     },
+     {
+      "who": "r20",
+      "to": [
+       64.5,
+       30
+      ],
+      "type": "lauf",
+      "delay": 5.4
+     }
+    ]
+   },
+   {
+    "label": "Weiter in die Endzone: zweiter Punkt",
+    "say": "Und jetzt tief. Der Zehner startet in die Endzone, und der Achter spielt ihn sofort an. Rot kommt zu spät. Annahme in der Endzone, das gibt den zweiten Punkt für Team Neon.",
+    "moves": [
+     {
+      "who": "n10",
+      "to": [
+       50,
+       9.5
+      ],
+      "type": "lauf",
+      "delay": 1.0
+     },
+     {
+      "who": "b1",
+      "to": [
+       50.6,
+       10.1
+      ],
+      "type": "pass",
+      "delay": 3.4
+     },
+     {
+      "who": "r16",
+      "to": [
+       56,
+       21.5
+      ],
+      "type": "lauf",
+      "delay": 4.4
+     }
+    ]
+   },
+   {
+    "label": "Nach der Endzone: Richtung wechseln",
+    "say": "Wer in der Endzone war, greift danach die andere Endzone an. Der Zehner spielt raus auf den Springer. Rot muss sich umdrehen und jetzt die Zonen unten schützen.",
+    "moves": [
+     {
+      "who": "b1",
+      "to": [
+       71.1,
+       20.1
+      ],
+      "type": "pass",
+      "delay": 3.8
+     },
+     {
+      "who": "n10",
+      "to": [
+       47,
+       16.5
+      ],
+      "type": "lauf",
+      "delay": 4.8
+     },
+     {
+      "who": "r16",
+      "to": [
+       54,
+       32
+      ],
+      "type": "lauf",
+      "delay": 6.4
+     },
+     {
+      "who": "r18",
+      "to": [
+       41,
+       35
+      ],
+      "type": "lauf",
+      "delay": 6.6
+     },
+     {
+      "who": "r20",
+      "to": [
+       66,
+       33.5
+      ],
+      "type": "lauf",
+      "delay": 6.8
+     }
+    ]
+   },
+   {
+    "label": "Rot erobert den Ball und greift an",
+    "say": "Der Springer spielt auf den Achter. Aber der rote Zehner ist schon da und nimmt ihm den Ball ab. Jetzt hat Rot den Ball und greift an, die Springer spielen mit. Neon führt zwei zu null und muss jetzt selbst die Zonen verteidigen.",
+    "moves": [
+     {
+      "who": "b1",
+      "to": [
+       69.6,
+       29.1
+      ],
+      "type": "pass",
+      "delay": 0.4
+     },
+     {
+      "who": "r20",
+      "type": "abnehmen",
+      "delay": 3.2,
+      "ball": "b1"
+     },
+     {
+      "who": "b1",
+      "to": [
+       54.6,
+       32.6
+      ],
+      "type": "pass",
+      "delay": 6.4
+     }
+    ]
+   }
+  ],
+  "dims": [
+   {
+    "x1": 26,
+    "y1": 58.6,
+    "x2": 74,
+    "y2": 58.6,
+    "text": "18 m"
+   },
+   {
+    "x1": 82,
+    "y1": 4,
+    "x2": 82,
+    "y2": 52,
+    "text": "18 m"
+   }
+  ]
+ },
+ "versions": [
+  {
+   "label": "Coaching-Punkt",
+   "say": "Jetzt zum Coaching-Punkt: Erst breit, dann tief. Über beide Außenzonen gibt's drei Punkte in einem Angriff.",
+   "title": "Beide Außenzonen, dann tief",
+   "text": "Wer nur durch die Mitte will, läuft in den roten Block. Erst die eine Außenzone, dann schnell rüber in die andere. Rot muss zweimal quer übers Feld schieben, und dabei geht der Weg in die Endzone auf. Außenzone, zweite Außenzone, Endzone, das sind drei Punkte.",
+   "board": {
+    "players": [
+     {
+      "id": "n6",
+      "team": "a",
+      "x": 48,
+      "y": 40.5,
+      "label": "6"
+     },
+     {
+      "id": "n8",
+      "team": "a",
+      "x": 69.5,
+      "y": 29,
+      "label": "8"
+     },
+     {
+      "id": "n10",
+      "team": "a",
+      "x": 44,
+      "y": 17,
+      "label": "10"
+     },
+     {
+      "id": "f1",
+      "team": "t",
+      "x": 61,
+      "y": 14,
+      "label": "F"
+     },
+     {
+      "id": "f2",
+      "team": "t",
+      "x": 27,
+      "y": 17,
+      "label": "F"
+     },
+     {
+      "id": "r18",
+      "team": "b",
+      "x": 35.5,
+      "y": 30,
+      "label": "18"
+     },
+     {
+      "id": "r16",
+      "team": "b",
+      "x": 52.5,
+      "y": 24.5,
+      "label": "16"
+     },
+     {
+      "id": "r20",
+      "team": "b",
+      "x": 61,
+      "y": 29.5,
+      "label": "20"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 17,
+      "y": 40,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b1",
+      "x": 70.1,
+      "y": 29.6
+     },
+     {
+      "id": "s1",
+      "x": 20.5,
+      "y": 40.5
+     },
+     {
+      "id": "s2",
+      "x": 13.5,
+      "y": 40.5
+     }
+    ],
+    "steps": [
+     {
+      "label": "Erster Punkt ist da, Rot schiebt rüber",
+      "say": "Der Achter hat in der Außenzone angenommen, der erste Punkt ist da. Rot schiebt mit allen dreien auf diese Seite. Also raus aus dem Druck und zurück auf den Sechser.",
+      "moves": [
+       {
+        "who": "r20",
+        "to": [
+         66,
+         26
+        ],
+        "type": "lauf",
+        "delay": 4.2
+       },
+       {
+        "who": "r16",
+        "to": [
+         57.5,
+         25.5
+        ],
+        "type": "lauf",
+        "delay": 4.5
+       },
+       {
+        "who": "r18",
+        "to": [
+         43,
+         28.5
+        ],
+        "type": "lauf",
+        "delay": 4.8
+       },
+       {
+        "who": "b1",
+        "to": [
+         48.6,
+         41.1
+        ],
+        "type": "pass",
+        "delay": 8.4
+       }
+      ]
+     },
+     {
+      "label": "Kopf hoch, rüber in die freie Außenzone",
+      "say": "Der Sechser nimmt den Kopf hoch. Drüben ist die andere Außenzone frei, und der Zehner läuft schon rein. Flach rüber, angenommen. Das gibt den zweiten Punkt für Team Neon.",
+      "moves": [
+       {
+        "who": "n6",
+        "to": [
+         31.6,
+         28.1
+        ],
+        "type": "blick",
+        "delay": 0.4,
+        "weite": 45,
+        "dauer": 2.4
+       },
+       {
+        "who": "n10",
+        "to": [
+         31,
+         27.5
+        ],
+        "type": "lauf",
+        "delay": 3.0
+       },
+       {
+        "who": "b1",
+        "to": [
+         31.6,
+         28.1
+        ],
+        "type": "pass",
+        "delay": 6.0
+       },
+       {
+        "who": "r18",
+        "to": [
+         37.5,
+         25
+        ],
+        "type": "lauf",
+        "delay": 7.2
+       },
+       {
+        "who": "r16",
+        "to": [
+         48,
+         23
+        ],
+        "type": "lauf",
+        "delay": 7.4
+       },
+       {
+        "who": "r20",
+        "to": [
+         58,
+         27
+        ],
+        "type": "lauf",
+        "delay": 7.6
+       }
+      ]
+     },
+     {
+      "label": "Doppelpass in die Endzone: dritter Punkt",
+      "say": "Und jetzt tief. Der Zehner spielt den Springer an und geht sofort durch. Der Ball kommt in die Endzone zurück. Das gibt den dritten Punkt für Team Neon, und alles in einem Angriff.",
+      "moves": [
+       {
+        "who": "b1",
+        "to": [
+         27.6,
+         17.6
+        ],
+        "type": "pass",
+        "delay": 1.0
+       },
+       {
+        "who": "n10",
+        "to": [
+         35.5,
+         9.5
+        ],
+        "type": "lauf",
+        "delay": 2.2
+       },
+       {
+        "who": "b1",
+        "to": [
+         36.1,
+         10.1
+        ],
+        "type": "pass",
+        "delay": 4.8
+       },
+       {
+        "who": "r18",
+        "to": [
+         36,
+         18
+        ],
+        "type": "lauf",
+        "delay": 5.4
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "label": "Coaching-Punkt",
+   "say": "Der zweite Coaching-Punkt: Gefahr früh erkennen. Einer presst sofort, die anderen zwei sichern ab.",
+   "title": "Einer presst, zwei sichern",
+   "text": "Gefährlich wird es, wenn der Ball nah an einer Zone ist und der Mann am Ball Zeit hat. Dann geht der Nächste sofort drauf. Die anderen beiden rücken schräg dahinter ein und stellen die Wege in die Außenzone und in die Endzone zu. Geht nicht alles, dann lieber eine Außenzone hergeben als die Endzone. So bleibt das Spiel vor uns, und irgendwann kommt der Fehlpass.",
+   "board": {
+    "players": [
+     {
+      "id": "f2",
+      "team": "t",
+      "x": 29,
+      "y": 39.5,
+      "label": "F"
+     },
+     {
+      "id": "r18",
+      "team": "b",
+      "x": 31,
+      "y": 24,
+      "label": "18"
+     },
+     {
+      "id": "n6",
+      "team": "a",
+      "x": 39.5,
+      "y": 32,
+      "label": "6"
+     },
+     {
+      "id": "n10",
+      "team": "a",
+      "x": 48,
+      "y": 25,
+      "label": "10"
+     },
+     {
+      "id": "r16",
+      "team": "b",
+      "x": 48,
+      "y": 40.5,
+      "label": "16"
+     },
+     {
+      "id": "n8",
+      "team": "a",
+      "x": 56.5,
+      "y": 27,
+      "label": "8"
+     },
+     {
+      "id": "f1",
+      "team": "t",
+      "x": 65,
+      "y": 16,
+      "label": "F"
+     },
+     {
+      "id": "r20",
+      "team": "b",
+      "x": 65,
+      "y": 32,
+      "label": "20"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 17,
+      "y": 40,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b1",
+      "x": 29.6,
+      "y": 40.1
+     },
+     {
+      "id": "s1",
+      "x": 20.5,
+      "y": 40.5
+     },
+     {
+      "id": "s2",
+      "x": 13.5,
+      "y": 40.5
+     }
+    ],
+    "steps": [
+     {
+      "label": "Gefahr erkannt, einer geht sofort drauf",
+      "say": "Jetzt hat Rot den Ball und greift nach oben an. Der Springer steht direkt vor der Außenzone, das ist gefährlich. Der Sechser geht sofort drauf und stellt den Weg in die Außenzone zu. Der Zehner und der Achter rücken schräg dahinter ein.",
+      "moves": [
+       {
+        "who": "n6",
+        "to": [
+         33,
+         35
+        ],
+        "type": "lauf",
+        "delay": 6.8
+       },
+       {
+        "who": "n10",
+        "to": [
+         41.5,
+         28.5
+        ],
+        "type": "lauf",
+        "delay": 11.4
+       },
+       {
+        "who": "n8",
+        "to": [
+         51,
+         26
+        ],
+        "type": "lauf",
+        "delay": 11.6
+       }
+      ]
+     },
+     {
+      "label": "Kein Weg nach vorn, Rot spielt zurück",
+      "say": "Nach vorn ist alles zu. Der Springer muss zurück auf den roten Sechser. Neon schiebt mit. Jetzt geht der Zehner drauf, und der Sechser lässt sich wieder fallen.",
+      "moves": [
+       {
+        "who": "b1",
+        "to": [
+         48.6,
+         41.1
+        ],
+        "type": "pass",
+        "delay": 1.6
+       },
+       {
+        "who": "n10",
+        "to": [
+         47,
+         34
+        ],
+        "type": "lauf",
+        "delay": 6.0
+       },
+       {
+        "who": "n6",
+        "to": [
+         38,
+         30.5
+        ],
+        "type": "lauf",
+        "delay": 8.0
+       },
+       {
+        "who": "n8",
+        "to": [
+         55,
+         27
+        ],
+        "type": "lauf",
+        "delay": 8.2
+       }
+      ]
+     },
+     {
+      "label": "Steil gespielt, abgefangen",
+      "say": "Rot versucht es steil durch die Mitte auf den anderen Springer. Der Achter hat das kommen sehen und geht dazwischen. Ball gewonnen, und jetzt greift Neon an.",
+      "moves": [
+       {
+        "who": "b1",
+        "to": [
+         57.7,
+         28
+        ],
+        "type": "pass",
+        "delay": 1.8
+       },
+       {
+        "who": "n8",
+        "to": [
+         57.1,
+         27.4
+        ],
+        "type": "lauf",
+        "delay": 2.2
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

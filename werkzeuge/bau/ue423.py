@@ -21,8 +21,8 @@ FX0, FX1, FY0, FY1 = 21, 79, 9, 53
 L1, L2, L3 = 18, 27, 36            # Pendellinien
 BAHN = {"n9": 75.5, "n4": 67.2, "n8": 58.9, "n10": 50.6}
 YS, YL = 4.5, 9.5                   # Startplatz hinter der Linie, Wendepunkt an der Startlinie
-T = P("T", "c", 85.5, 40, "T")      # am Rand, wo die Pendelbahn endet
-ERSATZ = [B("s1", 88.3, 40.5), B("s2", 90.8, 40.5)]
+T = P("T", "c", 85.5, 49, "T")      # am Rand, wo die Pendelbahn endet (tiefer als im PDF: die Maßzahl rechts bleibt frei)
+ERSATZ = [B("s1", 88.3, 49.5), B("s2", 90.8, 49.5)]
 TOR_X = 33.5
 POS = {"k1": (TOR_X, 12.5), "k2": (13.5, 38), "n9": (BAHN["n9"], YS), "n4": (BAHN["n4"], YS), "n8": (BAHN["n8"], YS), "n10": (BAHN["n10"], YS)}
 def sp(**k):
@@ -32,7 +32,9 @@ def fu(x, y): return [round(x + 0.6, 1), round(y + 0.6, 1)]
 def kette(who, punkte, delay=None, ball=None):
     f = (lambda p, **k: dr(who, ball, list(p), **k)) if ball else (lambda p, **k: mv(who, list(p), **k))
     return [f(punkte[0], delay=delay)] + [f(p, after=True) for p in punkte[1:]]
-def pendel(who, linie, delay=None): return kette(who, [(BAHN[who], linie), (BAHN[who], YL)], delay)
+def pendel(who, linie, delay=None, bahn=None):
+    x = BAHN[bahn or who]  # bahn: nach dem Platztausch läuft der Spieler in der Bahn eines anderen
+    return kette(who, [(x, linie), (x, YL)], delay)
 RP = (73.5, 45.5)                   # hier kommt der Ball vom Trainer
 WENDE = (66, 47)                    # Wendehütchen
 STANGEN = [(x, 46) for x in (57, 51, 45, 39, 33, 27)]
@@ -42,7 +44,7 @@ RP2 = (30.5, 34)                    # hier kommt der Doppelpass zurück
 DREIECK = [(34.5, 34.5), (41.5, 26.5), (27.5, 26.5)]
 D1, D2, D3 = (37.5, 30), (23.5, 29), (25, 22)
 ECK = [41.5, 8.6]                   # langes Eck
-HEIM = lambda who: [(46.5, 13.5), (BAHN[who], YS)]
+HEIM = lambda who: [(49, 14.5), (BAHN[who], YS)]
 LINES = [rect(FX0, FY0, FX1 - FX0, FY1 - FY0)]
 TORE = [{"x": TOR_X, "y": FY0, "side": "top", "size": "gross"}]
 CONES = [C(x, y) for x in (FX1, 46.5) for y in (FY0, L1, L2, L3)] + [C(*WENDE)] + [C(x, y, shape="stange") for x, y in STANGEN] \
@@ -62,8 +64,8 @@ u = {"title": "Pendelläufe, Slalom, Abschluss", "code": "UE-423", "kind": "Übu
  "coaching_points": ["Jeden Pendellauf voll durchziehen", "Ball eng am Fuß durch die Stangen", "Doppelpass flach und genau", "Kopf hoch vor dem Abschluss"],
  "materials": ["12 Hütchen", "6 Stangen", "1 Großfeldtor", "Viele Bälle"],
  "access": "abo", "hidden": True, "wartet_auf_ton": True,
- "say_intro": "Pendelläufe, Slalom, Abschluss. Ein Zirkel für die Vorbereitung mit drei Stationen. Erst wird gependelt, und bei jeder Rückkehr läuft ein Mitspieler mit los. Dann geht's mit Ball durch die Stangen und zum Abschluss aufs Tor.",
- "board": {"lines": LINES, "goals": TORE, "cones": CONES, "players": sp(), "balls": [B("b1", *fu(85.5, 40))] + ERSATZ,
+ "say_intro": "Pendelläufe, Slalom, Abschluss. Ein Zirkel für die Vorbereitung mit drei Stationen. Erst wird gependelt, und bei jeder Rückkehr läuft ein Mitspieler mit los. Dann geht's mit Ball durch die Stangen, und am Ende wird aufs große Tor geschossen.",
+ "board": {"lines": LINES, "goals": TORE, "cones": CONES, "players": sp(), "balls": [B("b1", *fu(85.5, 49))] + ERSATZ,
   "steps": [
    S("Erste Linie und zurück", "Der Erste sprintet los. Bis zur ersten Hütchenlinie, abstoppen und zurück zum Start.",
      *pendel("n9", L1, delay=0.8)),
@@ -72,12 +74,12 @@ u = {"title": "Pendelläufe, Slalom, Abschluss", "code": "UE-423", "kind": "Übu
    S("Dritte Linie, der Dritte kommt dazu", "Wieder am Start, und der Dritte läuft los. Vorn geht's jetzt bis zur dritten Linie. Jeder hängt immer genau einen Lauf hinter seinem Vordermann.",
      *pendel("n9", L3, delay=1.4), *pendel("n4", L2, delay=1.4), *pendel("n8", L1, delay=1.4)),
    S("Durchsprinten, Ball vom Trainer, Slalom", "Jetzt startet auch der Vierte. Der Erste zieht den Sprint durch bis ans Ende der Bahn. Dort spielt ihm der Trainer den Ball in den Lauf. Er dribbelt ums Hütchen herum und im Slalom durch die sechs Stangen, den Ball immer eng am Fuß.",
-     mv("n9", list(RP), delay=2.2), ps("b1", fu(*RP), delay=5.6), *kette("n9", UM, delay=0.3, ball="b1")[0:1], *[dr("n9", "b1", list(p), after=True) for p in UM[1:]],
-     *pendel("n10", L1, delay=0.6), *pendel("n4", L3, delay=2.4), *pendel("n8", L2, delay=2.8)),
+     mv("n9", list(RP), delay=3.4), ps("b1", fu(*RP), delay=4.8), dr("n9", "b1", list(UM[0]), after=True, delay=0.6), *[dr("n9", "b1", list(p), after=True) for p in UM[1:]],
+     *pendel("n10", L1, delay=0.4), *pendel("n4", L3, delay=2.4), *pendel("n8", L2, delay=2.8)),
    S("Doppelpass, schneller Haken zur Seite", "Nach der letzten Stange spielt er flach nach außen auf den zweiten Torwart und läuft Richtung Tor. Der Ball kommt zurück in den Lauf. Er dribbelt aufs Hütchendreieck zu und legt den Ball mit einem schnellen Haken nach links, außen ums Hütchen. Hinter ihm hat der Zweite schon den Ball vom Trainer.",
-     ps("b1", fu(*POS["k2"]), delay=1.6), mv("n9", list(RP2), delay=2.4), ps("b1", fu(*RP2), delay=5.0),
-     dr("n9", "b1", list(D1), delay=8.0), dr("n9", "b1", list(D2), after=True),
-     mv("n4", list(RP), delay=12.0), ps("s1", fu(*RP), delay=13.4),
+     ps("b1", fu(*POS["k2"]), delay=2.0), mv("n9", list(RP2), delay=5.0), ps("b1", fu(*RP2), delay=5.6),
+     dr("n9", "b1", list(D1), delay=8.4), dr("n9", "b1", list(D2), after=True),
+     mv("n4", list(RP), delay=12.4), ps("s1", fu(*RP), delay=13.8),
      *pendel("n8", L3, delay=3.0), *pendel("n10", L2, delay=6.0)),
    S("Kopf hoch, Abschluss, zurück zum Start", "Ein Kontakt nach vorn, Kopf hoch, und Schuss ins lange Eck. Punkte gibt's keine, hier zählen Tempo und saubere Technik. Er trabt zurück zum Start. Ist auch der Letzte wieder da, startet der Erste in die zweite Runde.",
      dr("n9", "b1", list(D3), delay=0.3), bl("n9", ECK, dauer=1.1, after=True), ps("b1", ECK, after=True), mv("k1", [30, 12], delay=1.6),
@@ -95,12 +97,12 @@ u = {"title": "Pendelläufe, Slalom, Abschluss", "code": "UE-423", "kind": "Übu
        *pendel("n9", L1, delay=3.6))]),
   V("Coaching-Punkt", "Der zweite Coaching-Punkt: Nach zwei Runden gibt's drei Minuten Pause, dann startet ein anderer.", "Pause, dann neue Reihenfolge",
     "Nach zwei kompletten Runden machen alle drei Minuten Pause. Danach geht es in neuer Reihenfolge weiter. Wer vorher als Letzter gestartet ist, läuft jetzt vorneweg. So ist jeder einmal vorn dran und einmal hinten.",
-    sp(), [B("b1", *fu(85.5, 40))] + ERSATZ,
+    sp(), [B("b1", *fu(85.5, 49))] + ERSATZ,
     [S("Drei Minuten Pause, Plätze tauschen", "Zwei Runden sind durch. Drei Minuten Pause, trinken, durchatmen. Dann werden die Plätze am Start neu verteilt. Der Erste und der Letzte tauschen, die beiden in der Mitte auch.",
        mv("n9", [BAHN["n10"], YS], delay=6.4, bend=3), mv("n10", [BAHN["n9"], YS], delay=6.4, bend=3),
        mv("n4", [BAHN["n8"], YS], delay=9.0, bend=2), mv("n8", [BAHN["n4"], YS], delay=9.0, bend=2)),
      S("Der neue Erste sprintet los", "Und weiter geht's. Jetzt läuft der los, der vorher Letzter war. Erste Linie und zurück.",
-       *pendel("n10", L1, delay=1.4)),
+       *pendel("n10", L1, delay=1.4, bahn="n9")),
      S("Der Nächste läuft mit", "Kaum ist er zurück, startet der Nächste. Der Ablauf bleibt gleich, nur die Reihenfolge ist neu.",
-       *pendel("n10", L2, delay=1.2), *pendel("n8", L1, delay=1.2))])]}
+       *pendel("n10", L2, delay=1.2, bahn="n9"), *pendel("n8", L1, delay=1.2, bahn="n4"))])]}
 json.dump(u, open(sys.argv[1], "w"), ensure_ascii=False, indent=1)

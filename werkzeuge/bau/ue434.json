@@ -1,0 +1,861 @@
+{
+ "title": "Durch die Abwehr zum Neuner",
+ "code": "UE-434",
+ "kind": "Übungsform",
+ "focuses": [
+  "Passspiel",
+  "Zusammenspiel",
+  "Torschuss"
+ ],
+ "age_groups": [
+  "A-Jugend",
+  "Amateure"
+ ],
+ "altersbereiche": [
+  "U18+"
+ ],
+ "duration_minutes": 15,
+ "players_min": 7,
+ "players_max": 14,
+ "field_size": "35 x 25 m",
+ "description": "Eine Passfolge aus dem Vier-drei-drei mit vier Dummys als Gegner. Der Innenverteidiger eröffnet auf einen Außenverteidiger, und der spielt flach durch die Lücke zwischen zwei Dummys auf den Neuner. Der Neuner lässt klatschen, der nachrückende Mittelfeldspieler schiebt mit der Innenseite ins Minitor ein. Danach läuft der nächste Ball über die andere Seite.",
+ "organisation": [
+  "Aufbauen: Ein Feld von 35 mal 25 Metern, die lange Seite ist die Grundlinie. Oben stehen drei Minitore, eins in der Mitte und je eins außen. Vier Dummys stehen als Gegner im Feld, zwei Hütchen markieren die Plätze der Außenverteidiger.",
+  "Verteilen: Unten in der Mitte steht der Innenverteidiger mit den Bällen, an den Hütchen die beiden Außenverteidiger. Davor der Sechser, halblinks der Achter, halbrechts der Zehner und vorn der Neuner, jeder an einem Dummy. Eine zweite Gruppe wartet und löst ab. Der Trainer steht mit Bällen am Rand.",
+  "Ablauf: Der Innenverteidiger eröffnet auf einen Außenverteidiger. Der spielt flach zwischen zwei Dummys durch auf den Neuner. Der Neuner legt ab, und der Zehner oder der Achter schiebt ins mittlere Minitor ein. Ein flacher Pass in ein äußeres Minitor steht für den Steckpass auf den Flügel.",
+  "Wechsel: Punkte gibt es keine. Nach jedem Abschluss gehen alle zurück an ihre Dummys, und der nächste Ball läuft über die andere Seite. Nach ein paar Minuten tauschen die Gruppen, später auch die Positionen."
+ ],
+ "organisation_show": [
+  "lines",
+  "cones",
+  "players",
+  "balls,arrows"
+ ],
+ "coaching_points": [
+  "Scharf und flach durch die Lücke",
+  "Erst vom Dummy lösen, dann den Ball fordern",
+  "Ablage mit einem Kontakt, genau in den Lauf",
+  "Mit der Innenseite einschieben, links wie rechts"
+ ],
+ "materials": [
+  "3 Minitore",
+  "4 Dummys",
+  "2 Hütchen",
+  "Viele Bälle"
+ ],
+ "access": "abo",
+ "hidden": true,
+ "wartet_auf_ton": true,
+ "say_intro": "Durch die Abwehr zum Neuner. Eine Passfolge aus dem Vier-drei-drei, die vier Dummys sind die Gegner. Der Außenverteidiger spielt flach durch die Lücke auf den Neuner. Der lässt klatschen, und der Mann aus dem Mittelfeld schiebt ins Minitor ein.",
+ "board": {
+  "lines": [
+   {
+    "type": "rect",
+    "x": 11,
+    "y": 4,
+    "w": 76,
+    "h": 47
+   }
+  ],
+  "goals": [
+   {
+    "x": 20.5,
+    "y": 8,
+    "side": "top"
+   },
+   {
+    "x": 49,
+    "y": 4,
+    "side": "top"
+   },
+   {
+    "x": 77.5,
+    "y": 8,
+    "side": "top"
+   }
+  ],
+  "cones": [
+   {
+    "x": 30,
+    "y": 27,
+    "color": "orange",
+    "shape": "dummy"
+   },
+   {
+    "x": 44.5,
+    "y": 33.5,
+    "color": "orange",
+    "shape": "dummy"
+   },
+   {
+    "x": 68,
+    "y": 27,
+    "color": "orange",
+    "shape": "dummy"
+   },
+   {
+    "x": 49.5,
+    "y": 16.5,
+    "color": "orange",
+    "shape": "dummy"
+   },
+   {
+    "x": 13,
+    "y": 48,
+    "color": "orange"
+   },
+   {
+    "x": 85,
+    "y": 48,
+    "color": "orange"
+   }
+  ],
+  "players": [
+   {
+    "id": "n5",
+    "team": "a",
+    "x": 49,
+    "y": 53.5,
+    "label": "5"
+   },
+   {
+    "id": "n3",
+    "team": "a",
+    "x": 15,
+    "y": 44,
+    "label": "3"
+   },
+   {
+    "id": "n2",
+    "team": "a",
+    "x": 83,
+    "y": 44,
+    "label": "2"
+   },
+   {
+    "id": "n6",
+    "team": "a",
+    "x": 49,
+    "y": 38,
+    "label": "6"
+   },
+   {
+    "id": "n8",
+    "team": "a",
+    "x": 26,
+    "y": 32,
+    "label": "8"
+   },
+   {
+    "id": "n10",
+    "team": "a",
+    "x": 72,
+    "y": 32,
+    "label": "10"
+   },
+   {
+    "id": "n9",
+    "team": "a",
+    "x": 45,
+    "y": 21.5,
+    "label": "9"
+   },
+   {
+    "id": "T",
+    "team": "c",
+    "x": 62,
+    "y": 55.3,
+    "label": "T"
+   }
+  ],
+  "balls": [
+   {
+    "id": "b1",
+    "x": 49.6,
+    "y": 54.1
+   },
+   {
+    "id": "b2",
+    "x": 45,
+    "y": 55
+   },
+   {
+    "id": "s1",
+    "x": 58.5,
+    "y": 55.8
+   },
+   {
+    "id": "s2",
+    "x": 56,
+    "y": 55.8
+   }
+  ],
+  "steps": [
+   {
+    "label": "Eröffnung auf den Außenverteidiger",
+    "say": "Der Innenverteidiger hat hinten den Ball. Er eröffnet flach nach rechts auf den Außenverteidiger. Vorn löst sich der Neuner schon von seinem Dummy.",
+    "moves": [
+     {
+      "who": "b1",
+      "to": [
+       83.6,
+       44.6
+      ],
+      "type": "pass",
+      "delay": 3.0
+     },
+     {
+      "who": "n9",
+      "to": [
+       54.5,
+       25
+      ],
+      "type": "lauf",
+      "delay": 6.0
+     }
+    ]
+   },
+   {
+    "label": "Flach durch die Lücke zum Neuner",
+    "say": "Jetzt der Pass durch die Abwehr. Scharf und flach zwischen den zwei Dummys durch, genau in den Fuß vom Neuner. Der Zehner rückt schon nach.",
+    "moves": [
+     {
+      "who": "b1",
+      "to": [
+       55.1,
+       25.6
+      ],
+      "type": "pass",
+      "delay": 2.2
+     },
+     {
+      "who": "n10",
+      "to": [
+       61,
+       29.5
+      ],
+      "type": "lauf",
+      "delay": 6.2
+     }
+    ]
+   },
+   {
+    "label": "Ablage und rein ins Minitor",
+    "say": "Der Neuner lässt mit einem Kontakt klatschen. Der Zehner läuft in den Ball und schiebt ihn mit der Innenseite flach ins mittlere Minitor.",
+    "moves": [
+     {
+      "who": "b1",
+      "to": [
+       61.6,
+       30.1
+      ],
+      "type": "pass",
+      "delay": 1.2
+     },
+     {
+      "who": "b1",
+      "to": [
+       49,
+       2.6
+      ],
+      "type": "pass",
+      "delay": 5.6
+     }
+    ]
+   },
+   {
+    "label": "Neuer Ball, jetzt über links",
+    "say": "Alle gehen zurück an ihre Dummys. Der Innenverteidiger nimmt den nächsten Ball, und der geht nach links raus auf den anderen Außenverteidiger.",
+    "moves": [
+     {
+      "who": "n9",
+      "to": [
+       45,
+       21.5
+      ],
+      "type": "lauf",
+      "delay": 0.4
+     },
+     {
+      "who": "n10",
+      "to": [
+       72,
+       32
+      ],
+      "type": "lauf",
+      "delay": 0.4
+     },
+     {
+      "who": "b2",
+      "to": [
+       15.6,
+       44.6
+      ],
+      "type": "pass",
+      "delay": 5.6
+     }
+    ]
+   },
+   {
+    "label": "Gleiche Folge, der Achter schiebt ein",
+    "say": "Dieselbe Folge auf der anderen Seite. Steil durch die Lücke auf den Neuner, Ablage, und diesmal schiebt der Achter ein. Punkte gibt's keine, hier zählt der saubere Ablauf. Der nächste Ball geht wieder nach rechts.",
+    "moves": [
+     {
+      "who": "n9",
+      "to": [
+       43.5,
+       25
+      ],
+      "type": "lauf",
+      "delay": 1.4
+     },
+     {
+      "who": "b2",
+      "to": [
+       44.1,
+       25.6
+      ],
+      "type": "pass",
+      "delay": 2.8
+     },
+     {
+      "who": "n8",
+      "to": [
+       37,
+       29.5
+      ],
+      "type": "lauf",
+      "delay": 3.6
+     },
+     {
+      "who": "b2",
+      "to": [
+       37.6,
+       30.1
+      ],
+      "type": "pass",
+      "delay": 5.2
+     },
+     {
+      "who": "b2",
+      "to": [
+       49,
+       2.6
+      ],
+      "type": "pass",
+      "delay": 6.8
+     }
+    ]
+   }
+  ],
+  "dims": [
+   {
+    "x1": 11,
+    "y1": 58.6,
+    "x2": 87,
+    "y2": 58.6,
+    "text": "35 m"
+   },
+   {
+    "x1": 93,
+    "y1": 4,
+    "x2": 93,
+    "y2": 51,
+    "text": "25 m"
+   }
+  ]
+ },
+ "versions": [
+  {
+   "label": "Steigerung",
+   "say": "Und jetzt die Steigerung: Zwei Bälle laufen gleichzeitig, und der Sechser spielt mit beiden Seiten.",
+   "title": "Zwei Bälle, ein Sechser",
+   "text": "Jetzt laufen zwei Bälle zur selben Zeit. Der Innenverteidiger eröffnet nach links, der Trainer nach rechts. Der Sechser spielt erst links mit, dann rechts. Dafür braucht er den Kopf oben. Er muss wissen, wo der zweite Ball gerade ist, sonst kreuzen sich Pässe und Laufwege.",
+   "board": {
+    "players": [
+     {
+      "id": "n5",
+      "team": "a",
+      "x": 49,
+      "y": 53.5,
+      "label": "5"
+     },
+     {
+      "id": "n3",
+      "team": "a",
+      "x": 15,
+      "y": 44,
+      "label": "3"
+     },
+     {
+      "id": "n2",
+      "team": "a",
+      "x": 83,
+      "y": 44,
+      "label": "2"
+     },
+     {
+      "id": "n6",
+      "team": "a",
+      "x": 49,
+      "y": 38,
+      "label": "6"
+     },
+     {
+      "id": "n8",
+      "team": "a",
+      "x": 26,
+      "y": 32,
+      "label": "8"
+     },
+     {
+      "id": "n10",
+      "team": "a",
+      "x": 72,
+      "y": 32,
+      "label": "10"
+     },
+     {
+      "id": "n9",
+      "team": "a",
+      "x": 45,
+      "y": 21.5,
+      "label": "9"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 62,
+      "y": 55.3,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b1",
+      "x": 49.6,
+      "y": 54.1
+     },
+     {
+      "id": "b2",
+      "x": 62.6,
+      "y": 55.9
+     },
+     {
+      "id": "s1",
+      "x": 58.5,
+      "y": 55.8
+     },
+     {
+      "id": "s2",
+      "x": 56,
+      "y": 55.8
+     }
+    ],
+    "steps": [
+     {
+      "label": "Zwei Bälle zur selben Zeit",
+      "say": "Der Innenverteidiger spielt nach links raus, der Trainer im selben Moment nach rechts. Beide Außenverteidiger nehmen offen an. Der Sechser bietet sich links an.",
+      "moves": [
+       {
+        "who": "b1",
+        "to": [
+         15.6,
+         44.6
+        ],
+        "type": "pass",
+        "delay": 1.0
+       },
+       {
+        "who": "b2",
+        "to": [
+         83.6,
+         44.6
+        ],
+        "type": "pass",
+        "delay": 1.4
+       },
+       {
+        "who": "n6",
+        "to": [
+         41,
+         40
+        ],
+        "type": "lauf",
+        "delay": 7.4
+       }
+      ]
+     },
+     {
+      "label": "Links über den Sechser zum Achter",
+      "say": "Links spielt der Außenverteidiger den Sechser an, und der legt mit einem Kontakt ab auf den Achter. Rechts geht der zweite Ball zur selben Zeit weiter zum Zehner.",
+      "moves": [
+       {
+        "who": "b1",
+        "to": [
+         41.6,
+         40.6
+        ],
+        "type": "pass",
+        "delay": 1.4
+       },
+       {
+        "who": "b1",
+        "to": [
+         26.6,
+         32.6
+        ],
+        "type": "pass",
+        "delay": 4.2
+       },
+       {
+        "who": "b2",
+        "to": [
+         72.6,
+         32.6
+        ],
+        "type": "pass",
+        "delay": 7.2
+       }
+      ]
+     },
+     {
+      "label": "Kopf hoch: Ist der Sechser frei?",
+      "say": "Der Zehner nimmt den Kopf hoch. Ist der Sechser schon frei? Der kommt gerade rüber, und erst jetzt spielt ihn der Zehner an. Links steckt der Achter durch ins äußere Minitor, das ist der Pass auf den Flügel.",
+      "moves": [
+       {
+        "who": "n10",
+        "to": [
+         58.6,
+         40.6
+        ],
+        "type": "blick",
+        "delay": 0.6,
+        "dauer": 3.6
+       },
+       {
+        "who": "n6",
+        "to": [
+         58,
+         40
+        ],
+        "type": "lauf",
+        "delay": 3.4
+       },
+       {
+        "who": "b2",
+        "to": [
+         58.6,
+         40.6
+        ],
+        "type": "pass",
+        "after": true
+       },
+       {
+        "who": "b1",
+        "to": [
+         20.5,
+         6.6
+        ],
+        "type": "pass",
+        "delay": 7.6
+       }
+      ]
+     },
+     {
+      "label": "Steil auf den Neuner, Abschluss",
+      "say": "Vorn löst sich der Neuner vom Dummy. Der Sechser spielt steil, der Neuner dreht auf und schiebt ins mittlere Minitor ein. Beide Bälle sind durch. Alle gehen zurück, und die nächsten zwei Bälle kommen.",
+      "moves": [
+       {
+        "who": "n9",
+        "to": [
+         54.5,
+         25
+        ],
+        "type": "lauf",
+        "delay": 0.4
+       },
+       {
+        "who": "b2",
+        "to": [
+         55.1,
+         25.6
+        ],
+        "type": "pass",
+        "delay": 2.6
+       },
+       {
+        "who": "n9",
+        "to": [
+         49,
+         2.6
+        ],
+        "type": "dreh",
+        "delay": 4.2,
+        "bend": -1
+       },
+       {
+        "who": "b2",
+        "to": [
+         49,
+         2.6
+        ],
+        "type": "pass",
+        "after": true
+       },
+       {
+        "who": "n6",
+        "to": [
+         49,
+         38
+        ],
+        "type": "lauf",
+        "delay": 9.0
+       },
+       {
+        "who": "n9",
+        "to": [
+         45,
+         21.5
+        ],
+        "type": "lauf",
+        "delay": 9.0
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "label": "Steigerung",
+   "say": "Und jetzt die zweite Steigerung: Vier Bahnen, und Sechser und Neuner stehen nie in derselben.",
+   "title": "Sechser rechts, Neuner links",
+   "text": "Drei Linien teilen das Feld der Länge nach in vier Bahnen. Außenverteidiger, Achter und Zehner bleiben in ihrer äußeren Bahn. Sechser und Neuner dürfen in beide Mittelbahnen, aber nie in dieselbe. Zieht der Sechser nach rechts, muss der Neuner links anspielbar sein, und umgekehrt. So löst die eine Bewegung die andere aus.",
+   "board": {
+    "players": [
+     {
+      "id": "n5",
+      "team": "a",
+      "x": 49,
+      "y": 53.5,
+      "label": "5"
+     },
+     {
+      "id": "n3",
+      "team": "a",
+      "x": 15,
+      "y": 44,
+      "label": "3"
+     },
+     {
+      "id": "n2",
+      "team": "a",
+      "x": 83,
+      "y": 44,
+      "label": "2"
+     },
+     {
+      "id": "n6",
+      "team": "a",
+      "x": 49,
+      "y": 38,
+      "label": "6"
+     },
+     {
+      "id": "n8",
+      "team": "a",
+      "x": 26,
+      "y": 32,
+      "label": "8"
+     },
+     {
+      "id": "n10",
+      "team": "a",
+      "x": 72,
+      "y": 32,
+      "label": "10"
+     },
+     {
+      "id": "n9",
+      "team": "a",
+      "x": 45,
+      "y": 21.5,
+      "label": "9"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 62,
+      "y": 55.3,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b1",
+      "x": 49.6,
+      "y": 54.1
+     },
+     {
+      "id": "b2",
+      "x": 45,
+      "y": 55
+     },
+     {
+      "id": "s1",
+      "x": 58.5,
+      "y": 55.8
+     },
+     {
+      "id": "s2",
+      "x": 56,
+      "y": 55.8
+     }
+    ],
+    "steps": [
+     {
+      "label": "Sechser rechts, also Neuner links",
+      "say": "Der Ball geht nach rechts zum Außenverteidiger. Der Sechser zieht in die rechte Mittelbahn. Das ist das Zeichen für den Neuner, er geht in die linke.",
+      "moves": [
+       {
+        "who": "b1",
+        "to": [
+         83.6,
+         44.6
+        ],
+        "type": "pass",
+        "delay": 0.6
+       },
+       {
+        "who": "n6",
+        "to": [
+         58,
+         40
+        ],
+        "type": "lauf",
+        "delay": 3.4
+       },
+       {
+        "who": "n9",
+        "to": [
+         38,
+         24.5
+        ],
+        "type": "lauf",
+        "delay": 6.8
+       }
+      ]
+     },
+     {
+      "label": "Diagonal durch die Abwehr",
+      "say": "Jetzt der lange Ball diagonal durch die Abwehr. Flach an den Dummys vorbei, in den Fuß vom Neuner. Der Achter schiebt in seiner Bahn schon nach vorn.",
+      "moves": [
+       {
+        "who": "b1",
+        "to": [
+         38.6,
+         25.1
+        ],
+        "type": "pass",
+        "delay": 1.6
+       },
+       {
+        "who": "n8",
+        "to": [
+         25,
+         21
+        ],
+        "type": "lauf",
+        "delay": 6.0
+       }
+      ]
+     },
+     {
+      "label": "Raus zum Achter, Steckpass",
+      "say": "Der Neuner legt nach außen ab auf den Achter. Der spielt flach ins linke Minitor, das ist der Steckpass auf den Flügel. Beim nächsten Ball tauschen die beiden. Sechser links, Neuner rechts.",
+      "moves": [
+       {
+        "who": "b1",
+        "to": [
+         25.6,
+         21.6
+        ],
+        "type": "pass",
+        "delay": 0.8
+       },
+       {
+        "who": "b1",
+        "to": [
+         20.5,
+         6.6
+        ],
+        "type": "pass",
+        "delay": 3.4
+       },
+       {
+        "who": "n6",
+        "to": [
+         49,
+         38
+        ],
+        "type": "lauf",
+        "delay": 8.0
+       },
+       {
+        "who": "n9",
+        "to": [
+         45,
+         21.5
+        ],
+        "type": "lauf",
+        "delay": 8.0
+       },
+       {
+        "who": "n8",
+        "to": [
+         26,
+         32
+        ],
+        "type": "lauf",
+        "delay": 8.2
+       }
+      ]
+     }
+    ],
+    "lines": [
+     {
+      "type": "rect",
+      "x": 11,
+      "y": 4,
+      "w": 76,
+      "h": 47
+     },
+     {
+      "type": "line",
+      "x1": 30,
+      "y1": 4,
+      "x2": 30,
+      "y2": 51,
+      "dashed": true
+     },
+     {
+      "type": "line",
+      "x1": 49,
+      "y1": 4,
+      "x2": 49,
+      "y2": 51,
+      "dashed": true
+     },
+     {
+      "type": "line",
+      "x1": 68,
+      "y1": 4,
+      "x2": 68,
+      "y2": 51,
+      "dashed": true
+     }
+    ]
+   }
+  }
+ ]
+}
