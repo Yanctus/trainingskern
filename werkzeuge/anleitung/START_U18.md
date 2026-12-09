@@ -58,7 +58,7 @@ Die say-Texte NICHT auflisten.
   (`x420.json`, `v420.json`), sonst überschreibt ihr euch. Lege in `import/` nichts Bleibendes ab.
 - **`after=True`** heißt: „startet, wenn die vorherige Bewegung in der Liste fertig ist“, egal welche Figur das war.
   Eine Laufkette mehrerer Spieler steht also am Stück in der Liste; die nächste, davon unabhängige Kette beginnt mit `delay`.
-- **Zeitgefühl:** `node zeit.mjs /tmp/claude-0/pb.mjs bau/ueNNN.json` zeigt je Schritt, wie lange die Bewegung läuft und
+- **Zeitgefühl:** `node zeit.mjs /tmp/claude-0/pb.mjs <Pfad zu deiner ueNNN.json>` zeigt je Schritt, wie lange die Bewegung läuft und
   wie lang der Satz etwa ist. Die Bewegung soll nicht deutlich länger dauern als der Satz; kürzer ist in Ordnung.
 - **Längen:** Schritt-Label höchstens 44 Zeichen, Fassungstitel höchstens 28. `pruefen` meldet Labels erst ab 48 und
   den Fassungstitel gar nicht: selbst zählen.

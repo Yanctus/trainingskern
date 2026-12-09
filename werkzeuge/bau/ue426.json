@@ -1,0 +1,1014 @@
+{
+ "title": "Zwei im Zentrum, zwei außen",
+ "code": "UE-426",
+ "kind": "Spielform",
+ "focuses": [
+  "Zusammenspiel",
+  "Passspiel",
+  "Kondition"
+ ],
+ "age_groups": [
+  "A-Jugend",
+  "Amateure"
+ ],
+ "altersbereiche": [
+  "U18+"
+ ],
+ "tags": [
+  "Vorbereitung"
+ ],
+ "duration_minutes": 15,
+ "players_min": 7,
+ "players_max": 10,
+ "field_size": "18 x 30 m",
+ "description": "Der Achter und der Zehner spielen im Zentrum zwei gegen zwei und wollen mit einem Pass durch die Linie eines der beiden Minitore treffen. Der Torwart eröffnet und bleibt als Anspielstation hinter ihnen. In den Außenbahnen laufen die beiden Außenverteidiger durch Hütchen und Leiter und helfen mit zwei Kontakten beim Seitenwechsel. Gewinnt Team Rot den Ball, kontert es auf das große Tor.",
+ "organisation": [
+  "Aufbauen: Ein Feld von 18 mal 30 Metern mit einem großen Tor. In der Mitte liegt eine Zone, etwa halb so breit wie das Feld, an ihrem Ende stehen zwei Minitore. Ein drittes Minitor steht auf der Grundlinie gegenüber. In jeder Außenbahn stehen fünf Hütchen im Zickzack, dahinter liegt eine Leiter.",
+  "Verteilen: Der Achter und der Zehner von Team Neon spielen in der Zone gegen zwei von Team Rot. Die beiden Außenverteidiger von Neon stehen in den Außenbahnen, der Torwart im großen Tor. Der Trainer steht mit Bällen neben dem Tor.",
+  "Ablauf: Der Torwart eröffnet ins Zentrum, dort ist es zwei gegen zwei auf die beiden Minitore. Die Außenverteidiger laufen ohne Pause durch Hütchen und Leiter und wieder zurück. Jeder von ihnen darf pro Angriff einmal angespielt werden und hat zwei Kontakte. Waren alle vier am Ball, darf ein Außenverteidiger flanken, und die beiden aus dem Zentrum schließen auf das dritte Minitor ab.",
+  "Wertung: Ein Pass ins Minitor gibt einen Punkt für Team Neon, ein Treffer nach der Flanke auch. Erobert Team Rot den Ball, kontert es zwei gegen zwei auf das große Tor, ein Treffer gibt einen Punkt für Team Rot. Danach eröffnet der Torwart neu."
+ ],
+ "organisation_show": [
+  "lines",
+  "cones",
+  "players",
+  "balls,arrows"
+ ],
+ "coaching_points": [
+  "Sauber passen, auch unter Druck",
+  "Ohne Ball lösen und anspielbar sein",
+  "Kopf hoch, ist außen einer frei?",
+  "Wird es eng, zurück zum Torwart und neu aufbauen"
+ ],
+ "materials": [
+  "1 großes Tor",
+  "3 Minitore",
+  "2 Koordinationsleitern",
+  "10 Hütchen",
+  "Bälle",
+  "Leibchen"
+ ],
+ "access": "abo",
+ "hidden": true,
+ "wartet_auf_ton": true,
+ "say_intro": "Zwei im Zentrum, zwei außen. Der Achter und der Zehner aus dem Drei-Vier-Drei spielen im Zentrum zwei gegen zwei auf zwei Minitore. Außen arbeiten die Außenverteidiger an Hütchen und Leiter und helfen beim Seitenwechsel.",
+ "board": {
+  "lines": [
+   {
+    "type": "rect",
+    "x": 9,
+    "y": 4,
+    "w": 80,
+    "h": 47
+   },
+   {
+    "type": "rect",
+    "x": 32.5,
+    "y": 16.5,
+    "w": 40.5,
+    "h": 22.5,
+    "dashed": true
+   }
+  ],
+  "goals": [
+   {
+    "x": 9,
+    "y": 27.5,
+    "side": "left",
+    "size": "gross"
+   },
+   {
+    "x": 73,
+    "y": 20,
+    "side": "right"
+   },
+   {
+    "x": 73,
+    "y": 35.5,
+    "side": "right"
+   },
+   {
+    "x": 89,
+    "y": 27.5,
+    "side": "right"
+   }
+  ],
+  "cones": [
+   {
+    "x": 62,
+    "y": 6.4,
+    "color": "orange"
+   },
+   {
+    "x": 58.5,
+    "y": 9.0,
+    "color": "orange"
+   },
+   {
+    "x": 55,
+    "y": 6.4,
+    "color": "orange"
+   },
+   {
+    "x": 51.5,
+    "y": 9.0,
+    "color": "orange"
+   },
+   {
+    "x": 48,
+    "y": 6.4,
+    "color": "orange"
+   },
+   {
+    "x": 31,
+    "y": 7.7,
+    "color": "orange",
+    "shape": "leiter"
+   },
+   {
+    "x": 62,
+    "y": 48.6,
+    "color": "orange"
+   },
+   {
+    "x": 58.5,
+    "y": 46.0,
+    "color": "orange"
+   },
+   {
+    "x": 55,
+    "y": 48.6,
+    "color": "orange"
+   },
+   {
+    "x": 51.5,
+    "y": 46.0,
+    "color": "orange"
+   },
+   {
+    "x": 48,
+    "y": 48.6,
+    "color": "orange"
+   },
+   {
+    "x": 31,
+    "y": 47.3,
+    "color": "orange",
+    "shape": "leiter"
+   }
+  ],
+  "players": [
+   {
+    "id": "n1",
+    "team": "a",
+    "x": 20,
+    "y": 27.5,
+    "label": "TW"
+   },
+   {
+    "id": "n8",
+    "team": "a",
+    "x": 43.5,
+    "y": 20.5,
+    "label": "8"
+   },
+   {
+    "id": "n10",
+    "team": "a",
+    "x": 48,
+    "y": 36,
+    "label": "10"
+   },
+   {
+    "id": "n3",
+    "team": "a",
+    "x": 70,
+    "y": 7.7,
+    "label": "3"
+   },
+   {
+    "id": "n2",
+    "team": "a",
+    "x": 70.5,
+    "y": 47.3,
+    "label": "2"
+   },
+   {
+    "id": "r20",
+    "team": "b",
+    "x": 61,
+    "y": 19.5,
+    "label": "20"
+   },
+   {
+    "id": "r18",
+    "team": "b",
+    "x": 62,
+    "y": 35.5,
+    "label": "18"
+   },
+   {
+    "id": "T",
+    "team": "c",
+    "x": 14,
+    "y": 55.3,
+    "label": "T"
+   }
+  ],
+  "balls": [
+   {
+    "id": "b1",
+    "x": 20.6,
+    "y": 28.1
+   },
+   {
+    "id": "s1",
+    "x": 17.5,
+    "y": 55.8
+   },
+   {
+    "id": "s2",
+    "x": 20,
+    "y": 55.8
+   }
+  ],
+  "steps": [
+   {
+    "label": "Torwart eröffnet, zwei gegen zwei",
+    "say": "Der Torwart eröffnet flach ins Zentrum auf den Zehner. Dort ist es zwei gegen zwei. Ein Roter läuft sofort an, der andere sichert vor den Minitoren.",
+    "moves": [
+     {
+      "who": "b1",
+      "to": [
+       48.6,
+       36.6
+      ],
+      "type": "pass",
+      "delay": 0.6
+     },
+     {
+      "who": "r18",
+      "to": [
+       54,
+       36
+      ],
+      "type": "lauf",
+      "delay": 5.0
+     },
+     {
+      "who": "r20",
+      "to": [
+       60,
+       22.5
+      ],
+      "type": "lauf",
+      "delay": 7.4
+     }
+    ]
+   },
+   {
+    "label": "Außen: Slalom, Leiter, zurück",
+    "say": "Außen arbeiten die beiden Außenverteidiger, und zwar ohne Pause. Im Zickzack um die Hütchen, dann durch die Leiter. Im Zentrum halten Achter und Zehner so lange den Ball. Danach sprinten die beiden außen wieder hoch und bieten sich an.",
+    "moves": [
+     {
+      "who": "n3",
+      "to": [
+       62,
+       9.4
+      ],
+      "type": "lauf",
+      "delay": 3.6
+     },
+     {
+      "who": "n3",
+      "to": [
+       58.5,
+       6.0
+      ],
+      "type": "lauf",
+      "after": true
+     },
+     {
+      "who": "n3",
+      "to": [
+       55,
+       9.4
+      ],
+      "type": "lauf",
+      "after": true
+     },
+     {
+      "who": "n3",
+      "to": [
+       51.5,
+       6.0
+      ],
+      "type": "lauf",
+      "after": true
+     },
+     {
+      "who": "n3",
+      "to": [
+       48,
+       9.4
+      ],
+      "type": "lauf",
+      "after": true
+     },
+     {
+      "who": "n3",
+      "to": [
+       40.5,
+       7.7
+      ],
+      "type": "lauf",
+      "after": true
+     },
+     {
+      "who": "n3",
+      "to": [
+       21.5,
+       7.7
+      ],
+      "type": "lauf",
+      "after": true
+     },
+     {
+      "who": "n2",
+      "to": [
+       62,
+       45.6
+      ],
+      "type": "lauf",
+      "delay": 3.8
+     },
+     {
+      "who": "n2",
+      "to": [
+       58.5,
+       49.0
+      ],
+      "type": "lauf",
+      "after": true
+     },
+     {
+      "who": "n2",
+      "to": [
+       55,
+       45.6
+      ],
+      "type": "lauf",
+      "after": true
+     },
+     {
+      "who": "n2",
+      "to": [
+       51.5,
+       49.0
+      ],
+      "type": "lauf",
+      "after": true
+     },
+     {
+      "who": "n2",
+      "to": [
+       48,
+       45.6
+      ],
+      "type": "lauf",
+      "after": true
+     },
+     {
+      "who": "n2",
+      "to": [
+       40.5,
+       47.3
+      ],
+      "type": "lauf",
+      "after": true
+     },
+     {
+      "who": "n2",
+      "to": [
+       21.5,
+       47.3
+      ],
+      "type": "lauf",
+      "after": true
+     },
+     {
+      "who": "b1",
+      "to": [
+       44.1,
+       21.1
+      ],
+      "type": "pass",
+      "delay": 8.4
+     },
+     {
+      "who": "r20",
+      "to": [
+       51,
+       21.5
+      ],
+      "type": "lauf",
+      "delay": 8.8
+     },
+     {
+      "who": "b1",
+      "to": [
+       48.6,
+       36.6
+      ],
+      "type": "pass",
+      "delay": 11.0
+     },
+     {
+      "who": "n3",
+      "to": [
+       24,
+       13
+      ],
+      "type": "lauf",
+      "delay": 11.6
+     },
+     {
+      "who": "n3",
+      "to": [
+       56,
+       12.5
+      ],
+      "type": "lauf",
+      "after": true
+     },
+     {
+      "who": "n2",
+      "to": [
+       24,
+       42
+      ],
+      "type": "lauf",
+      "delay": 11.8
+     },
+     {
+      "who": "n2",
+      "to": [
+       58,
+       42.5
+      ],
+      "type": "lauf",
+      "after": true
+     }
+    ]
+   },
+   {
+    "label": "Kopf hoch, raus auf die Seite",
+    "say": "Der Zehner nimmt den Kopf hoch. Vor ihm ist es eng, aber außen steht der Außenverteidiger frei. Also raus zu ihm. Team Rot schiebt rüber. Der Außenverteidiger hat zwei Kontakte und spielt gleich wieder rein auf den Achter.",
+    "moves": [
+     {
+      "who": "n10",
+      "to": [
+       58.6,
+       43.1
+      ],
+      "type": "blick",
+      "delay": 0.4,
+      "dauer": 2.4
+     },
+     {
+      "who": "b1",
+      "to": [
+       58.6,
+       43.1
+      ],
+      "type": "pass",
+      "delay": 5.4
+     },
+     {
+      "who": "r18",
+      "to": [
+       60.5,
+       37
+      ],
+      "type": "lauf",
+      "delay": 6.6
+     },
+     {
+      "who": "r20",
+      "to": [
+       58,
+       26.5
+      ],
+      "type": "lauf",
+      "delay": 6.8
+     },
+     {
+      "who": "n8",
+      "to": [
+       51,
+       21
+      ],
+      "type": "lauf",
+      "delay": 7.2
+     },
+     {
+      "who": "b1",
+      "to": [
+       51.6,
+       21.6
+      ],
+      "type": "pass",
+      "delay": 10.6
+     }
+    ]
+   },
+   {
+    "label": "Durch die Linie ins Minitor: Punkt",
+    "say": "Jetzt ist die andere Seite offen. Der Achter spielt scharf durch die Linie ins freie Minitor. Das gibt einen Punkt für Team Neon. Danach eröffnet der Torwart neu, und die Außenverteidiger laufen ihre nächste Runde.",
+    "moves": [
+     {
+      "who": "b1",
+      "to": [
+       75.2,
+       20.3
+      ],
+      "type": "pass",
+      "delay": 2.4
+     },
+     {
+      "who": "n3",
+      "to": [
+       70,
+       7.7
+      ],
+      "type": "lauf",
+      "delay": 8.6
+     },
+     {
+      "who": "n2",
+      "to": [
+       70.5,
+       47.3
+      ],
+      "type": "lauf",
+      "delay": 8.8
+     }
+    ]
+   }
+  ],
+  "dims": [
+   {
+    "x1": 9,
+    "y1": 58.6,
+    "x2": 89,
+    "y2": 58.6,
+    "text": "30 m"
+   }
+  ]
+ },
+ "versions": [
+  {
+   "label": "Coaching-Punkt",
+   "say": "Jetzt zum Coaching-Punkt: Über beide Seiten spielen, dann darf geflankt werden.",
+   "title": "Seitenwechsel, dann Flanke",
+   "text": "Spielt Neon über beide Außenverteidiger von einer Seite auf die andere, waren alle vier am Ball. Dann darf der Außenverteidiger aus seiner Bahn nach vorn und flanken. Achter und Zehner laufen zwischen den Minitoren durch und schließen auf das dritte Minitor ab. Nur ein Roter darf mit zurück, vorn ist es also zwei gegen eins. Der Ball muss dafür schnell laufen.",
+   "board": {
+    "players": [
+     {
+      "id": "n1",
+      "team": "a",
+      "x": 20,
+      "y": 27.5,
+      "label": "TW"
+     },
+     {
+      "id": "n8",
+      "team": "a",
+      "x": 43.5,
+      "y": 20.5,
+      "label": "8"
+     },
+     {
+      "id": "n10",
+      "team": "a",
+      "x": 48,
+      "y": 36,
+      "label": "10"
+     },
+     {
+      "id": "n3",
+      "team": "a",
+      "x": 56,
+      "y": 12.5,
+      "label": "3"
+     },
+     {
+      "id": "n2",
+      "team": "a",
+      "x": 58,
+      "y": 42.5,
+      "label": "2"
+     },
+     {
+      "id": "r20",
+      "team": "b",
+      "x": 64.5,
+      "y": 19,
+      "label": "20"
+     },
+     {
+      "id": "r18",
+      "team": "b",
+      "x": 66.5,
+      "y": 34.5,
+      "label": "18"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 14,
+      "y": 55.3,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b1",
+      "x": 48.6,
+      "y": 36.6
+     },
+     {
+      "id": "s1",
+      "x": 17.5,
+      "y": 55.8
+     },
+     {
+      "id": "s2",
+      "x": 20,
+      "y": 55.8
+     }
+    ],
+    "steps": [
+     {
+      "label": "Raus, zwei Kontakte, wieder rein",
+      "say": "Der Zehner schaut nach außen und spielt den Außenverteidiger an. Team Rot schiebt hinterher. Zwei Kontakte, und der Ball ist wieder im Zentrum beim Achter.",
+      "moves": [
+       {
+        "who": "n10",
+        "to": [
+         58.6,
+         43.1
+        ],
+        "type": "blick",
+        "delay": 0.2,
+        "dauer": 1.8
+       },
+       {
+        "who": "b1",
+        "to": [
+         58.6,
+         43.1
+        ],
+        "type": "pass",
+        "delay": 2.6
+       },
+       {
+        "who": "r18",
+        "to": [
+         61,
+         37
+        ],
+        "type": "lauf",
+        "delay": 3.4
+       },
+       {
+        "who": "r20",
+        "to": [
+         61,
+         26
+        ],
+        "type": "lauf",
+        "delay": 3.6
+       },
+       {
+        "who": "n8",
+        "to": [
+         50,
+         23
+        ],
+        "type": "lauf",
+        "delay": 4.0
+       },
+       {
+        "who": "b1",
+        "to": [
+         50.6,
+         23.6
+        ],
+        "type": "pass",
+        "delay": 6.2
+       }
+      ]
+     },
+     {
+      "label": "Weiter auf die andere Seite",
+      "say": "Der Achter spielt gleich weiter auf die andere Seite. Jetzt waren alle vier am Ball. Der Außenverteidiger darf los und dribbelt nach vorn. Achter und Zehner starten zwischen den Minitoren durch.",
+      "moves": [
+       {
+        "who": "b1",
+        "to": [
+         56.6,
+         13.1
+        ],
+        "type": "pass",
+        "delay": 0.6
+       },
+       {
+        "who": "r20",
+        "to": [
+         56,
+         22.5
+        ],
+        "type": "lauf",
+        "delay": 1.0
+       },
+       {
+        "who": "n3",
+        "to": [
+         79,
+         10
+        ],
+        "type": "dribbling",
+        "delay": 6.0,
+        "ball": "b1"
+       },
+       {
+        "who": "n8",
+        "to": [
+         71.5,
+         26
+        ],
+        "type": "lauf",
+        "delay": 8.4
+       },
+       {
+        "who": "n8",
+        "to": [
+         81,
+         23.5
+        ],
+        "type": "lauf",
+        "after": true
+       },
+       {
+        "who": "n10",
+        "to": [
+         71.5,
+         30
+        ],
+        "type": "lauf",
+        "delay": 8.6
+       },
+       {
+        "who": "n10",
+        "to": [
+         79,
+         33
+        ],
+        "type": "lauf",
+        "after": true
+       }
+      ]
+     },
+     {
+      "label": "Flanke, zwei gegen eins: Punkt",
+      "say": "Ein Roter kommt noch mit zurück, aber er kann nur einen decken. Die Flanke kommt flach auf den freien Mann, und der schiebt direkt ein. Das gibt einen Punkt für Team Neon.",
+      "moves": [
+       {
+        "who": "r20",
+        "to": [
+         71.5,
+         28
+        ],
+        "type": "lauf",
+        "delay": 0.2
+       },
+       {
+        "who": "r20",
+        "to": [
+         83,
+         29.5
+        ],
+        "type": "lauf",
+        "after": true
+       },
+       {
+        "who": "b1",
+        "to": [
+         81.6,
+         24.1
+        ],
+        "type": "pass",
+        "delay": 5.2
+       },
+       {
+        "who": "b1",
+        "to": [
+         91,
+         27
+        ],
+        "type": "pass",
+        "delay": 7.6
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "label": "Coaching-Punkt",
+   "say": "Der zweite Coaching-Punkt: Nach dem Ballgewinn sofort kontern.",
+   "title": "Abfangen und kontern",
+   "text": "Fängt Team Rot einen Pass ab, geht es sofort in die andere Richtung, zwei gegen zwei auf das große Tor. Der erste Pass geht nach vorn, der zweite Mann sprintet in den freien Raum. Dann kommt schnell der Abschluss, bevor Achter und Zehner wieder hinter dem Ball sind. Für Neon heißt das: sofort nachsetzen.",
+   "board": {
+    "players": [
+     {
+      "id": "n1",
+      "team": "a",
+      "x": 20,
+      "y": 27.5,
+      "label": "TW"
+     },
+     {
+      "id": "n8",
+      "team": "a",
+      "x": 43.5,
+      "y": 20.5,
+      "label": "8"
+     },
+     {
+      "id": "n10",
+      "team": "a",
+      "x": 48,
+      "y": 36,
+      "label": "10"
+     },
+     {
+      "id": "n3",
+      "team": "a",
+      "x": 70,
+      "y": 7.7,
+      "label": "3"
+     },
+     {
+      "id": "n2",
+      "team": "a",
+      "x": 70.5,
+      "y": 47.3,
+      "label": "2"
+     },
+     {
+      "id": "r20",
+      "team": "b",
+      "x": 61,
+      "y": 19.5,
+      "label": "20"
+     },
+     {
+      "id": "r18",
+      "team": "b",
+      "x": 62,
+      "y": 35.5,
+      "label": "18"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 14,
+      "y": 55.3,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b1",
+      "x": 44.1,
+      "y": 21.1
+     },
+     {
+      "id": "s1",
+      "x": 17.5,
+      "y": 55.8
+     },
+     {
+      "id": "s2",
+      "x": 20,
+      "y": 55.8
+     }
+    ],
+    "steps": [
+     {
+      "label": "Pass ins Zentrum, abgefangen",
+      "say": "Der Achter will quer auf den Zehner spielen. Der Rote dahinter ahnt den Pass, läuft in den Passweg und fängt den Ball ab.",
+      "moves": [
+       {
+        "who": "n10",
+        "to": [
+         56,
+         32
+        ],
+        "type": "lauf",
+        "delay": 0.4
+       },
+       {
+        "who": "r18",
+        "to": [
+         52.5,
+         29.5
+        ],
+        "type": "lauf",
+        "delay": 4.6
+       },
+       {
+        "who": "b1",
+        "to": [
+         53.1,
+         30.1
+        ],
+        "type": "pass",
+        "delay": 4.8
+       }
+      ]
+     },
+     {
+      "label": "Sofort nach vorn, zwei gegen zwei",
+      "say": "Jetzt geht's schnell. Der zweite Rote sprintet los, und der Pass kommt sofort in seinen Lauf. Achter und Zehner setzen nach.",
+      "moves": [
+       {
+        "who": "r20",
+        "to": [
+         34,
+         22.5
+        ],
+        "type": "lauf",
+        "delay": 1.6
+       },
+       {
+        "who": "b1",
+        "to": [
+         34.6,
+         23.1
+        ],
+        "type": "pass",
+        "delay": 3.0
+       },
+       {
+        "who": "n10",
+        "to": [
+         50,
+         31
+        ],
+        "type": "lauf",
+        "delay": 5.4
+       },
+       {
+        "who": "n8",
+        "to": [
+         40.5,
+         24
+        ],
+        "type": "lauf",
+        "delay": 5.6
+       }
+      ]
+     },
+     {
+      "label": "Abschluss aufs große Tor: Punkt",
+      "say": "Er nimmt den Ball mit und schließt schnell ab, flach am Torwart vorbei. Das gibt einen Punkt für Team Rot. Danach eröffnet wieder der Torwart von Neon.",
+      "moves": [
+       {
+        "who": "r20",
+        "to": [
+         27,
+         24.5
+        ],
+        "type": "dribbling",
+        "delay": 0.4,
+        "ball": "b1"
+       },
+       {
+        "who": "b1",
+        "to": [
+         8,
+         21
+        ],
+        "type": "pass",
+        "delay": 3.4
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}
