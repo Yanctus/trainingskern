@@ -1,0 +1,752 @@
+{
+ "title": "Das Dreieck zieht mit",
+ "code": "UE-511",
+ "kind": "Übungsform",
+ "focuses": [
+  "Erwärmung",
+  "Zusammenspiel",
+  "Passspiel"
+ ],
+ "age_groups": [
+  "F-Jugend",
+  "E-Jugend",
+  "D-Jugend",
+  "C-Jugend",
+  "B-Jugend",
+  "A-Jugend",
+  "Amateure"
+ ],
+ "altersbereiche": [
+  "U9-U11",
+  "U12-U14",
+  "U15-U17",
+  "U18+"
+ ],
+ "duration_minutes": 15,
+ "players_min": 6,
+ "players_max": 18,
+ "field_size": "30 x 20 m",
+ "description": "Dreiergruppen ziehen mit dem Ball über die ganze Länge des Felds. Wer passt, läuft sofort auf einen neuen Platz, damit wieder ein Dreieck entsteht. Am Ende dreht die Gruppe um und kommt zurück. Das bringt alle in Bewegung und schult das Freilaufen nach dem Pass.",
+ "organisation": [
+  "Aufbauen: Ein Feld von 30 mal 20 Metern, vier Hütchen an den Ecken.",
+  "Verteilen: Dreiergruppen mit je einem Ball, hier eine Gruppe in Neon und eine in Blau. Die Gruppen ziehen in verschiedene Richtungen und kommen sich nicht in die Quere. Der Trainer steht mit Ersatzbällen am Rand. Hier siehst du zwei Gruppen, bis zu sechs sind möglich.",
+  "Ablauf: Flach zum Partner passen und sofort auf einen neuen Platz laufen, sodass wieder ein Dreieck steht. Der Ball geht über alle drei. Am Ende dreht die Gruppe um und zieht zurück.",
+  "Wertung/Wechsel: Ziel ist ein sauberes Dreieck bei jedem Pass. Nach zwei Minuten eine Minute locker, dann neue Gruppen. Jüngere: langsamer und mit mehr Kontakten. Ältere: Fassung zwei."
+ ],
+ "organisation_show": [
+  "lines",
+  "cones",
+  "players",
+  "balls,arrows"
+ ],
+ "coaching_points": [
+  "Nach dem Pass sofort auf einen neuen Platz",
+  "Nie drei auf einer Linie",
+  "Flach in den Fuß des Partners",
+  "Offen stehen und mit dem ersten Kontakt nach vorn"
+ ],
+ "materials": [
+  "4 Hütchen",
+  "1 Ball pro Gruppe",
+  "Leibchen in zwei Farben"
+ ],
+ "access": "abo",
+ "hidden": true,
+ "wartet_auf_ton": true,
+ "say_intro": "Das Dreieck zieht mit. Dreiergruppen ziehen mit Pässen übers Feld und halten dabei immer ein Dreieck. Hier siehst du zwei Gruppen, es dürfen gern mehr sein.",
+ "board": {
+  "lines": [
+   {
+    "type": "rect",
+    "x": 10,
+    "y": 4,
+    "w": 78,
+    "h": 47
+   }
+  ],
+  "goals": [],
+  "cones": [
+   {
+    "x": 10,
+    "y": 4,
+    "color": "orange"
+   },
+   {
+    "x": 88,
+    "y": 4,
+    "color": "orange"
+   },
+   {
+    "x": 10,
+    "y": 51,
+    "color": "orange"
+   },
+   {
+    "x": 88,
+    "y": 51,
+    "color": "orange"
+   }
+  ],
+  "players": [
+   {
+    "id": "n2",
+    "team": "a",
+    "x": 16,
+    "y": 7,
+    "label": "2"
+   },
+   {
+    "id": "n3",
+    "team": "a",
+    "x": 28,
+    "y": 15,
+    "label": "3"
+   },
+   {
+    "id": "n4",
+    "team": "a",
+    "x": 17,
+    "y": 23,
+    "label": "4"
+   },
+   {
+    "id": "d5",
+    "team": "d",
+    "x": 82,
+    "y": 48,
+    "label": "5"
+   },
+   {
+    "id": "d6",
+    "team": "d",
+    "x": 70,
+    "y": 40,
+    "label": "6"
+   },
+   {
+    "id": "d7",
+    "team": "d",
+    "x": 81,
+    "y": 32,
+    "label": "7"
+   },
+   {
+    "id": "T",
+    "team": "c",
+    "x": 44,
+    "y": 55.3,
+    "label": "T"
+   }
+  ],
+  "balls": [
+   {
+    "id": "b1",
+    "x": 16.6,
+    "y": 7.6
+   },
+   {
+    "id": "b2",
+    "x": 82.6,
+    "y": 48.6
+   },
+   {
+    "id": "s1",
+    "x": 47.5,
+    "y": 55.8
+   },
+   {
+    "id": "s2",
+    "x": 50,
+    "y": 55.8
+   }
+  ],
+  "steps": [
+   {
+    "label": "Pass, dann neuer Platz",
+    "say": "Jede Dreiergruppe hat einen Ball. Der Erste spielt zum Partner und läuft sofort nach vorn auf einen neuen Platz. Schon steht wieder ein Dreieck.",
+    "moves": [
+     {
+      "who": "b1",
+      "to": [
+       28.6,
+       15.6
+      ],
+      "type": "pass"
+     },
+     {
+      "who": "n2",
+      "to": [
+       40,
+       7
+      ],
+      "type": "lauf",
+      "delay": 0.3
+     },
+     {
+      "who": "n4",
+      "to": [
+       36,
+       23
+      ],
+      "type": "lauf",
+      "delay": 0.3
+     },
+     {
+      "who": "b2",
+      "to": [
+       70.6,
+       40.6
+      ],
+      "type": "pass"
+     },
+     {
+      "who": "d5",
+      "to": [
+       58,
+       48
+      ],
+      "type": "lauf",
+      "delay": 0.3
+     },
+     {
+      "who": "d7",
+      "to": [
+       62,
+       32
+      ],
+      "type": "lauf",
+      "delay": 0.3
+     }
+    ]
+   },
+   {
+    "label": "Wieder ein Dreieck",
+    "say": "Der Ball geht weiter nach vorn. Wer gespielt hat, sucht sich die neue Spitze. So zieht das Dreieck übers Feld.",
+    "moves": [
+     {
+      "who": "b1",
+      "to": [
+       40.6,
+       7.6
+      ],
+      "type": "pass"
+     },
+     {
+      "who": "n3",
+      "to": [
+       52,
+       15
+      ],
+      "type": "lauf",
+      "delay": 0.3
+     },
+     {
+      "who": "b2",
+      "to": [
+       58.6,
+       48.6
+      ],
+      "type": "pass"
+     },
+     {
+      "who": "d6",
+      "to": [
+       46,
+       40
+      ],
+      "type": "lauf",
+      "delay": 0.3
+     }
+    ]
+   },
+   {
+    "label": "Der Ball geht über alle drei",
+    "say": "Jeder ist mal dran. Die zweite Gruppe macht genau dasselbe, nur in die andere Richtung.",
+    "moves": [
+     {
+      "who": "b1",
+      "to": [
+       52.6,
+       15.6
+      ],
+      "type": "pass"
+     },
+     {
+      "who": "n2",
+      "to": [
+       64,
+       7
+      ],
+      "type": "lauf",
+      "delay": 0.3
+     },
+     {
+      "who": "n4",
+      "to": [
+       62,
+       24
+      ],
+      "type": "lauf",
+      "delay": 0.3
+     },
+     {
+      "who": "b2",
+      "to": [
+       46.6,
+       40.6
+      ],
+      "type": "pass"
+     },
+     {
+      "who": "d5",
+      "to": [
+       34,
+       48
+      ],
+      "type": "lauf",
+      "delay": 0.3
+     },
+     {
+      "who": "d7",
+      "to": [
+       36,
+       31
+      ],
+      "type": "lauf",
+      "delay": 0.3
+     }
+    ]
+   },
+   {
+    "label": "Am Ende umdrehen",
+    "say": "Noch ein Pass, dann ist das Ende erreicht. Die Gruppe dreht um und zieht genauso zurück. Das Ziel bleibt ein sauberes Dreieck bei jedem Pass, und nach zwei Minuten gibt's neue Gruppen.",
+    "moves": [
+     {
+      "who": "b1",
+      "to": [
+       62.6,
+       24.6
+      ],
+      "type": "pass"
+     },
+     {
+      "who": "n3",
+      "to": [
+       75,
+       15
+      ],
+      "type": "lauf",
+      "delay": 0.3
+     },
+     {
+      "who": "n2",
+      "to": [
+       72,
+       7
+      ],
+      "type": "lauf",
+      "delay": 0.5
+     },
+     {
+      "who": "b2",
+      "to": [
+       36.6,
+       31.6
+      ],
+      "type": "pass"
+     },
+     {
+      "who": "d6",
+      "to": [
+       23,
+       40
+      ],
+      "type": "lauf",
+      "delay": 0.3
+     },
+     {
+      "who": "d5",
+      "to": [
+       26,
+       48
+      ],
+      "type": "lauf",
+      "delay": 0.5
+     }
+    ]
+   }
+  ],
+  "dims": [
+   {
+    "x1": 10,
+    "y1": 58.6,
+    "x2": 88,
+    "y2": 58.6,
+    "text": "30 m"
+   },
+   {
+    "x1": 96,
+    "y1": 4,
+    "x2": 96,
+    "y2": 51,
+    "text": "20 m"
+   }
+  ]
+ },
+ "versions": [
+  {
+   "label": "Steigerung",
+   "say": "Und jetzt die Steigerung: Ein Störer läuft zwischen zwei Gruppen mit.",
+   "title": "Ein Störer für zwei Gruppen",
+   "text": "Ein Spieler aus Team Rot läuft passiv mit und stellt Passwege zu, ohne den Ball zu spielen. Er wechselt immer wieder zwischen zwei Gruppen. Die Gruppe sucht den freien Weg, und das Dreieck dreht sich dabei.",
+   "board": {
+    "players": [
+     {
+      "id": "n2",
+      "team": "a",
+      "x": 16,
+      "y": 7,
+      "label": "2"
+     },
+     {
+      "id": "n3",
+      "team": "a",
+      "x": 28,
+      "y": 15,
+      "label": "3"
+     },
+     {
+      "id": "n4",
+      "team": "a",
+      "x": 17,
+      "y": 23,
+      "label": "4"
+     },
+     {
+      "id": "d5",
+      "team": "d",
+      "x": 82,
+      "y": 48,
+      "label": "5"
+     },
+     {
+      "id": "d6",
+      "team": "d",
+      "x": 70,
+      "y": 40,
+      "label": "6"
+     },
+     {
+      "id": "d7",
+      "team": "d",
+      "x": 81,
+      "y": 32,
+      "label": "7"
+     },
+     {
+      "id": "r12",
+      "team": "b",
+      "x": 49,
+      "y": 27.5,
+      "label": "12"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 44,
+      "y": 55.3,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b1",
+      "x": 16.6,
+      "y": 7.6
+     },
+     {
+      "id": "b2",
+      "x": 82.6,
+      "y": 48.6
+     },
+     {
+      "id": "s1",
+      "x": 47.5,
+      "y": 55.8
+     },
+     {
+      "id": "s2",
+      "x": 50,
+      "y": 55.8
+     }
+    ],
+    "steps": [
+     {
+      "label": "Störer stellt zu, Pass ins Freie",
+      "say": "Der Störer läuft passiv mit und stellt einen Passweg zu. Also geht der Ball zum anderen Partner, und das Dreieck dreht sich.",
+      "moves": [
+       {
+        "who": "r12",
+        "to": [
+         23,
+         12
+        ],
+        "type": "lauf"
+       },
+       {
+        "who": "b1",
+        "to": [
+         17.6,
+         23.6
+        ],
+        "type": "pass",
+        "after": true
+       },
+       {
+        "who": "n2",
+        "to": [
+         38,
+         5
+        ],
+        "type": "lauf",
+        "delay": 0.9
+       },
+       {
+        "who": "n3",
+        "to": [
+         32,
+         17
+        ],
+        "type": "lauf",
+        "delay": 1.0
+       }
+      ]
+     },
+     {
+      "label": "Wechsel zur zweiten Gruppe",
+      "say": "Dann wechselt der Störer zur zweiten Gruppe. Auch dort sucht der Ballführende den freien Partner.",
+      "moves": [
+       {
+        "who": "r12",
+        "to": [
+         26,
+         28
+        ],
+        "type": "lauf"
+       },
+       {
+        "who": "r12",
+        "to": [
+         60,
+         30
+        ],
+        "type": "lauf",
+        "after": true
+       },
+       {
+        "who": "r12",
+        "to": [
+         66,
+         48
+        ],
+        "type": "lauf",
+        "after": true
+       },
+       {
+        "who": "r12",
+        "to": [
+         75,
+         46
+        ],
+        "type": "lauf",
+        "after": true
+       },
+       {
+        "who": "b2",
+        "to": [
+         81.6,
+         32.6
+        ],
+        "type": "pass",
+        "after": true
+       },
+       {
+        "who": "d5",
+        "to": [
+         64,
+         50
+        ],
+        "type": "lauf",
+        "delay": 0.3,
+        "after": true
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "label": "Steigerung",
+   "say": "Und jetzt die zweite Steigerung, für die Älteren: Alles direkt, und der Störer darf abfangen.",
+   "title": "Direkt, Störer fängt ab",
+   "text": "Jetzt wird direkt gespielt, ohne Annahme. Der Störer darf Pässe abfangen. Wer den abgefangenen Pass gespielt hat, tauscht mit ihm und ist der neue Störer.",
+   "board": {
+    "players": [
+     {
+      "id": "n2",
+      "team": "a",
+      "x": 16,
+      "y": 7,
+      "label": "2"
+     },
+     {
+      "id": "n3",
+      "team": "a",
+      "x": 28,
+      "y": 15,
+      "label": "3"
+     },
+     {
+      "id": "n4",
+      "team": "a",
+      "x": 17,
+      "y": 23,
+      "label": "4"
+     },
+     {
+      "id": "d5",
+      "team": "d",
+      "x": 82,
+      "y": 48,
+      "label": "5"
+     },
+     {
+      "id": "d6",
+      "team": "d",
+      "x": 70,
+      "y": 40,
+      "label": "6"
+     },
+     {
+      "id": "d7",
+      "team": "d",
+      "x": 81,
+      "y": 32,
+      "label": "7"
+     },
+     {
+      "id": "r12",
+      "team": "b",
+      "x": 49,
+      "y": 27.5,
+      "label": "12"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 44,
+      "y": 55.3,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b1",
+      "x": 16.6,
+      "y": 7.6
+     },
+     {
+      "id": "b2",
+      "x": 82.6,
+      "y": 48.6
+     },
+     {
+      "id": "s1",
+      "x": 47.5,
+      "y": 55.8
+     },
+     {
+      "id": "s2",
+      "x": 50,
+      "y": 55.8
+     }
+    ],
+    "steps": [
+     {
+      "label": "Direkt weiterspielen",
+      "say": "Pass, und direkt weiter. Die Gruppe hält das Tempo hoch, und wer gespielt hat, läuft sofort nach vorn.",
+      "moves": [
+       {
+        "who": "b1",
+        "to": [
+         28.6,
+         15.6
+        ],
+        "type": "pass"
+       },
+       {
+        "who": "b1",
+        "to": [
+         17.6,
+         23.6
+        ],
+        "type": "pass",
+        "after": true
+       },
+       {
+        "who": "n2",
+        "to": [
+         40,
+         7
+        ],
+        "type": "lauf",
+        "delay": 0.3
+       },
+       {
+        "who": "n3",
+        "to": [
+         42,
+         19
+        ],
+        "type": "lauf",
+        "delay": 1.0
+       },
+       {
+        "who": "r12",
+        "to": [
+         36,
+         22
+        ],
+        "type": "lauf",
+        "delay": 0.6
+       }
+      ]
+     },
+     {
+      "label": "Abgefangen, dann tauschen",
+      "say": "Der Pass nach vorn ist zu langsam. Der Störer läuft dazwischen und fängt ab. Jetzt tauscht er mit dem Passgeber.",
+      "moves": [
+       {
+        "who": "r12",
+        "to": [
+         32,
+         21.5
+        ],
+        "type": "lauf"
+       },
+       {
+        "who": "b1",
+        "to": [
+         32.6,
+         22.1
+        ],
+        "type": "pass",
+        "delay": 0.3
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

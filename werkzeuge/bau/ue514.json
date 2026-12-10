@@ -1,0 +1,1083 @@
+{
+ "title": "Auf Zuruf ins richtige Tor",
+ "code": "UE-514",
+ "kind": "Spielform",
+ "focuses": [
+  "Erwärmung",
+  "Torschuss",
+  "Dribbling"
+ ],
+ "age_groups": [
+  "F-Jugend",
+  "E-Jugend",
+  "D-Jugend",
+  "C-Jugend",
+  "B-Jugend",
+  "A-Jugend",
+  "Amateure"
+ ],
+ "altersbereiche": [
+  "U9-U11",
+  "U12-U14",
+  "U15-U17",
+  "U18+"
+ ],
+ "duration_minutes": 15,
+ "players_min": 6,
+ "players_max": 16,
+ "field_size": "25 x 25 m",
+ "description": "Vier Minitore, an jeder Seite eins, nummeriert von eins bis vier. Alle dribbeln in der Mitte, und der Trainer ruft eine Zahl. Dann schießen alle so schnell wie möglich in dieses Tor. Jeder Treffer gibt einen Punkt.",
+ "organisation": [
+  "Aufbauen: Ein Feld von 25 mal 25 Metern, an jeder Seite ein Minitor, nummeriert von eins bis vier.",
+  "Verteilen: Jeder hat einen Ball und dribbelt in der Mitte. Der Trainer steht mit Ersatzbällen am Rand. Hier siehst du sechs Spieler, es dürfen gern mehr sein.",
+  "Ablauf: Erst locker dribbeln. Ruft der Trainer eine Zahl, schießen alle so schnell wie möglich in dieses Tor. Dann Ball holen, zurück in die Mitte und weiter dribbeln. Die Zahlen kommen immer schneller.",
+  "Wertung/Wechsel: Jeder Treffer gibt einen Punkt, jeder zählt für sich. Nach drei Minuten eine Minute locker. Jüngere: kleineres Feld, mehr Zeit. Ältere: Fassung zwei."
+ ],
+ "organisation_show": [
+  "lines",
+  "cones",
+  "players",
+  "balls,arrows"
+ ],
+ "coaching_points": [
+  "Beim Dribbeln die Tore im Blick",
+  "Schnell abdrehen, Ball eng mitnehmen",
+  "Flach und genau, lieber sicher als hart",
+  "Nach dem Schuss sofort zum Ball"
+ ],
+ "materials": [
+  "4 Minitore",
+  "4 Hütchen",
+  "1 Ball pro Spieler"
+ ],
+ "access": "abo",
+ "hidden": true,
+ "wartet_auf_ton": true,
+ "say_intro": "Auf Zuruf ins richtige Tor. Vier Minitore, nummeriert von eins bis vier, und alle dribbeln in der Mitte. Der Trainer ruft eine Zahl, und alle schießen in dieses Tor. Hier siehst du sechs Spieler, es dürfen gern mehr sein.",
+ "board": {
+  "lines": [
+   {
+    "type": "rect",
+    "x": 26,
+    "y": 4,
+    "w": 48,
+    "h": 48
+   }
+  ],
+  "goals": [
+   {
+    "x": 50,
+    "y": 4,
+    "side": "top"
+   },
+   {
+    "x": 74,
+    "y": 28,
+    "side": "right"
+   },
+   {
+    "x": 50,
+    "y": 52,
+    "side": "bottom"
+   },
+   {
+    "x": 26,
+    "y": 28,
+    "side": "left"
+   }
+  ],
+  "cones": [
+   {
+    "x": 26,
+    "y": 4,
+    "color": "orange"
+   },
+   {
+    "x": 74,
+    "y": 4,
+    "color": "orange"
+   },
+   {
+    "x": 26,
+    "y": 52,
+    "color": "orange"
+   },
+   {
+    "x": 74,
+    "y": 52,
+    "color": "orange"
+   }
+  ],
+  "labels": [
+   {
+    "x": 42,
+    "y": 2.2,
+    "text": "1"
+   },
+   {
+    "x": 79,
+    "y": 21,
+    "text": "2"
+   },
+   {
+    "x": 57,
+    "y": 56.4,
+    "text": "3"
+   },
+   {
+    "x": 21,
+    "y": 36,
+    "text": "4"
+   }
+  ],
+  "players": [
+   {
+    "id": "n2",
+    "team": "a",
+    "x": 34,
+    "y": 11.5,
+    "label": "2"
+   },
+   {
+    "id": "n3",
+    "team": "a",
+    "x": 60,
+    "y": 11.5,
+    "label": "3"
+   },
+   {
+    "id": "n4",
+    "team": "a",
+    "x": 40,
+    "y": 28,
+    "label": "4"
+   },
+   {
+    "id": "n5",
+    "team": "a",
+    "x": 55,
+    "y": 28,
+    "label": "5"
+   },
+   {
+    "id": "n6",
+    "team": "a",
+    "x": 35,
+    "y": 44.5,
+    "label": "6"
+   },
+   {
+    "id": "n7",
+    "team": "a",
+    "x": 62,
+    "y": 44.5,
+    "label": "7"
+   },
+   {
+    "id": "T",
+    "team": "c",
+    "x": 12,
+    "y": 44,
+    "label": "T"
+   }
+  ],
+  "balls": [
+   {
+    "id": "b2",
+    "x": 34.6,
+    "y": 12.1
+   },
+   {
+    "id": "b3",
+    "x": 60.6,
+    "y": 12.1
+   },
+   {
+    "id": "b4",
+    "x": 40.6,
+    "y": 28.6
+   },
+   {
+    "id": "b5",
+    "x": 55.6,
+    "y": 28.6
+   },
+   {
+    "id": "b6",
+    "x": 35.6,
+    "y": 45.1
+   },
+   {
+    "id": "b7",
+    "x": 62.6,
+    "y": 45.1
+   },
+   {
+    "id": "s1",
+    "x": 9.5,
+    "y": 48.5
+   },
+   {
+    "id": "s2",
+    "x": 12.5,
+    "y": 49.5
+   }
+  ],
+  "steps": [
+   {
+    "label": "Alle dribbeln in der Mitte",
+    "say": "Jeder hat einen Ball und dribbelt locker in der Mitte. Die Tore immer im Blick, die Ohren beim Trainer.",
+    "moves": [
+     {
+      "who": "n2",
+      "to": [
+       40,
+       16
+      ],
+      "type": "dribbling",
+      "ball": "b2"
+     },
+     {
+      "who": "n3",
+      "to": [
+       54,
+       9
+      ],
+      "type": "dribbling",
+      "delay": 0.1,
+      "ball": "b3"
+     },
+     {
+      "who": "n4",
+      "to": [
+       36,
+       24
+      ],
+      "type": "dribbling",
+      "delay": 0.2,
+      "ball": "b4"
+     },
+     {
+      "who": "n5",
+      "to": [
+       60,
+       34
+      ],
+      "type": "dribbling",
+      "delay": 0.3,
+      "ball": "b5"
+     },
+     {
+      "who": "n6",
+      "to": [
+       42,
+       40
+      ],
+      "type": "dribbling",
+      "delay": 0.4,
+      "ball": "b6"
+     },
+     {
+      "who": "n7",
+      "to": [
+       56,
+       47
+      ],
+      "type": "dribbling",
+      "delay": 0.5,
+      "ball": "b7"
+     }
+    ]
+   },
+   {
+    "label": "Zuruf: Zwei!",
+    "say": "Der Trainer ruft: Zwei! Sofort drehen alle ab und schießen so schnell wie möglich ins Tor mit der Zwei.",
+    "moves": [
+     {
+      "who": "b5",
+      "to": [
+       75.5,
+       30.4
+      ],
+      "type": "pass"
+     },
+     {
+      "who": "n3",
+      "to": [
+       62,
+       18
+      ],
+      "type": "dribbling",
+      "ball": "b3"
+     },
+     {
+      "who": "b3",
+      "to": [
+       75.5,
+       25.5
+      ],
+      "type": "pass",
+      "after": true
+     },
+     {
+      "who": "n7",
+      "to": [
+       63,
+       40
+      ],
+      "type": "dribbling",
+      "ball": "b7"
+     },
+     {
+      "who": "b7",
+      "to": [
+       75.5,
+       31.4
+      ],
+      "type": "pass",
+      "after": true
+     },
+     {
+      "who": "n2",
+      "to": [
+       52,
+       20
+      ],
+      "type": "dribbling",
+      "ball": "b2"
+     },
+     {
+      "who": "b2",
+      "to": [
+       75.5,
+       26.7
+      ],
+      "type": "pass",
+      "after": true
+     },
+     {
+      "who": "n4",
+      "to": [
+       50,
+       27
+      ],
+      "type": "dribbling",
+      "ball": "b4"
+     },
+     {
+      "who": "b4",
+      "to": [
+       75.5,
+       28
+      ],
+      "type": "pass",
+      "after": true
+     },
+     {
+      "who": "n6",
+      "to": [
+       55,
+       42
+      ],
+      "type": "dribbling",
+      "ball": "b6"
+     },
+     {
+      "who": "b6",
+      "to": [
+       75.5,
+       29.2
+      ],
+      "type": "pass",
+      "after": true
+     }
+    ]
+   },
+   {
+    "label": "Ball holen, zurück in die Mitte",
+    "say": "Jeder holt seinen Ball und dribbelt zurück in die Mitte. Jetzt wird's schneller, die nächste Zahl kommt gleich.",
+    "moves": [
+     {
+      "who": "n2",
+      "to": [
+       74.9,
+       26.1
+      ],
+      "type": "lauf"
+     },
+     {
+      "who": "n2",
+      "to": [
+       40,
+       14
+      ],
+      "type": "dribbling",
+      "after": true,
+      "ball": "b2"
+     },
+     {
+      "who": "n3",
+      "to": [
+       74.9,
+       24.9
+      ],
+      "type": "lauf",
+      "delay": 0.1
+     },
+     {
+      "who": "n3",
+      "to": [
+       56,
+       12
+      ],
+      "type": "dribbling",
+      "after": true,
+      "ball": "b3"
+     },
+     {
+      "who": "n4",
+      "to": [
+       74.9,
+       27.4
+      ],
+      "type": "lauf",
+      "delay": 0.2
+     },
+     {
+      "who": "n4",
+      "to": [
+       46,
+       26
+      ],
+      "type": "dribbling",
+      "after": true,
+      "ball": "b4"
+     },
+     {
+      "who": "n5",
+      "to": [
+       74.9,
+       29.8
+      ],
+      "type": "lauf",
+      "delay": 0.3
+     },
+     {
+      "who": "n5",
+      "to": [
+       60,
+       30
+      ],
+      "type": "dribbling",
+      "after": true,
+      "ball": "b5"
+     },
+     {
+      "who": "n6",
+      "to": [
+       74.9,
+       28.6
+      ],
+      "type": "lauf",
+      "delay": 0.4
+     },
+     {
+      "who": "n6",
+      "to": [
+       40,
+       40
+      ],
+      "type": "dribbling",
+      "after": true,
+      "ball": "b6"
+     },
+     {
+      "who": "n7",
+      "to": [
+       74.9,
+       30.8
+      ],
+      "type": "lauf",
+      "delay": 0.5
+     },
+     {
+      "who": "n7",
+      "to": [
+       58,
+       44
+      ],
+      "type": "dribbling",
+      "after": true,
+      "ball": "b7"
+     }
+    ]
+   },
+   {
+    "label": "Zuruf: Vier! Treffer, Punkt",
+    "say": "Vier! Jetzt geht's ins Tor auf der anderen Seite. Jeder Treffer gibt einen Punkt. Dann wieder Ball holen, weiter dribbeln, und der Trainer ruft die nächste Zahl.",
+    "moves": [
+     {
+      "who": "b4",
+      "to": [
+       24.5,
+       27.7
+      ],
+      "type": "pass"
+     },
+     {
+      "who": "n2",
+      "to": [
+       34,
+       20
+      ],
+      "type": "dribbling",
+      "ball": "b2"
+     },
+     {
+      "who": "b2",
+      "to": [
+       24.5,
+       25.5
+      ],
+      "type": "pass",
+      "after": true
+     },
+     {
+      "who": "n6",
+      "to": [
+       34,
+       35
+      ],
+      "type": "dribbling",
+      "ball": "b6"
+     },
+     {
+      "who": "b6",
+      "to": [
+       24.5,
+       30.8
+      ],
+      "type": "pass",
+      "after": true
+     },
+     {
+      "who": "n3",
+      "to": [
+       44,
+       20
+      ],
+      "type": "dribbling",
+      "ball": "b3"
+     },
+     {
+      "who": "b3",
+      "to": [
+       24.5,
+       26.6
+      ],
+      "type": "pass",
+      "after": true
+     },
+     {
+      "who": "n5",
+      "to": [
+       48,
+       31
+      ],
+      "type": "dribbling",
+      "ball": "b5"
+     },
+     {
+      "who": "b5",
+      "to": [
+       24.5,
+       28.8
+      ],
+      "type": "pass",
+      "after": true
+     },
+     {
+      "who": "n7",
+      "to": [
+       46,
+       38
+      ],
+      "type": "dribbling",
+      "ball": "b7"
+     },
+     {
+      "who": "b7",
+      "to": [
+       24.5,
+       29.8
+      ],
+      "type": "pass",
+      "after": true
+     }
+    ]
+   }
+  ],
+  "dims": [
+   {
+    "x1": 26,
+    "y1": 58.6,
+    "x2": 74,
+    "y2": 58.6,
+    "text": "25 m"
+   },
+   {
+    "x1": 82,
+    "y1": 4,
+    "x2": 82,
+    "y2": 52,
+    "text": "25 m"
+   }
+  ]
+ },
+ "versions": [
+  {
+   "label": "Steigerung",
+   "say": "Und jetzt die Steigerung: Der Trainer ruft zwei Zahlen, und jeder sucht sich eins der beiden Tore aus.",
+   "title": "Zwei Zahlen, freie Wahl",
+   "text": "Der Trainer ruft zwei Zahlen. Jeder entscheidet selbst, in welches der beiden Tore er schießt, meist ins nähere. Wer zu lange überlegt, verliert Zeit.",
+   "board": {
+    "players": [
+     {
+      "id": "n2",
+      "team": "a",
+      "x": 34,
+      "y": 11.5,
+      "label": "2"
+     },
+     {
+      "id": "n3",
+      "team": "a",
+      "x": 60,
+      "y": 11.5,
+      "label": "3"
+     },
+     {
+      "id": "n4",
+      "team": "a",
+      "x": 40,
+      "y": 28,
+      "label": "4"
+     },
+     {
+      "id": "n5",
+      "team": "a",
+      "x": 55,
+      "y": 28,
+      "label": "5"
+     },
+     {
+      "id": "n6",
+      "team": "a",
+      "x": 35,
+      "y": 44.5,
+      "label": "6"
+     },
+     {
+      "id": "n7",
+      "team": "a",
+      "x": 62,
+      "y": 44.5,
+      "label": "7"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 12,
+      "y": 44,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b2",
+      "x": 34.6,
+      "y": 12.1
+     },
+     {
+      "id": "b3",
+      "x": 60.6,
+      "y": 12.1
+     },
+     {
+      "id": "b4",
+      "x": 40.6,
+      "y": 28.6
+     },
+     {
+      "id": "b5",
+      "x": 55.6,
+      "y": 28.6
+     },
+     {
+      "id": "b6",
+      "x": 35.6,
+      "y": 45.1
+     },
+     {
+      "id": "b7",
+      "x": 62.6,
+      "y": 45.1
+     },
+     {
+      "id": "s1",
+      "x": 9.5,
+      "y": 48.5
+     },
+     {
+      "id": "s2",
+      "x": 12.5,
+      "y": 49.5
+     }
+    ],
+    "steps": [
+     {
+      "label": "Eins und drei!",
+      "say": "Eins und drei! Wer oben steht, schießt ins Tor mit der Eins, wer unten steht, ins Tor mit der Drei.",
+      "moves": [
+       {
+        "who": "b2",
+        "to": [
+         48.5,
+         2.5
+        ],
+        "type": "pass"
+       },
+       {
+        "who": "b3",
+        "to": [
+         51.5,
+         2.5
+        ],
+        "type": "pass",
+        "delay": 0.1
+       },
+       {
+        "who": "n4",
+        "to": [
+         44,
+         18
+        ],
+        "type": "dribbling",
+        "delay": 0.2,
+        "ball": "b4"
+       },
+       {
+        "who": "b4",
+        "to": [
+         47.5,
+         2.5
+        ],
+        "type": "pass",
+        "after": true
+       },
+       {
+        "who": "n5",
+        "to": [
+         56,
+         38
+        ],
+        "type": "dribbling",
+        "delay": 0.1,
+        "ball": "b5"
+       },
+       {
+        "who": "b5",
+        "to": [
+         52.5,
+         53.6
+        ],
+        "type": "pass",
+        "after": true
+       },
+       {
+        "who": "b6",
+        "to": [
+         48.5,
+         53.6
+        ],
+        "type": "pass"
+       },
+       {
+        "who": "b7",
+        "to": [
+         51,
+         53.6
+        ],
+        "type": "pass",
+        "delay": 0.2
+       }
+      ]
+     },
+     {
+      "label": "Treffer, Ball holen",
+      "say": "Jeder Treffer gibt einen Punkt. Dann Ball holen, zurück in die Mitte, und weiter geht's.",
+      "moves": [
+       {
+        "who": "n2",
+        "to": [
+         47.9,
+         6
+        ],
+        "type": "lauf"
+       },
+       {
+        "who": "n6",
+        "to": [
+         47.9,
+         49
+        ],
+        "type": "lauf",
+        "delay": 0.1
+       },
+       {
+        "who": "n3",
+        "to": [
+         51,
+         6
+        ],
+        "type": "lauf",
+        "delay": 0.2
+       },
+       {
+        "who": "n7",
+        "to": [
+         50.4,
+         49
+        ],
+        "type": "lauf",
+        "delay": 0.3
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "label": "Steigerung",
+   "say": "Und jetzt die zweite Steigerung, für die Älteren: Die gerufene Zahl ist genau das Tor, in das keiner schießen darf.",
+   "title": "Gerufenes Tor ist tabu",
+   "text": "Ruft der Trainer eine Zahl, darf genau dieses Tor nicht getroffen werden. Jeder wählt schnell eins der drei anderen Tore. Das verlangt einen klaren Kopf, und es wird eng, wenn alle dasselbe Tor wählen.",
+   "board": {
+    "players": [
+     {
+      "id": "n2",
+      "team": "a",
+      "x": 34,
+      "y": 11.5,
+      "label": "2"
+     },
+     {
+      "id": "n3",
+      "team": "a",
+      "x": 60,
+      "y": 11.5,
+      "label": "3"
+     },
+     {
+      "id": "n4",
+      "team": "a",
+      "x": 40,
+      "y": 28,
+      "label": "4"
+     },
+     {
+      "id": "n5",
+      "team": "a",
+      "x": 55,
+      "y": 28,
+      "label": "5"
+     },
+     {
+      "id": "n6",
+      "team": "a",
+      "x": 35,
+      "y": 44.5,
+      "label": "6"
+     },
+     {
+      "id": "n7",
+      "team": "a",
+      "x": 62,
+      "y": 44.5,
+      "label": "7"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 12,
+      "y": 44,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b2",
+      "x": 34.6,
+      "y": 12.1
+     },
+     {
+      "id": "b3",
+      "x": 60.6,
+      "y": 12.1
+     },
+     {
+      "id": "b4",
+      "x": 40.6,
+      "y": 28.6
+     },
+     {
+      "id": "b5",
+      "x": 55.6,
+      "y": 28.6
+     },
+     {
+      "id": "b6",
+      "x": 35.6,
+      "y": 45.1
+     },
+     {
+      "id": "b7",
+      "x": 62.6,
+      "y": 45.1
+     },
+     {
+      "id": "s1",
+      "x": 9.5,
+      "y": 48.5
+     },
+     {
+      "id": "s2",
+      "x": 12.5,
+      "y": 49.5
+     }
+    ],
+    "steps": [
+     {
+      "label": "Zwei! Also nicht ins Tor zwei",
+      "say": "Zwei! Das Tor mit der Zwei ist jetzt tabu. Jeder sucht sich schnell eins der anderen Tore.",
+      "moves": [
+       {
+        "who": "b2",
+        "to": [
+         48.5,
+         2.5
+        ],
+        "type": "pass"
+       },
+       {
+        "who": "b3",
+        "to": [
+         51.5,
+         2.5
+        ],
+        "type": "pass",
+        "delay": 0.1
+       },
+       {
+        "who": "b4",
+        "to": [
+         24.5,
+         27.5
+        ],
+        "type": "pass",
+        "delay": 0.2
+       },
+       {
+        "who": "n6",
+        "to": [
+         32,
+         36
+        ],
+        "type": "dribbling",
+        "ball": "b6"
+       },
+       {
+        "who": "b6",
+        "to": [
+         24.5,
+         30
+        ],
+        "type": "pass",
+        "after": true
+       },
+       {
+        "who": "b7",
+        "to": [
+         51,
+         53.6
+        ],
+        "type": "pass",
+        "delay": 0.1
+       },
+       {
+        "who": "n5",
+        "to": [
+         54,
+         40
+        ],
+        "type": "dribbling",
+        "delay": 0.2,
+        "ball": "b5"
+       },
+       {
+        "who": "b5",
+        "to": [
+         49,
+         53.6
+        ],
+        "type": "pass",
+        "after": true
+       }
+      ]
+     },
+     {
+      "label": "Treffer, weiter dribbeln",
+      "say": "Jeder Treffer in ein erlaubtes Tor gibt einen Punkt. Ball holen, weiter dribbeln, und gleich kommt die nächste Zahl.",
+      "moves": [
+       {
+        "who": "n2",
+        "to": [
+         47.9,
+         6
+        ],
+        "type": "lauf"
+       },
+       {
+        "who": "n4",
+        "to": [
+         27,
+         26.9
+        ],
+        "type": "lauf",
+        "delay": 0.1
+       },
+       {
+        "who": "n7",
+        "to": [
+         50.4,
+         49
+        ],
+        "type": "lauf",
+        "delay": 0.2
+       },
+       {
+        "who": "n3",
+        "to": [
+         51,
+         6
+        ],
+        "type": "lauf",
+        "delay": 0.3
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

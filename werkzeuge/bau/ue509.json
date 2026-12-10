@@ -1,0 +1,642 @@
+{
+ "title": "Zehn Pässe im Team",
+ "code": "UE-509",
+ "kind": "Spielform",
+ "focuses": [
+  "Erwärmung",
+  "Zusammenspiel",
+  "Passspiel"
+ ],
+ "age_groups": [
+  "F-Jugend",
+  "E-Jugend",
+  "D-Jugend",
+  "C-Jugend",
+  "B-Jugend",
+  "A-Jugend",
+  "Amateure"
+ ],
+ "altersbereiche": [
+  "U9-U11",
+  "U12-U14",
+  "U15-U17",
+  "U18+"
+ ],
+ "duration_minutes": 15,
+ "players_min": 8,
+ "players_max": 16,
+ "field_size": "20 x 20 m",
+ "description": "Zwei Teams, ein Ball, ein Feld. Wer den Ball hat, lässt ihn im Team laufen, und zehn Pässe am Stück geben einen Punkt. Am Anfang verteidigt das andere Team nur durch Stellen und Abfangen, ohne Zweikampf. So kommen alle locker in Bewegung, bevor es richtig zur Sache geht.",
+ "organisation": [
+  "Aufbauen: Ein Feld von 20 mal 20 Metern, vier Hütchen an den Ecken.",
+  "Verteilen: Zwei gleich große Teams, Team Neon und Team Rot, gemischt im Feld, dazu ein Ball. Der Trainer steht mit Ersatzbällen am Rand. Hier siehst du vier gegen vier, es dürfen gern bis zu acht gegen acht sein.",
+  "Ablauf: Das Team mit Ball passt sich den Ball zu und zählt laut mit. Das andere Team läuft in die Passwege und fängt Pässe ab, aber ohne Zweikampf. Wer den Ball erobert, zählt von vorn.",
+  "Wertung/Wechsel: Zehn Pässe am Stück geben einen Punkt, danach bekommt das andere Team den Ball. Nach drei Minuten eine Minute locker, dann die nächste Runde. Jüngere: größeres Feld und nur Stellen. Ältere: Fassung zwei."
+ ],
+ "organisation_show": [
+  "lines",
+  "cones",
+  "players",
+  "balls,arrows"
+ ],
+ "coaching_points": [
+  "Nach dem Pass sofort neu anbieten",
+  "Breit machen und das ganze Feld nutzen",
+  "Flach und genau passen, laut mitzählen",
+  "Ohne Ball in den Passweg laufen, nicht in den Zweikampf"
+ ],
+ "materials": [
+  "4 Hütchen",
+  "1 Ball und Ersatzbälle",
+  "Leibchen in zwei Farben"
+ ],
+ "access": "abo",
+ "hidden": true,
+ "wartet_auf_ton": true,
+ "say_intro": "Zehn Pässe im Team. Zwei Teams, ein Ball. Wer zehn Pässe am Stück schafft, holt sich einen Punkt. Hier siehst du vier gegen vier, es dürfen gern mehr sein.",
+ "board": {
+  "lines": [
+   {
+    "type": "rect",
+    "x": 26,
+    "y": 4,
+    "w": 48,
+    "h": 48
+   }
+  ],
+  "goals": [],
+  "cones": [
+   {
+    "x": 26,
+    "y": 4,
+    "color": "orange"
+   },
+   {
+    "x": 74,
+    "y": 4,
+    "color": "orange"
+   },
+   {
+    "x": 26,
+    "y": 52,
+    "color": "orange"
+   },
+   {
+    "x": 74,
+    "y": 52,
+    "color": "orange"
+   }
+  ],
+  "players": [
+   {
+    "id": "n2",
+    "team": "a",
+    "x": 32,
+    "y": 10,
+    "label": "2"
+   },
+   {
+    "id": "r12",
+    "team": "b",
+    "x": 47,
+    "y": 9,
+    "label": "12"
+   },
+   {
+    "id": "n3",
+    "team": "a",
+    "x": 64,
+    "y": 10.5,
+    "label": "3"
+   },
+   {
+    "id": "r13",
+    "team": "b",
+    "x": 34,
+    "y": 27,
+    "label": "13"
+   },
+   {
+    "id": "n4",
+    "team": "a",
+    "x": 51,
+    "y": 26.5,
+    "label": "4"
+   },
+   {
+    "id": "r14",
+    "team": "b",
+    "x": 67,
+    "y": 27,
+    "label": "14"
+   },
+   {
+    "id": "n5",
+    "team": "a",
+    "x": 40,
+    "y": 44,
+    "label": "5"
+   },
+   {
+    "id": "r15",
+    "team": "b",
+    "x": 58,
+    "y": 44,
+    "label": "15"
+   },
+   {
+    "id": "T",
+    "team": "c",
+    "x": 16,
+    "y": 20,
+    "label": "T"
+   }
+  ],
+  "balls": [
+   {
+    "id": "b1",
+    "x": 32.6,
+    "y": 10.6
+   },
+   {
+    "id": "s1",
+    "x": 13.5,
+    "y": 24.5
+   },
+   {
+    "id": "s2",
+    "x": 16.5,
+    "y": 25.5
+   }
+  ],
+  "steps": [
+   {
+    "label": "Neon passt, alle zählen mit",
+    "say": "Team Neon hat den Ball. Flach zum freien Mann in der Mitte, und alle zählen laut mit. Eins! Die anderen laufen sich gleich frei.",
+    "moves": [
+     {
+      "who": "b1",
+      "to": [
+       51.6,
+       27.1
+      ],
+      "type": "pass"
+     },
+     {
+      "who": "n3",
+      "to": [
+       66,
+       17
+      ],
+      "type": "lauf",
+      "delay": 0.5
+     },
+     {
+      "who": "n5",
+      "to": [
+       43,
+       46
+      ],
+      "type": "lauf",
+      "delay": 0.5
+     },
+     {
+      "who": "n2",
+      "to": [
+       37,
+       18
+      ],
+      "type": "lauf",
+      "delay": 0.7
+     },
+     {
+      "who": "r12",
+      "to": [
+       45,
+       15
+      ],
+      "type": "lauf",
+      "delay": 0.9
+     },
+     {
+      "who": "r15",
+      "to": [
+       57,
+       40
+      ],
+      "type": "lauf",
+      "delay": 0.9
+     }
+    ]
+   },
+   {
+    "label": "Rot stellt nur zu, kein Zweikampf",
+    "say": "Rot verteidigt erst nur mit Stellen. Kein Zweikampf, die Roten laufen in die Passwege. Also sucht Neon den freien Weg. Zwei!",
+    "moves": [
+     {
+      "who": "r13",
+      "to": [
+       43,
+       24
+      ],
+      "type": "lauf"
+     },
+     {
+      "who": "r14",
+      "to": [
+       60,
+       21
+      ],
+      "type": "lauf"
+     },
+     {
+      "who": "b1",
+      "to": [
+       43.6,
+       46.6
+      ],
+      "type": "pass",
+      "after": true
+     }
+    ]
+   },
+   {
+    "label": "Abgefangen, jetzt zählt Rot",
+    "say": "Der nächste Pass ist zu ungenau. Der Rote läuft dazwischen und fängt ihn ab. Jetzt hat Rot den Ball und zählt von vorn.",
+    "moves": [
+     {
+      "who": "r13",
+      "to": [
+       37,
+       37
+      ],
+      "type": "lauf"
+     },
+     {
+      "who": "b1",
+      "to": [
+       37.6,
+       37.6
+      ],
+      "type": "pass",
+      "delay": 0.35
+     }
+    ]
+   },
+   {
+    "label": "Zehn Pässe am Stück: Punkt",
+    "say": "Rot lässt den Ball laufen. Neun, zehn! Zehn Pässe am Stück, das gibt einen Punkt für Team Rot. Danach geht der Ball an Team Neon, und die zählen von vorn.",
+    "moves": [
+     {
+      "who": "b1",
+      "to": [
+       57.6,
+       40.6
+      ],
+      "type": "pass"
+     },
+     {
+      "who": "b1",
+      "to": [
+       60.6,
+       21.6
+      ],
+      "type": "pass",
+      "after": true
+     },
+     {
+      "who": "b1",
+      "to": [
+       66.6,
+       17.6
+      ],
+      "type": "pass",
+      "after": true
+     },
+     {
+      "who": "n4",
+      "to": [
+       50,
+       30
+      ],
+      "type": "lauf",
+      "delay": 0.3
+     }
+    ]
+   }
+  ],
+  "dims": [
+   {
+    "x1": 26,
+    "y1": 58.6,
+    "x2": 74,
+    "y2": 58.6,
+    "text": "20 m"
+   },
+   {
+    "x1": 82,
+    "y1": 4,
+    "x2": 82,
+    "y2": 52,
+    "text": "20 m"
+   }
+  ]
+ },
+ "versions": [
+  {
+   "label": "Steigerung",
+   "say": "Und jetzt die Steigerung: Jetzt darf Rot richtig verteidigen, mit Zweikampf.",
+   "title": "Jetzt mit Zweikampf",
+   "text": "Das Team ohne Ball darf jetzt in den Zweikampf gehen und den Ball erobern. Die Pässe müssen schneller kommen, und wer den Ball hat, schirmt ihn ab. Erst wenn alle warm sind.",
+   "board": {
+    "players": [
+     {
+      "id": "n2",
+      "team": "a",
+      "x": 32,
+      "y": 10,
+      "label": "2"
+     },
+     {
+      "id": "r12",
+      "team": "b",
+      "x": 47,
+      "y": 9,
+      "label": "12"
+     },
+     {
+      "id": "n3",
+      "team": "a",
+      "x": 64,
+      "y": 10.5,
+      "label": "3"
+     },
+     {
+      "id": "r13",
+      "team": "b",
+      "x": 34,
+      "y": 27,
+      "label": "13"
+     },
+     {
+      "id": "n4",
+      "team": "a",
+      "x": 51,
+      "y": 26.5,
+      "label": "4"
+     },
+     {
+      "id": "r14",
+      "team": "b",
+      "x": 67,
+      "y": 27,
+      "label": "14"
+     },
+     {
+      "id": "n5",
+      "team": "a",
+      "x": 40,
+      "y": 44,
+      "label": "5"
+     },
+     {
+      "id": "r15",
+      "team": "b",
+      "x": 58,
+      "y": 44,
+      "label": "15"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 16,
+      "y": 20,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b1",
+      "x": 32.6,
+      "y": 10.6
+     },
+     {
+      "id": "s1",
+      "x": 13.5,
+      "y": 24.5
+     },
+     {
+      "id": "s2",
+      "x": 16.5,
+      "y": 25.5
+     }
+    ],
+    "steps": [
+     {
+      "label": "Pass in die Mitte",
+      "say": "Neon spielt wieder in die Mitte. Doch jetzt rückt der Rote von außen sofort raus.",
+      "moves": [
+       {
+        "who": "b1",
+        "to": [
+         51.6,
+         27.1
+        ],
+        "type": "pass"
+       },
+       {
+        "who": "r14",
+        "to": [
+         60,
+         28
+        ],
+        "type": "lauf",
+        "delay": 0.4
+       }
+      ]
+     },
+     {
+      "label": "Rot erobert den Ball",
+      "say": "Er geht in den Zweikampf und erobert den Ball. Sofort spielt er zum freien Mitspieler, und Rot zählt.",
+      "moves": [
+       {
+        "who": "r14",
+        "to": [
+         56,
+         34
+        ],
+        "type": "abnehmen",
+        "ball": "b1"
+       },
+       {
+        "who": "b1",
+        "to": [
+         58.6,
+         44.6
+        ],
+        "type": "pass",
+        "after": true
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "label": "Steigerung",
+   "say": "Und jetzt die zweite Steigerung, für die Älteren: Höchstens zwei Kontakte, und nach dem Punkt bleibt der Ball beim Team.",
+   "title": "Zwei Kontakte, Ball bleibt",
+   "text": "Jeder hat höchstens zwei Kontakte: annehmen und weiterspielen. Schafft ein Team zehn Pässe, bekommt es den Punkt und behält den Ball. Es zählt sofort wieder bei eins los.",
+   "board": {
+    "players": [
+     {
+      "id": "n2",
+      "team": "a",
+      "x": 32,
+      "y": 10,
+      "label": "2"
+     },
+     {
+      "id": "r12",
+      "team": "b",
+      "x": 47,
+      "y": 9,
+      "label": "12"
+     },
+     {
+      "id": "n3",
+      "team": "a",
+      "x": 64,
+      "y": 10.5,
+      "label": "3"
+     },
+     {
+      "id": "r13",
+      "team": "b",
+      "x": 34,
+      "y": 27,
+      "label": "13"
+     },
+     {
+      "id": "n4",
+      "team": "a",
+      "x": 51,
+      "y": 26.5,
+      "label": "4"
+     },
+     {
+      "id": "r14",
+      "team": "b",
+      "x": 67,
+      "y": 27,
+      "label": "14"
+     },
+     {
+      "id": "n5",
+      "team": "a",
+      "x": 40,
+      "y": 44,
+      "label": "5"
+     },
+     {
+      "id": "r15",
+      "team": "b",
+      "x": 58,
+      "y": 44,
+      "label": "15"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 16,
+      "y": 20,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b1",
+      "x": 32.6,
+      "y": 10.6
+     },
+     {
+      "id": "s1",
+      "x": 13.5,
+      "y": 24.5
+     },
+     {
+      "id": "s2",
+      "x": 16.5,
+      "y": 25.5
+     }
+    ],
+    "steps": [
+     {
+      "label": "Annehmen und weiter",
+      "say": "Annehmen, weiterspielen, mehr Kontakte gibt's nicht. Der Ball läuft schnell durch die Reihen.",
+      "moves": [
+       {
+        "who": "b1",
+        "to": [
+         51.6,
+         27.1
+        ],
+        "type": "pass"
+       },
+       {
+        "who": "b1",
+        "to": [
+         64.6,
+         11.1
+        ],
+        "type": "pass",
+        "after": true
+       },
+       {
+        "who": "n4",
+        "to": [
+         52,
+         38
+        ],
+        "type": "lauf",
+        "delay": 0.6
+       },
+       {
+        "who": "n2",
+        "to": [
+         36,
+         18
+        ],
+        "type": "lauf",
+        "delay": 0.4
+       }
+      ]
+     },
+     {
+      "label": "Punkt, Neon behält den Ball",
+      "say": "Zehn! Das gibt einen Punkt für Team Neon. Der Ball bleibt bei Neon, und es geht sofort mit eins weiter.",
+      "moves": [
+       {
+        "who": "b1",
+        "to": [
+         52.6,
+         38.6
+        ],
+        "type": "pass"
+       },
+       {
+        "who": "b1",
+        "to": [
+         36.6,
+         18.6
+        ],
+        "type": "pass",
+        "after": true
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

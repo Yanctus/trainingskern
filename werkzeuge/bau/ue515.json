@@ -1,0 +1,475 @@
+{
+ "title": "Fußballtennis zu zweit",
+ "code": "UE-515",
+ "kind": "Spielform",
+ "focuses": [
+  "Erwärmung",
+  "Ballannahme",
+  "Zusammenspiel"
+ ],
+ "age_groups": [
+  "F-Jugend",
+  "E-Jugend",
+  "D-Jugend",
+  "C-Jugend",
+  "B-Jugend",
+  "A-Jugend",
+  "Amateure"
+ ],
+ "altersbereiche": [
+  "U9-U11",
+  "U12-U14",
+  "U15-U17",
+  "U18+"
+ ],
+ "duration_minutes": 15,
+ "players_min": 4,
+ "players_max": 16,
+ "field_size": "Felder je 10 x 6 m",
+ "description": "Fußballtennis im Kleinen: zwei gegen zwei, eine Hütchenreihe ist das Netz. Der Ball darf einmal aufspringen, und nach höchstens drei Kontakten im Team muss er rüber. Jeder Fehler gibt dem anderen Team einen Punkt. Ein lockerer Start mit vielen Ballkontakten, gut für die Annahme.",
+ "organisation": [
+  "Aufbauen: Ein Feld von 10 mal 6 Metern mit vier Hütchen an den Ecken. Eine Reihe aus sieben Hütchen in der Mitte ist das Netz.",
+  "Verteilen: Zwei gegen zwei, Team Neon auf der einen Seite, Team Rot auf der anderen, dazu ein Ball. Hier siehst du ein Feld, bei mehr Spielern stehen mehrere Felder nebeneinander. Der Trainer steht mit Ersatzbällen am Rand.",
+  "Ablauf: Der Ball darf auf jeder Seite einmal aufspringen. Höchstens drei Kontakte im Team, dann muss er rüber. Gespielt wird mit Fuß, Oberschenkel, Brust und Kopf.",
+  "Wertung/Wechsel: Jeder Fehler gibt einen Punkt für das andere Team, und wer den Punkt holt, schlägt auf. Nach drei Minuten neue Gegner. Jüngere: Der Ball darf öfter aufspringen. Ältere: Fassung zwei."
+ ],
+ "organisation_show": [
+  "lines",
+  "cones",
+  "players",
+  "balls,arrows"
+ ],
+ "coaching_points": [
+  "Weich annehmen, der Ball bleibt nah",
+  "Erst zum Partner auflegen, dann rüber",
+  "Rüber in die freie Ecke",
+  "Locker auf den Fußballen, bereit für den nächsten Ball"
+ ],
+ "materials": [
+  "11 Hütchen pro Feld",
+  "1 Ball pro Feld"
+ ],
+ "access": "abo",
+ "hidden": true,
+ "wartet_auf_ton": true,
+ "say_intro": "Fußballtennis zu zweit. Zwei gegen zwei, und die Hütchenreihe in der Mitte ist das Netz. Hier siehst du ein Feld, bei mehr Spielern stehen mehrere nebeneinander.",
+ "board": {
+  "lines": [
+   {
+    "type": "rect",
+    "x": 15,
+    "y": 8,
+    "w": 70,
+    "h": 42
+   }
+  ],
+  "goals": [],
+  "cones": [
+   {
+    "x": 15,
+    "y": 8,
+    "color": "orange"
+   },
+   {
+    "x": 85,
+    "y": 8,
+    "color": "orange"
+   },
+   {
+    "x": 15,
+    "y": 50,
+    "color": "orange"
+   },
+   {
+    "x": 85,
+    "y": 50,
+    "color": "orange"
+   },
+   {
+    "x": 50,
+    "y": 8.5,
+    "color": "orange"
+   },
+   {
+    "x": 50,
+    "y": 15,
+    "color": "orange"
+   },
+   {
+    "x": 50,
+    "y": 21.5,
+    "color": "orange"
+   },
+   {
+    "x": 50,
+    "y": 28,
+    "color": "orange"
+   },
+   {
+    "x": 50,
+    "y": 34.5,
+    "color": "orange"
+   },
+   {
+    "x": 50,
+    "y": 41,
+    "color": "orange"
+   },
+   {
+    "x": 50,
+    "y": 47.5,
+    "color": "orange"
+   }
+  ],
+  "players": [
+   {
+    "id": "n2",
+    "team": "a",
+    "x": 26,
+    "y": 18,
+    "label": "2"
+   },
+   {
+    "id": "n3",
+    "team": "a",
+    "x": 38,
+    "y": 38,
+    "label": "3"
+   },
+   {
+    "id": "r12",
+    "team": "b",
+    "x": 62,
+    "y": 18,
+    "label": "12"
+   },
+   {
+    "id": "r13",
+    "team": "b",
+    "x": 74,
+    "y": 38,
+    "label": "13"
+   },
+   {
+    "id": "T",
+    "team": "c",
+    "x": 24,
+    "y": 55.3,
+    "label": "T"
+   }
+  ],
+  "balls": [
+   {
+    "id": "b1",
+    "x": 26.6,
+    "y": 18.6
+   },
+   {
+    "id": "s1",
+    "x": 27.5,
+    "y": 55.8
+   },
+   {
+    "id": "s2",
+    "x": 30,
+    "y": 55.8
+   }
+  ],
+  "steps": [
+   {
+    "label": "Aufschlag über das Netz",
+    "say": "Team Neon schlägt auf und spielt den Ball über die Hütchen. Auf jeder Seite darf er einmal aufspringen.",
+    "moves": [
+     {
+      "who": "b1",
+      "to": [
+       62.6,
+       18.6
+      ],
+      "type": "pass"
+     }
+    ]
+   },
+   {
+    "label": "Annehmen, zum Partner",
+    "say": "Der Rote nimmt den Ball an, das ist der erste Kontakt. Mit dem zweiten legt er ihn seinem Partner auf.",
+    "moves": [
+     {
+      "who": "b1",
+      "to": [
+       74.6,
+       38.6
+      ],
+      "type": "pass"
+     }
+    ]
+   },
+   {
+    "label": "Dritter Kontakt: rüber",
+    "say": "Mehr als drei Kontakte im Team gibt's nicht. Also spielt der Partner den Ball sofort zurück auf die andere Seite.",
+    "moves": [
+     {
+      "who": "b1",
+      "to": [
+       38.6,
+       38.6
+      ],
+      "type": "pass"
+     }
+    ]
+   },
+   {
+    "label": "Ins Aus: Punkt für Rot",
+    "say": "Neon legt quer, doch der Ball über das Netz landet im Aus. Fehler, das gibt einen Punkt für Team Rot. Wer den Punkt holt, schlägt als Nächstes auf.",
+    "moves": [
+     {
+      "who": "b1",
+      "to": [
+       26.6,
+       18.6
+      ],
+      "type": "pass"
+     },
+     {
+      "who": "b1",
+      "to": [
+       92,
+       4
+      ],
+      "type": "pass",
+      "after": true
+     }
+    ]
+   }
+  ],
+  "dims": [
+   {
+    "x1": 15,
+    "y1": 58.6,
+    "x2": 85,
+    "y2": 58.6,
+    "text": "10 m"
+   },
+   {
+    "x1": 93,
+    "y1": 8,
+    "x2": 93,
+    "y2": 50,
+    "text": "6 m"
+   }
+  ]
+ },
+ "versions": [
+  {
+   "label": "Steigerung",
+   "say": "Und jetzt die Steigerung: Beim Zuspiel im Team darf der Ball nicht mehr aufspringen.",
+   "title": "Im Team ohne Aufsetzer",
+   "text": "Der Ball, der von drüben kommt, darf weiter einmal aufspringen. Aber das Zuspiel zum Partner muss durch die Luft kommen, ohne Aufsetzer. Das verlangt eine weiche, genaue Annahme.",
+   "board": {
+    "players": [
+     {
+      "id": "n2",
+      "team": "a",
+      "x": 26,
+      "y": 18,
+      "label": "2"
+     },
+     {
+      "id": "n3",
+      "team": "a",
+      "x": 38,
+      "y": 38,
+      "label": "3"
+     },
+     {
+      "id": "r12",
+      "team": "b",
+      "x": 62,
+      "y": 18,
+      "label": "12"
+     },
+     {
+      "id": "r13",
+      "team": "b",
+      "x": 74,
+      "y": 38,
+      "label": "13"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 24,
+      "y": 55.3,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b1",
+      "x": 62.6,
+      "y": 18.6
+     },
+     {
+      "id": "s1",
+      "x": 27.5,
+      "y": 55.8
+     },
+     {
+      "id": "s2",
+      "x": 30,
+      "y": 55.8
+     }
+    ],
+    "steps": [
+     {
+      "label": "Annahme, in der Luft zum Partner",
+      "say": "Rot schlägt auf. Neon nimmt an und legt den Ball durch die Luft zum Partner, ohne dass er aufspringt.",
+      "moves": [
+       {
+        "who": "b1",
+        "to": [
+         26.6,
+         18.6
+        ],
+        "type": "pass"
+       },
+       {
+        "who": "b1",
+        "to": [
+         38.6,
+         38.6
+        ],
+        "type": "pass",
+        "after": true
+       }
+      ]
+     },
+     {
+      "label": "Und rüber",
+      "say": "Der Partner spielt ihn mit dem dritten Kontakt über das Netz. Springt der Ball im Team auf, ist das ein Fehler und gibt einen Punkt für Rot.",
+      "moves": [
+       {
+        "who": "b1",
+        "to": [
+         74.6,
+         38.6
+        ],
+        "type": "pass"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "label": "Steigerung",
+   "say": "Und jetzt die zweite Steigerung, für die Älteren: Rüber geht der Ball nur noch mit dem Kopf oder als Volley.",
+   "title": "Nur Kopf oder Volley",
+   "text": "Über das Netz darf der Ball nur noch per Kopfball oder direkt aus der Luft gespielt werden. Der Partner muss ihn dafür hoch und genau auflegen.",
+   "board": {
+    "players": [
+     {
+      "id": "n2",
+      "team": "a",
+      "x": 26,
+      "y": 18,
+      "label": "2"
+     },
+     {
+      "id": "n3",
+      "team": "a",
+      "x": 38,
+      "y": 38,
+      "label": "3"
+     },
+     {
+      "id": "r12",
+      "team": "b",
+      "x": 62,
+      "y": 18,
+      "label": "12"
+     },
+     {
+      "id": "r13",
+      "team": "b",
+      "x": 74,
+      "y": 38,
+      "label": "13"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 24,
+      "y": 55.3,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b1",
+      "x": 26.6,
+      "y": 18.6
+     },
+     {
+      "id": "s1",
+      "x": 27.5,
+      "y": 55.8
+     },
+     {
+      "id": "s2",
+      "x": 30,
+      "y": 55.8
+     }
+    ],
+    "steps": [
+     {
+      "label": "Auflegen, Kopfball rüber",
+      "say": "Neon legt den Ball hoch auf, und der Partner köpft ihn über das Netz.",
+      "moves": [
+       {
+        "who": "b1",
+        "to": [
+         38.6,
+         38.6
+        ],
+        "type": "pass"
+       },
+       {
+        "who": "b1",
+        "to": [
+         74.6,
+         38.6
+        ],
+        "type": "pass",
+        "after": true
+       }
+      ]
+     },
+     {
+      "label": "Rot antwortet mit Volley",
+      "say": "Rot legt ebenfalls auf, und der Partner nimmt ihn volley. Wer anders rüberspielt, macht einen Fehler, und das gibt einen Punkt für das andere Team.",
+      "moves": [
+       {
+        "who": "b1",
+        "to": [
+         62.6,
+         18.6
+        ],
+        "type": "pass"
+       },
+       {
+        "who": "b1",
+        "to": [
+         26.6,
+         18.6
+        ],
+        "type": "pass",
+        "after": true
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

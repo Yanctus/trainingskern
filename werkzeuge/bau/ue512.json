@@ -1,0 +1,785 @@
+{
+ "title": "Den Zielball treffen",
+ "code": "UE-512",
+ "kind": "Spielform",
+ "focuses": [
+  "Erwärmung",
+  "Torschuss",
+  "Passspiel"
+ ],
+ "age_groups": [
+  "F-Jugend",
+  "E-Jugend",
+  "D-Jugend",
+  "C-Jugend",
+  "B-Jugend",
+  "A-Jugend",
+  "Amateure"
+ ],
+ "altersbereiche": [
+  "U9-U11",
+  "U12-U14",
+  "U15-U17",
+  "U18+"
+ ],
+ "duration_minutes": 15,
+ "players_min": 8,
+ "players_max": 16,
+ "field_size": "25 x 20 m",
+ "description": "In der Mitte liegt ein Zielball, zwei Teams stehen sich an den Längsseiten gegenüber. Jeder hat einen Ball und schießt flach auf den Zielball. Wer ihn über die Linie des anderen Teams treibt, holt einen Punkt. Bälle holt jeder selbst zurück, so bleiben alle in Bewegung.",
+ "organisation": [
+  "Aufbauen: Ein Feld von 25 mal 20 Metern, vier Hütchen an den Ecken. In der Mitte liegt ein Zielball, am besten in einer anderen Farbe.",
+  "Verteilen: Team Neon an der einen Längsseite, Team Rot gegenüber, jeder mit Ball. Der Trainer steht mit Ersatzbällen am Rand. Hier siehst du vier gegen vier, es dürfen gern mehr sein.",
+  "Ablauf: Alle schießen flach von der eigenen Linie auf den Zielball. Niemand stoppt ihn mit dem Fuß, er bewegt sich nur durch Treffer. Wer geschossen hat, holt seinen Ball selbst zurück.",
+  "Wertung/Wechsel: Rollt der Zielball über die Linie des anderen Teams, gibt das einen Punkt, dann kommt er zurück in die Mitte. Nach drei Minuten Seiten tauschen. Jüngere: schmaleres Feld. Ältere: Fassung zwei."
+ ],
+ "organisation_show": [
+  "lines",
+  "cones",
+  "players",
+  "balls,arrows"
+ ],
+ "coaching_points": [
+  "Flach schießen, mit Innenseite oder Spann",
+  "Standbein neben den Ball, Oberkörper über den Ball",
+  "Erst zielen, dann schießen",
+  "Nach dem Schuss sofort den Ball holen"
+ ],
+ "materials": [
+  "4 Hütchen",
+  "1 Ball pro Spieler",
+  "1 Zielball in anderer Farbe"
+ ],
+ "access": "abo",
+ "hidden": true,
+ "wartet_auf_ton": true,
+ "say_intro": "Den Zielball treffen. Zwei Teams, jeder mit Ball, und in der Mitte liegt ein Zielball. Wer ihn über die Linie der anderen schießt, holt einen Punkt. Hier siehst du vier gegen vier, es dürfen gern mehr sein.",
+ "board": {
+  "lines": [
+   {
+    "type": "rect",
+    "x": 16,
+    "y": 5,
+    "w": 66,
+    "h": 46
+   }
+  ],
+  "goals": [],
+  "cones": [
+   {
+    "x": 16,
+    "y": 5,
+    "color": "orange"
+   },
+   {
+    "x": 82,
+    "y": 5,
+    "color": "orange"
+   },
+   {
+    "x": 16,
+    "y": 51,
+    "color": "orange"
+   },
+   {
+    "x": 82,
+    "y": 51,
+    "color": "orange"
+   }
+  ],
+  "players": [
+   {
+    "id": "n2",
+    "team": "a",
+    "x": 26,
+    "y": 48,
+    "label": "2"
+   },
+   {
+    "id": "n3",
+    "team": "a",
+    "x": 40,
+    "y": 48,
+    "label": "3"
+   },
+   {
+    "id": "n4",
+    "team": "a",
+    "x": 56,
+    "y": 48,
+    "label": "4"
+   },
+   {
+    "id": "n5",
+    "team": "a",
+    "x": 70,
+    "y": 48,
+    "label": "5"
+   },
+   {
+    "id": "r12",
+    "team": "b",
+    "x": 30,
+    "y": 8,
+    "label": "12"
+   },
+   {
+    "id": "r13",
+    "team": "b",
+    "x": 44,
+    "y": 8,
+    "label": "13"
+   },
+   {
+    "id": "r14",
+    "team": "b",
+    "x": 60,
+    "y": 8,
+    "label": "14"
+   },
+   {
+    "id": "r15",
+    "team": "b",
+    "x": 74,
+    "y": 8,
+    "label": "15"
+   },
+   {
+    "id": "T",
+    "team": "c",
+    "x": 7,
+    "y": 28,
+    "label": "T"
+   }
+  ],
+  "balls": [
+   {
+    "id": "b2",
+    "x": 26.6,
+    "y": 48.6
+   },
+   {
+    "id": "b3",
+    "x": 40.6,
+    "y": 48.6
+   },
+   {
+    "id": "b4",
+    "x": 56.6,
+    "y": 48.6
+   },
+   {
+    "id": "b5",
+    "x": 70.6,
+    "y": 48.6
+   },
+   {
+    "id": "b12",
+    "x": 30.6,
+    "y": 8.6
+   },
+   {
+    "id": "b13",
+    "x": 44.6,
+    "y": 8.6
+   },
+   {
+    "id": "b14",
+    "x": 60.6,
+    "y": 8.6
+   },
+   {
+    "id": "b15",
+    "x": 74.6,
+    "y": 8.6
+   },
+   {
+    "id": "z",
+    "x": 49,
+    "y": 28
+   },
+   {
+    "id": "s1",
+    "x": 5,
+    "y": 32.5
+   },
+   {
+    "id": "s2",
+    "x": 7.5,
+    "y": 33.5
+   }
+  ],
+  "steps": [
+   {
+    "label": "Neon schießt auf den Zielball",
+    "say": "Jeder hat einen Ball. Team Neon schießt flach auf den Zielball in der Mitte. Treffer, und der Zielball rollt Richtung Rot.",
+    "moves": [
+     {
+      "who": "b3",
+      "to": [
+       48.4,
+       29.5
+      ],
+      "type": "pass"
+     },
+     {
+      "who": "z",
+      "to": [
+       51,
+       19
+      ],
+      "type": "pass",
+      "after": true
+     },
+     {
+      "who": "b4",
+      "to": [
+       63,
+       22
+      ],
+      "type": "pass",
+      "delay": 0.3
+     }
+    ]
+   },
+   {
+    "label": "Rot schießt zurück",
+    "say": "Jetzt schießt Rot zurück und trifft auch. Der Zielball rollt wieder Richtung Neon.",
+    "moves": [
+     {
+      "who": "b13",
+      "to": [
+       50.2,
+       17.6
+      ],
+      "type": "pass"
+     },
+     {
+      "who": "z",
+      "to": [
+       54,
+       33
+      ],
+      "type": "pass",
+      "after": true
+     },
+     {
+      "who": "b14",
+      "to": [
+       70,
+       30
+      ],
+      "type": "pass",
+      "delay": 0.3
+     }
+    ]
+   },
+   {
+    "label": "Bälle selbst holen",
+    "say": "Bälle holt jeder selbst. Hin, Ball mitnehmen, zurück an die Linie und gleich wieder schießen.",
+    "moves": [
+     {
+      "who": "n3",
+      "to": [
+       47.8,
+       30.8
+      ],
+      "type": "lauf"
+     },
+     {
+      "who": "n3",
+      "to": [
+       40,
+       48
+      ],
+      "type": "dribbling",
+      "after": true,
+      "ball": "b3"
+     },
+     {
+      "who": "r13",
+      "to": [
+       49.6,
+       16.4
+      ],
+      "type": "lauf",
+      "delay": 0.1
+     },
+     {
+      "who": "r13",
+      "to": [
+       44,
+       8
+      ],
+      "type": "dribbling",
+      "after": true,
+      "ball": "b13"
+     },
+     {
+      "who": "n4",
+      "to": [
+       62.4,
+       23.4
+      ],
+      "type": "lauf",
+      "delay": 0.2
+     },
+     {
+      "who": "n4",
+      "to": [
+       56,
+       48
+      ],
+      "type": "dribbling",
+      "after": true,
+      "ball": "b4"
+     }
+    ]
+   },
+   {
+    "label": "Über die Linie: Punkt",
+    "say": "Zwei Treffer von Neon, und der Zielball rollt über die Linie von Rot. Das gibt einen Punkt für Team Neon. Dann legt der Trainer ihn zurück in die Mitte, und es geht weiter.",
+    "moves": [
+     {
+      "who": "b2",
+      "to": [
+       52.6,
+       33.8
+      ],
+      "type": "pass"
+     },
+     {
+      "who": "z",
+      "to": [
+       55,
+       20
+      ],
+      "type": "pass",
+      "after": true
+     },
+     {
+      "who": "b5",
+      "to": [
+       55.8,
+       21.4
+      ],
+      "type": "pass",
+      "after": true
+     },
+     {
+      "who": "z",
+      "to": [
+       57,
+       2
+      ],
+      "type": "pass",
+      "after": true
+     }
+    ]
+   }
+  ],
+  "dims": [
+   {
+    "x1": 16,
+    "y1": 58.6,
+    "x2": 82,
+    "y2": 58.6,
+    "text": "25 m"
+   },
+   {
+    "x1": 90,
+    "y1": 5,
+    "x2": 90,
+    "y2": 51,
+    "text": "20 m"
+   }
+  ]
+ },
+ "versions": [
+  {
+   "label": "Steigerung",
+   "say": "Und jetzt die Steigerung: Geschossen wird nur noch mit dem schwachen Fuß.",
+   "title": "Nur der schwache Fuß",
+   "text": "Jeder schießt nur noch mit seinem schwachen Fuß. Die Schüsse werden langsamer und ungenauer, darum lieber sauber als hart. Der Abstand bleibt gleich.",
+   "board": {
+    "players": [
+     {
+      "id": "n2",
+      "team": "a",
+      "x": 26,
+      "y": 48,
+      "label": "2"
+     },
+     {
+      "id": "n3",
+      "team": "a",
+      "x": 40,
+      "y": 48,
+      "label": "3"
+     },
+     {
+      "id": "n4",
+      "team": "a",
+      "x": 56,
+      "y": 48,
+      "label": "4"
+     },
+     {
+      "id": "n5",
+      "team": "a",
+      "x": 70,
+      "y": 48,
+      "label": "5"
+     },
+     {
+      "id": "r12",
+      "team": "b",
+      "x": 30,
+      "y": 8,
+      "label": "12"
+     },
+     {
+      "id": "r13",
+      "team": "b",
+      "x": 44,
+      "y": 8,
+      "label": "13"
+     },
+     {
+      "id": "r14",
+      "team": "b",
+      "x": 60,
+      "y": 8,
+      "label": "14"
+     },
+     {
+      "id": "r15",
+      "team": "b",
+      "x": 74,
+      "y": 8,
+      "label": "15"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 7,
+      "y": 28,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b2",
+      "x": 26.6,
+      "y": 48.6
+     },
+     {
+      "id": "b3",
+      "x": 40.6,
+      "y": 48.6
+     },
+     {
+      "id": "b4",
+      "x": 56.6,
+      "y": 48.6
+     },
+     {
+      "id": "b5",
+      "x": 70.6,
+      "y": 48.6
+     },
+     {
+      "id": "b12",
+      "x": 30.6,
+      "y": 8.6
+     },
+     {
+      "id": "b13",
+      "x": 44.6,
+      "y": 8.6
+     },
+     {
+      "id": "b14",
+      "x": 60.6,
+      "y": 8.6
+     },
+     {
+      "id": "b15",
+      "x": 74.6,
+      "y": 8.6
+     },
+     {
+      "id": "z",
+      "x": 49,
+      "y": 28
+     },
+     {
+      "id": "s1",
+      "x": 5,
+      "y": 32.5
+     },
+     {
+      "id": "s2",
+      "x": 7.5,
+      "y": 33.5
+     }
+    ],
+    "steps": [
+     {
+      "label": "Neon mit dem schwachen Fuß",
+      "say": "Jetzt zählt nur der schwache Fuß. Sauber treffen ist wichtiger als hart schießen.",
+      "moves": [
+       {
+        "who": "b3",
+        "to": [
+         48.4,
+         29.5
+        ],
+        "type": "pass"
+       },
+       {
+        "who": "z",
+        "to": [
+         51,
+         19
+        ],
+        "type": "pass",
+        "after": true
+       }
+      ]
+     },
+     {
+      "label": "Rot antwortet",
+      "say": "Auch Rot schießt mit dem schwachen Fuß und schiebt den Zielball zurück. Über die Linie gibt's wie gehabt einen Punkt.",
+      "moves": [
+       {
+        "who": "b13",
+        "to": [
+         50.2,
+         17.6
+        ],
+        "type": "pass"
+       },
+       {
+        "who": "z",
+        "to": [
+         54,
+         33
+        ],
+        "type": "pass",
+        "after": true
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "label": "Steigerung",
+   "say": "Und jetzt die zweite Steigerung, für die Älteren: Geschossen wird nur nach einem kurzen Dribbling und aus der Bewegung.",
+   "title": "Erst dribbeln, dann schießen",
+   "text": "Vor jedem Schuss dribbelt jeder zwei, drei Meter an und schießt aus dem Lauf. Danach geht er sofort zurück hinter seine Linie und holt den nächsten Ball.",
+   "board": {
+    "players": [
+     {
+      "id": "n2",
+      "team": "a",
+      "x": 26,
+      "y": 48,
+      "label": "2"
+     },
+     {
+      "id": "n3",
+      "team": "a",
+      "x": 40,
+      "y": 48,
+      "label": "3"
+     },
+     {
+      "id": "n4",
+      "team": "a",
+      "x": 56,
+      "y": 48,
+      "label": "4"
+     },
+     {
+      "id": "n5",
+      "team": "a",
+      "x": 70,
+      "y": 48,
+      "label": "5"
+     },
+     {
+      "id": "r12",
+      "team": "b",
+      "x": 30,
+      "y": 8,
+      "label": "12"
+     },
+     {
+      "id": "r13",
+      "team": "b",
+      "x": 44,
+      "y": 8,
+      "label": "13"
+     },
+     {
+      "id": "r14",
+      "team": "b",
+      "x": 60,
+      "y": 8,
+      "label": "14"
+     },
+     {
+      "id": "r15",
+      "team": "b",
+      "x": 74,
+      "y": 8,
+      "label": "15"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 7,
+      "y": 28,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b2",
+      "x": 26.6,
+      "y": 48.6
+     },
+     {
+      "id": "b3",
+      "x": 40.6,
+      "y": 48.6
+     },
+     {
+      "id": "b4",
+      "x": 56.6,
+      "y": 48.6
+     },
+     {
+      "id": "b5",
+      "x": 70.6,
+      "y": 48.6
+     },
+     {
+      "id": "b12",
+      "x": 30.6,
+      "y": 8.6
+     },
+     {
+      "id": "b13",
+      "x": 44.6,
+      "y": 8.6
+     },
+     {
+      "id": "b14",
+      "x": 60.6,
+      "y": 8.6
+     },
+     {
+      "id": "b15",
+      "x": 74.6,
+      "y": 8.6
+     },
+     {
+      "id": "z",
+      "x": 49,
+      "y": 28
+     },
+     {
+      "id": "s1",
+      "x": 5,
+      "y": 32.5
+     },
+     {
+      "id": "s2",
+      "x": 7.5,
+      "y": 33.5
+     }
+    ],
+    "steps": [
+     {
+      "label": "Andribbeln und aus dem Lauf",
+      "say": "Ein paar Meter andribbeln und dann aus dem Lauf schießen. Treffer, der Zielball rollt Richtung Rot.",
+      "moves": [
+       {
+        "who": "n3",
+        "to": [
+         42,
+         41
+        ],
+        "type": "dribbling",
+        "ball": "b3"
+       },
+       {
+        "who": "b3",
+        "to": [
+         48.2,
+         29.4
+        ],
+        "type": "pass",
+        "after": true
+       },
+       {
+        "who": "z",
+        "to": [
+         51,
+         19
+        ],
+        "type": "pass",
+        "after": true
+       }
+      ]
+     },
+     {
+      "label": "Rot genauso, dann zurück",
+      "say": "Rot macht es genauso. Und wer geschossen hat, geht sofort zurück hinter seine Linie.",
+      "moves": [
+       {
+        "who": "r13",
+        "to": [
+         46,
+         14
+        ],
+        "type": "dribbling",
+        "ball": "b13"
+       },
+       {
+        "who": "b13",
+        "to": [
+         49.8,
+         18.0
+        ],
+        "type": "pass",
+        "after": true
+       },
+       {
+        "who": "z",
+        "to": [
+         54,
+         33
+        ],
+        "type": "pass",
+        "after": true
+       },
+       {
+        "who": "n3",
+        "to": [
+         40,
+         48
+        ],
+        "type": "lauf",
+        "delay": 0.4
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

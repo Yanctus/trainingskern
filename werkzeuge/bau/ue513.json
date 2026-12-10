@@ -1,0 +1,733 @@
+{
+ "title": "Einschießen durchs Partnertor",
+ "code": "UE-513",
+ "kind": "Übungsform",
+ "focuses": [
+  "Erwärmung",
+  "Torschuss",
+  "Passspiel"
+ ],
+ "age_groups": [
+  "F-Jugend",
+  "E-Jugend",
+  "D-Jugend",
+  "C-Jugend",
+  "B-Jugend",
+  "A-Jugend",
+  "Amateure"
+ ],
+ "altersbereiche": [
+  "U9-U11",
+  "U12-U14",
+  "U15-U17",
+  "U18+"
+ ],
+ "duration_minutes": 15,
+ "players_min": 4,
+ "players_max": 20,
+ "field_size": "Paare, 8 bis 16 m Abstand",
+ "description": "Ein Einschießen in Paaren. Jeder steht hinter einem kleinen Hütchentor und schießt flach durch das Tor seines Partners. Alle zwei Minuten wächst der Abstand, von acht über zwölf auf sechzehn Meter. Jeder Treffer gibt einen Punkt.",
+ "organisation": [
+  "Aufbauen: Für jedes Paar zwei Hütchentore, je zwei Meter breit. Die Tore stehen sich gegenüber, zuerst mit acht Metern Abstand zwischen den Partnern.",
+  "Verteilen: Paare mit einem Ball, jeder steht hinter seinem Tor. Hier siehst du drei Paare, Team Neon gegen Team Rot, es dürfen gern mehr sein. Der Trainer steht mit Ersatzbällen am Rand.",
+  "Ablauf: Flach und genau durch das Tor des Partners schießen. Der nimmt hinter seinem Tor an und schießt zurück. Alle zwei Minuten gehen beide zwei Meter zurück: acht, zwölf, sechzehn Meter.",
+  "Wertung/Wechsel: Jeder Treffer gibt einen Punkt, jeder zählt für sich. Nach sechs Minuten neue Paare. Jüngere: bei acht und zwölf Metern bleiben. Ältere: Fassung zwei."
+ ],
+ "organisation_show": [
+  "lines",
+  "cones",
+  "players",
+  "balls,arrows"
+ ],
+ "coaching_points": [
+  "Standbein neben den Ball, Fußspitze zeigt aufs Tor",
+  "Flach schießen, Oberkörper über dem Ball",
+  "Sauber annehmen, dann zurück",
+  "Bei mehr Abstand härter, aber genau bleiben"
+ ],
+ "materials": [
+  "4 Hütchen pro Paar",
+  "1 Ball pro Paar"
+ ],
+ "access": "abo",
+ "hidden": true,
+ "wartet_auf_ton": true,
+ "say_intro": "Einschießen durchs Partnertor. Paare schießen sich flach durch kleine Hütchentore den Ball zu, und alle zwei Minuten wird der Abstand größer. Hier siehst du drei Paare, es dürfen gern mehr sein.",
+ "board": {
+  "lines": [],
+  "goals": [],
+  "cones": [
+   {
+    "x": 27.5,
+    "y": 37.5,
+    "color": "orange"
+   },
+   {
+    "x": 32.5,
+    "y": 37.5,
+    "color": "orange"
+   },
+   {
+    "x": 27.5,
+    "y": 24.5,
+    "color": "orange"
+   },
+   {
+    "x": 32.5,
+    "y": 24.5,
+    "color": "orange"
+   },
+   {
+    "x": 47.5,
+    "y": 37.5,
+    "color": "orange"
+   },
+   {
+    "x": 52.5,
+    "y": 37.5,
+    "color": "orange"
+   },
+   {
+    "x": 47.5,
+    "y": 24.5,
+    "color": "orange"
+   },
+   {
+    "x": 52.5,
+    "y": 24.5,
+    "color": "orange"
+   },
+   {
+    "x": 67.5,
+    "y": 37.5,
+    "color": "orange"
+   },
+   {
+    "x": 72.5,
+    "y": 37.5,
+    "color": "orange"
+   },
+   {
+    "x": 67.5,
+    "y": 24.5,
+    "color": "orange"
+   },
+   {
+    "x": 72.5,
+    "y": 24.5,
+    "color": "orange"
+   }
+  ],
+  "players": [
+   {
+    "id": "n2",
+    "team": "a",
+    "x": 30,
+    "y": 41,
+    "label": "2"
+   },
+   {
+    "id": "n3",
+    "team": "a",
+    "x": 50,
+    "y": 41,
+    "label": "3"
+   },
+   {
+    "id": "n4",
+    "team": "a",
+    "x": 70,
+    "y": 41,
+    "label": "4"
+   },
+   {
+    "id": "r12",
+    "team": "b",
+    "x": 30,
+    "y": 21,
+    "label": "12"
+   },
+   {
+    "id": "r13",
+    "team": "b",
+    "x": 50,
+    "y": 21,
+    "label": "13"
+   },
+   {
+    "id": "r14",
+    "team": "b",
+    "x": 70,
+    "y": 21,
+    "label": "14"
+   },
+   {
+    "id": "T",
+    "team": "c",
+    "x": 12,
+    "y": 31,
+    "label": "T"
+   }
+  ],
+  "balls": [
+   {
+    "id": "b1",
+    "x": 30.6,
+    "y": 41.6
+   },
+   {
+    "id": "b2",
+    "x": 50.6,
+    "y": 41.6
+   },
+   {
+    "id": "b3",
+    "x": 70.6,
+    "y": 41.6
+   },
+   {
+    "id": "s1",
+    "x": 9.5,
+    "y": 35.5
+   },
+   {
+    "id": "s2",
+    "x": 12.5,
+    "y": 36.5
+   }
+  ],
+  "steps": [
+   {
+    "label": "Flach durchs Tor des Partners",
+    "say": "Die Paare stehen sich gegenüber, vor jedem ein kleines Hütchentor. Team Neon schießt flach und genau durch das Tor des Partners.",
+    "moves": [
+     {
+      "who": "b1",
+      "to": [
+       30.6,
+       21.6
+      ],
+      "type": "pass"
+     },
+     {
+      "who": "b2",
+      "to": [
+       50.6,
+       21.6
+      ],
+      "type": "pass",
+      "delay": 0.15
+     },
+     {
+      "who": "b3",
+      "to": [
+       70.6,
+       21.6
+      ],
+      "type": "pass",
+      "delay": 0.3
+     }
+    ]
+   },
+   {
+    "label": "Annehmen und zurück",
+    "say": "Der Partner nimmt hinter seinem Tor an und schießt gleich zurück. Wieder flach und genau, diesmal durchs Tor von Neon.",
+    "moves": [
+     {
+      "who": "b1",
+      "to": [
+       30.6,
+       41.6
+      ],
+      "type": "pass"
+     },
+     {
+      "who": "b2",
+      "to": [
+       50.6,
+       41.6
+      ],
+      "type": "pass",
+      "delay": 0.15
+     },
+     {
+      "who": "b3",
+      "to": [
+       70.6,
+       41.6
+      ],
+      "type": "pass",
+      "delay": 0.3
+     }
+    ]
+   },
+   {
+    "label": "Daneben, kein Punkt",
+    "say": "Ein Schuss geht neben das Tor, da gibt's nichts. Der Partner holt den Ball, und weiter geht's.",
+    "moves": [
+     {
+      "who": "b1",
+      "to": [
+       30.6,
+       21.6
+      ],
+      "type": "pass"
+     },
+     {
+      "who": "b2",
+      "to": [
+       50.6,
+       21.6
+      ],
+      "type": "pass",
+      "delay": 0.15
+     },
+     {
+      "who": "b3",
+      "to": [
+       58,
+       16
+      ],
+      "type": "pass",
+      "delay": 0.3
+     },
+     {
+      "who": "r14",
+      "to": [
+       58.4,
+       15.4
+      ],
+      "type": "lauf",
+      "after": true
+     }
+    ]
+   },
+   {
+    "label": "Nach zwei Minuten weiter weg",
+    "say": "Nach zwei Minuten geht jeder zwei Meter zurück, aus acht werden zwölf Meter, später sechzehn. Jeder Treffer gibt einen Punkt, und wer am Ende die meisten hat, gewinnt.",
+    "moves": [
+     {
+      "who": "n2",
+      "to": [
+       30,
+       46
+      ],
+      "type": "lauf"
+     },
+     {
+      "who": "n3",
+      "to": [
+       50,
+       46
+      ],
+      "type": "lauf"
+     },
+     {
+      "who": "n4",
+      "to": [
+       70,
+       46
+      ],
+      "type": "lauf"
+     },
+     {
+      "who": "r12",
+      "to": [
+       30,
+       16
+      ],
+      "type": "dribbling",
+      "ball": "b1"
+     },
+     {
+      "who": "r13",
+      "to": [
+       50,
+       16
+      ],
+      "type": "dribbling",
+      "ball": "b2"
+     },
+     {
+      "who": "r14",
+      "to": [
+       70,
+       16
+      ],
+      "type": "dribbling",
+      "ball": "b3"
+     }
+    ]
+   }
+  ],
+  "dims": [
+   {
+    "x1": 82,
+    "y1": 21,
+    "x2": 82,
+    "y2": 41,
+    "text": "8 m"
+   }
+  ]
+ },
+ "versions": [
+  {
+   "label": "Steigerung",
+   "say": "Und jetzt die Steigerung: Geschossen wird mit dem Spann statt mit der Innenseite.",
+   "title": "Mit dem Spann",
+   "text": "Jetzt wird mit dem Spann geschossen, die Fußspitze zeigt nach unten. So wird der Ball härter, muss aber flach und genau bleiben. Am besten auf zwölf oder sechzehn Metern.",
+   "board": {
+    "players": [
+     {
+      "id": "n2",
+      "team": "a",
+      "x": 30,
+      "y": 46,
+      "label": "2"
+     },
+     {
+      "id": "n3",
+      "team": "a",
+      "x": 50,
+      "y": 46,
+      "label": "3"
+     },
+     {
+      "id": "n4",
+      "team": "a",
+      "x": 70,
+      "y": 46,
+      "label": "4"
+     },
+     {
+      "id": "r12",
+      "team": "b",
+      "x": 30,
+      "y": 16,
+      "label": "12"
+     },
+     {
+      "id": "r13",
+      "team": "b",
+      "x": 50,
+      "y": 16,
+      "label": "13"
+     },
+     {
+      "id": "r14",
+      "team": "b",
+      "x": 70,
+      "y": 16,
+      "label": "14"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 12,
+      "y": 31,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b1",
+      "x": 30.6,
+      "y": 46.6
+     },
+     {
+      "id": "b2",
+      "x": 50.6,
+      "y": 46.6
+     },
+     {
+      "id": "b3",
+      "x": 70.6,
+      "y": 46.6
+     },
+     {
+      "id": "s1",
+      "x": 9.5,
+      "y": 35.5
+     },
+     {
+      "id": "s2",
+      "x": 12.5,
+      "y": 36.5
+     }
+    ],
+    "steps": [
+     {
+      "label": "Spannstoß durchs Tor",
+      "say": "Auf zwölf Metern geht's mit dem Spann. Fußspitze runter, Standbein neben den Ball, und flach durchs Tor des Partners.",
+      "moves": [
+       {
+        "who": "b1",
+        "to": [
+         30.6,
+         16.6
+        ],
+        "type": "pass"
+       },
+       {
+        "who": "b2",
+        "to": [
+         50.6,
+         16.6
+        ],
+        "type": "pass",
+        "delay": 0.15
+       },
+       {
+        "who": "b3",
+        "to": [
+         70.6,
+         16.6
+        ],
+        "type": "pass",
+        "delay": 0.3
+       }
+      ]
+     },
+     {
+      "label": "Annehmen, Spannstoß zurück",
+      "say": "Der Partner nimmt an und antwortet genauso mit dem Spann. Jeder Treffer gibt einen Punkt.",
+      "moves": [
+       {
+        "who": "b1",
+        "to": [
+         30.6,
+         46.6
+        ],
+        "type": "pass"
+       },
+       {
+        "who": "b2",
+        "to": [
+         50.6,
+         46.6
+        ],
+        "type": "pass",
+        "delay": 0.15
+       },
+       {
+        "who": "b3",
+        "to": [
+         70.6,
+         46.6
+        ],
+        "type": "pass",
+        "delay": 0.3
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "label": "Steigerung",
+   "say": "Und jetzt die zweite Steigerung, für die Älteren: Der Ball geht direkt zurück, ohne Annahme.",
+   "title": "Direkt zurück",
+   "text": "Wer den Ball bekommt, schießt ihn direkt zurück, ohne ihn vorher anzunehmen. Das verlangt einen sauberen ersten Kontakt und schnelle Füße. Wer nicht durchs Tor trifft, holt den Ball selbst.",
+   "board": {
+    "players": [
+     {
+      "id": "n2",
+      "team": "a",
+      "x": 30,
+      "y": 41,
+      "label": "2"
+     },
+     {
+      "id": "n3",
+      "team": "a",
+      "x": 50,
+      "y": 41,
+      "label": "3"
+     },
+     {
+      "id": "n4",
+      "team": "a",
+      "x": 70,
+      "y": 41,
+      "label": "4"
+     },
+     {
+      "id": "r12",
+      "team": "b",
+      "x": 30,
+      "y": 21,
+      "label": "12"
+     },
+     {
+      "id": "r13",
+      "team": "b",
+      "x": 50,
+      "y": 21,
+      "label": "13"
+     },
+     {
+      "id": "r14",
+      "team": "b",
+      "x": 70,
+      "y": 21,
+      "label": "14"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 12,
+      "y": 31,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b1",
+      "x": 30.6,
+      "y": 41.6
+     },
+     {
+      "id": "b2",
+      "x": 50.6,
+      "y": 41.6
+     },
+     {
+      "id": "b3",
+      "x": 70.6,
+      "y": 41.6
+     },
+     {
+      "id": "s1",
+      "x": 9.5,
+      "y": 35.5
+     },
+     {
+      "id": "s2",
+      "x": 12.5,
+      "y": 36.5
+     }
+    ],
+    "steps": [
+     {
+      "label": "Schuss und direkt zurück",
+      "say": "Neon schießt, und der Partner spielt direkt zurück. Kein Stoppen, ein Kontakt.",
+      "moves": [
+       {
+        "who": "b1",
+        "to": [
+         30.6,
+         21.6
+        ],
+        "type": "pass"
+       },
+       {
+        "who": "b1",
+        "to": [
+         30.6,
+         41.6
+        ],
+        "type": "pass",
+        "after": true
+       },
+       {
+        "who": "b2",
+        "to": [
+         50.6,
+         21.6
+        ],
+        "type": "pass",
+        "delay": 0.15
+       },
+       {
+        "who": "b2",
+        "to": [
+         50.6,
+         41.6
+        ],
+        "type": "pass",
+        "after": true
+       },
+       {
+        "who": "b3",
+        "to": [
+         70.6,
+         21.6
+        ],
+        "type": "pass",
+        "delay": 0.3
+       },
+       {
+        "who": "b3",
+        "to": [
+         70.6,
+         41.6
+        ],
+        "type": "pass",
+        "after": true
+       }
+      ]
+     },
+     {
+      "label": "Wieder direkt",
+      "say": "Und gleich wieder. Der Ball fliegt hin und her, jeder Treffer gibt einen Punkt.",
+      "moves": [
+       {
+        "who": "b1",
+        "to": [
+         30.6,
+         21.6
+        ],
+        "type": "pass"
+       },
+       {
+        "who": "b1",
+        "to": [
+         30.6,
+         41.6
+        ],
+        "type": "pass",
+        "after": true
+       },
+       {
+        "who": "b2",
+        "to": [
+         50.6,
+         21.6
+        ],
+        "type": "pass",
+        "delay": 0.15
+       },
+       {
+        "who": "b2",
+        "to": [
+         50.6,
+         41.6
+        ],
+        "type": "pass",
+        "after": true
+       },
+       {
+        "who": "b3",
+        "to": [
+         70.6,
+         21.6
+        ],
+        "type": "pass",
+        "delay": 0.3
+       },
+       {
+        "who": "b3",
+        "to": [
+         70.6,
+         41.6
+        ],
+        "type": "pass",
+        "after": true
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

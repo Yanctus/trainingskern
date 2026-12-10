@@ -1,0 +1,605 @@
+{
+ "title": "Ballfangen ohne Laufen",
+ "code": "UE-510",
+ "kind": "Spielform",
+ "focuses": [
+  "Erwärmung",
+  "Zusammenspiel",
+  "Bewegung"
+ ],
+ "age_groups": [
+  "F-Jugend",
+  "E-Jugend",
+  "D-Jugend",
+  "C-Jugend",
+  "B-Jugend",
+  "A-Jugend",
+  "Amateure"
+ ],
+ "altersbereiche": [
+  "U9-U11",
+  "U12-U14",
+  "U15-U17",
+  "U18+"
+ ],
+ "duration_minutes": 15,
+ "players_min": 8,
+ "players_max": 16,
+ "field_size": "20 x 20 m",
+ "description": "Ein Fangspiel mit dem Ball in der Hand. Drei Fänger werfen sich den Ball zu, und wer ihn hält, darf nicht laufen. Gefangen ist, wen ein Fänger mit dem Ball in der Hand berührt. Dann tauschen beide die Rolle, niemand scheidet aus.",
+ "organisation": [
+  "Aufbauen: Ein Feld von 20 mal 20 Metern, vier Hütchen an den Ecken.",
+  "Verteilen: Drei Fänger von Team Neon mit einem Ball in der Hand, alle anderen sind Läufer von Team Rot. Der Trainer steht mit Ersatzbällen am Rand. Hier siehst du acht Spieler, es dürfen gern mehr sein.",
+  "Ablauf: Wer den Ball hält, bleibt stehen und wirft. Die Fänger ohne Ball laufen sich frei, möglichst nah an einen Läufer. Gefangen ist, wen ein Fänger mit dem Ball in der Hand berührt.",
+  "Wertung/Wechsel: Jeder Fang gibt dem Fänger einen Punkt. Danach tauschen beide Leibchen und Rolle, der Gefangene bekommt den Ball. Nach drei Minuten eine Minute locker. Jüngere: größeres Feld. Ältere: Fassung zwei."
+ ],
+ "organisation_show": [
+  "lines",
+  "cones",
+  "players",
+  "balls,arrows"
+ ],
+ "coaching_points": [
+  "Mit Ball stehen, ohne Ball laufen",
+  "Kopf hoch: Welcher Fänger steht nah am Läufer?",
+  "Genau werfen, sicher fangen",
+  "Als Läufer Haken schlagen und das Tempo wechseln"
+ ],
+ "materials": [
+  "4 Hütchen",
+  "1 Ball und Ersatzbälle",
+  "Leibchen für die Fänger"
+ ],
+ "access": "abo",
+ "hidden": true,
+ "wartet_auf_ton": true,
+ "say_intro": "Ballfangen ohne Laufen. Ein Fangspiel mit dem Ball in der Hand. Wer den Ball hält, darf nicht laufen, nur werfen. Hier siehst du acht Spieler, es dürfen gern mehr sein.",
+ "board": {
+  "lines": [
+   {
+    "type": "rect",
+    "x": 26,
+    "y": 4,
+    "w": 48,
+    "h": 48
+   }
+  ],
+  "goals": [],
+  "cones": [
+   {
+    "x": 26,
+    "y": 4,
+    "color": "orange"
+   },
+   {
+    "x": 74,
+    "y": 4,
+    "color": "orange"
+   },
+   {
+    "x": 26,
+    "y": 52,
+    "color": "orange"
+   },
+   {
+    "x": 74,
+    "y": 52,
+    "color": "orange"
+   }
+  ],
+  "players": [
+   {
+    "id": "n2",
+    "team": "a",
+    "x": 32,
+    "y": 10,
+    "label": "2"
+   },
+   {
+    "id": "r12",
+    "team": "b",
+    "x": 46,
+    "y": 9.5,
+    "label": "12"
+   },
+   {
+    "id": "r13",
+    "team": "b",
+    "x": 62,
+    "y": 10,
+    "label": "13"
+   },
+   {
+    "id": "r14",
+    "team": "b",
+    "x": 34,
+    "y": 27,
+    "label": "14"
+   },
+   {
+    "id": "n3",
+    "team": "a",
+    "x": 52,
+    "y": 26.5,
+    "label": "3"
+   },
+   {
+    "id": "r15",
+    "team": "b",
+    "x": 67,
+    "y": 27,
+    "label": "15"
+   },
+   {
+    "id": "n4",
+    "team": "a",
+    "x": 40,
+    "y": 44,
+    "label": "4"
+   },
+   {
+    "id": "r16",
+    "team": "b",
+    "x": 62,
+    "y": 44,
+    "label": "16"
+   },
+   {
+    "id": "T",
+    "team": "c",
+    "x": 16,
+    "y": 20,
+    "label": "T"
+   }
+  ],
+  "balls": [
+   {
+    "id": "b1",
+    "x": 32.6,
+    "y": 10.6
+   },
+   {
+    "id": "s1",
+    "x": 13.5,
+    "y": 24.5
+   },
+   {
+    "id": "s2",
+    "x": 16.5,
+    "y": 25.5
+   }
+  ],
+  "steps": [
+   {
+    "label": "Mit Ball stehen und werfen",
+    "say": "Drei Fänger von Team Neon haben einen Ball in der Hand. Wer ihn hält, bleibt stehen und wirft zum nächsten Fänger. Die Roten laufen frei durchs Feld.",
+    "moves": [
+     {
+      "who": "b1",
+      "to": [
+       52.6,
+       27.1
+      ],
+      "type": "pass"
+     },
+     {
+      "who": "r12",
+      "to": [
+       44,
+       18
+      ],
+      "type": "lauf",
+      "delay": 0.6
+     },
+     {
+      "who": "r14",
+      "to": [
+       30,
+       37
+      ],
+      "type": "lauf",
+      "delay": 0.2
+     },
+     {
+      "who": "r15",
+      "to": [
+       70,
+       36
+      ],
+      "type": "lauf",
+      "delay": 0.2
+     },
+     {
+      "who": "r13",
+      "to": [
+       55,
+       7
+      ],
+      "type": "lauf",
+      "delay": 0.3
+     }
+    ]
+   },
+   {
+    "label": "Ohne Ball zum Läufer",
+    "say": "Die Fänger ohne Ball laufen los, möglichst nah an einen Läufer. Der Rote unten sieht ihn zu spät.",
+    "moves": [
+     {
+      "who": "n4",
+      "to": [
+       55,
+       40
+      ],
+      "type": "lauf"
+     },
+     {
+      "who": "n2",
+      "to": [
+       38,
+       20
+      ],
+      "type": "lauf",
+      "delay": 0.2
+     }
+    ]
+   },
+   {
+    "label": "Wurf, berührt, gefangen",
+    "say": "Jetzt kommt der Wurf. Der Fänger fängt den Ball direkt neben dem Läufer und berührt ihn mit dem Ball in der Hand. Gefangen!",
+    "moves": [
+     {
+      "who": "b1",
+      "to": [
+       55.6,
+       40.6
+      ],
+      "type": "pass"
+     }
+    ]
+   },
+   {
+    "label": "Punkt, dann Rollen tauschen",
+    "say": "Das gibt einen Punkt für den Fänger. Jetzt tauschen beide Leibchen und Rolle. Der Gefangene hat den Ball, der alte Fänger läuft weg, und es geht sofort weiter.",
+    "moves": [
+     {
+      "who": "b1",
+      "to": [
+       62.6,
+       44.6
+      ],
+      "type": "pass"
+     },
+     {
+      "who": "n4",
+      "to": [
+       52,
+       41
+      ],
+      "type": "lauf",
+      "delay": 0.6
+     }
+    ]
+   }
+  ],
+  "dims": [
+   {
+    "x1": 26,
+    "y1": 58.6,
+    "x2": 74,
+    "y2": 58.6,
+    "text": "20 m"
+   },
+   {
+    "x1": 82,
+    "y1": 4,
+    "x2": 82,
+    "y2": 52,
+    "text": "20 m"
+   }
+  ]
+ },
+ "versions": [
+  {
+   "label": "Steigerung",
+   "say": "Und jetzt die Steigerung: Die Fänger werfen nur noch Bodenpässe mit der Hand.",
+   "title": "Nur Bodenpässe",
+   "text": "Der Ball wird mit der Hand flach auf den Boden geworfen oder gerollt, nicht mehr hoch durch die Luft. Das ist schwerer zu fangen, und die Fänger müssen näher zusammenrücken.",
+   "board": {
+    "players": [
+     {
+      "id": "n2",
+      "team": "a",
+      "x": 32,
+      "y": 10,
+      "label": "2"
+     },
+     {
+      "id": "r12",
+      "team": "b",
+      "x": 46,
+      "y": 9.5,
+      "label": "12"
+     },
+     {
+      "id": "r13",
+      "team": "b",
+      "x": 62,
+      "y": 10,
+      "label": "13"
+     },
+     {
+      "id": "r14",
+      "team": "b",
+      "x": 34,
+      "y": 27,
+      "label": "14"
+     },
+     {
+      "id": "n3",
+      "team": "a",
+      "x": 52,
+      "y": 26.5,
+      "label": "3"
+     },
+     {
+      "id": "r15",
+      "team": "b",
+      "x": 67,
+      "y": 27,
+      "label": "15"
+     },
+     {
+      "id": "n4",
+      "team": "a",
+      "x": 40,
+      "y": 44,
+      "label": "4"
+     },
+     {
+      "id": "r16",
+      "team": "b",
+      "x": 62,
+      "y": 44,
+      "label": "16"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 16,
+      "y": 20,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b1",
+      "x": 32.6,
+      "y": 10.6
+     },
+     {
+      "id": "s1",
+      "x": 13.5,
+      "y": 24.5
+     },
+     {
+      "id": "s2",
+      "x": 16.5,
+      "y": 25.5
+     }
+    ],
+    "steps": [
+     {
+      "label": "Bodenpass zum Fänger",
+      "say": "Der Ball geht jetzt flach über den Boden. Der Fänger in der Mitte geht in die Knie und fängt ihn sicher.",
+      "moves": [
+       {
+        "who": "b1",
+        "to": [
+         52.6,
+         27.1
+        ],
+        "type": "pass"
+       },
+       {
+        "who": "n4",
+        "to": [
+         55,
+         40
+        ],
+        "type": "lauf",
+        "delay": 0.3
+       }
+      ]
+     },
+     {
+      "label": "Bodenpass, gefangen",
+      "say": "Weiter mit einem Bodenpass zum Fänger am Läufer. Er fängt und berührt den Roten. Gefangen, das gibt einen Punkt für den Fänger.",
+      "moves": [
+       {
+        "who": "b1",
+        "to": [
+         55.6,
+         40.6
+        ],
+        "type": "pass"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "label": "Steigerung",
+   "say": "Und jetzt die zweite Steigerung, für die Älteren: vier Fänger, ein kleineres Feld, und der Ball muss schnell weg.",
+   "title": "Vier Fänger, kleines Feld",
+   "text": "Das Feld wird kleiner, etwa 15 mal 15 Meter, und es gibt vier Fänger. Nach dem Fangen hat jeder höchstens zwei Sekunden, dann muss der Ball weg.",
+   "board": {
+    "players": [
+     {
+      "id": "n2",
+      "team": "a",
+      "x": 36,
+      "y": 13,
+      "label": "2"
+     },
+     {
+      "id": "r12",
+      "team": "b",
+      "x": 50,
+      "y": 12.5,
+      "label": "12"
+     },
+     {
+      "id": "n3",
+      "team": "a",
+      "x": 64,
+      "y": 13,
+      "label": "3"
+     },
+     {
+      "id": "r13",
+      "team": "b",
+      "x": 36,
+      "y": 29,
+      "label": "13"
+     },
+     {
+      "id": "n4",
+      "team": "a",
+      "x": 46,
+      "y": 29,
+      "label": "4"
+     },
+     {
+      "id": "r14",
+      "team": "b",
+      "x": 56,
+      "y": 29,
+      "label": "14"
+     },
+     {
+      "id": "n5",
+      "team": "a",
+      "x": 66,
+      "y": 29,
+      "label": "5"
+     },
+     {
+      "id": "r15",
+      "team": "b",
+      "x": 44,
+      "y": 44.5,
+      "label": "15"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 16,
+      "y": 20,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b1",
+      "x": 36.6,
+      "y": 13.6
+     },
+     {
+      "id": "s1",
+      "x": 13.5,
+      "y": 24.5
+     },
+     {
+      "id": "s2",
+      "x": 16.5,
+      "y": 25.5
+     }
+    ],
+    "steps": [
+     {
+      "label": "Fangen und sofort weiter",
+      "say": "Im kleinen Feld sind vier Fänger. Fangen und sofort weiterwerfen, nach zwei Sekunden muss der Ball weg.",
+      "moves": [
+       {
+        "who": "b1",
+        "to": [
+         46.6,
+         29.6
+        ],
+        "type": "pass"
+       },
+       {
+        "who": "n5",
+        "to": [
+         60,
+         35
+        ],
+        "type": "lauf",
+        "delay": 0.2
+       },
+       {
+        "who": "r14",
+        "to": [
+         50,
+         42
+        ],
+        "type": "lauf",
+        "delay": 0.5
+       },
+       {
+        "who": "b1",
+        "to": [
+         60.6,
+         35.6
+        ],
+        "type": "pass",
+        "after": true
+       }
+      ]
+     },
+     {
+      "label": "Zum Läufer, Wurf, gefangen",
+      "say": "Wer eben geworfen hat, läuft sofort zum nächsten Läufer. Wurf, fangen, berühren. Das gibt einen Punkt für den Fänger.",
+      "moves": [
+       {
+        "who": "n4",
+        "to": [
+         45,
+         38
+        ],
+        "type": "lauf"
+       },
+       {
+        "who": "b1",
+        "to": [
+         45.6,
+         38.6
+        ],
+        "type": "pass",
+        "after": true
+       }
+      ]
+     }
+    ],
+    "lines": [
+     {
+      "type": "rect",
+      "x": 26,
+      "y": 4,
+      "w": 48,
+      "h": 48
+     },
+     {
+      "type": "rect",
+      "x": 32,
+      "y": 10,
+      "w": 36,
+      "h": 36,
+      "dashed": true
+     }
+    ]
+   }
+  }
+ ]
+}
