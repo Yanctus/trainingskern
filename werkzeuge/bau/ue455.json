@@ -1,0 +1,911 @@
+{
+ "title": "Fünf Pässe im Sechseck",
+ "code": "UE-455",
+ "kind": "Spielform",
+ "focuses": [
+  "Passspiel",
+  "Zusammenspiel",
+  "Bewegung"
+ ],
+ "age_groups": [
+  "A-Jugend",
+  "Amateure"
+ ],
+ "altersbereiche": [
+  "U18+"
+ ],
+ "duration_minutes": 15,
+ "players_min": 21,
+ "players_max": 21,
+ "field_size": "35 x 35 m",
+ "description": "Sieben gegen sieben in einem Sechseck, dazu ein drittes Team mit sieben Springern. Sechs stehen außen an den Seiten, einer läuft in der Mitte. Das Team am Ball darf alle Springer anspielen und hat so viele Spieler mehr. Fünf Pässe am Stück geben einen Punkt, dafür braucht es saubere Pässe, ständiges Umschauen und Bewegung in engen Räumen.",
+ "organisation": [
+  "Aufbauen: Eine Fläche von 35 mal 35 Metern, darin ein Sechseck aus sechs Hütchen, das die Fläche fast ausfüllt.",
+  "Verteilen: Team Neon und Team Rot mit je sieben Spielern im Sechseck. Das dritte Team stellt die Springer: sechs außen, an jeder Seite einer, und einer in der Mitte. Der Trainer steht mit Bällen außerhalb.",
+  "Ablauf: Das Team am Ball spielt mit allen Springern gegen die anderen sieben. Die Springer außen spielen direkt. Wer den Ball verliert, presst sofort, und das andere Team zählt.",
+  "Wertung: Fünf Pässe am Stück geben einen Punkt. Nach fünf Minuten gewinnt das Team mit den meisten Punkten, dann geht das Team von außen ins Sechseck, und ein Team wird zu Springern."
+ ],
+ "organisation_show": [
+  "lines",
+  "cones",
+  "players",
+  "balls,arrows"
+ ],
+ "coaching_points": [
+  "Kopf hoch, bevor der Ball kommt",
+  "Raus aus dem Schatten, frei laufen",
+  "Die Springer nutzen, wenn es eng wird",
+  "Ball weg? Sofort draufgehen"
+ ],
+ "materials": [
+  "6 Hütchen",
+  "Leibchen in drei Farben",
+  "Viele Bälle"
+ ],
+ "access": "abo",
+ "hidden": true,
+ "wartet_auf_ton": true,
+ "say_intro": "Fünf Pässe im Sechseck. Innen spielen sieben gegen sieben, außen und in der Mitte stehen sieben Springer. Hier siehst du nur vier von jedem Team, damit es übersichtlich bleibt. Wer den Ball hat, spielt mit allen Springern. Für fünf Pässe am Stück gibt's einen Punkt.",
+ "board": {
+  "lines": [
+   {
+    "type": "rect",
+    "x": 17,
+    "y": 2,
+    "w": 66,
+    "h": 50
+   },
+   {
+    "type": "line",
+    "x1": 20,
+    "y1": 27.5,
+    "x2": 37,
+    "y2": 6,
+    "dashed": false
+   },
+   {
+    "type": "line",
+    "x1": 37,
+    "y1": 6,
+    "x2": 63,
+    "y2": 6,
+    "dashed": false
+   },
+   {
+    "type": "line",
+    "x1": 63,
+    "y1": 6,
+    "x2": 80,
+    "y2": 27.5,
+    "dashed": false
+   },
+   {
+    "type": "line",
+    "x1": 80,
+    "y1": 27.5,
+    "x2": 63,
+    "y2": 49,
+    "dashed": false
+   },
+   {
+    "type": "line",
+    "x1": 63,
+    "y1": 49,
+    "x2": 37,
+    "y2": 49,
+    "dashed": false
+   },
+   {
+    "type": "line",
+    "x1": 37,
+    "y1": 49,
+    "x2": 20,
+    "y2": 27.5,
+    "dashed": false
+   }
+  ],
+  "goals": [],
+  "cones": [
+   {
+    "x": 20,
+    "y": 27.5,
+    "color": "orange"
+   },
+   {
+    "x": 37,
+    "y": 6,
+    "color": "orange"
+   },
+   {
+    "x": 63,
+    "y": 6,
+    "color": "orange"
+   },
+   {
+    "x": 80,
+    "y": 27.5,
+    "color": "orange"
+   },
+   {
+    "x": 63,
+    "y": 49,
+    "color": "orange"
+   },
+   {
+    "x": 37,
+    "y": 49,
+    "color": "orange"
+   }
+  ],
+  "players": [
+   {
+    "id": "k1",
+    "team": "t",
+    "x": 50,
+    "y": 3.5,
+    "label": "F"
+   },
+   {
+    "id": "k6",
+    "team": "t",
+    "x": 79,
+    "y": 11,
+    "label": "F"
+   },
+   {
+    "id": "k5",
+    "team": "t",
+    "x": 79,
+    "y": 44,
+    "label": "F"
+   },
+   {
+    "id": "k4",
+    "team": "t",
+    "x": 50,
+    "y": 50.5,
+    "label": "F"
+   },
+   {
+    "id": "k3",
+    "team": "t",
+    "x": 21,
+    "y": 44,
+    "label": "F"
+   },
+   {
+    "id": "k2",
+    "team": "t",
+    "x": 21,
+    "y": 11,
+    "label": "F"
+   },
+   {
+    "id": "k7",
+    "team": "t",
+    "x": 50,
+    "y": 27.5,
+    "label": "F"
+   },
+   {
+    "id": "n2",
+    "team": "a",
+    "x": 31,
+    "y": 20,
+    "label": "2"
+   },
+   {
+    "id": "r12",
+    "team": "b",
+    "x": 40,
+    "y": 20,
+    "label": "12"
+   },
+   {
+    "id": "n3",
+    "team": "a",
+    "x": 60,
+    "y": 20,
+    "label": "3"
+   },
+   {
+    "id": "r13",
+    "team": "b",
+    "x": 69,
+    "y": 20,
+    "label": "13"
+   },
+   {
+    "id": "r14",
+    "team": "b",
+    "x": 31,
+    "y": 35.5,
+    "label": "14"
+   },
+   {
+    "id": "n4",
+    "team": "a",
+    "x": 40,
+    "y": 35.5,
+    "label": "4"
+   },
+   {
+    "id": "r15",
+    "team": "b",
+    "x": 60,
+    "y": 35.5,
+    "label": "15"
+   },
+   {
+    "id": "n5",
+    "team": "a",
+    "x": 69,
+    "y": 35.5,
+    "label": "5"
+   },
+   {
+    "id": "T",
+    "team": "c",
+    "x": 10,
+    "y": 55.3,
+    "label": "T"
+   }
+  ],
+  "balls": [
+   {
+    "id": "b1",
+    "x": 40.6,
+    "y": 36.1
+   },
+   {
+    "id": "s1",
+    "x": 13.5,
+    "y": 55.8
+   },
+   {
+    "id": "s2",
+    "x": 16,
+    "y": 55.8
+   }
+  ],
+  "steps": [
+   {
+    "label": "Eins: in die Mitte zum Springer",
+    "say": "Team Neon hat den Ball. Der erste Pass geht flach in die Mitte zum Springer. Eins. Ein Roter läuft ihn sofort an.",
+    "moves": [
+     {
+      "who": "b1",
+      "to": [
+       50.6,
+       28.1
+      ],
+      "type": "pass",
+      "delay": 1.6
+     },
+     {
+      "who": "r12",
+      "to": [
+       44.5,
+       24.5
+      ],
+      "type": "lauf",
+      "delay": 4.6
+     }
+    ]
+   },
+   {
+    "label": "Zwei: auf den Freien",
+    "say": "Der freie Neon-Spieler schaut schon zum Ball. Der Springer spielt direkt weiter zu ihm. Zwei.",
+    "moves": [
+     {
+      "who": "n3",
+      "to": [
+       50.6,
+       28.1
+      ],
+      "type": "blick",
+      "delay": 0.4
+     },
+     {
+      "who": "b1",
+      "to": [
+       60.6,
+       20.6
+      ],
+      "type": "pass",
+      "after": true
+     }
+    ]
+   },
+   {
+    "label": "Drei: aufdrehen, raus nach oben",
+    "say": "Jetzt geht der Blick nach oben, und er dreht auf. Der Rote kommt zu spät. Drei, raus zum Springer oben.",
+    "moves": [
+     {
+      "who": "n3",
+      "to": [
+       50.6,
+       4.1
+      ],
+      "type": "blick",
+      "von": [
+       50.6,
+       28.1
+      ],
+      "dauer": 1.3
+     },
+     {
+      "who": "n3",
+      "to": [
+       50.6,
+       4.1
+      ],
+      "type": "dreh",
+      "delay": 0.4
+     },
+     {
+      "who": "b1",
+      "to": [
+       50.6,
+       4.1
+      ],
+      "type": "pass",
+      "delay": 3.8
+     },
+     {
+      "who": "r13",
+      "to": [
+       64.5,
+       23
+      ],
+      "type": "lauf",
+      "delay": 2.2
+     }
+    ]
+   },
+   {
+    "label": "Vier und fünf: Kopf hoch, zur Seite",
+    "say": "Links läuft sich einer frei. Der Springer oben spielt ihn direkt an. Vier. Er nimmt den Kopf hoch und findet den Springer an der Seite. Fünf.",
+    "moves": [
+     {
+      "who": "n2",
+      "to": [
+       30,
+       15.5
+      ],
+      "type": "lauf",
+      "delay": 0.4
+     },
+     {
+      "who": "b1",
+      "to": [
+       30.6,
+       16.1
+      ],
+      "type": "pass",
+      "delay": 1.8
+     },
+     {
+      "who": "n2",
+      "to": [
+       21.6,
+       11.6
+      ],
+      "type": "blick",
+      "delay": 4.4
+     },
+     {
+      "who": "b1",
+      "to": [
+       21.6,
+       11.6
+      ],
+      "type": "pass",
+      "after": true
+     }
+    ]
+   },
+   {
+    "label": "Fünf Pässe am Stück: Punkt",
+    "say": "Fünf Pässe am Stück. Das gibt einen Punkt für Team Neon. Neon bleibt am Ball und zählt von vorn. Holt Rot den Ball, zählt Rot.",
+    "moves": [
+     {
+      "who": "b1",
+      "to": [
+       30.6,
+       16.1
+      ],
+      "type": "pass",
+      "delay": 2.4
+     },
+     {
+      "who": "r12",
+      "to": [
+       37,
+       20
+      ],
+      "type": "lauf",
+      "delay": 2.6
+     }
+    ]
+   }
+  ],
+  "dims": [
+   {
+    "x1": 17,
+    "y1": 58.6,
+    "x2": 83,
+    "y2": 58.6,
+    "text": "35 m"
+   },
+   {
+    "x1": 90,
+    "y1": 2,
+    "x2": 90,
+    "y2": 52,
+    "text": "35 m"
+   }
+  ]
+ },
+ "versions": [
+  {
+   "label": "Steigerung",
+   "say": "Und jetzt die Steigerung: Jeder Springer außen spielt nur noch für ein Team.",
+   "title": "Drei Springer pro Team",
+   "text": "Außen gehören jetzt drei Springer zu Team Neon und drei zu Team Rot, nur der in der Mitte bleibt neutral. Wer seinen Mann außen anspielt, läuft raus und tauscht mit ihm den Platz. Der kommt mit dem Ball ins Sechseck. Jeder muss also immer wissen, wer gerade zu ihm gehört und wo er steht.",
+   "board": {
+    "players": [
+     {
+      "id": "n6",
+      "team": "a",
+      "x": 50,
+      "y": 3.5,
+      "label": "6"
+     },
+     {
+      "id": "r16",
+      "team": "b",
+      "x": 79,
+      "y": 11,
+      "label": "16"
+     },
+     {
+      "id": "n7",
+      "team": "a",
+      "x": 79,
+      "y": 44,
+      "label": "7"
+     },
+     {
+      "id": "r17",
+      "team": "b",
+      "x": 50,
+      "y": 50.5,
+      "label": "17"
+     },
+     {
+      "id": "n8",
+      "team": "a",
+      "x": 21,
+      "y": 44,
+      "label": "8"
+     },
+     {
+      "id": "r18",
+      "team": "b",
+      "x": 21,
+      "y": 11,
+      "label": "18"
+     },
+     {
+      "id": "k7",
+      "team": "t",
+      "x": 50,
+      "y": 27.5,
+      "label": "F"
+     },
+     {
+      "id": "n2",
+      "team": "a",
+      "x": 31,
+      "y": 20,
+      "label": "2"
+     },
+     {
+      "id": "r12",
+      "team": "b",
+      "x": 40,
+      "y": 20,
+      "label": "12"
+     },
+     {
+      "id": "n3",
+      "team": "a",
+      "x": 60,
+      "y": 20,
+      "label": "3"
+     },
+     {
+      "id": "r13",
+      "team": "b",
+      "x": 69,
+      "y": 20,
+      "label": "13"
+     },
+     {
+      "id": "r14",
+      "team": "b",
+      "x": 31,
+      "y": 35.5,
+      "label": "14"
+     },
+     {
+      "id": "n4",
+      "team": "a",
+      "x": 40,
+      "y": 35.5,
+      "label": "4"
+     },
+     {
+      "id": "r15",
+      "team": "b",
+      "x": 60,
+      "y": 35.5,
+      "label": "15"
+     },
+     {
+      "id": "n5",
+      "team": "a",
+      "x": 69,
+      "y": 35.5,
+      "label": "5"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 10,
+      "y": 55.3,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b1",
+      "x": 69.6,
+      "y": 36.1
+     },
+     {
+      "id": "s1",
+      "x": 13.5,
+      "y": 55.8
+     },
+     {
+      "id": "s2",
+      "x": 16,
+      "y": 55.8
+     }
+    ],
+    "steps": [
+     {
+      "label": "Nur zum eigenen Mann außen",
+      "say": "Jetzt zählt nur noch der eigene Mann außen. Der Neon-Spieler schaut, wer zu ihm gehört, und spielt ihn an.",
+      "moves": [
+       {
+        "who": "n5",
+        "to": [
+         79.6,
+         44.6
+        ],
+        "type": "blick",
+        "delay": 1.2
+       },
+       {
+        "who": "b1",
+        "to": [
+         79.6,
+         44.6
+        ],
+        "type": "pass",
+        "after": true
+       }
+      ]
+     },
+     {
+      "label": "Rauslaufen und Platz tauschen",
+      "say": "Nach dem Pass läuft er sofort raus und übernimmt den Platz außen. Sein Mitspieler kommt mit dem Ball rein ins Sechseck.",
+      "moves": [
+       {
+        "who": "n5",
+        "to": [
+         81.5,
+         37
+        ],
+        "type": "lauf",
+        "delay": 0.6
+       },
+       {
+        "who": "n7",
+        "to": [
+         71,
+         29
+        ],
+        "type": "dribbling",
+        "delay": 2.8,
+        "ball": "b1"
+       }
+      ]
+     },
+     {
+      "label": "Weiter mit dem Neuen innen",
+      "say": "Und schon geht's weiter. Der Neue innen spielt flach auf den Freien oben. Rot muss jetzt neu sortieren, wer wen hat.",
+      "moves": [
+       {
+        "who": "b1",
+        "to": [
+         60.6,
+         20.6
+        ],
+        "type": "pass",
+        "delay": 1.4
+       },
+       {
+        "who": "r13",
+        "to": [
+         66.5,
+         23.5
+        ],
+        "type": "lauf",
+        "delay": 3.6
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "label": "Steigerung",
+   "say": "Und jetzt die zweite Steigerung: In den Ecken stehen Minitore. Nach zwei Pässen durch die Roten darf Neon abschließen.",
+   "title": "Durchstecken, dann Minitor",
+   "text": "In jeder Ecke steht jetzt ein Minitor. Spielt ein Team zweimal direkt hintereinander durch ein Paar Gegner, darf es auf eines der Minitore abschließen. Das lockt mehr Pässe nach vorn, und es gibt mehr Ballverluste. Wer den Ball verliert, presst sofort.",
+   "board": {
+    "players": [
+     {
+      "id": "k1",
+      "team": "t",
+      "x": 50,
+      "y": 3.5,
+      "label": "F"
+     },
+     {
+      "id": "k6",
+      "team": "t",
+      "x": 79,
+      "y": 11,
+      "label": "F"
+     },
+     {
+      "id": "k5",
+      "team": "t",
+      "x": 79,
+      "y": 44,
+      "label": "F"
+     },
+     {
+      "id": "k4",
+      "team": "t",
+      "x": 50,
+      "y": 50.5,
+      "label": "F"
+     },
+     {
+      "id": "k3",
+      "team": "t",
+      "x": 21,
+      "y": 44,
+      "label": "F"
+     },
+     {
+      "id": "k2",
+      "team": "t",
+      "x": 21,
+      "y": 11,
+      "label": "F"
+     },
+     {
+      "id": "k7",
+      "team": "t",
+      "x": 31,
+      "y": 44,
+      "label": "F"
+     },
+     {
+      "id": "n4",
+      "team": "a",
+      "x": 30,
+      "y": 27.5,
+      "label": "4"
+     },
+     {
+      "id": "r12",
+      "team": "b",
+      "x": 40,
+      "y": 19.5,
+      "label": "12"
+     },
+     {
+      "id": "r14",
+      "team": "b",
+      "x": 40,
+      "y": 35.5,
+      "label": "14"
+     },
+     {
+      "id": "n3",
+      "team": "a",
+      "x": 50,
+      "y": 27.5,
+      "label": "3"
+     },
+     {
+      "id": "r13",
+      "team": "b",
+      "x": 60,
+      "y": 19.5,
+      "label": "13"
+     },
+     {
+      "id": "r15",
+      "team": "b",
+      "x": 60,
+      "y": 35.5,
+      "label": "15"
+     },
+     {
+      "id": "n5",
+      "team": "a",
+      "x": 70,
+      "y": 27.5,
+      "label": "5"
+     },
+     {
+      "id": "n2",
+      "team": "a",
+      "x": 69,
+      "y": 44,
+      "label": "2"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 10,
+      "y": 55.3,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b1",
+      "x": 30.6,
+      "y": 28.1
+     },
+     {
+      "id": "s1",
+      "x": 13.5,
+      "y": 55.8
+     },
+     {
+      "id": "s2",
+      "x": 16,
+      "y": 55.8
+     }
+    ],
+    "steps": [
+     {
+      "label": "Erster Pass durch das Paar",
+      "say": "Zwei Rote stehen nebeneinander. Der Neon-Spieler schaut hoch und spielt genau durch die Lücke. Der erste Pass ist durch.",
+      "moves": [
+       {
+        "who": "n4",
+        "to": [
+         50.6,
+         28.1
+        ],
+        "type": "blick",
+        "delay": 1.8
+       },
+       {
+        "who": "b1",
+        "to": [
+         50.6,
+         28.1
+        ],
+        "type": "pass",
+        "after": true
+       }
+      ]
+     },
+     {
+      "label": "Direkt durch das zweite Paar",
+      "say": "Und direkt weiter, durch das nächste Paar. Zwei Pässe durch die Roten, jetzt ist das Minitor frei.",
+      "moves": [
+       {
+        "who": "b1",
+        "to": [
+         70.6,
+         28.1
+        ],
+        "type": "pass",
+        "delay": 0.4
+       },
+       {
+        "who": "r13",
+        "to": [
+         63,
+         23
+        ],
+        "type": "lauf",
+        "delay": 1.6
+       },
+       {
+        "who": "r15",
+        "to": [
+         63,
+         32
+        ],
+        "type": "lauf",
+        "delay": 1.6
+       }
+      ]
+     },
+     {
+      "label": "Abschluss ins Minitor: Punkt",
+      "say": "Der Neon-Spieler nimmt den Ball mit Richtung Ecke und schiebt ins Minitor ein. Das gibt einen Punkt für Team Neon.",
+      "moves": [
+       {
+        "who": "n5",
+        "to": [
+         71,
+         14
+        ],
+        "type": "dribbling",
+        "delay": 0.4,
+        "ball": "b1"
+       },
+       {
+        "who": "b1",
+        "to": [
+         74,
+         4.2
+        ],
+        "type": "pass",
+        "after": true
+       }
+      ]
+     }
+    ],
+    "goals": [
+     {
+      "x": 26,
+      "y": 5,
+      "side": "top"
+     },
+     {
+      "x": 74,
+      "y": 5,
+      "side": "top"
+     },
+     {
+      "x": 26,
+      "y": 49,
+      "side": "bottom"
+     },
+     {
+      "x": 74,
+      "y": 49,
+      "side": "bottom"
+     }
+    ]
+   }
+  }
+ ]
+}

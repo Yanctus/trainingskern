@@ -71,7 +71,7 @@ u = {"title": "Zu viert den Aufbau zustellen", "code": "UE-454", "kind": "Spielf
  "coaching_points": ["Neuner, bleib vor dem Sechser", "Anlaufen und das Außentor im Rücken zumachen", "Rückpass zum Torwart? Sofort draufgehen", "Ball gewonnen? Direkt aufs Tor"],
  "materials": ["1 großes Tor", "3 Minitore", "Hütchen für Bahnen und Zone", "Leibchen in zwei Farben", "Viele Bälle"],
  "access": "abo", "hidden": True, "wartet_auf_ton": True,
- "say_intro": "Zu viert den Aufbau zustellen. Team Rot baut vom Torwart aus auf und will in eins von drei Minitoren treffen. Die beiden Außentore stehen für die Außenverteidiger, das Tor in der Mitte für die Spitze. Unsere drei Angreifer und der Achter stellen die Passwege zu und holen sich den Ball direkt vor dem großen Tor.",
+ "say_intro": "Zu viert den Aufbau zustellen. Team Rot baut vom Torwart aus auf und will in eins von drei Minitoren treffen. Die beiden Außentore stehen für die Außenverteidiger, das Tor in der Mitte für die Spitze. Unsere drei Angreifer und der Achter stellen die Passwege zu und holen sich den Ball direkt vor dem Tor von Rot.",
  "board": {"massstab": "gross", "lines": LINES, "goals": TORE, "cones": [], "players": sp(), "balls": [h.B("b1", *fu(POS["r1"])), TBALL] + ERSATZ,
   "steps": [
    # Die delay-Werte folgen dem Sprechtext (etwa 17 Zeichen je Sekunde)
