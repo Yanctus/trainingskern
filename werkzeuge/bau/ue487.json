@@ -1,0 +1,862 @@
+{
+ "title": "Rondo zwischen zwei Toren",
+ "code": "UE-487",
+ "kind": "Spielform",
+ "focuses": [
+  "Verteidigen",
+  "Umschalten",
+  "Passspiel"
+ ],
+ "age_groups": [
+  "A-Jugend",
+  "Amateure"
+ ],
+ "altersbereiche": [
+  "U18+"
+ ],
+ "duration_minutes": 15,
+ "players_min": 13,
+ "players_max": 13,
+ "field_size": "18 x 30 m",
+ "description": "Ein Rondo in der Mitte, an beiden Enden ein großes Tor mit Torwart. Team Rot spielt außen und hält mit drei Springern den Ball, Team Neon presst zu viert. Nach dem Ballgewinn greifen die zwei nächsten Spieler von Neon sofort das nächste Tor an, und der nächste Springer verteidigt. Danach presst das Team, das den Ball verloren hat.",
+ "organisation": [
+  "Aufbauen: Ein Feld von etwa 18 mal 30 Metern, an beiden kurzen Seiten ein großes Tor. In der Mitte ein Quadrat aus vier Hütchen.",
+  "Verteilen: Zwei Teams zu viert und drei Springer, dazu zwei Torhüter. Rot steht außen an den langen Seiten des Quadrats, Neon presst innen, die Springer stehen in einer Linie durch die Mitte. Der Trainer steht mit Bällen an der Seitenlinie.",
+  "Ablauf: Rot und die Springer spielen mit zwei Kontakten. Erobert Neon den Ball, greifen die zwei Nächsten sofort das nächste Tor an, und der nächste Springer verteidigt. Danach presst Rot, und Neon spielt außen mit den Springern. Hält der Torwart, spielt er den Ball zurück ins Rondo.",
+  "Wertung: Jeder Treffer nach einem Ballgewinn gibt einen Punkt für das pressende Team. Geht der Ball ins Aus, bringt der Trainer einen neuen ins Rondo."
+ ],
+ "organisation_show": [
+  "lines",
+  "cones",
+  "players",
+  "balls,arrows"
+ ],
+ "coaching_points": [
+  "Als Einheit pressen, nicht allein",
+  "Beim Ballgewinn laut rufen",
+  "Sofort und entschlossen aufs Tor",
+  "Im Rondo hohes Tempo, zwei Kontakte"
+ ],
+ "materials": [
+  "2 große Tore",
+  "4 Hütchen",
+  "Leibchen in drei Farben",
+  "Viele Bälle"
+ ],
+ "access": "abo",
+ "hidden": true,
+ "wartet_auf_ton": true,
+ "say_intro": "Rondo zwischen zwei Toren. Rot hält mit den Springern den Ball, Neon presst zu viert. Nach dem Ballgewinn geht Neon sofort zu zweit aufs nächste Tor. Ein Treffer? Das gibt einen Punkt für Team Neon.",
+ "board": {
+  "lines": [
+   {
+    "type": "rect",
+    "x": 9,
+    "y": 5,
+    "w": 80,
+    "h": 46
+   }
+  ],
+  "goals": [
+   {
+    "x": 9,
+    "y": 28,
+    "side": "left",
+    "size": "gross"
+   },
+   {
+    "x": 89,
+    "y": 28,
+    "side": "right",
+    "size": "gross"
+   }
+  ],
+  "cones": [
+   {
+    "x": 27,
+    "y": 14,
+    "color": "orange"
+   },
+   {
+    "x": 27,
+    "y": 42,
+    "color": "orange"
+   },
+   {
+    "x": 73,
+    "y": 14,
+    "color": "orange"
+   },
+   {
+    "x": 73,
+    "y": 42,
+    "color": "orange"
+   }
+  ],
+  "players": [
+   {
+    "id": "k1",
+    "team": "t",
+    "x": 13,
+    "y": 28,
+    "label": "TW"
+   },
+   {
+    "id": "f1",
+    "team": "t",
+    "x": 27,
+    "y": 28,
+    "label": "F"
+   },
+   {
+    "id": "r12",
+    "team": "b",
+    "x": 38,
+    "y": 12,
+    "label": "12"
+   },
+   {
+    "id": "n6",
+    "team": "a",
+    "x": 38,
+    "y": 28,
+    "label": "6"
+   },
+   {
+    "id": "r13",
+    "team": "b",
+    "x": 38,
+    "y": 44,
+    "label": "13"
+   },
+   {
+    "id": "n8",
+    "team": "a",
+    "x": 47,
+    "y": 19.5,
+    "label": "8"
+   },
+   {
+    "id": "n10",
+    "team": "a",
+    "x": 47,
+    "y": 36,
+    "label": "10"
+   },
+   {
+    "id": "r17",
+    "team": "b",
+    "x": 56,
+    "y": 12,
+    "label": "17"
+   },
+   {
+    "id": "f2",
+    "team": "t",
+    "x": 56,
+    "y": 28,
+    "label": "F"
+   },
+   {
+    "id": "r21",
+    "team": "b",
+    "x": 56,
+    "y": 44,
+    "label": "21"
+   },
+   {
+    "id": "n9",
+    "team": "a",
+    "x": 64.5,
+    "y": 22,
+    "label": "9"
+   },
+   {
+    "id": "f3",
+    "team": "t",
+    "x": 73,
+    "y": 28,
+    "label": "F"
+   },
+   {
+    "id": "k2",
+    "team": "t",
+    "x": 85,
+    "y": 28,
+    "label": "TW"
+   },
+   {
+    "id": "T",
+    "team": "c",
+    "x": 66,
+    "y": 55.3,
+    "label": "T"
+   }
+  ],
+  "balls": [
+   {
+    "id": "b1",
+    "x": 38.6,
+    "y": 12.6
+   },
+   {
+    "id": "s1",
+    "x": 69.5,
+    "y": 55.8
+   },
+   {
+    "id": "s2",
+    "x": 72,
+    "y": 55.8
+   }
+  ],
+  "steps": [
+   {
+    "label": "Rot und Springer halten den Ball",
+    "say": "Rot spielt außen mit den drei Springern und hält den Ball. Nur zwei Kontakte, hohes Tempo.",
+    "moves": [
+     {
+      "who": "b1",
+      "to": [
+       27.6,
+       28.6
+      ],
+      "type": "pass",
+      "delay": 0.6
+     },
+     {
+      "who": "b1",
+      "to": [
+       38.6,
+       44.6
+      ],
+      "type": "pass",
+      "delay": 2.2
+     },
+     {
+      "who": "b1",
+      "to": [
+       56.6,
+       44.6
+      ],
+      "type": "pass",
+      "delay": 3.8
+     }
+    ]
+   },
+   {
+    "label": "Neon presst gemeinsam",
+    "say": "Neon presst als Einheit. Einer läuft den Ball an, der Nächste schiebt in den Passweg und fängt den Pass ab.",
+    "moves": [
+     {
+      "who": "n10",
+      "to": [
+       52.5,
+       40.5
+      ],
+      "type": "lauf",
+      "delay": 0.4
+     },
+     {
+      "who": "n8",
+      "to": [
+       55,
+       33
+      ],
+      "type": "lauf",
+      "delay": 1.6
+     },
+     {
+      "who": "b1",
+      "to": [
+       55.6,
+       33.6
+      ],
+      "type": "pass",
+      "delay": 3.6
+     }
+    ]
+   },
+   {
+    "label": "Zu zweit aufs nächste Tor",
+    "say": "Ball erobert. Die zwei Nächsten gehen sofort aufs rechte Tor, der nächste Springer verteidigt. Zwei gegen eins.",
+    "moves": [
+     {
+      "who": "n8",
+      "to": [
+       65,
+       34
+      ],
+      "type": "dribbling",
+      "delay": 1.4,
+      "ball": "b1"
+     },
+     {
+      "who": "n9",
+      "to": [
+       75,
+       19
+      ],
+      "type": "lauf",
+      "delay": 1.6
+     },
+     {
+      "who": "f3",
+      "to": [
+       77,
+       29
+      ],
+      "type": "lauf",
+      "delay": 2.6
+     }
+    ]
+   },
+   {
+    "label": "Querpass, Abschluss: Punkt",
+    "say": "Der Springer geht zum Ball, also quer auf den Freien, und der schießt. Das gibt einen Punkt für Team Neon. Danach presst Rot, und Neon spielt außen.",
+    "moves": [
+     {
+      "who": "b1",
+      "to": [
+       75.6,
+       19.6
+      ],
+      "type": "pass",
+      "delay": 1.4
+     },
+     {
+      "who": "k2",
+      "to": [
+       85.5,
+       23.5
+      ],
+      "type": "lauf",
+      "delay": 2.4
+     },
+     {
+      "who": "b1",
+      "to": [
+       89.6,
+       32
+      ],
+      "type": "pass",
+      "delay": 3.0
+     }
+    ]
+   }
+  ],
+  "dims": [
+   {
+    "x1": 9,
+    "y1": 58.6,
+    "x2": 89,
+    "y2": 58.6,
+    "text": "30 m"
+   },
+   {
+    "x1": 95,
+    "y1": 5,
+    "x2": 95,
+    "y2": 51,
+    "text": "18 m"
+   }
+  ]
+ },
+ "versions": [
+  {
+   "label": "Coaching-Punkt",
+   "say": "Jetzt zum Coaching-Punkt: Nach dem Ballgewinn das Zwei gegen eins schnell und entschlossen ausspielen.",
+   "title": "Zwei gegen eins ausspielen",
+   "text": "Wer den Ball erobert, geht sofort mit Tempo aufs Tor. Der Zweite läuft nicht hinterher, sondern macht weit, damit der Springer sich entscheiden muss. Bindet der Springer den Ballführenden, kommt der Pass. Bleibt er beim Freien, geht der Ballführende selbst durch.",
+   "board": {
+    "players": [
+     {
+      "id": "k1",
+      "team": "t",
+      "x": 13,
+      "y": 28,
+      "label": "TW"
+     },
+     {
+      "id": "f1",
+      "team": "t",
+      "x": 27,
+      "y": 28,
+      "label": "F"
+     },
+     {
+      "id": "r12",
+      "team": "b",
+      "x": 38,
+      "y": 12,
+      "label": "12"
+     },
+     {
+      "id": "n6",
+      "team": "a",
+      "x": 38,
+      "y": 28,
+      "label": "6"
+     },
+     {
+      "id": "r13",
+      "team": "b",
+      "x": 38,
+      "y": 44,
+      "label": "13"
+     },
+     {
+      "id": "n8",
+      "team": "a",
+      "x": 47,
+      "y": 19.5,
+      "label": "8"
+     },
+     {
+      "id": "n10",
+      "team": "a",
+      "x": 47,
+      "y": 36,
+      "label": "10"
+     },
+     {
+      "id": "r17",
+      "team": "b",
+      "x": 56,
+      "y": 12,
+      "label": "17"
+     },
+     {
+      "id": "f2",
+      "team": "t",
+      "x": 56,
+      "y": 28,
+      "label": "F"
+     },
+     {
+      "id": "r21",
+      "team": "b",
+      "x": 56,
+      "y": 44,
+      "label": "21"
+     },
+     {
+      "id": "n9",
+      "team": "a",
+      "x": 64.5,
+      "y": 22,
+      "label": "9"
+     },
+     {
+      "id": "f3",
+      "team": "t",
+      "x": 73,
+      "y": 28,
+      "label": "F"
+     },
+     {
+      "id": "k2",
+      "team": "t",
+      "x": 85,
+      "y": 28,
+      "label": "TW"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 66,
+      "y": 55.3,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b1",
+      "x": 38.6,
+      "y": 12.6
+     },
+     {
+      "id": "s1",
+      "x": 69.5,
+      "y": 55.8
+     },
+     {
+      "id": "s2",
+      "x": 72,
+      "y": 55.8
+     }
+    ],
+    "steps": [
+     {
+      "label": "Ball erobert, sofort los",
+      "say": "Rot spielt quer auf den Springer. Der Nächste von Neon liest das und fängt den Pass ab.",
+      "moves": [
+       {
+        "who": "n6",
+        "to": [
+         33,
+         20.5
+        ],
+        "type": "lauf",
+        "delay": 1.6
+       },
+       {
+        "who": "b1",
+        "to": [
+         33.6,
+         21.1
+        ],
+        "type": "pass",
+        "delay": 2.6
+       }
+      ]
+     },
+     {
+      "label": "Weit machen, Springer binden",
+      "say": "Er dribbelt direkt auf den Springer zu. Ein Mitspieler sprintet weit mit, so wird es zwei gegen eins.",
+      "moves": [
+       {
+        "who": "n6",
+        "to": [
+         25,
+         21.5
+        ],
+        "type": "dribbling",
+        "delay": 0.4,
+        "ball": "b1"
+       },
+       {
+        "who": "f1",
+        "to": [
+         21.5,
+         21
+        ],
+        "type": "lauf",
+        "delay": 1.4
+       },
+       {
+        "who": "n8",
+        "to": [
+         18,
+         36
+        ],
+        "type": "lauf",
+        "delay": 1.6
+       }
+      ]
+     },
+     {
+      "label": "Querpass, Abschluss: Punkt",
+      "say": "Der Springer bleibt beim Ball, also quer auf den Freien, und der schießt ins lange Eck. Das gibt einen Punkt für Team Neon.",
+      "moves": [
+       {
+        "who": "b1",
+        "to": [
+         18.6,
+         36.6
+        ],
+        "type": "pass",
+        "delay": 1.4
+       },
+       {
+        "who": "k1",
+        "to": [
+         12,
+         34
+        ],
+        "type": "lauf",
+        "delay": 2.4
+       },
+       {
+        "who": "b1",
+        "to": [
+         8.4,
+         23.5
+        ],
+        "type": "pass",
+        "delay": 3.4
+       }
+      ]
+     }
+    ],
+    "dims": [
+     {
+      "x1": 9,
+      "y1": 58.6,
+      "x2": 89,
+      "y2": 58.6,
+      "text": "30 m"
+     },
+     {
+      "x1": 95,
+      "y1": 5,
+      "x2": 95,
+      "y2": 51,
+      "text": "18 m"
+     }
+    ]
+   }
+  },
+  {
+   "label": "Steigerung",
+   "say": "Und jetzt die Steigerung: Nach dem Ballgewinn sprinten zwei Rote zurück. Jetzt sind es zwei gegen drei.",
+   "title": "Zwei Rote laufen zurück",
+   "text": "Nach dem Ballgewinn dürfen die zwei nächsten Roten zurücklaufen und mit dem Springer verteidigen. Neon hat nur wenige Sekunden. Wer zögert, läuft in die Überzahl; wer schnell spielt, nutzt den Raum, bevor die anderen da sind.",
+   "board": {
+    "players": [
+     {
+      "id": "k1",
+      "team": "t",
+      "x": 13,
+      "y": 28,
+      "label": "TW"
+     },
+     {
+      "id": "f1",
+      "team": "t",
+      "x": 27,
+      "y": 28,
+      "label": "F"
+     },
+     {
+      "id": "r12",
+      "team": "b",
+      "x": 38,
+      "y": 12,
+      "label": "12"
+     },
+     {
+      "id": "n6",
+      "team": "a",
+      "x": 38,
+      "y": 28,
+      "label": "6"
+     },
+     {
+      "id": "r13",
+      "team": "b",
+      "x": 38,
+      "y": 44,
+      "label": "13"
+     },
+     {
+      "id": "n8",
+      "team": "a",
+      "x": 47,
+      "y": 19.5,
+      "label": "8"
+     },
+     {
+      "id": "n10",
+      "team": "a",
+      "x": 47,
+      "y": 36,
+      "label": "10"
+     },
+     {
+      "id": "r17",
+      "team": "b",
+      "x": 56,
+      "y": 12,
+      "label": "17"
+     },
+     {
+      "id": "f2",
+      "team": "t",
+      "x": 56,
+      "y": 28,
+      "label": "F"
+     },
+     {
+      "id": "r21",
+      "team": "b",
+      "x": 56,
+      "y": 44,
+      "label": "21"
+     },
+     {
+      "id": "n9",
+      "team": "a",
+      "x": 64.5,
+      "y": 22,
+      "label": "9"
+     },
+     {
+      "id": "f3",
+      "team": "t",
+      "x": 73,
+      "y": 28,
+      "label": "F"
+     },
+     {
+      "id": "k2",
+      "team": "t",
+      "x": 85,
+      "y": 28,
+      "label": "TW"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 66,
+      "y": 55.3,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b1",
+      "x": 56.6,
+      "y": 44.6
+     },
+     {
+      "id": "s1",
+      "x": 69.5,
+      "y": 55.8
+     },
+     {
+      "id": "s2",
+      "x": 72,
+      "y": 55.8
+     }
+    ],
+    "steps": [
+     {
+      "label": "Pass abgefangen",
+      "say": "Wieder läuft einer den Ball an, und der Nächste fängt den Pass ab.",
+      "moves": [
+       {
+        "who": "n10",
+        "to": [
+         52.5,
+         40.5
+        ],
+        "type": "lauf",
+        "delay": 0.4
+       },
+       {
+        "who": "n8",
+        "to": [
+         55,
+         33
+        ],
+        "type": "lauf",
+        "delay": 1.4
+       },
+       {
+        "who": "b1",
+        "to": [
+         55.6,
+         33.6
+        ],
+        "type": "pass",
+        "delay": 3.0
+       }
+      ]
+     },
+     {
+      "label": "Zwei Rote sprinten zurück",
+      "say": "Jetzt sprinten die zwei nächsten Roten zurück. Neon muss schnell sein, bevor sie da sind.",
+      "moves": [
+       {
+        "who": "n8",
+        "to": [
+         65,
+         34
+        ],
+        "type": "dribbling",
+        "delay": 0.4,
+        "ball": "b1"
+       },
+       {
+        "who": "n9",
+        "to": [
+         75,
+         19
+        ],
+        "type": "lauf",
+        "delay": 0.6
+       },
+       {
+        "who": "r17",
+        "to": [
+         70,
+         13
+        ],
+        "type": "lauf",
+        "delay": 0.8
+       },
+       {
+        "who": "r21",
+        "to": [
+         70,
+         43
+        ],
+        "type": "lauf",
+        "delay": 1.0
+       },
+       {
+        "who": "f3",
+        "to": [
+         77,
+         29
+        ],
+        "type": "lauf",
+        "delay": 1.6
+       }
+      ]
+     },
+     {
+      "label": "Früh spielen, Abschluss: Punkt",
+      "say": "Sofort quer, bevor die Roten ankommen. Direkt abschließen. Das gibt einen Punkt für Team Neon.",
+      "moves": [
+       {
+        "who": "b1",
+        "to": [
+         75.6,
+         19.6
+        ],
+        "type": "pass",
+        "delay": 0.3
+       },
+       {
+        "who": "k2",
+        "to": [
+         85.5,
+         23.5
+        ],
+        "type": "lauf",
+        "delay": 1.4
+       },
+       {
+        "who": "b1",
+        "to": [
+         89.6,
+         32
+        ],
+        "type": "pass",
+        "delay": 2.0
+       }
+      ]
+     }
+    ],
+    "dims": [
+     {
+      "x1": 9,
+      "y1": 58.6,
+      "x2": 89,
+      "y2": 58.6,
+      "text": "30 m"
+     },
+     {
+      "x1": 95,
+      "y1": 5,
+      "x2": 95,
+      "y2": 51,
+      "text": "18 m"
+     }
+    ]
+   }
+  }
+ ]
+}

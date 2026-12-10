@@ -1,0 +1,1185 @@
+{
+ "title": "Mitte erobern, zwei Konter",
+ "code": "UE-484",
+ "kind": "Spielform",
+ "focuses": [
+  "Umschalten",
+  "Verteidigen",
+  "Passspiel"
+ ],
+ "age_groups": [
+  "A-Jugend",
+  "Amateure"
+ ],
+ "altersbereiche": [
+  "U18+"
+ ],
+ "duration_minutes": 15,
+ "players_min": 17,
+ "players_max": 17,
+ "field_size": "45 x 75 m",
+ "description": "Sechs Rote halten im Quadrat in der Mitte den Ball gegen drei Mittelfeldspieler von Team Neon. Außen wartet auf beiden Seiten ein Angriffsdreier von Neon. Fängt Neon einen Pass nach vorn ab, greifen zwei sofort mit dem Dreier in Blickrichtung an. Der dritte holt sich beim Trainer einen zweiten Ball und kontert gleichzeitig in die andere Richtung.",
+ "organisation": [
+  "Aufbauen: Ein Feld von 45 mal 75 Metern mit zwei großen Toren und Strafräumen. In der Mitte ein Quadrat von etwa 18 mal 18 Metern, darin ein schmaler Mittelstreifen.",
+  "Verteilen: Team Rot mit sechs Spielern am Rand des Quadrats. Team Neon mit Sechser, Achter und Zehner im Mittelstreifen und auf jeder Seite einem Dreier aus zwei Flügeln und einer Spitze. In beiden Toren ein Torwart. Der Trainer steht mit Bällen an der Mittellinie.",
+  "Ablauf: Rot lässt den Ball von einer Seite zur anderen laufen und sucht den Pass nach vorn. Fängt Neon ab, greifen zwei mit dem Dreier in Blickrichtung an. Der dritte holt sich den zweiten Ball vom Trainer und kontert in die andere Richtung. Die drei Roten der jeweiligen Seite verteidigen.",
+  "Wertung: Jeder Treffer gibt einen Punkt für Team Neon. Erobert Rot beim Verteidigen den Ball und spielt ihn zum Trainer, gibt das einen Punkt für Team Rot. Danach geht's wieder im Quadrat los."
+ ],
+ "organisation_show": [
+  "lines",
+  "cones",
+  "players",
+  "balls,arrows"
+ ],
+ "coaching_points": [
+  "Ball erobert? Sofort nach vorn schauen",
+  "Wenig Kontakte, Tempo hochhalten",
+  "Langsamer Pass heißt: jetzt drauf",
+  "Mit nach vorn, mit Vollgas"
+ ],
+ "materials": [
+  "2 große Tore",
+  "Hütchen für Feld und Quadrat",
+  "Leibchen in zwei Farben",
+  "Viele Bälle"
+ ],
+ "access": "abo",
+ "hidden": true,
+ "wartet_auf_ton": true,
+ "say_intro": "Mitte erobern, zwei Konter. Sechs Rote halten im Quadrat den Ball, drei von Neon jagen ihn. Außen warten auf beiden Seiten drei Angreifer. Holt Neon den Ball, geht's sofort in zwei Richtungen nach vorn.",
+ "board": {
+  "massstab": "gross",
+  "lines": [
+   {
+    "type": "rect",
+    "x": 9,
+    "y": 4,
+    "w": 80,
+    "h": 48
+   },
+   {
+    "type": "line",
+    "x1": 49,
+    "y1": 4,
+    "x2": 49,
+    "y2": 52,
+    "dashed": false
+   },
+   {
+    "type": "circle",
+    "x": 49,
+    "y": 28,
+    "r": 9.8
+   },
+   {
+    "type": "rect",
+    "x": 9,
+    "y": 14,
+    "w": 14,
+    "h": 28
+   },
+   {
+    "type": "rect",
+    "x": 75,
+    "y": 14,
+    "w": 14,
+    "h": 28
+   },
+   {
+    "type": "rect",
+    "x": 37,
+    "y": 16,
+    "w": 24,
+    "h": 24,
+    "dashed": true
+   },
+   {
+    "type": "line",
+    "x1": 43,
+    "y1": 16,
+    "x2": 43,
+    "y2": 40,
+    "dashed": true
+   },
+   {
+    "type": "line",
+    "x1": 55,
+    "y1": 16,
+    "x2": 55,
+    "y2": 40,
+    "dashed": true
+   }
+  ],
+  "goals": [
+   {
+    "x": 9,
+    "y": 28,
+    "side": "left",
+    "size": "gross"
+   },
+   {
+    "x": 89,
+    "y": 28,
+    "side": "right",
+    "size": "gross"
+   }
+  ],
+  "cones": [],
+  "players": [
+   {
+    "id": "k1",
+    "team": "t",
+    "x": 12,
+    "y": 28,
+    "label": "TW"
+   },
+   {
+    "id": "k2",
+    "team": "t",
+    "x": 86,
+    "y": 28,
+    "label": "TW"
+   },
+   {
+    "id": "r18",
+    "team": "b",
+    "x": 37,
+    "y": 16.5,
+    "label": "18"
+   },
+   {
+    "id": "r14",
+    "team": "b",
+    "x": 37,
+    "y": 28,
+    "label": "14"
+   },
+   {
+    "id": "r16",
+    "team": "b",
+    "x": 37,
+    "y": 39.5,
+    "label": "16"
+   },
+   {
+    "id": "r13",
+    "team": "b",
+    "x": 61,
+    "y": 16.5,
+    "label": "13"
+   },
+   {
+    "id": "r15",
+    "team": "b",
+    "x": 61,
+    "y": 28,
+    "label": "15"
+   },
+   {
+    "id": "r12",
+    "team": "b",
+    "x": 61,
+    "y": 39.5,
+    "label": "12"
+   },
+   {
+    "id": "n6",
+    "team": "a",
+    "x": 51,
+    "y": 18,
+    "label": "6"
+   },
+   {
+    "id": "n8",
+    "team": "a",
+    "x": 45,
+    "y": 28,
+    "label": "8"
+   },
+   {
+    "id": "n10",
+    "team": "a",
+    "x": 51,
+    "y": 38,
+    "label": "10"
+   },
+   {
+    "id": "n11",
+    "team": "a",
+    "x": 67.5,
+    "y": 6,
+    "label": "11"
+   },
+   {
+    "id": "n9",
+    "team": "a",
+    "x": 73,
+    "y": 28,
+    "label": "9"
+   },
+   {
+    "id": "n7",
+    "team": "a",
+    "x": 67.5,
+    "y": 50,
+    "label": "7"
+   },
+   {
+    "id": "n17",
+    "team": "a",
+    "x": 30.5,
+    "y": 6,
+    "label": "17"
+   },
+   {
+    "id": "n19",
+    "team": "a",
+    "x": 26,
+    "y": 28,
+    "label": "19"
+   },
+   {
+    "id": "n21",
+    "team": "a",
+    "x": 30.5,
+    "y": 50,
+    "label": "21"
+   },
+   {
+    "id": "T",
+    "team": "c",
+    "x": 49,
+    "y": 55.3,
+    "label": "T"
+   }
+  ],
+  "balls": [
+   {
+    "id": "b1",
+    "x": 37.6,
+    "y": 17.1
+   },
+   {
+    "id": "b2",
+    "x": 49.6,
+    "y": 55.9
+   },
+   {
+    "id": "s1",
+    "x": 52.5,
+    "y": 55.8
+   },
+   {
+    "id": "s2",
+    "x": 55,
+    "y": 55.8
+   }
+  ],
+  "steps": [
+   {
+    "label": "Rot lässt laufen, Neon lauert",
+    "say": "Rot hält den Ball im Quadrat und will ihn auf die andere Seite bringen. Unsere drei im Mittelstreifen schieben mit und lauern auf den Pass nach vorn.",
+    "moves": [
+     {
+      "who": "b1",
+      "to": [
+       37.6,
+       28.6
+      ],
+      "type": "pass",
+      "delay": 0.4
+     },
+     {
+      "who": "n6",
+      "to": [
+       49,
+       21
+      ],
+      "type": "lauf",
+      "delay": 3.2
+     },
+     {
+      "who": "n10",
+      "to": [
+       50,
+       35
+      ],
+      "type": "lauf",
+      "delay": 3.4
+     }
+    ]
+   },
+   {
+    "label": "Langsamer Pass, abgefangen",
+    "say": "Jetzt der Pass quer durchs Quadrat, aber zu langsam. Der Achter hat es gesehen, macht zwei Schritte und hat den Ball.",
+    "moves": [
+     {
+      "who": "b1",
+      "to": [
+       45.6,
+       32.7
+      ],
+      "type": "pass",
+      "delay": 1.2
+     },
+     {
+      "who": "n8",
+      "to": [
+       45,
+       32.1
+      ],
+      "type": "lauf",
+      "delay": 1.6
+     }
+    ]
+   },
+   {
+    "label": "Sofort nach vorn, zweiter Ball",
+    "say": "Kopf hoch. Der Achter nimmt den Ball mit durch die Lücke und spielt raus auf den Flügel. Er und der Sechser laufen mit, fünf gegen drei. Gleichzeitig spielt der Trainer den Zehner an, und der kontert in die andere Richtung. Die Roten müssen zurück.",
+    "moves": [
+     {
+      "who": "n8",
+      "to": [
+       34.2,
+       46.5
+      ],
+      "type": "blick",
+      "delay": 0.3
+     },
+     {
+      "who": "n8",
+      "to": [
+       35.5,
+       34
+      ],
+      "type": "dribbling",
+      "after": true,
+      "ball": "b1"
+     },
+     {
+      "who": "b1",
+      "to": [
+       31.1,
+       50.6
+      ],
+      "type": "pass",
+      "after": true
+     },
+     {
+      "who": "n6",
+      "to": [
+       28,
+       21
+      ],
+      "type": "lauf",
+      "delay": 4.2
+     },
+     {
+      "who": "n8",
+      "to": [
+       27,
+       33
+      ],
+      "type": "lauf",
+      "delay": 4.6
+     },
+     {
+      "who": "r18",
+      "to": [
+       24,
+       19
+      ],
+      "type": "lauf",
+      "delay": 4.8
+     },
+     {
+      "who": "r14",
+      "to": [
+       22,
+       36
+      ],
+      "type": "lauf",
+      "delay": 5.0
+     },
+     {
+      "who": "r16",
+      "to": [
+       24,
+       40
+      ],
+      "type": "lauf",
+      "delay": 5.2
+     },
+     {
+      "who": "b2",
+      "to": [
+       50.6,
+       35.6
+      ],
+      "type": "pass",
+      "delay": 7.6
+     },
+     {
+      "who": "r13",
+      "to": [
+       75,
+       16
+      ],
+      "type": "lauf",
+      "delay": 8.6
+     },
+     {
+      "who": "r15",
+      "to": [
+       78,
+       21
+      ],
+      "type": "lauf",
+      "delay": 8.8
+     },
+     {
+      "who": "r12",
+      "to": [
+       75,
+       39
+      ],
+      "type": "lauf",
+      "delay": 9.0
+     }
+    ]
+   },
+   {
+    "label": "Querpass auf die Spitze: Punkt",
+    "say": "Der Flügel zieht an, legt quer auf die Spitze, und die schiebt ins lange Eck. Das gibt einen Punkt für Team Neon.",
+    "moves": [
+     {
+      "who": "n21",
+      "to": [
+       20,
+       46
+      ],
+      "type": "dribbling",
+      "delay": 0.4,
+      "ball": "b1"
+     },
+     {
+      "who": "n19",
+      "to": [
+       15,
+       31
+      ],
+      "type": "lauf",
+      "delay": 1.2
+     },
+     {
+      "who": "b1",
+      "to": [
+       15.6,
+       31.6
+      ],
+      "type": "pass",
+      "after": true
+     },
+     {
+      "who": "k1",
+      "to": [
+       12.5,
+       32
+      ],
+      "type": "lauf",
+      "delay": 3.0
+     },
+     {
+      "who": "b1",
+      "to": [
+       8.4,
+       24.8
+      ],
+      "type": "pass",
+      "delay": 3.8
+     }
+    ]
+   },
+   {
+    "label": "Konter auf der anderen Seite: Punkt",
+    "say": "Und drüben? Der Zehner treibt den zweiten Ball nach vorn und spielt außen auf den Flügel. Der bringt ihn scharf vors Tor, und die Spitze trifft. Auch das gibt einen Punkt für Team Neon. Danach geht's wieder im Quadrat los.",
+    "moves": [
+     {
+      "who": "n10",
+      "to": [
+       62,
+       35
+      ],
+      "type": "dribbling",
+      "delay": 0.4,
+      "ball": "b2"
+     },
+     {
+      "who": "b2",
+      "to": [
+       68.1,
+       50.6
+      ],
+      "type": "pass",
+      "after": true
+     },
+     {
+      "who": "n7",
+      "to": [
+       76,
+       47
+      ],
+      "type": "dribbling",
+      "after": true,
+      "ball": "b2"
+     },
+     {
+      "who": "n9",
+      "to": [
+       80,
+       32.5
+      ],
+      "type": "lauf",
+      "delay": 5.0
+     },
+     {
+      "who": "b2",
+      "to": [
+       80.6,
+       33.1
+      ],
+      "type": "pass",
+      "delay": 6.6
+     },
+     {
+      "who": "b2",
+      "to": [
+       89.6,
+       31
+      ],
+      "type": "pass",
+      "after": true
+     }
+    ]
+   }
+  ],
+  "dims": [
+   {
+    "x1": 9,
+    "y1": 58.6,
+    "x2": 89,
+    "y2": 58.6,
+    "text": "75 m"
+   }
+  ]
+ },
+ "versions": [
+  {
+   "label": "Steigerung",
+   "say": "Und jetzt die Steigerung: Einer von Neon darf aus dem Mittelstreifen rausspringen und pressen.",
+   "title": "Einer springt raus",
+   "text": "Jetzt darf einer der drei von Neon den Mittelstreifen verlassen und den Ballführenden pressen. Der Auslöser ist ein langsamer oder schlechter Pass. Wer zu spät rausspringt, reißt nur ein Loch, durch das Rot die Seite wechselt. Wer im richtigen Moment geht, holt den Ball und spielt sofort nach vorn.",
+   "board": {
+    "players": [
+     {
+      "id": "k1",
+      "team": "t",
+      "x": 12,
+      "y": 28,
+      "label": "TW"
+     },
+     {
+      "id": "k2",
+      "team": "t",
+      "x": 86,
+      "y": 28,
+      "label": "TW"
+     },
+     {
+      "id": "r18",
+      "team": "b",
+      "x": 37,
+      "y": 16.5,
+      "label": "18"
+     },
+     {
+      "id": "r14",
+      "team": "b",
+      "x": 37,
+      "y": 28,
+      "label": "14"
+     },
+     {
+      "id": "r16",
+      "team": "b",
+      "x": 37,
+      "y": 39.5,
+      "label": "16"
+     },
+     {
+      "id": "r13",
+      "team": "b",
+      "x": 61,
+      "y": 16.5,
+      "label": "13"
+     },
+     {
+      "id": "r15",
+      "team": "b",
+      "x": 61,
+      "y": 28,
+      "label": "15"
+     },
+     {
+      "id": "r12",
+      "team": "b",
+      "x": 61,
+      "y": 39.5,
+      "label": "12"
+     },
+     {
+      "id": "n6",
+      "team": "a",
+      "x": 51,
+      "y": 18,
+      "label": "6"
+     },
+     {
+      "id": "n8",
+      "team": "a",
+      "x": 45,
+      "y": 28,
+      "label": "8"
+     },
+     {
+      "id": "n10",
+      "team": "a",
+      "x": 51,
+      "y": 38,
+      "label": "10"
+     },
+     {
+      "id": "n11",
+      "team": "a",
+      "x": 67.5,
+      "y": 6,
+      "label": "11"
+     },
+     {
+      "id": "n9",
+      "team": "a",
+      "x": 73,
+      "y": 28,
+      "label": "9"
+     },
+     {
+      "id": "n7",
+      "team": "a",
+      "x": 67.5,
+      "y": 50,
+      "label": "7"
+     },
+     {
+      "id": "n17",
+      "team": "a",
+      "x": 30.5,
+      "y": 6,
+      "label": "17"
+     },
+     {
+      "id": "n19",
+      "team": "a",
+      "x": 26,
+      "y": 28,
+      "label": "19"
+     },
+     {
+      "id": "n21",
+      "team": "a",
+      "x": 30.5,
+      "y": 50,
+      "label": "21"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 49,
+      "y": 55.3,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b1",
+      "x": 37.6,
+      "y": 28.6
+     },
+     {
+      "id": "b2",
+      "x": 49.6,
+      "y": 55.9
+     },
+     {
+      "id": "s1",
+      "x": 52.5,
+      "y": 55.8
+     },
+     {
+      "id": "s2",
+      "x": 55,
+      "y": 55.8
+     }
+    ],
+    "steps": [
+     {
+      "label": "Langsamer Pass, der Zehner springt",
+      "say": "Der Rote spielt quer, aber viel zu langsam. Das ist das Signal. Jetzt darf einer raus, und der Zehner springt sofort drauf.",
+      "moves": [
+       {
+        "who": "b1",
+        "to": [
+         37.6,
+         40.1
+        ],
+        "type": "pass",
+        "delay": 1.0
+       },
+       {
+        "who": "n10",
+        "to": [
+         42.5,
+         36.5
+        ],
+        "type": "lauf",
+        "delay": 3.2
+       }
+      ]
+     },
+     {
+      "label": "Ball erobert",
+      "say": "Er ist dran, bevor der Rote den Ball unter Kontrolle hat, und nimmt ihn ihm ab.",
+      "moves": [
+       {
+        "who": "n10",
+        "to": [
+         43,
+         46
+        ],
+        "type": "abnehmen",
+        "delay": 1.0,
+        "ball": "b1"
+       }
+      ]
+     },
+     {
+      "label": "Kopf hoch, über außen: Punkt",
+      "say": "Kopf hoch, außen ist der Flügel frei. Der nimmt mit und legt quer, die Spitze schließt ab. Das gibt einen Punkt für Team Neon.",
+      "moves": [
+       {
+        "who": "n10",
+        "to": [
+         31.1,
+         50.6
+        ],
+        "type": "blick",
+        "delay": 0.3
+       },
+       {
+        "who": "b1",
+        "to": [
+         31.1,
+         50.6
+        ],
+        "type": "pass",
+        "after": true
+       },
+       {
+        "who": "n21",
+        "to": [
+         20,
+         46
+        ],
+        "type": "dribbling",
+        "delay": 2.4,
+        "ball": "b1"
+       },
+       {
+        "who": "n19",
+        "to": [
+         15,
+         31
+        ],
+        "type": "lauf",
+        "delay": 2.8
+       },
+       {
+        "who": "b1",
+        "to": [
+         15.6,
+         31.6
+        ],
+        "type": "pass",
+        "after": true
+       },
+       {
+        "who": "k1",
+        "to": [
+         12.5,
+         32
+        ],
+        "type": "lauf",
+        "delay": 5.2
+       },
+       {
+        "who": "b1",
+        "to": [
+         8.4,
+         24.8
+        ],
+        "type": "pass",
+        "delay": 5.6
+       }
+      ]
+     }
+    ],
+    "dims": [
+     {
+      "x1": 9,
+      "y1": 58.6,
+      "x2": 89,
+      "y2": 58.6,
+      "text": "75 m"
+     }
+    ]
+   }
+  },
+  {
+   "label": "Steigerung",
+   "say": "Und jetzt die zweite Steigerung: Wer den Ball erobert, sucht sich die Seite aus.",
+   "title": "Zu? Dann andere Seite",
+   "text": "Nach dem Ballgewinn entscheidet der Eroberer, in welche Richtung es geht. Ist die Seite in Blickrichtung zu, dreht er auf und spielt auf die andere Seite. Dafür muss er schon vor dem Ballgewinn wissen, wo Platz ist. Die anderen zwei laufen sofort mit in die neue Richtung.",
+   "board": {
+    "players": [
+     {
+      "id": "k1",
+      "team": "t",
+      "x": 12,
+      "y": 28,
+      "label": "TW"
+     },
+     {
+      "id": "k2",
+      "team": "t",
+      "x": 86,
+      "y": 28,
+      "label": "TW"
+     },
+     {
+      "id": "r18",
+      "team": "b",
+      "x": 37,
+      "y": 16.5,
+      "label": "18"
+     },
+     {
+      "id": "r14",
+      "team": "b",
+      "x": 37,
+      "y": 28,
+      "label": "14"
+     },
+     {
+      "id": "r16",
+      "team": "b",
+      "x": 37,
+      "y": 39.5,
+      "label": "16"
+     },
+     {
+      "id": "r13",
+      "team": "b",
+      "x": 61,
+      "y": 16.5,
+      "label": "13"
+     },
+     {
+      "id": "r15",
+      "team": "b",
+      "x": 61,
+      "y": 28,
+      "label": "15"
+     },
+     {
+      "id": "r12",
+      "team": "b",
+      "x": 61,
+      "y": 39.5,
+      "label": "12"
+     },
+     {
+      "id": "n6",
+      "team": "a",
+      "x": 51,
+      "y": 18,
+      "label": "6"
+     },
+     {
+      "id": "n8",
+      "team": "a",
+      "x": 45,
+      "y": 28,
+      "label": "8"
+     },
+     {
+      "id": "n10",
+      "team": "a",
+      "x": 51,
+      "y": 38,
+      "label": "10"
+     },
+     {
+      "id": "n11",
+      "team": "a",
+      "x": 67.5,
+      "y": 6,
+      "label": "11"
+     },
+     {
+      "id": "n9",
+      "team": "a",
+      "x": 73,
+      "y": 28,
+      "label": "9"
+     },
+     {
+      "id": "n7",
+      "team": "a",
+      "x": 67.5,
+      "y": 50,
+      "label": "7"
+     },
+     {
+      "id": "n17",
+      "team": "a",
+      "x": 30.5,
+      "y": 6,
+      "label": "17"
+     },
+     {
+      "id": "n19",
+      "team": "a",
+      "x": 26,
+      "y": 28,
+      "label": "19"
+     },
+     {
+      "id": "n21",
+      "team": "a",
+      "x": 30.5,
+      "y": 50,
+      "label": "21"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 49,
+      "y": 55.3,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b1",
+      "x": 37.6,
+      "y": 28.6
+     },
+     {
+      "id": "b2",
+      "x": 49.6,
+      "y": 55.9
+     },
+     {
+      "id": "s1",
+      "x": 52.5,
+      "y": 55.8
+     },
+     {
+      "id": "s2",
+      "x": 55,
+      "y": 55.8
+     }
+    ],
+    "steps": [
+     {
+      "label": "Abgefangen, aber die Seite ist zu",
+      "say": "Wieder fängt der Achter den langsamen Pass ab. Aber auf dieser Seite sind die Roten schnell zurück und machen die Wege zu.",
+      "moves": [
+       {
+        "who": "b1",
+        "to": [
+         45.6,
+         32.7
+        ],
+        "type": "pass",
+        "delay": 0.6
+       },
+       {
+        "who": "n8",
+        "to": [
+         45,
+         32.1
+        ],
+        "type": "lauf",
+        "delay": 1.0
+       },
+       {
+        "who": "r16",
+        "to": [
+         36,
+         43
+        ],
+        "type": "lauf",
+        "delay": 3.6
+       },
+       {
+        "who": "r18",
+        "to": [
+         32,
+         24
+        ],
+        "type": "lauf",
+        "delay": 3.8
+       }
+      ]
+     },
+     {
+      "label": "Aufdrehen, Seite wechseln",
+      "say": "Also dreht der Achter auf und schaut auf die andere Seite. Kurz zum Sechser, und der schickt den Flügel drüben sofort los.",
+      "moves": [
+       {
+        "who": "n8",
+        "to": [
+         51.6,
+         18.6
+        ],
+        "type": "blick",
+        "delay": 0.6,
+        "von": [
+         37.6,
+         28.6
+        ],
+        "dauer": 1.3
+       },
+       {
+        "who": "n8",
+        "to": [
+         51.6,
+         18.6
+        ],
+        "type": "dreh",
+        "delay": 1.0
+       },
+       {
+        "who": "b1",
+        "to": [
+         51.6,
+         18.6
+        ],
+        "type": "pass",
+        "after": true
+       },
+       {
+        "who": "b1",
+        "to": [
+         68.1,
+         6.6
+        ],
+        "type": "pass",
+        "after": true
+       }
+      ]
+     },
+     {
+      "label": "Über außen zum Abschluss: Punkt",
+      "say": "Der Flügel zieht an, die Spitze startet in die Mitte. Kurzer Pass, Abschluss. Das gibt einen Punkt für Team Neon.",
+      "moves": [
+       {
+        "who": "r13",
+        "to": [
+         74,
+         17
+        ],
+        "type": "lauf",
+        "delay": 0.4
+       },
+       {
+        "who": "r15",
+        "to": [
+         76,
+         30
+        ],
+        "type": "lauf",
+        "delay": 0.6
+       },
+       {
+        "who": "n11",
+        "to": [
+         75,
+         9
+        ],
+        "type": "dribbling",
+        "delay": 0.8,
+        "ball": "b1"
+       },
+       {
+        "who": "n9",
+        "to": [
+         80,
+         22
+        ],
+        "type": "lauf",
+        "delay": 1.4
+       },
+       {
+        "who": "b1",
+        "to": [
+         80.6,
+         22.6
+        ],
+        "type": "pass",
+        "delay": 3.4
+       },
+       {
+        "who": "k2",
+        "to": [
+         86,
+         30.5
+        ],
+        "type": "lauf",
+        "delay": 4.6
+       },
+       {
+        "who": "b1",
+        "to": [
+         89.6,
+         24.5
+        ],
+        "type": "pass",
+        "delay": 5.0
+       }
+      ]
+     }
+    ],
+    "dims": [
+     {
+      "x1": 9,
+      "y1": 58.6,
+      "x2": 89,
+      "y2": 58.6,
+      "text": "75 m"
+     }
+    ]
+   }
+  }
+ ]
+}

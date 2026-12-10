@@ -1,0 +1,808 @@
+{
+ "title": "Vier gegen zwei, Sprint rüber",
+ "code": "UE-486",
+ "kind": "Übungsform",
+ "focuses": [
+  "Passspiel",
+  "Umschalten",
+  "Zusammenspiel"
+ ],
+ "age_groups": [
+  "A-Jugend",
+  "Amateure"
+ ],
+ "altersbereiche": [
+  "U18+"
+ ],
+ "duration_minutes": 15,
+ "players_min": 8,
+ "players_max": 8,
+ "field_size": "9 x 25 m",
+ "description": "Ein schmales Feld mit drei Zonen: zwei Rondo-Felder an den Enden, dazwischen ein Sprintstreifen. Vier Paare spielen, im ersten Feld halten zwei Paare den Ball gegen ein Verteidigerpaar. Nach fünf Pässen geht der Ball rüber zum wartenden Paar, und alle sprinten hinterher. Wer den Ball verliert, verteidigt.",
+ "organisation": [
+  "Aufbauen: Ein Feld von etwa 9 mal 25 Metern, mit Hütchen in drei Zonen geteilt. An beiden Enden ein Rondo-Feld von etwa 9 mal 9 Metern, in der Mitte der Sprintstreifen.",
+  "Verteilen: Vier Paare in vier Farben. Zwei Paare spielen im linken Feld vier gegen zwei gegen das Verteidigerpaar, das vierte Paar wartet im rechten Feld. Der Trainer steht mit Bällen unten in der Mitte.",
+  "Ablauf: Nach fünf Pässen geht der Ball rüber zum wartenden Paar. Beide Verteidiger sprinten hinterher, ein Angreiferpaar sprintet mit, drüben gibt es wieder vier gegen zwei. Erobern die Verteidiger den Ball, tauschen sie mit dem Paar, das ihn verloren hat.",
+  "Wertung: Jede Verlagerung nach fünf Pässen gibt einen Punkt für die zwei Angreiferpaare, jeder Ballgewinn gibt einen Punkt für das Verteidigerpaar. Jedes Paar zählt für sich, geht der Ball ins Aus, bringt der Trainer einen neuen."
+ ],
+ "organisation_show": [
+  "lines",
+  "cones",
+  "players",
+  "balls,arrows"
+ ],
+ "coaching_points": [
+  "Kurz und scharf passen",
+  "Beim Verlagern sofort hinterher sprinten",
+  "Zu zweit verteidigen, Passwege zu",
+  "Drüben anbieten, Winkel schaffen"
+ ],
+ "materials": [
+  "8 Hütchen",
+  "Leibchen in vier Farben",
+  "Viele Bälle"
+ ],
+ "access": "abo",
+ "hidden": true,
+ "wartet_auf_ton": true,
+ "say_intro": "Vier gegen zwei, Sprint rüber. Zwei Paare halten den Ball gegen zwei Verteidiger. Nach fünf Pässen geht der Ball ins andere Feld, und alle sprinten hinterher.",
+ "board": {
+  "lines": [
+   {
+    "type": "rect",
+    "x": 9,
+    "y": 9,
+    "w": 80,
+    "h": 38
+   }
+  ],
+  "goals": [],
+  "cones": [
+   {
+    "x": 9,
+    "y": 9,
+    "color": "orange"
+   },
+   {
+    "x": 9,
+    "y": 47,
+    "color": "orange"
+   },
+   {
+    "x": 36.5,
+    "y": 9,
+    "color": "orange"
+   },
+   {
+    "x": 36.5,
+    "y": 47,
+    "color": "orange"
+   },
+   {
+    "x": 61.5,
+    "y": 9,
+    "color": "orange"
+   },
+   {
+    "x": 61.5,
+    "y": 47,
+    "color": "orange"
+   },
+   {
+    "x": 89,
+    "y": 9,
+    "color": "orange"
+   },
+   {
+    "x": 89,
+    "y": 47,
+    "color": "orange"
+   }
+  ],
+  "players": [
+   {
+    "id": "n4",
+    "team": "a",
+    "x": 10,
+    "y": 28,
+    "label": "4"
+   },
+   {
+    "id": "n8",
+    "team": "a",
+    "x": 18.5,
+    "y": 11,
+    "label": "8"
+   },
+   {
+    "id": "r14",
+    "team": "b",
+    "x": 18.5,
+    "y": 30,
+    "label": "14"
+   },
+   {
+    "id": "r16",
+    "team": "b",
+    "x": 27,
+    "y": 28,
+    "label": "16"
+   },
+   {
+    "id": "n9",
+    "team": "a",
+    "x": 27,
+    "y": 44,
+    "label": "9"
+   },
+   {
+    "id": "n10",
+    "team": "a",
+    "x": 35.5,
+    "y": 30,
+    "label": "10"
+   },
+   {
+    "id": "n3",
+    "team": "a",
+    "x": 79.5,
+    "y": 12,
+    "label": "3"
+   },
+   {
+    "id": "n2",
+    "team": "a",
+    "x": 88,
+    "y": 28,
+    "label": "2"
+   },
+   {
+    "id": "T",
+    "team": "c",
+    "x": 49,
+    "y": 55.3,
+    "label": "T"
+   }
+  ],
+  "balls": [
+   {
+    "id": "b1",
+    "x": 19.1,
+    "y": 11.6
+   },
+   {
+    "id": "s1",
+    "x": 52.5,
+    "y": 55.8
+   },
+   {
+    "id": "s2",
+    "x": 55,
+    "y": 55.8
+   }
+  ],
+  "steps": [
+   {
+    "label": "Vier gegen zwei im linken Feld",
+    "say": "Im linken Feld halten zwei Paare den Ball gegen zwei Verteidiger. Kurz und scharf, und alle zählen laut mit: eins, zwei, drei.",
+    "moves": [
+     {
+      "who": "b1",
+      "to": [
+       36.1,
+       30.6
+      ],
+      "type": "pass",
+      "delay": 4.8
+     },
+     {
+      "who": "b1",
+      "to": [
+       27.6,
+       44.6
+      ],
+      "type": "pass",
+      "delay": 5.6
+     },
+     {
+      "who": "b1",
+      "to": [
+       10.6,
+       28.6
+      ],
+      "type": "pass",
+      "delay": 6.4
+     }
+    ]
+   },
+   {
+    "label": "Fünf Pässe, dann rüber",
+    "say": "Vier, fünf. Nach fünf Pässen geht der Ball rüber zu den zwei Wartenden im anderen Feld.",
+    "moves": [
+     {
+      "who": "b1",
+      "to": [
+       19.1,
+       11.6
+      ],
+      "type": "pass",
+      "delay": 0.3
+     },
+     {
+      "who": "b1",
+      "to": [
+       36.1,
+       30.6
+      ],
+      "type": "pass",
+      "delay": 1.5
+     },
+     {
+      "who": "b1",
+      "to": [
+       80.1,
+       12.6
+      ],
+      "type": "pass",
+      "delay": 3.4
+     }
+    ]
+   },
+   {
+    "label": "Alle sprinten rüber",
+    "say": "Die zwei Verteidiger sprinten sofort hinterher. Zwei Angreifer sprinten mit und helfen. Das andere Paar wartet im linken Feld.",
+    "moves": [
+     {
+      "who": "r14",
+      "to": [
+       80,
+       40
+      ],
+      "type": "lauf",
+      "delay": 0.3
+     },
+     {
+      "who": "r16",
+      "to": [
+       71.5,
+       20
+      ],
+      "type": "lauf",
+      "delay": 0.3
+     },
+     {
+      "who": "n10",
+      "to": [
+       63,
+       32
+      ],
+      "type": "lauf",
+      "delay": 2.6
+     },
+     {
+      "who": "n9",
+      "to": [
+       71.5,
+       43
+      ],
+      "type": "lauf",
+      "delay": 2.8
+     }
+    ]
+   },
+   {
+    "label": "Drüben wieder vier gegen zwei",
+    "say": "Drüben geht es genauso weiter. Wieder fünf Pässe, dann zurück ins linke Feld.",
+    "moves": [
+     {
+      "who": "b1",
+      "to": [
+       88.6,
+       28.6
+      ],
+      "type": "pass",
+      "delay": 0.4
+     },
+     {
+      "who": "b1",
+      "to": [
+       63.6,
+       32.6
+      ],
+      "type": "pass",
+      "delay": 1.8
+     }
+    ]
+   },
+   {
+    "label": "Ball erobert: Rollen tauschen",
+    "say": "Fängt ein Verteidiger den Ball ab, gibt das einen Punkt für die Verteidiger. Das Paar, das den Ball verloren hat, verteidigt jetzt.",
+    "moves": [
+     {
+      "who": "r14",
+      "to": [
+       77,
+       31.5
+      ],
+      "type": "lauf",
+      "delay": 0.4
+     },
+     {
+      "who": "b1",
+      "to": [
+       77.6,
+       32.1
+      ],
+      "type": "pass",
+      "delay": 0.9
+     }
+    ]
+   }
+  ],
+  "dims": [
+   {
+    "x1": 9,
+    "y1": 58.6,
+    "x2": 89,
+    "y2": 58.6,
+    "text": "25 m"
+   },
+   {
+    "x1": 95,
+    "y1": 9,
+    "x2": 95,
+    "y2": 47,
+    "text": "9 m"
+   }
+  ]
+ },
+ "versions": [
+  {
+   "label": "Coaching-Punkt",
+   "say": "Jetzt zum Coaching-Punkt: Stehen die Verteidiger zu weit auseinander, spielt der Ball durch die Lücke.",
+   "title": "Durch die Lücke spielen",
+   "text": "Presst ein Verteidiger allein, entsteht zwischen den beiden eine Lücke. Die Angreifer erkennen das und spielen scharf hindurch, so sind beide auf einmal überspielt. Die Verteidiger lernen daraus: eng zusammen bleiben, einer drückt, der andere stellt die Mitte zu.",
+   "board": {
+    "players": [
+     {
+      "id": "n4",
+      "team": "a",
+      "x": 10,
+      "y": 28,
+      "label": "4"
+     },
+     {
+      "id": "n8",
+      "team": "a",
+      "x": 18.5,
+      "y": 11,
+      "label": "8"
+     },
+     {
+      "id": "r14",
+      "team": "b",
+      "x": 18.5,
+      "y": 30,
+      "label": "14"
+     },
+     {
+      "id": "r16",
+      "team": "b",
+      "x": 27,
+      "y": 28,
+      "label": "16"
+     },
+     {
+      "id": "n9",
+      "team": "a",
+      "x": 27,
+      "y": 44,
+      "label": "9"
+     },
+     {
+      "id": "n10",
+      "team": "a",
+      "x": 35.5,
+      "y": 30,
+      "label": "10"
+     },
+     {
+      "id": "n3",
+      "team": "a",
+      "x": 79.5,
+      "y": 12,
+      "label": "3"
+     },
+     {
+      "id": "n2",
+      "team": "a",
+      "x": 88,
+      "y": 28,
+      "label": "2"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 49,
+      "y": 55.3,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b1",
+      "x": 10.6,
+      "y": 28.6
+     },
+     {
+      "id": "s1",
+      "x": 52.5,
+      "y": 55.8
+     },
+     {
+      "id": "s2",
+      "x": 55,
+      "y": 55.8
+     }
+    ],
+    "steps": [
+     {
+      "label": "Einer presst allein",
+      "say": "Ein Verteidiger presst allein auf den Ball, der andere bleibt weit weg. Dazwischen ist eine Lücke.",
+      "moves": [
+       {
+        "who": "r14",
+        "to": [
+         15.5,
+         21.5
+        ],
+        "type": "lauf",
+        "delay": 0.4
+       },
+       {
+        "who": "r16",
+        "to": [
+         27,
+         39
+        ],
+        "type": "lauf",
+        "delay": 1.4
+       }
+      ]
+     },
+     {
+      "label": "Scharf durch die Lücke",
+      "say": "Das sieht der Angreifer am Ball und spielt scharf durch die Lücke. Beide Verteidiger sind auf einmal überspielt.",
+      "moves": [
+       {
+        "who": "b1",
+        "to": [
+         36.1,
+         30.6
+        ],
+        "type": "pass",
+        "delay": 2.2
+       }
+      ]
+     },
+     {
+      "label": "Eng zusammen, Mitte zu",
+      "say": "Darum bleiben die zwei eng zusammen. Einer drückt auf den Ball, der andere stellt den Weg durch die Mitte zu.",
+      "moves": [
+       {
+        "who": "r16",
+        "to": [
+         29,
+         33
+        ],
+        "type": "lauf",
+        "delay": 1.6
+       },
+       {
+        "who": "r14",
+        "to": [
+         22.5,
+         27.5
+        ],
+        "type": "lauf",
+        "delay": 2.4
+       }
+      ]
+     }
+    ],
+    "dims": [
+     {
+      "x1": 9,
+      "y1": 58.6,
+      "x2": 89,
+      "y2": 58.6,
+      "text": "25 m"
+     },
+     {
+      "x1": 95,
+      "y1": 9,
+      "x2": 95,
+      "y2": 47,
+      "text": "9 m"
+     }
+    ]
+   }
+  },
+  {
+   "label": "Steigerung",
+   "say": "Und jetzt die Steigerung: Die beiden Rondo-Felder werden kürzer, etwa sieben Meter statt neun.",
+   "title": "Kleinere Rondo-Felder",
+   "text": "Weniger Platz heißt mehr Druck. Der erste Kontakt muss sitzen, und jeder Pass muss genau kommen. Der Sprintstreifen wird dafür länger, alle müssen weiter laufen. Die Verteidiger kommen öfter an den Ball.",
+   "board": {
+    "players": [
+     {
+      "id": "n4",
+      "team": "a",
+      "x": 10,
+      "y": 28,
+      "label": "4"
+     },
+     {
+      "id": "n8",
+      "team": "a",
+      "x": 18.5,
+      "y": 11,
+      "label": "8"
+     },
+     {
+      "id": "r14",
+      "team": "b",
+      "x": 18.5,
+      "y": 28,
+      "label": "14"
+     },
+     {
+      "id": "r16",
+      "team": "b",
+      "x": 27,
+      "y": 20,
+      "label": "16"
+     },
+     {
+      "id": "n9",
+      "team": "a",
+      "x": 18.5,
+      "y": 44,
+      "label": "9"
+     },
+     {
+      "id": "n10",
+      "team": "a",
+      "x": 27,
+      "y": 37,
+      "label": "10"
+     },
+     {
+      "id": "n3",
+      "team": "a",
+      "x": 79.5,
+      "y": 12,
+      "label": "3"
+     },
+     {
+      "id": "n2",
+      "team": "a",
+      "x": 88,
+      "y": 28,
+      "label": "2"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 49,
+      "y": 55.3,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b1",
+      "x": 10.6,
+      "y": 28.6
+     },
+     {
+      "id": "s1",
+      "x": 52.5,
+      "y": 55.8
+     },
+     {
+      "id": "s2",
+      "x": 55,
+      "y": 55.8
+     }
+    ],
+    "steps": [
+     {
+      "label": "Enger: jeder Kontakt zählt",
+      "say": "Weniger Platz, mehr Druck. Im engen Feld muss jeder Kontakt sitzen, und jeder Pass muss genau kommen. Eins, zwei, drei.",
+      "moves": [
+       {
+        "who": "b1",
+        "to": [
+         19.1,
+         11.6
+        ],
+        "type": "pass",
+        "delay": 5.2
+       },
+       {
+        "who": "b1",
+        "to": [
+         27.6,
+         37.6
+        ],
+        "type": "pass",
+        "delay": 6.0
+       },
+       {
+        "who": "b1",
+        "to": [
+         19.1,
+         44.6
+        ],
+        "type": "pass",
+        "delay": 6.8
+       }
+      ]
+     },
+     {
+      "label": "Vier, fünf, langer Sprint",
+      "say": "Vier, fünf, und rüber zum wartenden Paar. Jetzt ist der Weg viel weiter, und alle sprinten hinterher, so schnell sie können.",
+      "moves": [
+       {
+        "who": "b1",
+        "to": [
+         10.6,
+         28.6
+        ],
+        "type": "pass",
+        "delay": 0.3
+       },
+       {
+        "who": "b1",
+        "to": [
+         19.1,
+         11.6
+        ],
+        "type": "pass",
+        "delay": 1.1
+       },
+       {
+        "who": "b1",
+        "to": [
+         80.1,
+         12.6
+        ],
+        "type": "pass",
+        "delay": 2.4
+       },
+       {
+        "who": "r16",
+        "to": [
+         76,
+         20
+        ],
+        "type": "lauf",
+        "delay": 3.0
+       },
+       {
+        "who": "r14",
+        "to": [
+         83,
+         33
+        ],
+        "type": "lauf",
+        "delay": 3.2
+       },
+       {
+        "who": "n10",
+        "to": [
+         69.5,
+         36
+        ],
+        "type": "lauf",
+        "delay": 3.4
+       },
+       {
+        "who": "n9",
+        "to": [
+         79.5,
+         42
+        ],
+        "type": "lauf",
+        "delay": 3.6
+       }
+      ]
+     },
+     {
+      "label": "Ball weg: Rollen tauschen",
+      "say": "Drüben ist es eng. Ein Verteidiger kommt mit Tempo und nimmt den Ball ab. Das gibt einen Punkt für die Verteidiger, und das Paar, das den Ball verloren hat, verteidigt.",
+      "moves": [
+       {
+        "who": "r16",
+        "to": [
+         78,
+         17
+        ],
+        "type": "abnehmen",
+        "delay": 1.4,
+        "ball": "b1"
+       }
+      ]
+     }
+    ],
+    "cones": [
+     {
+      "x": 9,
+      "y": 9,
+      "color": "orange",
+      "id": "w0"
+     },
+     {
+      "x": 9,
+      "y": 47,
+      "color": "orange",
+      "id": "w1"
+     },
+     {
+      "x": 29.5,
+      "y": 9,
+      "color": "orange",
+      "id": "w2"
+     },
+     {
+      "x": 29.5,
+      "y": 47,
+      "color": "orange",
+      "id": "w3"
+     },
+     {
+      "x": 68.5,
+      "y": 9,
+      "color": "orange",
+      "id": "w4"
+     },
+     {
+      "x": 68.5,
+      "y": 47,
+      "color": "orange",
+      "id": "w5"
+     },
+     {
+      "x": 89,
+      "y": 9,
+      "color": "orange",
+      "id": "w6"
+     },
+     {
+      "x": 89,
+      "y": 47,
+      "color": "orange",
+      "id": "w7"
+     }
+    ],
+    "dims": [
+     {
+      "x1": 9,
+      "y1": 58.6,
+      "x2": 89,
+      "y2": 58.6,
+      "text": "25 m"
+     },
+     {
+      "x1": 95,
+      "y1": 9,
+      "x2": 95,
+      "y2": 47,
+      "text": "9 m"
+     }
+    ]
+   }
+  }
+ ]
+}
