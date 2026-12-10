@@ -1,0 +1,710 @@
+{
+ "title": "Zwei Doppelpässe, dann durch",
+ "code": "UE-463",
+ "kind": "Übungsform",
+ "focuses": [
+  "Passspiel",
+  "Zusammenspiel",
+  "Bewegung"
+ ],
+ "age_groups": [
+  "A-Jugend",
+  "Amateure"
+ ],
+ "altersbereiche": [
+  "U18+"
+ ],
+ "duration_minutes": 15,
+ "players_min": 6,
+ "players_max": 6,
+ "field_size": "18 x 14 m",
+ "description": "Ein Passzirkel für sechs Spieler auf engem Raum. Der Starter spielt zwei Doppelpässe, erst mit seinem Partner vorn, dann mit dem Mittelspieler, und spielt dann auf die andere Seite durch. Von dort kommt die Ablage in die Mitte, und der Ball geht diagonal zum Starter gegenüber. Trainiert werden Passschärfe, Timing und das Nachrücken nach dem Pass.",
+ "organisation": [
+  "Aufbauen: Ein Feld von 18 mal 14 Metern mit vier Eckhütchen. Dazu sechs Hütchen als Startpunkte: je zwei an den kurzen Seiten, zwei in der Mitte.",
+  "Verteilen: Auf jedem Hütchen steht ein Spieler. Die beiden Starter stehen unten an den Seiten, ihre Partner oben, die zwei Mittelspieler dazwischen. Der Starter unten links hat den Ball. Der Trainer steht mit Bällen an der Seite.",
+  "Ablauf: Der Starter spielt steil auf seinen Partner und bekommt den Ball zurück. Dann Doppelpass mit dem Mittelspieler und durch auf den Vorderen der anderen Seite. Der legt in die Mitte ab, der Starter läuft nach und spielt diagonal auf den Starter gegenüber. Der beginnt von seiner Seite.",
+  "Wechsel: Der Starter läuft seinem letzten Pass hinterher und stellt sich auf der anderen Seite an. Sein Partner vorn geht in die Mitte, der Mittelspieler wird neuer Starter. Geht ein Pass daneben, bringt der Trainer sofort einen neuen Ball."
+ ],
+ "organisation_show": [
+  "lines",
+  "cones",
+  "players",
+  "balls,arrows"
+ ],
+ "coaching_points": [
+  "Flach und fest, genau in den Fuß",
+  "Nach dem Pass sofort losgehen",
+  "Ball vor den Mann, nicht in den Rücken",
+  "Mit beiden Füßen spielen"
+ ],
+ "materials": [
+  "10 Hütchen",
+  "Viele Bälle"
+ ],
+ "access": "abo",
+ "hidden": true,
+ "wartet_auf_ton": true,
+ "say_intro": "Zwei Doppelpässe, dann durch. Sechs Spieler auf sechs Hütchen. Der Starter spielt zwei schnelle Doppelpässe und dann quer durchs Feld. Am Ende geht der Ball diagonal auf die andere Seite, und von dort geht's wieder los.",
+ "board": {
+  "lines": [
+   {
+    "type": "rect",
+    "x": 15,
+    "y": 4,
+    "w": 64,
+    "h": 47
+   }
+  ],
+  "goals": [],
+  "cones": [
+   {
+    "x": 15,
+    "y": 4,
+    "color": "orange"
+   },
+   {
+    "x": 79,
+    "y": 4,
+    "color": "orange"
+   },
+   {
+    "x": 15,
+    "y": 51,
+    "color": "orange"
+   },
+   {
+    "x": 79,
+    "y": 51,
+    "color": "orange"
+   },
+   {
+    "x": 21,
+    "y": 43.2,
+    "color": "orange"
+   },
+   {
+    "x": 21,
+    "y": 9.4,
+    "color": "orange"
+   },
+   {
+    "x": 37.6,
+    "y": 25.6,
+    "color": "orange"
+   },
+   {
+    "x": 55.1,
+    "y": 23.4,
+    "color": "orange"
+   },
+   {
+    "x": 66,
+    "y": 9.4,
+    "color": "orange"
+   },
+   {
+    "x": 66,
+    "y": 43.2,
+    "color": "orange"
+   }
+  ],
+  "players": [
+   {
+    "id": "n10",
+    "team": "a",
+    "x": 21,
+    "y": 40,
+    "label": "10"
+   },
+   {
+    "id": "n9",
+    "team": "a",
+    "x": 21,
+    "y": 12,
+    "label": "9"
+   },
+   {
+    "id": "n4",
+    "team": "a",
+    "x": 35,
+    "y": 25,
+    "label": "4"
+   },
+   {
+    "id": "n8",
+    "team": "a",
+    "x": 57.5,
+    "y": 25,
+    "label": "8"
+   },
+   {
+    "id": "n7",
+    "team": "a",
+    "x": 66,
+    "y": 12,
+    "label": "7"
+   },
+   {
+    "id": "n11",
+    "team": "a",
+    "x": 66,
+    "y": 40,
+    "label": "11"
+   },
+   {
+    "id": "T",
+    "team": "c",
+    "x": 46,
+    "y": 55.3,
+    "label": "T"
+   }
+  ],
+  "balls": [
+   {
+    "id": "b1",
+    "x": 21.6,
+    "y": 40.6
+   },
+   {
+    "id": "s1",
+    "x": 49.5,
+    "y": 55.8
+   },
+   {
+    "id": "s2",
+    "x": 52,
+    "y": 55.8
+   }
+  ],
+  "steps": [
+   {
+    "label": "Steil auf den Partner, zurück",
+    "say": "Der Starter unten links spielt steil auf seinen Partner vorn. Der legt direkt zurück.",
+    "moves": [
+     {
+      "who": "b1",
+      "to": [
+       21.6,
+       12.6
+      ],
+      "type": "pass",
+      "delay": 0.4
+     },
+     {
+      "who": "b1",
+      "to": [
+       21.6,
+       40.6
+      ],
+      "type": "pass",
+      "delay": 2.6
+     }
+    ]
+   },
+   {
+    "label": "Doppelpass mit dem Mittelspieler",
+    "say": "Jetzt flach rein zum Mittelspieler. Sofort geht der Starter los, nach vorn. Der Ball kommt direkt in seinen Lauf zurück.",
+    "moves": [
+     {
+      "who": "b1",
+      "to": [
+       35.6,
+       25.6
+      ],
+      "type": "pass",
+      "delay": 0.4
+     },
+     {
+      "who": "n10",
+      "to": [
+       23,
+       20
+      ],
+      "type": "lauf",
+      "delay": 2.4
+     },
+     {
+      "who": "b1",
+      "to": [
+       23.6,
+       20.6
+      ],
+      "type": "pass",
+      "delay": 4.2
+     }
+    ]
+   },
+   {
+    "label": "Durch auf die andere Seite",
+    "say": "Mit dem ersten Kontakt spielt er durch, quer übers Feld zum Vorderen auf der anderen Seite.",
+    "moves": [
+     {
+      "who": "b1",
+      "to": [
+       66.6,
+       12.6
+      ],
+      "type": "pass",
+      "delay": 1.6
+     }
+    ]
+   },
+   {
+    "label": "Ablage in die Mitte, er läuft nach",
+    "say": "Der Starter läuft nach in die Mitte. Genau dorthin legt der Vordere ab.",
+    "moves": [
+     {
+      "who": "n10",
+      "to": [
+       46,
+       20
+      ],
+      "type": "lauf",
+      "delay": 0.2
+     },
+     {
+      "who": "b1",
+      "to": [
+       46.6,
+       20.6
+      ],
+      "type": "pass",
+      "delay": 1.8
+     }
+    ]
+   },
+   {
+    "label": "Diagonal durch, dann rotieren",
+    "say": "Und jetzt diagonal auf den Starter unten rechts. Er läuft seinem Pass hinterher und stellt sich dort an. Sein Partner geht in die Mitte, der Mittelspieler wird neuer Starter. Dann geht's von der anderen Seite los.",
+    "moves": [
+     {
+      "who": "b1",
+      "to": [
+       66.6,
+       40.6
+      ],
+      "type": "pass",
+      "delay": 0.4
+     },
+     {
+      "who": "n10",
+      "to": [
+       58,
+       45
+      ],
+      "type": "lauf",
+      "delay": 1.8
+     },
+     {
+      "who": "n10",
+      "to": [
+       74,
+       47
+      ],
+      "type": "lauf",
+      "after": true
+     },
+     {
+      "who": "n4",
+      "to": [
+       21,
+       40
+      ],
+      "type": "lauf",
+      "delay": 5.0
+     },
+     {
+      "who": "n9",
+      "to": [
+       35,
+       25
+      ],
+      "type": "lauf",
+      "after": true
+     }
+    ]
+   }
+  ],
+  "dims": [
+   {
+    "x1": 15,
+    "y1": 58.6,
+    "x2": 79,
+    "y2": 58.6,
+    "text": "18 m"
+   },
+   {
+    "x1": 89,
+    "y1": 4,
+    "x2": 89,
+    "y2": 51,
+    "text": "14 m"
+   }
+  ]
+ },
+ "versions": [
+  {
+   "label": "Coaching-Punkt",
+   "say": "Jetzt zum Coaching-Punkt: Nach dem Pass geht der Passgeber hinterher und setzt halben Druck.",
+   "title": "Halber Druck nach dem Pass",
+   "text": "Wer passt, läuft sofort hinterher und setzt den Mann am Ball unter halben Druck. Er greift nicht an, er ist nur da. Der Mann am Ball nimmt den Ball eng weg vom Druck und spielt sauber weiter. So wird jede Annahme ein bisschen wie im Spiel.",
+   "board": {
+    "players": [
+     {
+      "id": "n10",
+      "team": "a",
+      "x": 46,
+      "y": 20,
+      "label": "10"
+     },
+     {
+      "id": "n9",
+      "team": "a",
+      "x": 21,
+      "y": 12,
+      "label": "9"
+     },
+     {
+      "id": "n4",
+      "team": "a",
+      "x": 35,
+      "y": 25,
+      "label": "4"
+     },
+     {
+      "id": "n8",
+      "team": "a",
+      "x": 57.5,
+      "y": 25,
+      "label": "8"
+     },
+     {
+      "id": "n7",
+      "team": "a",
+      "x": 66,
+      "y": 12,
+      "label": "7"
+     },
+     {
+      "id": "n11",
+      "team": "a",
+      "x": 66,
+      "y": 40,
+      "label": "11"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 46,
+      "y": 55.3,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b1",
+      "x": 46.6,
+      "y": 20.6
+     },
+     {
+      "id": "s1",
+      "x": 49.5,
+      "y": 55.8
+     },
+     {
+      "id": "s2",
+      "x": 52,
+      "y": 55.8
+     }
+    ],
+    "steps": [
+     {
+      "label": "Diagonal durch, sofort hinterher",
+      "say": "Der Starter spielt diagonal durch und sprintet seinem Pass hinterher. Er kommt nah ran, aber er greift nicht an.",
+      "moves": [
+       {
+        "who": "b1",
+        "to": [
+         66.6,
+         40.6
+        ],
+        "type": "pass",
+        "delay": 0.4
+       },
+       {
+        "who": "n10",
+        "to": [
+         60,
+         36
+        ],
+        "type": "lauf",
+        "delay": 1.4
+       }
+      ]
+     },
+     {
+      "label": "Eng mitnehmen, weg vom Druck",
+      "say": "Der Mann am Ball nimmt ihn eng mit, weg vom Druck. Kopf hoch, und schon geht der Ball steil auf seinen Partner vorn.",
+      "moves": [
+       {
+        "who": "n11",
+        "to": [
+         70,
+         37
+        ],
+        "type": "dribbling",
+        "delay": 0.4,
+        "ball": "b1"
+       },
+       {
+        "who": "n11",
+        "to": [
+         66,
+         18
+        ],
+        "type": "blick",
+        "delay": 1.6
+       },
+       {
+        "who": "b1",
+        "to": [
+         66.6,
+         12.6
+        ],
+        "type": "pass",
+        "after": true
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "label": "Steigerung",
+   "say": "Und jetzt die Steigerung: Ein zweiter Ball kommt dazu, beide Seiten spielen gleichzeitig.",
+   "title": "Zwei Bälle gleichzeitig",
+   "text": "Beide Starter legen gleichzeitig los, jeder auf seiner Seite mit derselben Folge. Die Bälle kreuzen sich in der Mitte. Wer durchspielt, muss vorher den Kopf heben und den Moment abpassen. Alle bleiben in Bewegung, auch nach ihrem Pass.",
+   "board": {
+    "players": [
+     {
+      "id": "n10",
+      "team": "a",
+      "x": 21,
+      "y": 40,
+      "label": "10"
+     },
+     {
+      "id": "n9",
+      "team": "a",
+      "x": 21,
+      "y": 12,
+      "label": "9"
+     },
+     {
+      "id": "n4",
+      "team": "a",
+      "x": 35,
+      "y": 25,
+      "label": "4"
+     },
+     {
+      "id": "n8",
+      "team": "a",
+      "x": 57.5,
+      "y": 25,
+      "label": "8"
+     },
+     {
+      "id": "n7",
+      "team": "a",
+      "x": 66,
+      "y": 12,
+      "label": "7"
+     },
+     {
+      "id": "n11",
+      "team": "a",
+      "x": 66,
+      "y": 40,
+      "label": "11"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 46,
+      "y": 55.3,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b1",
+      "x": 21.6,
+      "y": 40.6
+     },
+     {
+      "id": "b2",
+      "x": 66.6,
+      "y": 40.6
+     },
+     {
+      "id": "s1",
+      "x": 49.5,
+      "y": 55.8
+     },
+     {
+      "id": "s2",
+      "x": 52,
+      "y": 55.8
+     }
+    ],
+    "steps": [
+     {
+      "label": "Beide spielen steil und zurück",
+      "say": "Jetzt starten beide Starter gleichzeitig. Steil auf den Partner, und der Ball kommt zurück.",
+      "moves": [
+       {
+        "who": "b1",
+        "to": [
+         21.6,
+         12.6
+        ],
+        "type": "pass",
+        "delay": 0.4
+       },
+       {
+        "who": "b2",
+        "to": [
+         66.6,
+         12.6
+        ],
+        "type": "pass",
+        "delay": 0.4
+       },
+       {
+        "who": "b1",
+        "to": [
+         21.6,
+         40.6
+        ],
+        "type": "pass",
+        "delay": 2.4
+       },
+       {
+        "who": "b2",
+        "to": [
+         66.6,
+         40.6
+        ],
+        "type": "pass",
+        "delay": 2.4
+       }
+      ]
+     },
+     {
+      "label": "Zwei Doppelpässe mit der Mitte",
+      "say": "Beide spielen ihren Mittelspieler an und gehen nach vorn. Die Bälle kommen in den Lauf zurück.",
+      "moves": [
+       {
+        "who": "b1",
+        "to": [
+         35.6,
+         25.6
+        ],
+        "type": "pass",
+        "delay": 0.4
+       },
+       {
+        "who": "b2",
+        "to": [
+         58.1,
+         25.6
+        ],
+        "type": "pass",
+        "delay": 0.4
+       },
+       {
+        "who": "n10",
+        "to": [
+         23,
+         20
+        ],
+        "type": "lauf",
+        "delay": 1.8
+       },
+       {
+        "who": "n11",
+        "to": [
+         64,
+         20
+        ],
+        "type": "lauf",
+        "delay": 1.8
+       },
+       {
+        "who": "b1",
+        "to": [
+         23.6,
+         20.6
+        ],
+        "type": "pass",
+        "delay": 3.6
+       },
+       {
+        "who": "b2",
+        "to": [
+         64.6,
+         20.6
+        ],
+        "type": "pass",
+        "delay": 3.6
+       }
+      ]
+     },
+     {
+      "label": "Kopf hoch, dann durchspielen",
+      "say": "Kopf hoch! Erst schauen, wo der andere Ball gerade ist. Dann spielen beide quer durch auf die andere Seite.",
+      "moves": [
+       {
+        "who": "n10",
+        "to": [
+         44,
+         16
+        ],
+        "type": "blick",
+        "delay": 0.3
+       },
+       {
+        "who": "n11",
+        "to": [
+         43,
+         16
+        ],
+        "type": "blick",
+        "delay": 0.3
+       },
+       {
+        "who": "b1",
+        "to": [
+         66.6,
+         12.6
+        ],
+        "type": "pass",
+        "delay": 3.0
+       },
+       {
+        "who": "b2",
+        "to": [
+         21.6,
+         12.6
+        ],
+        "type": "pass",
+        "delay": 3.2
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

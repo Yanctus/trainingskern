@@ -1,0 +1,997 @@
+{
+ "title": "Konter fahren, Konter stoppen",
+ "code": "UE-466",
+ "kind": "Spielform",
+ "focuses": [
+  "Verteidigen",
+  "Umschalten"
+ ],
+ "age_groups": [
+  "A-Jugend",
+  "Amateure"
+ ],
+ "altersbereiche": [
+  "U18+"
+ ],
+ "duration_minutes": 15,
+ "players_min": 15,
+ "players_max": 15,
+ "field_size": "65 x 55 m",
+ "description": "Sechs Angreifer von Team Rot spielen gegen die Viererkette, drei Mittelfeldspieler und den Torwart von Team Neon. Neon verteidigt als kompakter Block, holt sich den Ball und kontert auf zwei Minitore. Danach bringt der Trainer sofort einen Ball zu Rot, und jetzt muss Neon selbst einen Konter verteidigen. Wer nah am Ball ist, verzögert, alle anderen sprinten zurück in die Form.",
+ "organisation": [
+  "Aufbauen: Ein Feld von 55 Metern Tiefe in voller Platzbreite, vom großen Tor bis kurz hinter die Mittellinie. Auf der Grundlinie dort stehen zwei Minitore, dazwischen der Springer.",
+  "Verteilen: Team Neon mit Torwart, Viererkette und drei Mittelfeldspielern. Team Rot mit Sechser, Achter, zwei hohen Außenverteidigern, einem Zehner und einem Neuner. Der Springer spielt mit dem Team am Ball. Der Trainer steht mit vielen Bällen an der Seitenlinie nahe der Minitore.",
+  "Ablauf: Der Springer spielt Rot an, Rot greift das große Tor an. Neon verteidigt kompakt, erobert den Ball und kontert sofort auf die Minitore. Danach spielt der Trainer gleich einen Ball zu Rot, und Neon muss den Gegenkonter verteidigen.",
+  "Wertung: Ein Treffer ins große Tor gibt einen Punkt für Team Rot. Ein Treffer in ein Minitor gibt einen Punkt für Team Neon. Ist ein Angriff vorbei, spielt der Springer den nächsten an."
+ ],
+ "organisation_show": [
+  "lines",
+  "cones",
+  "players",
+  "balls,arrows"
+ ],
+ "coaching_points": [
+  "Ball erobert? Sofort in den freien Raum",
+  "Ball weg? Sofort umschalten, zurück",
+  "Der Nächste stellt und verzögert",
+  "Erst die Form, dann wieder drauf"
+ ],
+ "materials": [
+  "1 großes Tor",
+  "2 Minitore",
+  "Leibchen in drei Farben",
+  "Viele Bälle"
+ ],
+ "access": "abo",
+ "hidden": true,
+ "wartet_auf_ton": true,
+ "say_intro": "Konter fahren, Konter stoppen. Team Rot greift mit sechs Mann an, unsere Viererkette und drei Mittelfeldspieler verteidigen. Nach dem Ballgewinn kontert Neon auf die Minitore. Und dann kommt sofort der Gegenkonter.",
+ "board": {
+  "massstab": "gross",
+  "lines": [
+   {
+    "type": "rect",
+    "x": 10.0,
+    "y": 3.0,
+    "w": 80.0,
+    "h": 49.0
+   },
+   {
+    "type": "rect",
+    "x": 10.0,
+    "y": 12.3,
+    "w": 19.3,
+    "h": 30.4
+   },
+   {
+    "type": "rect",
+    "x": 10.0,
+    "y": 20.6,
+    "w": 6.0,
+    "h": 13.8
+   },
+   {
+    "type": "line",
+    "x1": 29.3,
+    "y1": 22.0,
+    "x2": 31.9,
+    "y2": 23.5,
+    "dashed": false
+   },
+   {
+    "type": "line",
+    "x1": 31.9,
+    "y1": 23.5,
+    "x2": 33.6,
+    "y2": 25.4,
+    "dashed": false
+   },
+   {
+    "type": "line",
+    "x1": 33.6,
+    "y1": 25.4,
+    "x2": 34.1,
+    "y2": 27.5,
+    "dashed": false
+   },
+   {
+    "type": "line",
+    "x1": 34.1,
+    "y1": 27.5,
+    "x2": 33.6,
+    "y2": 29.6,
+    "dashed": false
+   },
+   {
+    "type": "line",
+    "x1": 33.6,
+    "y1": 29.6,
+    "x2": 31.9,
+    "y2": 31.5,
+    "dashed": false
+   },
+   {
+    "type": "line",
+    "x1": 31.9,
+    "y1": 31.5,
+    "x2": 29.3,
+    "y2": 33.0,
+    "dashed": false
+   },
+   {
+    "type": "line",
+    "x1": 75.6,
+    "y1": 3.0,
+    "x2": 75.6,
+    "y2": 52.0,
+    "dashed": false
+   },
+   {
+    "type": "circle",
+    "x": 75.6,
+    "y": 27.5,
+    "r": 6.9
+   }
+  ],
+  "goals": [
+   {
+    "x": 10,
+    "y": 27.5,
+    "side": "left",
+    "size": "gross"
+   },
+   {
+    "x": 90.0,
+    "y": 12.0,
+    "side": "right"
+   },
+   {
+    "x": 90.0,
+    "y": 43.0,
+    "side": "right"
+   }
+  ],
+  "cones": [],
+  "players": [
+   {
+    "id": "n1",
+    "team": "a",
+    "x": 12.7,
+    "y": 27.5,
+    "label": "TW"
+   },
+   {
+    "id": "n5",
+    "team": "a",
+    "x": 24.9,
+    "y": 21.1,
+    "label": "5"
+   },
+   {
+    "id": "n4",
+    "team": "a",
+    "x": 24.9,
+    "y": 33.9,
+    "label": "4"
+   },
+   {
+    "id": "n3",
+    "team": "a",
+    "x": 31.3,
+    "y": 9.0,
+    "label": "3"
+   },
+   {
+    "id": "n2",
+    "team": "a",
+    "x": 31.3,
+    "y": 46.0,
+    "label": "2"
+   },
+   {
+    "id": "n6",
+    "team": "a",
+    "x": 39.4,
+    "y": 27.5,
+    "label": "6"
+   },
+   {
+    "id": "n10",
+    "team": "a",
+    "x": 48.1,
+    "y": 15.8,
+    "label": "10"
+   },
+   {
+    "id": "n8",
+    "team": "a",
+    "x": 48.1,
+    "y": 39.2,
+    "label": "8"
+   },
+   {
+    "id": "r19",
+    "team": "b",
+    "x": 32.6,
+    "y": 27.5,
+    "label": "19"
+   },
+   {
+    "id": "r20",
+    "team": "b",
+    "x": 49.6,
+    "y": 27.5,
+    "label": "20"
+   },
+   {
+    "id": "r12",
+    "team": "b",
+    "x": 55.8,
+    "y": 6.8,
+    "label": "12"
+   },
+   {
+    "id": "r13",
+    "team": "b",
+    "x": 55.8,
+    "y": 48.2,
+    "label": "13"
+   },
+   {
+    "id": "r16",
+    "team": "b",
+    "x": 65.4,
+    "y": 21.1,
+    "label": "16"
+   },
+   {
+    "id": "r18",
+    "team": "b",
+    "x": 65.4,
+    "y": 33.9,
+    "label": "18"
+   },
+   {
+    "id": "f1",
+    "team": "t",
+    "x": 94.6,
+    "y": 27.5,
+    "label": "F"
+   },
+   {
+    "id": "T",
+    "team": "c",
+    "x": 80,
+    "y": 55.3,
+    "label": "T"
+   }
+  ],
+  "balls": [
+   {
+    "id": "b1",
+    "x": 95.2,
+    "y": 28.1
+   },
+   {
+    "id": "b2",
+    "x": 80.6,
+    "y": 55.9
+   },
+   {
+    "id": "s1",
+    "x": 83.5,
+    "y": 55.8
+   },
+   {
+    "id": "s2",
+    "x": 86,
+    "y": 55.8
+   }
+  ],
+  "steps": [
+   {
+    "label": "Springer spielt an, Rot geht nach außen",
+    "say": "Der Springer spielt den Achter von Rot an. Der legt raus auf seinen linken Außenverteidiger. Unser Block schiebt zum Ball, der Außenverteidiger rückt raus.",
+    "moves": [
+     {
+      "who": "b1",
+      "to": [
+       66.0,
+       34.5
+      ],
+      "type": "pass",
+      "delay": 0.4
+     },
+     {
+      "who": "b1",
+      "to": [
+       47.2,
+       48.8
+      ],
+      "type": "pass",
+      "delay": 3.4
+     },
+     {
+      "who": "r13",
+      "to": [
+       46.6,
+       48.2
+      ],
+      "type": "lauf",
+      "delay": 3.6
+     },
+     {
+      "who": "n8",
+      "to": [
+       45.2,
+       37.7
+      ],
+      "type": "lauf",
+      "delay": 6.4
+     },
+     {
+      "who": "n6",
+      "to": [
+       39.4,
+       30.9
+      ],
+      "type": "lauf",
+      "delay": 6.6
+     },
+     {
+      "who": "n2",
+      "to": [
+       38.7,
+       47.1
+      ],
+      "type": "lauf",
+      "delay": 7.0
+     }
+    ]
+   },
+   {
+    "label": "Ballgewinn am Flügel",
+    "say": "Der Rote will an ihm vorbei. Unser Außenverteidiger bleibt dran, gewinnt den Zweikampf und hat den Ball.",
+    "moves": [
+     {
+      "who": "n2",
+      "to": [
+       49.6,
+       43.7
+      ],
+      "type": "abnehmen",
+      "delay": 1.6,
+      "ball": "b1"
+     }
+    ]
+   },
+   {
+    "label": "Kopf hoch, in den freien Raum: Punkt",
+    "say": "Kopf hoch. Hinter dem roten Außenverteidiger ist alles frei. Der Achter startet, kriegt den Ball in den Lauf und schiebt ins Minitor. Das gibt einen Punkt für Team Neon.",
+    "moves": [
+     {
+      "who": "n2",
+      "to": [
+       67.5,
+       41.4
+      ],
+      "type": "blick",
+      "delay": 0.3
+     },
+     {
+      "who": "n8",
+      "to": [
+       79.1,
+       39.9
+      ],
+      "type": "lauf",
+      "delay": 1.2
+     },
+     {
+      "who": "b1",
+      "to": [
+       79.7,
+       40.5
+      ],
+      "type": "pass",
+      "delay": 2.8
+     },
+     {
+      "who": "n8",
+      "to": [
+       87.2,
+       41.8
+      ],
+      "type": "dribbling",
+      "delay": 5.4,
+      "ball": "b1"
+     },
+     {
+      "who": "b1",
+      "to": [
+       91.1,
+       43.0
+      ],
+      "type": "pass",
+      "after": true
+     }
+    ]
+   },
+   {
+    "label": "Trainer bringt den Ball: Gegenkonter",
+    "say": "Sofort kommt der nächste Ball vom Trainer, zum Achter von Rot. Jetzt verteidigt Neon den Konter. Der Sechser stellt sich ihm in den Weg und verzögert. Achter und Außenverteidiger sprinten zurück.",
+    "moves": [
+     {
+      "who": "b2",
+      "to": [
+       66.0,
+       34.5
+      ],
+      "type": "pass",
+      "delay": 1.0
+     },
+     {
+      "who": "r18",
+      "to": [
+       54.2,
+       33.2
+      ],
+      "type": "dribbling",
+      "delay": 3.6,
+      "ball": "b2"
+     },
+     {
+      "who": "n6",
+      "to": [
+       48.1,
+       35.4
+      ],
+      "type": "lauf",
+      "delay": 4.2
+     },
+     {
+      "who": "n8",
+      "to": [
+       52.7,
+       38.4
+      ],
+      "type": "lauf",
+      "delay": 6.0
+     },
+     {
+      "who": "n2",
+      "to": [
+       33.9,
+       46.0
+      ],
+      "type": "lauf",
+      "delay": 6.2
+     }
+    ]
+   },
+   {
+    "label": "Wieder in Form, Pass abgefangen",
+    "say": "Der Rote kommt nicht am Sechser vorbei und sucht den Neuner. Unser Innenverteidiger läuft in den Pass und hat den Ball. Rot geht diesmal leer aus. Danach spielt der Springer den nächsten Angriff an.",
+    "moves": [
+     {
+      "who": "b2",
+      "to": [
+       41.4,
+       30.4
+      ],
+      "type": "pass",
+      "delay": 2.0
+     },
+     {
+      "who": "n4",
+      "to": [
+       40.8,
+       29.8
+      ],
+      "type": "lauf",
+      "delay": 2.2
+     }
+    ]
+   }
+  ],
+  "dims": [
+   {
+    "x1": 10,
+    "y1": 58.6,
+    "x2": 90.0,
+    "y2": 58.6,
+    "text": "55 m"
+   }
+  ]
+ },
+ "versions": [
+  {
+   "label": "Steigerung",
+   "say": "Und jetzt die Steigerung: Rot hat für jeden Angriff nur zehn Sekunden.",
+   "title": "Rot hat zehn Sekunden",
+   "text": "Team Rot muss jetzt innerhalb von zehn Sekunden abschließen. Dafür gehen die Außenverteidiger, der Sechser und der Achter mit nach vorn. Rot greift mit mehr Leuten an, lässt hinten aber viel Platz. Genau diesen Raum sucht Neon nach dem Ballgewinn.",
+   "board": {
+    "players": [
+     {
+      "id": "n1",
+      "team": "a",
+      "x": 12.7,
+      "y": 27.5,
+      "label": "TW"
+     },
+     {
+      "id": "n5",
+      "team": "a",
+      "x": 24.9,
+      "y": 21.1,
+      "label": "5"
+     },
+     {
+      "id": "n4",
+      "team": "a",
+      "x": 24.9,
+      "y": 33.9,
+      "label": "4"
+     },
+     {
+      "id": "n3",
+      "team": "a",
+      "x": 31.3,
+      "y": 9.0,
+      "label": "3"
+     },
+     {
+      "id": "n2",
+      "team": "a",
+      "x": 31.3,
+      "y": 46.0,
+      "label": "2"
+     },
+     {
+      "id": "n6",
+      "team": "a",
+      "x": 39.4,
+      "y": 27.5,
+      "label": "6"
+     },
+     {
+      "id": "n10",
+      "team": "a",
+      "x": 48.1,
+      "y": 15.8,
+      "label": "10"
+     },
+     {
+      "id": "n8",
+      "team": "a",
+      "x": 48.1,
+      "y": 39.2,
+      "label": "8"
+     },
+     {
+      "id": "r19",
+      "team": "b",
+      "x": 32.6,
+      "y": 27.5,
+      "label": "19"
+     },
+     {
+      "id": "r20",
+      "team": "b",
+      "x": 49.6,
+      "y": 27.5,
+      "label": "20"
+     },
+     {
+      "id": "r12",
+      "team": "b",
+      "x": 39.4,
+      "y": 6.0,
+      "label": "12"
+     },
+     {
+      "id": "r13",
+      "team": "b",
+      "x": 39.4,
+      "y": 49.0,
+      "label": "13"
+     },
+     {
+      "id": "r16",
+      "team": "b",
+      "x": 58.9,
+      "y": 19.6,
+      "label": "16"
+     },
+     {
+      "id": "r18",
+      "team": "b",
+      "x": 58.9,
+      "y": 30.9,
+      "label": "18"
+     },
+     {
+      "id": "f1",
+      "team": "t",
+      "x": 94.6,
+      "y": 27.5,
+      "label": "F"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 80,
+      "y": 55.3,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b1",
+      "x": 95.2,
+      "y": 28.1
+     },
+     {
+      "id": "b2",
+      "x": 80.6,
+      "y": 55.9
+     },
+     {
+      "id": "s1",
+      "x": 83.5,
+      "y": 55.8
+     },
+     {
+      "id": "s2",
+      "x": 86,
+      "y": 55.8
+     }
+    ],
+    "steps": [
+     {
+      "label": "Zehn Sekunden, Rot geht mit vielen vor",
+      "say": "Der Springer spielt an, und die Uhr läuft. Zehn Sekunden hat Rot. Beide Außenverteidiger sind schon weit vorn. Der Sechser spielt sofort in die Mitte auf den Zehner.",
+      "moves": [
+       {
+        "who": "b1",
+        "to": [
+         59.5,
+         20.2
+        ],
+        "type": "pass",
+        "delay": 1.0
+       },
+       {
+        "who": "b1",
+        "to": [
+         50.2,
+         28.1
+        ],
+        "type": "pass",
+        "delay": 5.2
+       }
+      ]
+     },
+     {
+      "label": "Der Sechser erobert den Ball",
+      "say": "Der Zehner nimmt mit dem Rücken zum Tor an. Unser Sechser ist sofort da und nimmt ihm den Ball ab.",
+      "moves": [
+       {
+        "who": "n6",
+        "to": [
+         44.4,
+         30.1
+        ],
+        "type": "abnehmen",
+        "delay": 1.4,
+        "ball": "b1"
+       }
+      ]
+     },
+     {
+      "label": "In den Rücken der Außen: Punkt",
+      "say": "Kopf hoch. Der rote Außenverteidiger ist weit weg, auf dem Flügel ist Platz. Der Achter läuft hinein und bekommt den Ball. Er zieht durch und trifft ins Minitor. Punkt für Team Neon.",
+      "moves": [
+       {
+        "who": "n6",
+        "to": [
+         60.7,
+         37.6
+        ],
+        "type": "blick",
+        "delay": 0.3
+       },
+       {
+        "who": "n8",
+        "to": [
+         73.9,
+         43.7
+        ],
+        "type": "lauf",
+        "delay": 1.2
+       },
+       {
+        "who": "b1",
+        "to": [
+         74.5,
+         44.3
+        ],
+        "type": "pass",
+        "delay": 2.8
+       },
+       {
+        "who": "n8",
+        "to": [
+         87.2,
+         42.6
+        ],
+        "type": "dribbling",
+        "delay": 5.4,
+        "ball": "b1"
+       },
+       {
+        "who": "b1",
+        "to": [
+         91.1,
+         43.0
+        ],
+        "type": "pass",
+        "after": true
+       }
+      ]
+     }
+    ],
+    "dims": [
+     {
+      "x1": 10,
+      "y1": 58.6,
+      "x2": 90.0,
+      "y2": 58.6,
+      "text": "55 m"
+     }
+    ]
+   }
+  },
+  {
+   "label": "Steigerung",
+   "say": "Und jetzt die zweite Steigerung: Der Springer presst beim Konter sofort.",
+   "title": "Springer presst den Konter",
+   "text": "Nach dem Ballgewinn läuft jetzt der Springer sofort auf den Ball. Er hilft Rot als zusätzlicher Verteidiger. Neon hat damit weniger Zeit und muss den ersten Pass schnell und sauber spielen. Rot bekommt so mehr Zeit, um wieder in die Form zu kommen.",
+   "board": {
+    "players": [
+     {
+      "id": "n1",
+      "team": "a",
+      "x": 12.7,
+      "y": 27.5,
+      "label": "TW"
+     },
+     {
+      "id": "n5",
+      "team": "a",
+      "x": 24.9,
+      "y": 21.1,
+      "label": "5"
+     },
+     {
+      "id": "n4",
+      "team": "a",
+      "x": 24.9,
+      "y": 33.9,
+      "label": "4"
+     },
+     {
+      "id": "n3",
+      "team": "a",
+      "x": 31.3,
+      "y": 9.0,
+      "label": "3"
+     },
+     {
+      "id": "n2",
+      "team": "a",
+      "x": 31.3,
+      "y": 46.0,
+      "label": "2"
+     },
+     {
+      "id": "n6",
+      "team": "a",
+      "x": 39.4,
+      "y": 27.5,
+      "label": "6"
+     },
+     {
+      "id": "n10",
+      "team": "a",
+      "x": 48.1,
+      "y": 15.8,
+      "label": "10"
+     },
+     {
+      "id": "n8",
+      "team": "a",
+      "x": 48.1,
+      "y": 39.2,
+      "label": "8"
+     },
+     {
+      "id": "r19",
+      "team": "b",
+      "x": 32.6,
+      "y": 27.5,
+      "label": "19"
+     },
+     {
+      "id": "r20",
+      "team": "b",
+      "x": 49.6,
+      "y": 27.5,
+      "label": "20"
+     },
+     {
+      "id": "r12",
+      "team": "b",
+      "x": 55.8,
+      "y": 6.8,
+      "label": "12"
+     },
+     {
+      "id": "r13",
+      "team": "b",
+      "x": 55.8,
+      "y": 48.2,
+      "label": "13"
+     },
+     {
+      "id": "r16",
+      "team": "b",
+      "x": 65.4,
+      "y": 21.1,
+      "label": "16"
+     },
+     {
+      "id": "r18",
+      "team": "b",
+      "x": 65.4,
+      "y": 33.9,
+      "label": "18"
+     },
+     {
+      "id": "f1",
+      "team": "t",
+      "x": 94.6,
+      "y": 27.5,
+      "label": "F"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 80,
+      "y": 55.3,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b1",
+      "x": 66.0,
+      "y": 21.7
+     },
+     {
+      "id": "b2",
+      "x": 80.6,
+      "y": 55.9
+     },
+     {
+      "id": "s1",
+      "x": 83.5,
+      "y": 55.8
+     },
+     {
+      "id": "s2",
+      "x": 86,
+      "y": 55.8
+     }
+    ],
+    "steps": [
+     {
+      "label": "Ballgewinn, der Springer kommt",
+      "say": "Der Sechser von Rot spielt den Zehner an. Unser Sechser nimmt ihm den Ball ab. Sofort sprintet der Springer los und presst.",
+      "moves": [
+       {
+        "who": "b1",
+        "to": [
+         50.2,
+         28.1
+        ],
+        "type": "pass",
+        "delay": 0.6
+       },
+       {
+        "who": "n6",
+        "to": [
+         43.7,
+         25.6
+        ],
+        "type": "abnehmen",
+        "delay": 3.0,
+        "ball": "b1"
+       },
+       {
+        "who": "f1",
+        "to": [
+         58.9,
+         23.4
+        ],
+        "type": "lauf",
+        "delay": 5.0
+       }
+      ]
+     },
+     {
+      "label": "Erster Pass schnell: Punkt",
+      "say": "Kein Zögern. Kopf hoch, und der Ball geht sofort steil zum Zehner, bevor der Springer da ist. Der Zehner geht durch und trifft ins Minitor. Das gibt einen Punkt für Team Neon. Danach spielt der Springer wieder an.",
+      "moves": [
+       {
+        "who": "n6",
+        "to": [
+         60.3,
+         18.6
+        ],
+        "type": "blick",
+        "delay": 0.2
+       },
+       {
+        "who": "n10",
+        "to": [
+         73.9,
+         12.8
+        ],
+        "type": "lauf",
+        "delay": 0.8
+       },
+       {
+        "who": "b1",
+        "to": [
+         74.5,
+         13.4
+        ],
+        "type": "pass",
+        "delay": 2.0
+       },
+       {
+        "who": "n10",
+        "to": [
+         87.2,
+         12.4
+        ],
+        "type": "dribbling",
+        "delay": 4.6,
+        "ball": "b1"
+       },
+       {
+        "who": "b1",
+        "to": [
+         91.1,
+         12.0
+        ],
+        "type": "pass",
+        "after": true
+       }
+      ]
+     }
+    ],
+    "dims": [
+     {
+      "x1": 10,
+      "y1": 58.6,
+      "x2": 90.0,
+      "y2": 58.6,
+      "text": "55 m"
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,951 @@
+{
+ "title": "Zehner legt ab, Flügel startet",
+ "code": "UE-465",
+ "kind": "Spielform",
+ "focuses": [
+  "Zusammenspiel",
+  "Torschuss",
+  "Umschalten"
+ ],
+ "age_groups": [
+  "A-Jugend",
+  "Amateure"
+ ],
+ "altersbereiche": [
+  "U18+"
+ ],
+ "duration_minutes": 15,
+ "players_min": 18,
+ "players_max": 18,
+ "field_size": "75 x 45 m",
+ "description": "Neun Angreifer von Team Neon bauen aus der Dreierkette gegen acht Feldspieler und den Torwart von Team Rot auf. Der Ball geht auf einen Zehner, der legt auf die andere Seite ab, und von dort kommt der Pass steil in den Lauf des Flügelspielers. Der Flügel startet als dritter Mann hinter die Kette und schließt ab. Erobert Rot den Ball, kontert es auf zwei Minitore.",
+ "organisation": [
+  "Aufbauen: Ein Feld von 75 mal 45 Metern mit großem Tor und Strafraum. Vom Torraum laufen zwei Linien schräg zur Seitenlinie, das Feld wird zum Tor hin schmaler. Auf der anderen Grundlinie stehen zwei Minitore.",
+  "Verteilen: Team Neon mit Dreierkette, Sechser und Achter, zwei Zehnern und zwei Flügelspielern. Team Rot mit Torwart, Viererkette, drei Mittelfeldspielern und einer Spitze. Der Trainer steht mit vielen Bällen an der Seitenlinie bei der Dreierkette.",
+  "Ablauf: Neon baut von hinten auf und sucht einen Zehner. Der legt auf die andere Seite ab, und von dort geht der Pass steil hinter die Kette. Der Flügel startet in diesen Raum und schließt ab. Nach dem Steilpass laufen Angreifer nach und Verteidiger zurück.",
+  "Wertung: Ein Treffer ins große Tor gibt einen Punkt für Team Neon. Erobert Rot den Ball und trifft ein Minitor, gibt das einen Punkt für Team Rot. Danach startet der nächste Angriff beim Trainer."
+ ],
+ "organisation_show": [
+  "lines",
+  "cones",
+  "players",
+  "balls,arrows"
+ ],
+ "coaching_points": [
+  "Zehner offen hinstellen, Ablage auf die andere Seite",
+  "Flügel: erst starten, wenn der Ball abgelegt ist",
+  "Schnell spielen, bevor die Kette zurück ist",
+  "Geduldig bleiben, den Gegner erst verschieben"
+ ],
+ "materials": [
+  "1 großes Tor",
+  "2 Minitore",
+  "Hütchen für die Linien",
+  "Leibchen in zwei Farben",
+  "Viele Bälle"
+ ],
+ "access": "abo",
+ "hidden": true,
+ "wartet_auf_ton": true,
+ "say_intro": "Zehner legt ab, Flügel startet. Neun gegen acht und einen Torwart auf einem Feld, das zum Tor hin schmaler wird. Neon sucht einen Zehner, der legt auf die andere Seite ab. Und dann geht der Ball steil in den Lauf des Flügels.",
+ "board": {
+  "massstab": "gross",
+  "lines": [
+   {
+    "type": "rect",
+    "x": 7,
+    "y": 3,
+    "w": 84,
+    "h": 49
+   },
+   {
+    "type": "line",
+    "x1": 49.0,
+    "y1": 3,
+    "x2": 49.0,
+    "y2": 52,
+    "dashed": false
+   },
+   {
+    "type": "circle",
+    "x": 49.0,
+    "y": 27.5,
+    "r": 5
+   },
+   {
+    "type": "rect",
+    "x": 72.5,
+    "y": 15.0,
+    "w": 18.5,
+    "h": 25.0
+   },
+   {
+    "type": "rect",
+    "x": 84.8,
+    "y": 22.1,
+    "w": 6.2,
+    "h": 10.8
+   },
+   {
+    "type": "line",
+    "x1": 84.8,
+    "y1": 22.1,
+    "x2": 64.1,
+    "y2": 3,
+    "dashed": true
+   },
+   {
+    "type": "line",
+    "x1": 84.8,
+    "y1": 32.9,
+    "x2": 64.1,
+    "y2": 52,
+    "dashed": true
+   }
+  ],
+  "goals": [
+   {
+    "x": 91,
+    "y": 27.5,
+    "side": "right",
+    "size": "gross"
+   },
+   {
+    "x": 7,
+    "y": 11.2,
+    "side": "left"
+   },
+   {
+    "x": 7,
+    "y": 43.8,
+    "side": "left"
+   }
+  ],
+  "cones": [],
+  "players": [
+   {
+    "id": "n5",
+    "team": "a",
+    "x": 18.5,
+    "y": 15,
+    "label": "5"
+   },
+   {
+    "id": "n4",
+    "team": "a",
+    "x": 11.5,
+    "y": 28,
+    "label": "4"
+   },
+   {
+    "id": "n3",
+    "team": "a",
+    "x": 18.5,
+    "y": 41,
+    "label": "3"
+   },
+   {
+    "id": "n6",
+    "team": "a",
+    "x": 27,
+    "y": 21,
+    "label": "6"
+   },
+   {
+    "id": "n8",
+    "team": "a",
+    "x": 27,
+    "y": 35,
+    "label": "8"
+   },
+   {
+    "id": "n9",
+    "team": "a",
+    "x": 41,
+    "y": 23.5,
+    "label": "9"
+   },
+   {
+    "id": "n10",
+    "team": "a",
+    "x": 41,
+    "y": 35,
+    "label": "10"
+   },
+   {
+    "id": "n7",
+    "team": "a",
+    "x": 41,
+    "y": 4.5,
+    "label": "7"
+   },
+   {
+    "id": "n11",
+    "team": "a",
+    "x": 41,
+    "y": 50.5,
+    "label": "11"
+   },
+   {
+    "id": "r19",
+    "team": "b",
+    "x": 21,
+    "y": 28,
+    "label": "19"
+   },
+   {
+    "id": "r17",
+    "team": "b",
+    "x": 34,
+    "y": 12,
+    "label": "17"
+   },
+   {
+    "id": "r20",
+    "team": "b",
+    "x": 34,
+    "y": 23.5,
+    "label": "20"
+   },
+   {
+    "id": "r21",
+    "team": "b",
+    "x": 34,
+    "y": 43,
+    "label": "21"
+   },
+   {
+    "id": "r12",
+    "team": "b",
+    "x": 48.5,
+    "y": 12.5,
+    "label": "12"
+   },
+   {
+    "id": "r14",
+    "team": "b",
+    "x": 48.5,
+    "y": 24,
+    "label": "14"
+   },
+   {
+    "id": "r15",
+    "team": "b",
+    "x": 48.5,
+    "y": 36,
+    "label": "15"
+   },
+   {
+    "id": "r13",
+    "team": "b",
+    "x": 48.5,
+    "y": 48,
+    "label": "13"
+   },
+   {
+    "id": "r1",
+    "team": "b",
+    "x": 86,
+    "y": 27.5,
+    "label": "TW"
+   },
+   {
+    "id": "T",
+    "team": "c",
+    "x": 12,
+    "y": 55.3,
+    "label": "T"
+   }
+  ],
+  "balls": [
+   {
+    "id": "b1",
+    "x": 12.1,
+    "y": 28.6
+   },
+   {
+    "id": "s1",
+    "x": 15.5,
+    "y": 55.8
+   },
+   {
+    "id": "s2",
+    "x": 18,
+    "y": 55.8
+   }
+  ],
+  "steps": [
+   {
+    "label": "Aufbau über den äußeren Verteidiger",
+    "say": "Der mittlere Innenverteidiger hat den Ball und spielt raus auf den äußeren. Die Roten stehen schon zur Ballseite verschoben.",
+    "moves": [
+     {
+      "who": "b1",
+      "to": [
+       19.1,
+       41.6
+      ],
+      "type": "pass",
+      "delay": 2.0
+     }
+    ]
+   },
+   {
+    "label": "Der Zehner steht offen",
+    "say": "Vorn steht der Zehner offen zum Ball, mit Blick auf das ganze Feld. Der Innenverteidiger spielt ihn flach an.",
+    "moves": [
+     {
+      "who": "n10",
+      "to": [
+       19.1,
+       41.6
+      ],
+      "type": "blick",
+      "delay": 0.3
+     },
+     {
+      "who": "b1",
+      "to": [
+       41.6,
+       35.6
+      ],
+      "type": "pass",
+      "delay": 3.4
+     }
+    ]
+   },
+   {
+    "label": "Ablage auf die andere Seite",
+    "say": "Direkt die Ablage, quer auf den Sechser auf der anderen Seite. Und vorn macht sich der Flügel bereit.",
+    "moves": [
+     {
+      "who": "b1",
+      "to": [
+       27.6,
+       21.6
+      ],
+      "type": "pass",
+      "delay": 0.6
+     },
+     {
+      "who": "n7",
+      "to": [
+       43,
+       5
+      ],
+      "type": "lauf",
+      "delay": 3.2
+     }
+    ]
+   },
+   {
+    "label": "Steil in den Lauf des Flügels",
+    "say": "Jetzt startet der Flügel hinter die Kette. Der Sechser spielt sofort steil in seinen Lauf.",
+    "moves": [
+     {
+      "who": "n7",
+      "to": [
+       62,
+       14
+      ],
+      "type": "lauf",
+      "delay": 0.4
+     },
+     {
+      "who": "b1",
+      "to": [
+       62.6,
+       14.6
+      ],
+      "type": "pass",
+      "delay": 1.6
+     }
+    ]
+   },
+   {
+    "label": "Abschluss: Punkt für Team Neon",
+    "say": "Der Flügel nimmt den Ball mit und schließt ab. Der Verteidiger kommt zu spät. Das gibt einen Punkt für Team Neon. Der nächste Angriff startet wieder beim Trainer.",
+    "moves": [
+     {
+      "who": "n7",
+      "to": [
+       70,
+       17.5
+      ],
+      "type": "dribbling",
+      "delay": 0.3,
+      "ball": "b1"
+     },
+     {
+      "who": "r14",
+      "to": [
+       64,
+       24
+      ],
+      "type": "lauf",
+      "delay": 0.6
+     },
+     {
+      "who": "b1",
+      "to": [
+       91,
+       24
+      ],
+      "type": "pass",
+      "after": true
+     }
+    ]
+   }
+  ],
+  "dims": [
+   {
+    "x1": 7,
+    "y1": 58.6,
+    "x2": 91,
+    "y2": 58.6,
+    "text": "75 m"
+   }
+  ]
+ },
+ "versions": [
+  {
+   "label": "Steigerung",
+   "say": "Und jetzt die Steigerung: Eine Linie teilt die Mitte. Über die Linie geht's nur mit einer Ablage.",
+   "title": "Linie längs durch die Mitte",
+   "text": "Eine Linie teilt das Feld bis zur Mittellinie der Länge nach. Im Aufbau bleibt jeder auf seiner Seite. Auf die andere Seite kommt der Ball nur über eine Ablage, erst danach darf der Flügel starten. Wer es ohne Ablage versucht, spielt in die Mitte, wo die Roten warten.",
+   "board": {
+    "players": [
+     {
+      "id": "n5",
+      "team": "a",
+      "x": 18.5,
+      "y": 10,
+      "label": "5"
+     },
+     {
+      "id": "n4",
+      "team": "a",
+      "x": 11.5,
+      "y": 33,
+      "label": "4"
+     },
+     {
+      "id": "n3",
+      "team": "a",
+      "x": 18.5,
+      "y": 41,
+      "label": "3"
+     },
+     {
+      "id": "n6",
+      "team": "a",
+      "x": 27,
+      "y": 21,
+      "label": "6"
+     },
+     {
+      "id": "n8",
+      "team": "a",
+      "x": 27,
+      "y": 35,
+      "label": "8"
+     },
+     {
+      "id": "n9",
+      "team": "a",
+      "x": 41,
+      "y": 18.5,
+      "label": "9"
+     },
+     {
+      "id": "n10",
+      "team": "a",
+      "x": 41,
+      "y": 31,
+      "label": "10"
+     },
+     {
+      "id": "n7",
+      "team": "a",
+      "x": 41,
+      "y": 4.5,
+      "label": "7"
+     },
+     {
+      "id": "n11",
+      "team": "a",
+      "x": 41,
+      "y": 50.5,
+      "label": "11"
+     },
+     {
+      "id": "r19",
+      "team": "b",
+      "x": 21,
+      "y": 28,
+      "label": "19"
+     },
+     {
+      "id": "r17",
+      "team": "b",
+      "x": 34,
+      "y": 9,
+      "label": "17"
+     },
+     {
+      "id": "r20",
+      "team": "b",
+      "x": 34,
+      "y": 23.5,
+      "label": "20"
+     },
+     {
+      "id": "r21",
+      "team": "b",
+      "x": 34,
+      "y": 43,
+      "label": "21"
+     },
+     {
+      "id": "r12",
+      "team": "b",
+      "x": 48.5,
+      "y": 7.5,
+      "label": "12"
+     },
+     {
+      "id": "r14",
+      "team": "b",
+      "x": 48.5,
+      "y": 19,
+      "label": "14"
+     },
+     {
+      "id": "r15",
+      "team": "b",
+      "x": 48.5,
+      "y": 31,
+      "label": "15"
+     },
+     {
+      "id": "r13",
+      "team": "b",
+      "x": 48.5,
+      "y": 42.5,
+      "label": "13"
+     },
+     {
+      "id": "r1",
+      "team": "b",
+      "x": 86,
+      "y": 27.5,
+      "label": "TW"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 12,
+      "y": 55.3,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b1",
+      "x": 19.1,
+      "y": 10.6
+     },
+     {
+      "id": "s1",
+      "x": 15.5,
+      "y": 55.8
+     },
+     {
+      "id": "s2",
+      "x": 18,
+      "y": 55.8
+     }
+    ],
+    "steps": [
+     {
+      "label": "Pass auf den Zehner",
+      "say": "Diesmal geht's über die andere Seite. Der Zehner dort steht offen, der Innenverteidiger spielt ihn an.",
+      "moves": [
+       {
+        "who": "n9",
+        "to": [
+         19.1,
+         10.6
+        ],
+        "type": "blick",
+        "delay": 0.3
+       },
+       {
+        "who": "b1",
+        "to": [
+         41.6,
+         19.1
+        ],
+        "type": "pass",
+        "delay": 3.0
+       }
+      ]
+     },
+     {
+      "label": "Ablage über die Linie",
+      "say": "Der Zehner legt direkt ab, über die Linie auf den Achter. Damit ist der Ball auf der anderen Seite.",
+      "moves": [
+       {
+        "who": "b1",
+        "to": [
+         27.6,
+         35.6
+        ],
+        "type": "pass",
+        "delay": 0.6
+       }
+      ]
+     },
+     {
+      "label": "Steil auf den Flügel",
+      "say": "Jetzt startet der Flügel auf dieser Seite hinter die Kette, und der Achter spielt steil in seinen Lauf.",
+      "moves": [
+       {
+        "who": "n11",
+        "to": [
+         55,
+         46
+        ],
+        "type": "lauf",
+        "delay": 0.4
+       },
+       {
+        "who": "n11",
+        "to": [
+         62,
+         38
+        ],
+        "type": "lauf",
+        "after": true
+       },
+       {
+        "who": "b1",
+        "to": [
+         62.6,
+         38.6
+        ],
+        "type": "pass",
+        "delay": 2.4
+       }
+      ]
+     }
+    ],
+    "lines": [
+     {
+      "type": "rect",
+      "x": 7,
+      "y": 3,
+      "w": 84,
+      "h": 49
+     },
+     {
+      "type": "line",
+      "x1": 49.0,
+      "y1": 3,
+      "x2": 49.0,
+      "y2": 52,
+      "dashed": false
+     },
+     {
+      "type": "circle",
+      "x": 49.0,
+      "y": 27.5,
+      "r": 5
+     },
+     {
+      "type": "rect",
+      "x": 72.5,
+      "y": 15.0,
+      "w": 18.5,
+      "h": 25.0
+     },
+     {
+      "type": "rect",
+      "x": 84.8,
+      "y": 22.1,
+      "w": 6.2,
+      "h": 10.8
+     },
+     {
+      "type": "line",
+      "x1": 84.8,
+      "y1": 22.1,
+      "x2": 64.1,
+      "y2": 3,
+      "dashed": true
+     },
+     {
+      "type": "line",
+      "x1": 84.8,
+      "y1": 32.9,
+      "x2": 64.1,
+      "y2": 52,
+      "dashed": true
+     },
+     {
+      "type": "line",
+      "x1": 7,
+      "y1": 27.5,
+      "x2": 49.0,
+      "y2": 27.5,
+      "dashed": true
+     }
+    ]
+   }
+  },
+  {
+   "label": "Steigerung",
+   "say": "Und jetzt die zweite Steigerung: Neon darf auch außen herum spielen. Dann läuft der Achter in die Tiefe.",
+   "title": "Außen herum, Achter geht",
+   "text": "Jetzt darf Neon auch außen um das Zentrum herum spielen. Der Flügel läuft erst tief und kommt dann kurz, sein Verteidiger geht mit. Der Flügel lässt den Ball direkt in den Raum prallen, in den der Achter startet. So wird der Achter zum dritten Mann.",
+   "board": {
+    "players": [
+     {
+      "id": "n5",
+      "team": "a",
+      "x": 18.5,
+      "y": 15,
+      "label": "5"
+     },
+     {
+      "id": "n4",
+      "team": "a",
+      "x": 11.5,
+      "y": 28,
+      "label": "4"
+     },
+     {
+      "id": "n3",
+      "team": "a",
+      "x": 18.5,
+      "y": 41,
+      "label": "3"
+     },
+     {
+      "id": "n6",
+      "team": "a",
+      "x": 27,
+      "y": 21,
+      "label": "6"
+     },
+     {
+      "id": "n8",
+      "team": "a",
+      "x": 27,
+      "y": 35,
+      "label": "8"
+     },
+     {
+      "id": "n9",
+      "team": "a",
+      "x": 41,
+      "y": 23.5,
+      "label": "9"
+     },
+     {
+      "id": "n10",
+      "team": "a",
+      "x": 41,
+      "y": 35,
+      "label": "10"
+     },
+     {
+      "id": "n7",
+      "team": "a",
+      "x": 41,
+      "y": 4.5,
+      "label": "7"
+     },
+     {
+      "id": "n11",
+      "team": "a",
+      "x": 41,
+      "y": 50.5,
+      "label": "11"
+     },
+     {
+      "id": "r19",
+      "team": "b",
+      "x": 21,
+      "y": 28,
+      "label": "19"
+     },
+     {
+      "id": "r17",
+      "team": "b",
+      "x": 34,
+      "y": 12,
+      "label": "17"
+     },
+     {
+      "id": "r20",
+      "team": "b",
+      "x": 34,
+      "y": 23.5,
+      "label": "20"
+     },
+     {
+      "id": "r21",
+      "team": "b",
+      "x": 34,
+      "y": 43,
+      "label": "21"
+     },
+     {
+      "id": "r12",
+      "team": "b",
+      "x": 48.5,
+      "y": 12.5,
+      "label": "12"
+     },
+     {
+      "id": "r14",
+      "team": "b",
+      "x": 48.5,
+      "y": 24,
+      "label": "14"
+     },
+     {
+      "id": "r15",
+      "team": "b",
+      "x": 48.5,
+      "y": 36,
+      "label": "15"
+     },
+     {
+      "id": "r13",
+      "team": "b",
+      "x": 48.5,
+      "y": 48,
+      "label": "13"
+     },
+     {
+      "id": "r1",
+      "team": "b",
+      "x": 86,
+      "y": 27.5,
+      "label": "TW"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 12,
+      "y": 55.3,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b1",
+      "x": 19.1,
+      "y": 41.6
+     },
+     {
+      "id": "s1",
+      "x": 15.5,
+      "y": 55.8
+     },
+     {
+      "id": "s2",
+      "x": 18,
+      "y": 55.8
+     }
+    ],
+    "steps": [
+     {
+      "label": "Der Flügel kommt kurz",
+      "say": "Der Flügel kommt kurz zum Ball, und sein Verteidiger geht mit. Der Innenverteidiger spielt ihn an.",
+      "moves": [
+       {
+        "who": "n11",
+        "to": [
+         33,
+         50
+        ],
+        "type": "lauf",
+        "delay": 0.4
+       },
+       {
+        "who": "r13",
+        "to": [
+         39,
+         44.5
+        ],
+        "type": "lauf",
+        "delay": 0.9
+       },
+       {
+        "who": "b1",
+        "to": [
+         33.6,
+         50.6
+        ],
+        "type": "pass",
+        "delay": 2.8
+       }
+      ]
+     },
+     {
+      "label": "Der Achter startet, direkt in die Tiefe",
+      "say": "Hinter dem Verteidiger ist jetzt Platz. Der Achter startet, und der Flügel spielt ihn direkt in die Tiefe.",
+      "moves": [
+       {
+        "who": "n8",
+        "to": [
+         60,
+         44
+        ],
+        "type": "lauf",
+        "delay": 0.4
+       },
+       {
+        "who": "b1",
+        "to": [
+         60.6,
+         44.6
+        ],
+        "type": "pass",
+        "delay": 2.2
+       }
+      ]
+     },
+     {
+      "label": "Abschluss: Punkt für Team Neon",
+      "say": "Der Achter nimmt den Ball mit und schließt ab. Das gibt einen Punkt für Team Neon.",
+      "moves": [
+       {
+        "who": "n8",
+        "to": [
+         69,
+         39
+        ],
+        "type": "dribbling",
+        "delay": 0.3,
+        "ball": "b1"
+       },
+       {
+        "who": "b1",
+        "to": [
+         91,
+         30.5
+        ],
+        "type": "pass",
+        "after": true
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

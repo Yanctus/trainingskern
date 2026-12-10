@@ -1,0 +1,913 @@
+{
+ "title": "Zwei Zehner zwischen den Linien",
+ "code": "UE-464",
+ "kind": "Spielform",
+ "focuses": [
+  "Zusammenspiel",
+  "Passspiel",
+  "Umschalten"
+ ],
+ "age_groups": [
+  "A-Jugend",
+  "Amateure"
+ ],
+ "altersbereiche": [
+  "U18+"
+ ],
+ "duration_minutes": 15,
+ "players_min": 15,
+ "players_max": 15,
+ "field_size": "25 x 18 m",
+ "description": "Aufbau aus der Dreierkette gegen fünf Presser. Team Neon spielt sich auf einer Seite frei und sucht einen der beiden Zehner in der schmalen Mittelzone. Der dreht auf und spielt auf die andere Seite, dort geht es weiter. Erobert Rot den Ball, will es aus dem Feld dribbeln, und Neon presst sofort nach.",
+ "organisation": [
+  "Aufbauen: Ein Feld von 25 mal 18 Metern. Quer durch die Mitte läuft eine schmale Mittelzone, so entstehen zwei gleich große Felder.",
+  "Verteilen: Auf einer Seite stehen eine Dreierkette, Sechser und Achter von Team Neon, dazu die fünf Presser von Team Rot. In der Mittelzone warten zwei Zehner von Neon, auf der anderen Seite drei weitere Neon-Spieler. Der Trainer steht mit Bällen an der Mittelzone.",
+  "Ablauf: Neon spielt um die fünf Roten herum und sucht einen Zehner in der Mittelzone. Der dreht auf und spielt auf die andere Seite. Die Zehner gehen mit rüber, zwei aus dem Aufbau werden die neuen Zehner, und Rot läuft rüber zum Pressen.",
+  "Wertung: Jede Verlagerung über einen Zehner gibt einen Punkt für Team Neon. Erobert Rot den Ball und dribbelt aus dem Feld, gibt das einen Punkt für Team Rot. Nach einem Ballverlust presst Neon sofort gemeinsam nach. Geht der Ball ins Aus, bringt der Trainer einen neuen."
+ ],
+ "organisation_show": [
+  "lines",
+  "cones",
+  "players",
+  "balls,arrows"
+ ],
+ "coaching_points": [
+  "Früh schauen, dann sofort aufdrehen",
+  "Presst der Flügel innen, ist außen frei",
+  "Gegen enges Pressing breit werden",
+  "Ball weg? Alle sofort nachpressen"
+ ],
+ "materials": [
+  "8 Hütchen",
+  "Leibchen in zwei Farben",
+  "Viele Bälle"
+ ],
+ "access": "abo",
+ "hidden": true,
+ "wartet_auf_ton": true,
+ "say_intro": "Zwei Zehner zwischen den Linien. Team Neon baut aus der Dreierkette auf, fünf Rote pressen. In der Mittelzone warten zwei Zehner. Wer einen von ihnen findet, verlagert auf die andere Seite.",
+ "board": {
+  "lines": [
+   {
+    "type": "rect",
+    "x": 10,
+    "y": 4,
+    "w": 70,
+    "h": 47
+   },
+   {
+    "type": "line",
+    "x1": 38,
+    "y1": 4,
+    "x2": 38,
+    "y2": 51,
+    "dashed": true
+   },
+   {
+    "type": "line",
+    "x1": 52,
+    "y1": 4,
+    "x2": 52,
+    "y2": 51,
+    "dashed": true
+   }
+  ],
+  "goals": [],
+  "cones": [
+   {
+    "x": 10,
+    "y": 4,
+    "color": "orange"
+   },
+   {
+    "x": 80,
+    "y": 4,
+    "color": "orange"
+   },
+   {
+    "x": 10,
+    "y": 51,
+    "color": "orange"
+   },
+   {
+    "x": 80,
+    "y": 51,
+    "color": "orange"
+   },
+   {
+    "x": 38,
+    "y": 4,
+    "color": "orange"
+   },
+   {
+    "x": 52,
+    "y": 4,
+    "color": "orange"
+   },
+   {
+    "x": 38,
+    "y": 51,
+    "color": "orange"
+   },
+   {
+    "x": 52,
+    "y": 51,
+    "color": "orange"
+   }
+  ],
+  "players": [
+   {
+    "id": "n5",
+    "team": "a",
+    "x": 12.5,
+    "y": 9,
+    "label": "5"
+   },
+   {
+    "id": "n4",
+    "team": "a",
+    "x": 12.5,
+    "y": 27.5,
+    "label": "4"
+   },
+   {
+    "id": "n3",
+    "team": "a",
+    "x": 12.5,
+    "y": 46,
+    "label": "3"
+   },
+   {
+    "id": "n6",
+    "team": "a",
+    "x": 29.4,
+    "y": 19,
+    "label": "6"
+   },
+   {
+    "id": "n8",
+    "team": "a",
+    "x": 29.4,
+    "y": 36,
+    "label": "8"
+   },
+   {
+    "id": "n10",
+    "team": "a",
+    "x": 46.5,
+    "y": 19,
+    "label": "10"
+   },
+   {
+    "id": "n11",
+    "team": "a",
+    "x": 46.5,
+    "y": 36,
+    "label": "11"
+   },
+   {
+    "id": "n2",
+    "team": "a",
+    "x": 60,
+    "y": 9,
+    "label": "2"
+   },
+   {
+    "id": "n9",
+    "team": "a",
+    "x": 70,
+    "y": 27.5,
+    "label": "9"
+   },
+   {
+    "id": "n7",
+    "team": "a",
+    "x": 60,
+    "y": 46,
+    "label": "7"
+   },
+   {
+    "id": "r17",
+    "team": "b",
+    "x": 21,
+    "y": 11.5,
+    "label": "17"
+   },
+   {
+    "id": "r19",
+    "team": "b",
+    "x": 21,
+    "y": 27.5,
+    "label": "19"
+   },
+   {
+    "id": "r21",
+    "team": "b",
+    "x": 21,
+    "y": 43.5,
+    "label": "21"
+   },
+   {
+    "id": "r16",
+    "team": "b",
+    "x": 37.8,
+    "y": 17,
+    "label": "16"
+   },
+   {
+    "id": "r18",
+    "team": "b",
+    "x": 37.8,
+    "y": 38,
+    "label": "18"
+   },
+   {
+    "id": "T",
+    "team": "c",
+    "x": 45,
+    "y": 55.3,
+    "label": "T"
+   }
+  ],
+  "balls": [
+   {
+    "id": "b1",
+    "x": 13.1,
+    "y": 28.1
+   },
+   {
+    "id": "s1",
+    "x": 48.5,
+    "y": 55.8
+   },
+   {
+    "id": "s2",
+    "x": 51,
+    "y": 55.8
+   }
+  ],
+  "steps": [
+   {
+    "label": "Der Neuner presst, Ball zum Achter",
+    "say": "Der mittlere Innenverteidiger hat den Ball. Der rote Neuner läuft ihn an, also geht der Ball flach zum Achter.",
+    "moves": [
+     {
+      "who": "r19",
+      "to": [
+       17,
+       24.5
+      ],
+      "type": "lauf",
+      "delay": 0.4
+     },
+     {
+      "who": "b1",
+      "to": [
+       30.0,
+       36.6
+      ],
+      "type": "pass",
+      "delay": 3.6
+     }
+    ]
+   },
+   {
+    "label": "Der Sechser löst sich",
+    "say": "Der Sechser löst sich von seinem Gegenspieler und kommt in den freien Raum. Der Achter spielt ihn sofort an.",
+    "moves": [
+     {
+      "who": "n6",
+      "to": [
+       32.5,
+       24
+      ],
+      "type": "lauf",
+      "delay": 0.4
+     },
+     {
+      "who": "b1",
+      "to": [
+       33.1,
+       24.6
+      ],
+      "type": "pass",
+      "delay": 3.8
+     }
+    ]
+   },
+   {
+    "label": "Der Zehner zeigt sich in der Tasche",
+    "say": "Der Zehner in der Mittelzone hat das kommen sehen. Er steht offen, und der Sechser spielt ihn zwischen den Linien an.",
+    "moves": [
+     {
+      "who": "n11",
+      "to": [
+       32.5,
+       24
+      ],
+      "type": "blick",
+      "delay": 0.3
+     },
+     {
+      "who": "b1",
+      "to": [
+       47.1,
+       36.6
+      ],
+      "type": "pass",
+      "delay": 3.4
+     }
+    ]
+   },
+   {
+    "label": "Aufdrehen und rüber auf die andere Seite",
+    "say": "Mit der Annahme dreht er auf. Und sofort geht der Ball auf die andere Seite.",
+    "moves": [
+     {
+      "who": "n11",
+      "to": [
+       60.6,
+       46.6
+      ],
+      "type": "blick",
+      "von": [
+       33.1,
+       24.6
+      ],
+      "dauer": 1.3
+     },
+     {
+      "who": "n11",
+      "to": [
+       60.6,
+       46.6
+      ],
+      "type": "dreh",
+      "delay": 0.4
+     },
+     {
+      "who": "b1",
+      "to": [
+       60.6,
+       46.6
+      ],
+      "type": "pass",
+      "after": true
+     }
+    ]
+   },
+   {
+    "label": "Verlagert: Punkt für Team Neon",
+    "say": "Der Ball ist drüben. Das gibt einen Punkt für Team Neon. Die Zehner gehen mit rüber, Sechser und Achter werden die neuen Zehner. Rot läuft hinterher, und drüben geht's weiter.",
+    "moves": [
+     {
+      "who": "n10",
+      "to": [
+       57,
+       21
+      ],
+      "type": "lauf",
+      "delay": 2.4
+     },
+     {
+      "who": "n11",
+      "to": [
+       56,
+       34
+      ],
+      "type": "lauf",
+      "delay": 2.4
+     },
+     {
+      "who": "n6",
+      "to": [
+       45,
+       19
+      ],
+      "type": "lauf",
+      "delay": 4.4
+     },
+     {
+      "who": "n8",
+      "to": [
+       45,
+       32
+      ],
+      "type": "lauf",
+      "delay": 4.4
+     },
+     {
+      "who": "r16",
+      "to": [
+       63,
+       18
+      ],
+      "type": "lauf",
+      "delay": 6.2
+     },
+     {
+      "who": "r18",
+      "to": [
+       66,
+       38
+      ],
+      "type": "lauf",
+      "delay": 6.2
+     },
+     {
+      "who": "r19",
+      "to": [
+       35,
+       27
+      ],
+      "type": "lauf",
+      "delay": 6.4
+     },
+     {
+      "who": "r17",
+      "to": [
+       30,
+       10
+      ],
+      "type": "lauf",
+      "delay": 6.4
+     },
+     {
+      "who": "r21",
+      "to": [
+       30,
+       45
+      ],
+      "type": "lauf",
+      "delay": 6.4
+     }
+    ]
+   }
+  ],
+  "dims": [
+   {
+    "x1": 10,
+    "y1": 58.6,
+    "x2": 80,
+    "y2": 58.6,
+    "text": "25 m"
+   },
+   {
+    "x1": 88,
+    "y1": 4,
+    "x2": 88,
+    "y2": 51,
+    "text": "18 m"
+   }
+  ]
+ },
+ "versions": [
+  {
+   "label": "Coaching-Punkt",
+   "say": "Jetzt zum Coaching-Punkt: Presst der rote Flügel nach innen, ist der äußere Innenverteidiger frei.",
+   "title": "Ablage auf den Freien",
+   "text": "Läuft der rote Flügel den mittleren Innenverteidiger an, ist außen einer frei. Der Achter lässt den Ball auf ihn prallen. Der Freie dribbelt mit Blick nach vorn an und zieht den Roten aus der Mitte. Genau dann ist der Zehner frei, und der Ball geht in die Tasche.",
+   "board": {
+    "players": [
+     {
+      "id": "n5",
+      "team": "a",
+      "x": 12.5,
+      "y": 9,
+      "label": "5"
+     },
+     {
+      "id": "n4",
+      "team": "a",
+      "x": 12.5,
+      "y": 27.5,
+      "label": "4"
+     },
+     {
+      "id": "n3",
+      "team": "a",
+      "x": 12.5,
+      "y": 46,
+      "label": "3"
+     },
+     {
+      "id": "n6",
+      "team": "a",
+      "x": 29.4,
+      "y": 19,
+      "label": "6"
+     },
+     {
+      "id": "n8",
+      "team": "a",
+      "x": 29.4,
+      "y": 36,
+      "label": "8"
+     },
+     {
+      "id": "n10",
+      "team": "a",
+      "x": 46.5,
+      "y": 19,
+      "label": "10"
+     },
+     {
+      "id": "n11",
+      "team": "a",
+      "x": 46.5,
+      "y": 36,
+      "label": "11"
+     },
+     {
+      "id": "n2",
+      "team": "a",
+      "x": 60,
+      "y": 9,
+      "label": "2"
+     },
+     {
+      "id": "n9",
+      "team": "a",
+      "x": 70,
+      "y": 27.5,
+      "label": "9"
+     },
+     {
+      "id": "n7",
+      "team": "a",
+      "x": 60,
+      "y": 46,
+      "label": "7"
+     },
+     {
+      "id": "r17",
+      "team": "b",
+      "x": 21,
+      "y": 11.5,
+      "label": "17"
+     },
+     {
+      "id": "r19",
+      "team": "b",
+      "x": 21,
+      "y": 27.5,
+      "label": "19"
+     },
+     {
+      "id": "r21",
+      "team": "b",
+      "x": 21,
+      "y": 43.5,
+      "label": "21"
+     },
+     {
+      "id": "r16",
+      "team": "b",
+      "x": 37.8,
+      "y": 17,
+      "label": "16"
+     },
+     {
+      "id": "r18",
+      "team": "b",
+      "x": 37.8,
+      "y": 38,
+      "label": "18"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 45,
+      "y": 55.3,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b1",
+      "x": 13.1,
+      "y": 28.1
+     },
+     {
+      "id": "s1",
+      "x": 48.5,
+      "y": 55.8
+     },
+     {
+      "id": "s2",
+      "x": 51,
+      "y": 55.8
+     }
+    ],
+    "steps": [
+     {
+      "label": "Der Flügel presst innen",
+      "say": "Der rote Flügel läuft den mittleren Innenverteidiger an. Der spielt den Achter an.",
+      "moves": [
+       {
+        "who": "r21",
+        "to": [
+         15,
+         34
+        ],
+        "type": "lauf",
+        "delay": 0.4
+       },
+       {
+        "who": "b1",
+        "to": [
+         30.0,
+         36.6
+        ],
+        "type": "pass",
+        "delay": 2.8
+       }
+      ]
+     },
+     {
+      "label": "Ablage auf den Freien außen",
+      "say": "Jetzt die Ablage. Der Achter lässt den Ball direkt auf den äußeren Innenverteidiger prallen. Der ist frei.",
+      "moves": [
+       {
+        "who": "b1",
+        "to": [
+         13.1,
+         46.6
+        ],
+        "type": "pass",
+        "delay": 1.6
+       }
+      ]
+     },
+     {
+      "label": "Andribbeln, der Rote kommt raus",
+      "say": "Er dribbelt mit Blick nach vorn an. Der rote Mittelfeldspieler muss raus. Und damit lässt er den Zehner allein.",
+      "moves": [
+       {
+        "who": "n3",
+        "to": [
+         19,
+         48.5
+        ],
+        "type": "dribbling",
+        "delay": 0.3,
+        "ball": "b1"
+       },
+       {
+        "who": "r18",
+        "to": [
+         30,
+         37
+        ],
+        "type": "lauf",
+        "delay": 2.4
+       }
+      ]
+     },
+     {
+      "label": "Kopf hoch, Pass in die Tasche",
+      "say": "Kopf hoch, der Zehner ist frei. Der Ball geht flach in die Tasche.",
+      "moves": [
+       {
+        "who": "n3",
+        "to": [
+         40,
+         41
+        ],
+        "type": "blick",
+        "delay": 0.3
+       },
+       {
+        "who": "b1",
+        "to": [
+         47.1,
+         36.6
+        ],
+        "type": "pass",
+        "after": true
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "label": "Coaching-Punkt",
+   "say": "Der zweite Coaching-Punkt: Pressen die Roten eng, weicht ein Zehner nach außen aus.",
+   "title": "Zehner weicht nach außen",
+   "text": "Machen die Roten die Mitte eng zu, kommt kein Pass in die Tasche. Dann geht ein Zehner nach außen, auf die Seite, die der Presser nicht sieht. Der äußere Innenverteidiger öffnet sich und spielt direkt die Linie entlang. So läuft der Ball um das Pressing herum.",
+   "board": {
+    "players": [
+     {
+      "id": "n5",
+      "team": "a",
+      "x": 12.5,
+      "y": 9,
+      "label": "5"
+     },
+     {
+      "id": "n4",
+      "team": "a",
+      "x": 12.5,
+      "y": 27.5,
+      "label": "4"
+     },
+     {
+      "id": "n3",
+      "team": "a",
+      "x": 12.5,
+      "y": 48,
+      "label": "3"
+     },
+     {
+      "id": "n6",
+      "team": "a",
+      "x": 29.4,
+      "y": 19,
+      "label": "6"
+     },
+     {
+      "id": "n8",
+      "team": "a",
+      "x": 29.4,
+      "y": 36,
+      "label": "8"
+     },
+     {
+      "id": "n10",
+      "team": "a",
+      "x": 46.5,
+      "y": 19,
+      "label": "10"
+     },
+     {
+      "id": "n11",
+      "team": "a",
+      "x": 46.5,
+      "y": 36,
+      "label": "11"
+     },
+     {
+      "id": "n2",
+      "team": "a",
+      "x": 60,
+      "y": 9,
+      "label": "2"
+     },
+     {
+      "id": "n9",
+      "team": "a",
+      "x": 70,
+      "y": 27.5,
+      "label": "9"
+     },
+     {
+      "id": "n7",
+      "team": "a",
+      "x": 60,
+      "y": 46,
+      "label": "7"
+     },
+     {
+      "id": "r17",
+      "team": "b",
+      "x": 21,
+      "y": 11.5,
+      "label": "17"
+     },
+     {
+      "id": "r19",
+      "team": "b",
+      "x": 21,
+      "y": 27.5,
+      "label": "19"
+     },
+     {
+      "id": "r21",
+      "team": "b",
+      "x": 21,
+      "y": 43.5,
+      "label": "21"
+     },
+     {
+      "id": "r16",
+      "team": "b",
+      "x": 37.8,
+      "y": 21,
+      "label": "16"
+     },
+     {
+      "id": "r18",
+      "team": "b",
+      "x": 37.8,
+      "y": 37,
+      "label": "18"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 45,
+      "y": 55.3,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b1",
+      "x": 13.1,
+      "y": 28.1
+     },
+     {
+      "id": "s1",
+      "x": 48.5,
+      "y": 55.8
+     },
+     {
+      "id": "s2",
+      "x": 51,
+      "y": 55.8
+     }
+    ],
+    "steps": [
+     {
+      "label": "Rot macht die Mitte zu",
+      "say": "Die Roten stehen eng in der Mitte. Der mittlere Innenverteidiger spielt raus auf den äußeren.",
+      "moves": [
+       {
+        "who": "b1",
+        "to": [
+         13.1,
+         48.6
+        ],
+        "type": "pass",
+        "delay": 2.2
+       }
+      ]
+     },
+     {
+      "label": "Der Zehner weicht aus, direkt an der Linie",
+      "say": "Der Zehner weicht nach außen aus, in den Rücken der Roten. Der Innenverteidiger spielt direkt die Linie entlang.",
+      "moves": [
+       {
+        "who": "n11",
+        "to": [
+         47,
+         48.5
+        ],
+        "type": "lauf",
+        "delay": 0.4
+       },
+       {
+        "who": "b1",
+        "to": [
+         47.6,
+         49.1
+        ],
+        "type": "pass",
+        "delay": 3.4
+       }
+      ]
+     },
+     {
+      "label": "Annehmen, aufdrehen, rüber",
+      "say": "Der Zehner hat Platz, dreht auf und spielt auf die andere Seite.",
+      "moves": [
+       {
+        "who": "n11",
+        "to": [
+         60.6,
+         46.6
+        ],
+        "type": "blick",
+        "von": [
+         13.1,
+         48.6
+        ],
+        "dauer": 1.3
+       },
+       {
+        "who": "n11",
+        "to": [
+         60.6,
+         46.6
+        ],
+        "type": "dreh",
+        "delay": 0.4,
+        "bend": -1
+       },
+       {
+        "who": "b1",
+        "to": [
+         60.6,
+         46.6
+        ],
+        "type": "pass",
+        "after": true
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}
