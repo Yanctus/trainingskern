@@ -1,0 +1,933 @@
+{
+ "title": "Drei pressen, dann der Wechsel",
+ "code": "UE-472",
+ "kind": "Übungsform",
+ "focuses": [
+  "Verteidigen",
+  "Umschalten",
+  "Passspiel"
+ ],
+ "age_groups": [
+  "A-Jugend",
+  "Amateure"
+ ],
+ "altersbereiche": [
+  "U18+"
+ ],
+ "duration_minutes": 15,
+ "players_min": 10,
+ "players_max": 10,
+ "field_size": "18 x 30 m",
+ "description": "Zwei Rondo-Quadrate mit einem schmalen Streifen dazwischen. Im einen Quadrat spielt Team Rot fünf gegen drei Presser von Team Neon, im anderen warten zwei weitere Neon-Spieler. Neon presst als Einheit, erobert den Ball und spielt ihn sofort rüber. Dann wechseln die Rollen, und drei Rote sprinten hinüber zum Pressen.",
+ "organisation": [
+  "Aufbauen: Ein Feld von 18 mal 30 Metern. An beiden Enden steht ein Quadrat aus vier Hütchen, dazwischen bleibt ein schmaler Streifen frei.",
+  "Verteilen: Team Rot mit fünf Spielern im ersten Quadrat. Team Neon mit drei Pressern im selben Quadrat und zwei Spielern, die im anderen Quadrat warten. Der Trainer steht mit Bällen am Streifen.",
+  "Ablauf: Rot hält den Ball, die drei von Neon pressen gemeinsam. Erobern sie ihn, spielen sie sofort rüber zu ihren zwei Mitspielern und laufen hinterher. Dort hält Neon jetzt zu fünft den Ball, und drei Rote sprinten rüber und pressen.",
+  "Wertung: Zehn Pässe am Stück geben einen Punkt für das Team am Ball. Geht der Ball ins Aus, bringt der Trainer einen neuen ins Quadrat, in dem gerade gespielt wird."
+ ],
+ "organisation_show": [
+  "lines",
+  "cones",
+  "players",
+  "balls,arrows"
+ ],
+ "coaching_points": [
+  "Einer drückt, zwei stellen die Wege zu",
+  "Schlechte Annahme? Jetzt alle drauf",
+  "Kopf hoch vor dem Pass rüber",
+  "Sofort hinterher, drüben wird jeder gebraucht"
+ ],
+ "materials": [
+  "8 Hütchen",
+  "Leibchen in zwei Farben",
+  "Viele Bälle"
+ ],
+ "access": "abo",
+ "hidden": true,
+ "wartet_auf_ton": true,
+ "say_intro": "Drei pressen, dann der Wechsel. Fünf Rote halten den Ball, drei von Neon pressen. Drüben warten zwei Mitspieler. Ist der Ball erobert, geht er sofort rüber, und die Rollen wechseln.",
+ "board": {
+  "lines": [
+   {
+    "type": "rect",
+    "x": 9,
+    "y": 5,
+    "w": 80,
+    "h": 46
+   },
+   {
+    "type": "line",
+    "x1": 43.3,
+    "y1": 5,
+    "x2": 43.3,
+    "y2": 51,
+    "dashed": true
+   },
+   {
+    "type": "line",
+    "x1": 54.7,
+    "y1": 5,
+    "x2": 54.7,
+    "y2": 51,
+    "dashed": true
+   }
+  ],
+  "goals": [],
+  "cones": [
+   {
+    "x": 9,
+    "y": 11,
+    "color": "orange"
+   },
+   {
+    "x": 9,
+    "y": 45,
+    "color": "orange"
+   },
+   {
+    "x": 43.3,
+    "y": 11,
+    "color": "orange"
+   },
+   {
+    "x": 43.3,
+    "y": 45,
+    "color": "orange"
+   },
+   {
+    "x": 54.7,
+    "y": 11,
+    "color": "orange"
+   },
+   {
+    "x": 54.7,
+    "y": 45,
+    "color": "orange"
+   },
+   {
+    "x": 89,
+    "y": 11,
+    "color": "orange"
+   },
+   {
+    "x": 89,
+    "y": 45,
+    "color": "orange"
+   }
+  ],
+  "players": [
+   {
+    "id": "r12",
+    "team": "b",
+    "x": 12,
+    "y": 28,
+    "label": "12"
+   },
+   {
+    "id": "r14",
+    "team": "b",
+    "x": 20.5,
+    "y": 12,
+    "label": "14"
+   },
+   {
+    "id": "n2",
+    "team": "a",
+    "x": 20.5,
+    "y": 28,
+    "label": "2"
+   },
+   {
+    "id": "r18",
+    "team": "b",
+    "x": 20.5,
+    "y": 44,
+    "label": "18"
+   },
+   {
+    "id": "n4",
+    "team": "a",
+    "x": 29,
+    "y": 20,
+    "label": "4"
+   },
+   {
+    "id": "n3",
+    "team": "a",
+    "x": 29,
+    "y": 36,
+    "label": "3"
+   },
+   {
+    "id": "r19",
+    "team": "b",
+    "x": 37.5,
+    "y": 12,
+    "label": "19"
+   },
+   {
+    "id": "r20",
+    "team": "b",
+    "x": 40,
+    "y": 37,
+    "label": "20"
+   },
+   {
+    "id": "n8",
+    "team": "a",
+    "x": 66,
+    "y": 22,
+    "label": "8"
+   },
+   {
+    "id": "n9",
+    "team": "a",
+    "x": 76,
+    "y": 36,
+    "label": "9"
+   },
+   {
+    "id": "T",
+    "team": "c",
+    "x": 49,
+    "y": 55.3,
+    "label": "T"
+   }
+  ],
+  "balls": [
+   {
+    "id": "b1",
+    "x": 12.6,
+    "y": 28.6
+   },
+   {
+    "id": "s1",
+    "x": 52.5,
+    "y": 55.8
+   },
+   {
+    "id": "s2",
+    "x": 55,
+    "y": 55.8
+   }
+  ],
+  "steps": [
+   {
+    "label": "Fünf gegen drei, Rot lässt laufen",
+    "say": "Rot hält den Ball und lässt ihn außen laufen. Die drei von Neon schieben mit und bleiben eng zusammen.",
+    "moves": [
+     {
+      "who": "b1",
+      "to": [
+       21.1,
+       12.6
+      ],
+      "type": "pass",
+      "delay": 0.4
+     },
+     {
+      "who": "b1",
+      "to": [
+       38.1,
+       12.6
+      ],
+      "type": "pass",
+      "delay": 2.4
+     },
+     {
+      "who": "n4",
+      "to": [
+       33,
+       17
+      ],
+      "type": "lauf",
+      "delay": 3.2
+     },
+     {
+      "who": "n2",
+      "to": [
+       26,
+       22
+      ],
+      "type": "lauf",
+      "delay": 3.4
+     },
+     {
+      "who": "n3",
+      "to": [
+       31,
+       30
+      ],
+      "type": "lauf",
+      "delay": 3.6
+     }
+    ]
+   },
+   {
+    "label": "Einer drückt, zwei stellen zu",
+    "say": "Jetzt geht der Erste auf den Ball. Die anderen zwei stellen die Wege zu, einer zurück, einer in die Mitte. Der Rote hat keine Anspielstation mehr.",
+    "moves": [
+     {
+      "who": "n4",
+      "to": [
+       35,
+       15.5
+      ],
+      "type": "lauf",
+      "delay": 0.6
+     },
+     {
+      "who": "n2",
+      "to": [
+       29.5,
+       13.5
+      ],
+      "type": "lauf",
+      "delay": 2.4
+     },
+     {
+      "who": "n3",
+      "to": [
+       38.8,
+       25
+      ],
+      "type": "lauf",
+      "delay": 3.4
+     }
+    ]
+   },
+   {
+    "label": "Ball erobert",
+    "say": "Er zögert einen Moment zu lang. Der Presser ist dran und nimmt ihm den Ball ab.",
+    "moves": [
+     {
+      "who": "n4",
+      "to": [
+       34,
+       17.5
+      ],
+      "type": "abnehmen",
+      "delay": 1.0,
+      "ball": "b1"
+     }
+    ]
+   },
+   {
+    "label": "Kopf hoch und rüber",
+    "say": "Kopf hoch. Drüben stehen die zwei Mitspieler bereit, und der Ball geht sofort hinüber.",
+    "moves": [
+     {
+      "who": "n4",
+      "to": [
+       53.8,
+       20.6
+      ],
+      "type": "blick",
+      "delay": 0.4
+     },
+     {
+      "who": "b1",
+      "to": [
+       66.6,
+       22.6
+      ],
+      "type": "pass",
+      "after": true
+     }
+    ]
+   },
+   {
+    "label": "Rollen wechseln, drei sprinten rüber",
+    "say": "Rot hat keine zehn Pässe geschafft, also gibt's keinen Punkt. Jetzt laufen die drei Presser rüber und halten dort mit ihren Mitspielern den Ball. Drei Rote sprinten hinterher und pressen.",
+    "moves": [
+     {
+      "who": "n3",
+      "to": [
+       78,
+       43
+      ],
+      "type": "lauf",
+      "delay": 4.4
+     },
+     {
+      "who": "n2",
+      "to": [
+       62,
+       42
+      ],
+      "type": "lauf",
+      "delay": 4.6
+     },
+     {
+      "who": "n9",
+      "to": [
+       80,
+       13
+      ],
+      "type": "lauf",
+      "delay": 4.6
+     },
+     {
+      "who": "r19",
+      "to": [
+       70,
+       29
+      ],
+      "type": "lauf",
+      "delay": 7.2
+     },
+     {
+      "who": "r20",
+      "to": [
+       74,
+       36.5
+      ],
+      "type": "lauf",
+      "delay": 7.4
+     },
+     {
+      "who": "r18",
+      "to": [
+       64,
+       31.5
+      ],
+      "type": "lauf",
+      "delay": 7.6
+     },
+     {
+      "who": "n4",
+      "to": [
+       62,
+       31
+      ],
+      "type": "lauf",
+      "delay": 4.2
+     },
+     {
+      "who": "n4",
+      "to": [
+       85,
+       28
+      ],
+      "type": "lauf",
+      "after": true
+     }
+    ]
+   }
+  ],
+  "dims": [
+   {
+    "x1": 9,
+    "y1": 58.6,
+    "x2": 89,
+    "y2": 58.6,
+    "text": "30 m"
+   },
+   {
+    "x1": 95,
+    "y1": 5,
+    "x2": 95,
+    "y2": 51,
+    "text": "18 m"
+   }
+  ]
+ },
+ "versions": [
+  {
+   "label": "Coaching-Punkt",
+   "say": "Jetzt zum Coaching-Punkt: Einer setzt den Ball unter Druck, die anderen zwei stellen die Passwege zu.",
+   "title": "Einer drückt, zwei sichern",
+   "text": "Pressen die drei einzeln, spielt Rot sich leicht heraus. Also presst einer den Ball, die anderen zwei stellen sich in die Passwege. Rot bleibt nur der Pass durch die Mitte, und genau dort wartet der Dritte und fängt ab. Danach den Ball schnell rüber und hinterher, sonst steht es drüben drei gegen zwei.",
+   "board": {
+    "players": [
+     {
+      "id": "r12",
+      "team": "b",
+      "x": 12,
+      "y": 28,
+      "label": "12"
+     },
+     {
+      "id": "r14",
+      "team": "b",
+      "x": 20.5,
+      "y": 12,
+      "label": "14"
+     },
+     {
+      "id": "n2",
+      "team": "a",
+      "x": 20.5,
+      "y": 28,
+      "label": "2"
+     },
+     {
+      "id": "r18",
+      "team": "b",
+      "x": 20.5,
+      "y": 44,
+      "label": "18"
+     },
+     {
+      "id": "n4",
+      "team": "a",
+      "x": 29,
+      "y": 20,
+      "label": "4"
+     },
+     {
+      "id": "n3",
+      "team": "a",
+      "x": 29,
+      "y": 36,
+      "label": "3"
+     },
+     {
+      "id": "r19",
+      "team": "b",
+      "x": 37.5,
+      "y": 12,
+      "label": "19"
+     },
+     {
+      "id": "r20",
+      "team": "b",
+      "x": 40,
+      "y": 37,
+      "label": "20"
+     },
+     {
+      "id": "n8",
+      "team": "a",
+      "x": 66,
+      "y": 22,
+      "label": "8"
+     },
+     {
+      "id": "n9",
+      "team": "a",
+      "x": 76,
+      "y": 36,
+      "label": "9"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 49,
+      "y": 55.3,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b1",
+      "x": 12.6,
+      "y": 28.6
+     },
+     {
+      "id": "s1",
+      "x": 52.5,
+      "y": 55.8
+     },
+     {
+      "id": "s2",
+      "x": 55,
+      "y": 55.8
+     }
+    ],
+    "steps": [
+     {
+      "label": "Druck auf den Ball, zwei stellen zu",
+      "say": "Der Rote außen hat den Ball. Der Erste presst ihn so an, dass der Weg zur einen Seite zu ist. Der Zweite stellt den Pass zur anderen Seite zu, der Dritte lauert in der Mitte.",
+      "moves": [
+       {
+        "who": "n2",
+        "to": [
+         16,
+         24
+        ],
+        "type": "lauf",
+        "delay": 0.4
+       },
+       {
+        "who": "n3",
+        "to": [
+         18.5,
+         38
+        ],
+        "type": "lauf",
+        "delay": 4.6
+       },
+       {
+        "who": "n4",
+        "to": [
+         26,
+         25
+        ],
+        "type": "lauf",
+        "delay": 6.6
+       }
+      ]
+     },
+     {
+      "label": "Pass durch die Mitte abgefangen",
+      "say": "Bleibt nur der Pass durch die Mitte. Der Dritte hat es kommen sehen und geht dazwischen.",
+      "moves": [
+       {
+        "who": "b1",
+        "to": [
+         27,
+         33.2
+        ],
+        "type": "pass",
+        "delay": 1.0
+       },
+       {
+        "who": "n4",
+        "to": [
+         26.4,
+         32.6
+        ],
+        "type": "lauf",
+        "delay": 1.2
+       }
+      ]
+     },
+     {
+      "label": "Kopf hoch, rüber und hinterher",
+      "say": "Kopf hoch, der Ball geht sofort rüber. Und dann alle drei hinterher, sonst stehen die zwei drüben allein gegen drei.",
+      "moves": [
+       {
+        "who": "n4",
+        "to": [
+         46.3,
+         28.0
+        ],
+        "type": "blick",
+        "delay": 0.4
+       },
+       {
+        "who": "b1",
+        "to": [
+         66.6,
+         22.6
+        ],
+        "type": "pass",
+        "after": true
+       },
+       {
+        "who": "n2",
+        "to": [
+         60,
+         42
+        ],
+        "type": "lauf",
+        "delay": 3.6
+       },
+       {
+        "who": "n3",
+        "to": [
+         78,
+         44
+        ],
+        "type": "lauf",
+        "delay": 3.8
+       },
+       {
+        "who": "n4",
+        "to": [
+         85,
+         28
+        ],
+        "type": "lauf",
+        "delay": 4.0
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "label": "Steigerung",
+   "say": "Und jetzt die Steigerung: Die Quadrate gehen über die ganze Breite, es gibt mehr Platz.",
+   "title": "Größeres Feld, mehr laufen",
+   "text": "Die Quadrate werden größer und gehen über die ganze Breite. Rot macht das Feld breit, und die drei Presser haben mehr Raum zu verteidigen. Sie schieben als Block mit, reden viel und warten auf den Auslöser, zum Beispiel eine schlechte Annahme. Dann gehen alle sofort drauf.",
+   "board": {
+    "players": [
+     {
+      "id": "r12",
+      "team": "b",
+      "x": 12,
+      "y": 28,
+      "label": "12"
+     },
+     {
+      "id": "r14",
+      "team": "b",
+      "x": 21,
+      "y": 7.5,
+      "label": "14"
+     },
+     {
+      "id": "n2",
+      "team": "a",
+      "x": 21,
+      "y": 25,
+      "label": "2"
+     },
+     {
+      "id": "r18",
+      "team": "b",
+      "x": 21,
+      "y": 48,
+      "label": "18"
+     },
+     {
+      "id": "n4",
+      "team": "a",
+      "x": 29.5,
+      "y": 18,
+      "label": "4"
+     },
+     {
+      "id": "n3",
+      "team": "a",
+      "x": 29.5,
+      "y": 35,
+      "label": "3"
+     },
+     {
+      "id": "r19",
+      "team": "b",
+      "x": 38,
+      "y": 9,
+      "label": "19"
+     },
+     {
+      "id": "r20",
+      "team": "b",
+      "x": 39.5,
+      "y": 46,
+      "label": "20"
+     },
+     {
+      "id": "n8",
+      "team": "a",
+      "x": 66,
+      "y": 22,
+      "label": "8"
+     },
+     {
+      "id": "n9",
+      "team": "a",
+      "x": 76,
+      "y": 36,
+      "label": "9"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 49,
+      "y": 55.3,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b1",
+      "x": 12.6,
+      "y": 28.6
+     },
+     {
+      "id": "s1",
+      "x": 52.5,
+      "y": 55.8
+     },
+     {
+      "id": "s2",
+      "x": 55,
+      "y": 55.8
+     }
+    ],
+    "steps": [
+     {
+      "label": "Rot macht das Feld breit",
+      "say": "Rot nutzt die ganze Breite. Der Ball geht nach außen und gleich weiter. Neon schiebt als Block mit.",
+      "moves": [
+       {
+        "who": "b1",
+        "to": [
+         21.6,
+         8.1
+        ],
+        "type": "pass",
+        "delay": 0.4
+       },
+       {
+        "who": "b1",
+        "to": [
+         38.6,
+         9.6
+        ],
+        "type": "pass",
+        "delay": 2.6
+       },
+       {
+        "who": "n2",
+        "to": [
+         25.5,
+         13.5
+        ],
+        "type": "lauf",
+        "delay": 3.4
+       },
+       {
+        "who": "n4",
+        "to": [
+         32,
+         19
+        ],
+        "type": "lauf",
+        "delay": 3.6
+       },
+       {
+        "who": "n3",
+        "to": [
+         31,
+         28
+        ],
+        "type": "lauf",
+        "delay": 3.8
+       }
+      ]
+     },
+     {
+      "label": "Schlechte Annahme, alle drauf",
+      "say": "Die Annahme springt ihm vom Fuß. Das ist der Auslöser. Der Nächste ist sofort am Ball.",
+      "moves": [
+       {
+        "who": "b1",
+        "to": [
+         35.5,
+         13.5
+        ],
+        "type": "pass",
+        "delay": 0.4
+       },
+       {
+        "who": "n4",
+        "to": [
+         34.9,
+         13.9
+        ],
+        "type": "lauf",
+        "delay": 1.4
+       },
+       {
+        "who": "n2",
+        "to": [
+         30,
+         10.5
+        ],
+        "type": "lauf",
+        "delay": 1.8
+       }
+      ]
+     },
+     {
+      "label": "Kopf hoch und rüber",
+      "say": "Kopf hoch, drüben sind die zwei frei. Der Ball geht rüber, und Neon sprintet hinterher.",
+      "moves": [
+       {
+        "who": "n4",
+        "to": [
+         54.2,
+         19.2
+        ],
+        "type": "blick",
+        "delay": 0.3
+       },
+       {
+        "who": "b1",
+        "to": [
+         66.6,
+         22.6
+        ],
+        "type": "pass",
+        "after": true
+       },
+       {
+        "who": "n3",
+        "to": [
+         78,
+         44
+        ],
+        "type": "lauf",
+        "delay": 3.4
+       },
+       {
+        "who": "n2",
+        "to": [
+         62,
+         42
+        ],
+        "type": "lauf",
+        "delay": 3.6
+       }
+      ]
+     }
+    ],
+    "cones": [
+     {
+      "x": 9,
+      "y": 5,
+      "color": "orange",
+      "id": "c0"
+     },
+     {
+      "x": 9,
+      "y": 51,
+      "color": "orange",
+      "id": "c1"
+     },
+     {
+      "x": 43.3,
+      "y": 5,
+      "color": "orange",
+      "id": "c2"
+     },
+     {
+      "x": 43.3,
+      "y": 51,
+      "color": "orange",
+      "id": "c3"
+     },
+     {
+      "x": 54.7,
+      "y": 5,
+      "color": "orange",
+      "id": "c4"
+     },
+     {
+      "x": 54.7,
+      "y": 51,
+      "color": "orange",
+      "id": "c5"
+     },
+     {
+      "x": 89,
+      "y": 5,
+      "color": "orange",
+      "id": "c6"
+     },
+     {
+      "x": 89,
+      "y": 51,
+      "color": "orange",
+      "id": "c7"
+     }
+    ]
+   }
+  }
+ ]
+}

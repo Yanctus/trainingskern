@@ -1,0 +1,1009 @@
+{
+ "title": "Durch die Drittel in Überzahl",
+ "code": "UE-474",
+ "kind": "Spielform",
+ "focuses": [
+  "Zusammenspiel",
+  "Passspiel",
+  "Umschalten"
+ ],
+ "age_groups": [
+  "A-Jugend",
+  "Amateure"
+ ],
+ "altersbereiche": [
+  "U18+"
+ ],
+ "duration_minutes": 15,
+ "players_min": 18,
+ "players_max": 18,
+ "field_size": "35 x 45 m",
+ "description": "Team Neon baut mit Viererkette, vier Mittelfeldspielern und einem Neuner auf und spielt sich durch drei Zonen. Hinten heißt es vier gegen zwei, in der Mitte vier gegen drei, vorn drei gegen zwei. Neon nutzt die Breite, verlagert auf den Freien und spielt im richtigen Moment in die nächste Zone. Nach jedem Treffer oder Ballverlust wechselt die Überzahl.",
+ "organisation": [
+  "Aufbauen: Ein Feld von 45 mal 35 Metern, quer in drei gleich große Zonen geteilt. An beiden Enden stehen zwei Minitore.",
+  "Verteilen: Team Neon mit neun Spielern, vier hinten, vier in der Mitte, der Neuner vorn. Team Rot mit zwei Spitzen, drei im Mittelfeld und zwei Innenverteidigern, zwei weitere Rote warten an der Seitenlinie. Der Trainer steht mit Bällen an der Aufbauzone.",
+  "Ablauf: Der Trainer spielt einen Innenverteidiger an. Neon spielt sich Zone für Zone nach vorn und schließt vorn im Drei gegen zwei auf eines der zwei Minitore ab. Erobert Rot den Ball, kontert es auf die anderen zwei Minitore.",
+  "Wertung und Wechsel: Jeder Treffer gibt einen Punkt. Nach jedem Treffer oder Ballverlust gehen zwei von Neon raus, die zwei wartenden Roten kommen rein. Dann hat Rot die Überzahl und baut auf."
+ ],
+ "organisation_show": [
+  "lines",
+  "cones",
+  "players",
+  "balls,arrows"
+ ],
+ "coaching_points": [
+  "Breit stehen, außen ist Platz",
+  "Rot schiebt rüber? Verlagern",
+  "Erst die Lücke, dann der Pass",
+  "Nachrücken, vorn zu dritt"
+ ],
+ "materials": [
+  "4 Minitore",
+  "8 Hütchen",
+  "Leibchen in zwei Farben",
+  "Viele Bälle"
+ ],
+ "access": "abo",
+ "hidden": true,
+ "wartet_auf_ton": true,
+ "say_intro": "Durch die Drittel in Überzahl. Team Neon baut mit neun Spielern auf, Rot verteidigt mit sieben. Hinten heißt es vier gegen zwei, in der Mitte vier gegen drei, vorn drei gegen zwei. Neon spielt sich Zone für Zone nach vorn.",
+ "board": {
+  "lines": [
+   {
+    "type": "rect",
+    "x": 9,
+    "y": 4,
+    "w": 80,
+    "h": 47
+   },
+   {
+    "type": "line",
+    "x1": 35.7,
+    "y1": 4,
+    "x2": 35.7,
+    "y2": 51,
+    "dashed": true
+   },
+   {
+    "type": "line",
+    "x1": 62.3,
+    "y1": 4,
+    "x2": 62.3,
+    "y2": 51,
+    "dashed": true
+   }
+  ],
+  "goals": [
+   {
+    "x": 9,
+    "y": 13,
+    "side": "left"
+   },
+   {
+    "x": 9,
+    "y": 42,
+    "side": "left"
+   },
+   {
+    "x": 89,
+    "y": 13,
+    "side": "right"
+   },
+   {
+    "x": 89,
+    "y": 42,
+    "side": "right"
+   }
+  ],
+  "cones": [
+   {
+    "x": 9,
+    "y": 4,
+    "color": "orange"
+   },
+   {
+    "x": 89,
+    "y": 4,
+    "color": "orange"
+   },
+   {
+    "x": 9,
+    "y": 51,
+    "color": "orange"
+   },
+   {
+    "x": 89,
+    "y": 51,
+    "color": "orange"
+   },
+   {
+    "x": 35.7,
+    "y": 4,
+    "color": "orange"
+   },
+   {
+    "x": 62.3,
+    "y": 4,
+    "color": "orange"
+   },
+   {
+    "x": 35.7,
+    "y": 51,
+    "color": "orange"
+   },
+   {
+    "x": 62.3,
+    "y": 51,
+    "color": "orange"
+   }
+  ],
+  "players": [
+   {
+    "id": "n4",
+    "team": "a",
+    "x": 14,
+    "y": 17,
+    "label": "4"
+   },
+   {
+    "id": "n5",
+    "team": "a",
+    "x": 14,
+    "y": 38,
+    "label": "5"
+   },
+   {
+    "id": "n3",
+    "team": "a",
+    "x": 23,
+    "y": 7,
+    "label": "3"
+   },
+   {
+    "id": "n2",
+    "team": "a",
+    "x": 23,
+    "y": 47,
+    "label": "2"
+   },
+   {
+    "id": "n8",
+    "team": "a",
+    "x": 41,
+    "y": 14,
+    "label": "8"
+   },
+   {
+    "id": "n10",
+    "team": "a",
+    "x": 41,
+    "y": 37,
+    "label": "10"
+   },
+   {
+    "id": "n11",
+    "team": "a",
+    "x": 58.5,
+    "y": 6.5,
+    "label": "11"
+   },
+   {
+    "id": "n7",
+    "team": "a",
+    "x": 58.5,
+    "y": 48.5,
+    "label": "7"
+   },
+   {
+    "id": "n9",
+    "team": "a",
+    "x": 67,
+    "y": 27.5,
+    "label": "9"
+   },
+   {
+    "id": "r19",
+    "team": "b",
+    "x": 31.5,
+    "y": 20,
+    "label": "19"
+   },
+   {
+    "id": "r20",
+    "team": "b",
+    "x": 31.5,
+    "y": 36,
+    "label": "20"
+   },
+   {
+    "id": "r17",
+    "team": "b",
+    "x": 50,
+    "y": 11.5,
+    "label": "17"
+   },
+   {
+    "id": "r16",
+    "team": "b",
+    "x": 50,
+    "y": 27.5,
+    "label": "16"
+   },
+   {
+    "id": "r18",
+    "team": "b",
+    "x": 50,
+    "y": 43.5,
+    "label": "18"
+   },
+   {
+    "id": "r14",
+    "team": "b",
+    "x": 76,
+    "y": 19,
+    "label": "14"
+   },
+   {
+    "id": "r15",
+    "team": "b",
+    "x": 76,
+    "y": 36,
+    "label": "15"
+   },
+   {
+    "id": "r12",
+    "team": "b",
+    "x": 71,
+    "y": 2,
+    "label": "12"
+   },
+   {
+    "id": "r13",
+    "team": "b",
+    "x": 71,
+    "y": 55.3,
+    "label": "13"
+   },
+   {
+    "id": "T",
+    "team": "c",
+    "x": 12,
+    "y": 55.3,
+    "label": "T"
+   }
+  ],
+  "balls": [
+   {
+    "id": "b1",
+    "x": 12.6,
+    "y": 55.9
+   },
+   {
+    "id": "s1",
+    "x": 15.5,
+    "y": 55.8
+   },
+   {
+    "id": "s2",
+    "x": 18,
+    "y": 55.8
+   }
+  ],
+  "steps": [
+   {
+    "label": "Einspielen, die Spitze läuft an",
+    "say": "Der Trainer spielt den Innenverteidiger an. Hinten steht's vier gegen zwei. Die rote Spitze läuft sofort an.",
+    "moves": [
+     {
+      "who": "b1",
+      "to": [
+       14.6,
+       38.6
+      ],
+      "type": "pass",
+      "delay": 0.4
+     },
+     {
+      "who": "r20",
+      "to": [
+       22,
+       35
+      ],
+      "type": "lauf",
+      "delay": 2.6
+     }
+    ]
+   },
+   {
+    "label": "Raus auf den Außenverteidiger",
+    "say": "Also geht der Ball raus auf den Außenverteidiger. Der steht ganz breit und hat Zeit.",
+    "moves": [
+     {
+      "who": "b1",
+      "to": [
+       23.6,
+       47.6
+      ],
+      "type": "pass",
+      "delay": 0.3
+     }
+    ]
+   },
+   {
+    "label": "Kopf hoch, flach in die Mittelzone",
+    "say": "Der Zehner löst sich von seinem Gegenspieler. Der Außenverteidiger sieht ihn und spielt flach in die Mittelzone.",
+    "moves": [
+     {
+      "who": "n10",
+      "to": [
+       42,
+       41
+      ],
+      "type": "lauf",
+      "delay": 0.3
+     },
+     {
+      "who": "n2",
+      "to": [
+       42.6,
+       41.6
+      ],
+      "type": "blick",
+      "after": true
+     },
+     {
+      "who": "b1",
+      "to": [
+       42.6,
+       41.6
+      ],
+      "type": "pass",
+      "after": true
+     }
+    ]
+   },
+   {
+    "label": "Aufdrehen, die Flügel rücken nach",
+    "say": "Mit der Annahme dreht der Zehner auf und spielt den Neuner an. Gleichzeitig sprinten beide Flügel nach vorn.",
+    "moves": [
+     {
+      "who": "n10",
+      "to": [
+       67.6,
+       28.1
+      ],
+      "type": "blick",
+      "von": [
+       23.6,
+       47.6
+      ],
+      "dauer": 1.3
+     },
+     {
+      "who": "n10",
+      "to": [
+       67.6,
+       28.1
+      ],
+      "type": "dreh",
+      "delay": 0.4
+     },
+     {
+      "who": "b1",
+      "to": [
+       67.6,
+       28.1
+      ],
+      "type": "pass",
+      "after": true
+     },
+     {
+      "who": "n7",
+      "to": [
+       75,
+       46
+      ],
+      "type": "lauf",
+      "delay": 1.2
+     },
+     {
+      "who": "n11",
+      "to": [
+       72,
+       10
+      ],
+      "type": "lauf",
+      "delay": 1.2
+     }
+    ]
+   },
+   {
+    "label": "Drei gegen zwei, Abschluss: Punkt",
+    "say": "Vorn sind's jetzt drei gegen zwei. Der Neuner legt raus, und der Flügel schießt ins Minitor. Das gibt einen Punkt für Team Neon. Danach gehen zwei von Neon raus, die zwei Roten kommen rein, und Rot hat die Überzahl.",
+    "moves": [
+     {
+      "who": "b1",
+      "to": [
+       75.6,
+       46.6
+      ],
+      "type": "pass",
+      "delay": 0.4
+     },
+     {
+      "who": "b1",
+      "to": [
+       89.5,
+       42
+      ],
+      "type": "pass",
+      "after": true
+     },
+     {
+      "who": "n7",
+      "to": [
+       84,
+       55.3
+      ],
+      "type": "lauf",
+      "delay": 6.5
+     },
+     {
+      "who": "n11",
+      "to": [
+       82,
+       2
+      ],
+      "type": "lauf",
+      "delay": 6.5
+     },
+     {
+      "who": "r13",
+      "to": [
+       66,
+       44
+      ],
+      "type": "lauf",
+      "delay": 7
+     },
+     {
+      "who": "r12",
+      "to": [
+       66,
+       12
+      ],
+      "type": "lauf",
+      "delay": 7
+     }
+    ]
+   }
+  ],
+  "dims": [
+   {
+    "x1": 9,
+    "y1": 58.6,
+    "x2": 89,
+    "y2": 58.6,
+    "text": "45 m"
+   }
+  ]
+ },
+ "versions": [
+  {
+   "label": "Coaching-Punkt",
+   "say": "Jetzt zum Coaching-Punkt: Schiebt Rot zur Ballseite, ist drüben einer frei.",
+   "title": "Verlagern auf den Freien",
+   "text": "Hat der Zehner unten den Ball, schieben die drei Roten im Mittelfeld zu ihm rüber. Dann ist auf der anderen Seite der Flügel frei. Der Ball geht quer zum Achter, der dreht auf und verlagert. Der Flügel dribbelt in die Lücke, die Rot offen gelassen hat.",
+   "board": {
+    "players": [
+     {
+      "id": "n4",
+      "team": "a",
+      "x": 14,
+      "y": 17,
+      "label": "4"
+     },
+     {
+      "id": "n5",
+      "team": "a",
+      "x": 14,
+      "y": 38,
+      "label": "5"
+     },
+     {
+      "id": "n3",
+      "team": "a",
+      "x": 23,
+      "y": 7,
+      "label": "3"
+     },
+     {
+      "id": "n2",
+      "team": "a",
+      "x": 23,
+      "y": 47,
+      "label": "2"
+     },
+     {
+      "id": "n8",
+      "team": "a",
+      "x": 41,
+      "y": 14,
+      "label": "8"
+     },
+     {
+      "id": "n10",
+      "team": "a",
+      "x": 41,
+      "y": 37,
+      "label": "10"
+     },
+     {
+      "id": "n11",
+      "team": "a",
+      "x": 58.5,
+      "y": 6.5,
+      "label": "11"
+     },
+     {
+      "id": "n7",
+      "team": "a",
+      "x": 58.5,
+      "y": 48.5,
+      "label": "7"
+     },
+     {
+      "id": "n9",
+      "team": "a",
+      "x": 67,
+      "y": 27.5,
+      "label": "9"
+     },
+     {
+      "id": "r19",
+      "team": "b",
+      "x": 31.5,
+      "y": 20,
+      "label": "19"
+     },
+     {
+      "id": "r20",
+      "team": "b",
+      "x": 31.5,
+      "y": 36,
+      "label": "20"
+     },
+     {
+      "id": "r17",
+      "team": "b",
+      "x": 50,
+      "y": 11.5,
+      "label": "17"
+     },
+     {
+      "id": "r16",
+      "team": "b",
+      "x": 50,
+      "y": 27.5,
+      "label": "16"
+     },
+     {
+      "id": "r18",
+      "team": "b",
+      "x": 50,
+      "y": 43.5,
+      "label": "18"
+     },
+     {
+      "id": "r14",
+      "team": "b",
+      "x": 76,
+      "y": 19,
+      "label": "14"
+     },
+     {
+      "id": "r15",
+      "team": "b",
+      "x": 76,
+      "y": 36,
+      "label": "15"
+     },
+     {
+      "id": "r12",
+      "team": "b",
+      "x": 71,
+      "y": 2,
+      "label": "12"
+     },
+     {
+      "id": "r13",
+      "team": "b",
+      "x": 71,
+      "y": 55.3,
+      "label": "13"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 12,
+      "y": 55.3,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b1",
+      "x": 41.6,
+      "y": 37.6
+     },
+     {
+      "id": "s1",
+      "x": 15.5,
+      "y": 55.8
+     },
+     {
+      "id": "s2",
+      "x": 18,
+      "y": 55.8
+     }
+    ],
+    "steps": [
+     {
+      "label": "Rot schiebt zur Ballseite",
+      "say": "Der Zehner hat den Ball. Die drei Roten im Mittelfeld schieben alle zu ihm rüber.",
+      "moves": [
+       {
+        "who": "r18",
+        "to": [
+         50,
+         46
+        ],
+        "type": "lauf",
+        "delay": 0.4
+       },
+       {
+        "who": "r16",
+        "to": [
+         50,
+         33
+        ],
+        "type": "lauf",
+        "delay": 0.4
+       },
+       {
+        "who": "r17",
+        "to": [
+         50,
+         21
+        ],
+        "type": "lauf",
+        "delay": 0.4
+       }
+      ]
+     },
+     {
+      "label": "Quer zum Achter",
+      "say": "Der Achter steht offen und schaut zum Ball. Der Zehner spielt ihn quer an.",
+      "moves": [
+       {
+        "who": "n8",
+        "to": [
+         41.6,
+         37.6
+        ],
+        "type": "blick",
+        "delay": 0.3
+       },
+       {
+        "who": "b1",
+        "to": [
+         41.6,
+         14.6
+        ],
+        "type": "pass",
+        "after": true
+       }
+      ]
+     },
+     {
+      "label": "Aufdrehen und verlagern",
+      "say": "Er dreht auf und sieht den freien Flügel. Sofort geht der Ball rüber.",
+      "moves": [
+       {
+        "who": "n8",
+        "to": [
+         59.1,
+         7.1
+        ],
+        "type": "blick",
+        "von": [
+         41.6,
+         37.6
+        ],
+        "dauer": 1.3
+       },
+       {
+        "who": "n8",
+        "to": [
+         59.1,
+         7.1
+        ],
+        "type": "dreh",
+        "delay": 0.4,
+        "bend": -1
+       },
+       {
+        "who": "b1",
+        "to": [
+         59.1,
+         7.1
+        ],
+        "type": "pass",
+        "after": true
+       }
+      ]
+     },
+     {
+      "label": "Der Flügel dribbelt in die Lücke",
+      "say": "Der Flügel hat Platz und dribbelt ins letzte Drittel. Da ist jetzt die Lücke.",
+      "moves": [
+       {
+        "who": "n11",
+        "to": [
+         70,
+         10
+        ],
+        "type": "dribbling",
+        "delay": 0.3,
+        "ball": "b1"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "label": "Steigerung",
+   "say": "Und jetzt die Steigerung: Ein Pass durch die rote Linie gibt schon einen Punkt.",
+   "title": "Pass durch die Linie",
+   "text": "Spielt Neon einen Pass durch eine rote Linie, gibt das schon einen Punkt. Läuft eine Spitze an, geht zwischen den beiden eine Lücke auf. Der Innenverteidiger spielt flach hindurch. Rot muss dann enger stehen, und außen wird es frei.",
+   "board": {
+    "players": [
+     {
+      "id": "n4",
+      "team": "a",
+      "x": 14,
+      "y": 17,
+      "label": "4"
+     },
+     {
+      "id": "n5",
+      "team": "a",
+      "x": 14,
+      "y": 38,
+      "label": "5"
+     },
+     {
+      "id": "n3",
+      "team": "a",
+      "x": 23,
+      "y": 7,
+      "label": "3"
+     },
+     {
+      "id": "n2",
+      "team": "a",
+      "x": 23,
+      "y": 47,
+      "label": "2"
+     },
+     {
+      "id": "n8",
+      "team": "a",
+      "x": 41,
+      "y": 14,
+      "label": "8"
+     },
+     {
+      "id": "n10",
+      "team": "a",
+      "x": 41,
+      "y": 37,
+      "label": "10"
+     },
+     {
+      "id": "n11",
+      "team": "a",
+      "x": 58.5,
+      "y": 6.5,
+      "label": "11"
+     },
+     {
+      "id": "n7",
+      "team": "a",
+      "x": 58.5,
+      "y": 48.5,
+      "label": "7"
+     },
+     {
+      "id": "n9",
+      "team": "a",
+      "x": 67,
+      "y": 27.5,
+      "label": "9"
+     },
+     {
+      "id": "r19",
+      "team": "b",
+      "x": 31.5,
+      "y": 20,
+      "label": "19"
+     },
+     {
+      "id": "r20",
+      "team": "b",
+      "x": 31.5,
+      "y": 36,
+      "label": "20"
+     },
+     {
+      "id": "r17",
+      "team": "b",
+      "x": 50,
+      "y": 11.5,
+      "label": "17"
+     },
+     {
+      "id": "r16",
+      "team": "b",
+      "x": 50,
+      "y": 27.5,
+      "label": "16"
+     },
+     {
+      "id": "r18",
+      "team": "b",
+      "x": 50,
+      "y": 43.5,
+      "label": "18"
+     },
+     {
+      "id": "r14",
+      "team": "b",
+      "x": 76,
+      "y": 19,
+      "label": "14"
+     },
+     {
+      "id": "r15",
+      "team": "b",
+      "x": 76,
+      "y": 36,
+      "label": "15"
+     },
+     {
+      "id": "r12",
+      "team": "b",
+      "x": 71,
+      "y": 2,
+      "label": "12"
+     },
+     {
+      "id": "r13",
+      "team": "b",
+      "x": 71,
+      "y": 55.3,
+      "label": "13"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 12,
+      "y": 55.3,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b1",
+      "x": 14.6,
+      "y": 17.6
+     },
+     {
+      "id": "s1",
+      "x": 15.5,
+      "y": 55.8
+     },
+     {
+      "id": "s2",
+      "x": 18,
+      "y": 55.8
+     }
+    ],
+    "steps": [
+     {
+      "label": "Die Spitze läuft an, die Lücke geht auf",
+      "say": "Der Innenverteidiger hat den Ball. Die rote Spitze läuft ihn an, und zwischen den beiden Spitzen geht eine Lücke auf. Der Zehner stellt sich genau da rein.",
+      "moves": [
+       {
+        "who": "r19",
+        "to": [
+         22,
+         12.5
+        ],
+        "type": "lauf",
+        "delay": 0.4
+       },
+       {
+        "who": "n10",
+        "to": [
+         41,
+         30
+        ],
+        "type": "lauf",
+        "delay": 2.6
+       }
+      ]
+     },
+     {
+      "label": "Durch die Lücke: Punkt",
+      "say": "Kopf hoch, flach durch die Lücke. Das gibt einen Punkt für Team Neon.",
+      "moves": [
+       {
+        "who": "n4",
+        "to": [
+         41.6,
+         30.6
+        ],
+        "type": "blick",
+        "delay": 0.3
+       },
+       {
+        "who": "b1",
+        "to": [
+         41.6,
+         30.6
+        ],
+        "type": "pass",
+        "after": true
+       }
+      ]
+     },
+     {
+      "label": "Rot macht eng, außen wird's frei",
+      "say": "Jetzt schieben die Spitzen eng zusammen. Dafür ist außen Platz. Der Zehner legt raus zum Außenverteidiger.",
+      "moves": [
+       {
+        "who": "r20",
+        "to": [
+         32,
+         33
+        ],
+        "type": "lauf",
+        "delay": 0.3
+       },
+       {
+        "who": "r19",
+        "to": [
+         30,
+         21
+        ],
+        "type": "lauf",
+        "delay": 0.3
+       },
+       {
+        "who": "b1",
+        "to": [
+         23.6,
+         47.6
+        ],
+        "type": "pass",
+        "delay": 2.4
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

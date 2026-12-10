@@ -1,0 +1,696 @@
+{
+ "title": "Pressing lesen, frei spielen",
+ "code": "UE-473",
+ "kind": "Spielform",
+ "focuses": [
+  "Passspiel",
+  "Zusammenspiel",
+  "Torschuss"
+ ],
+ "age_groups": [
+  "A-Jugend",
+  "Amateure"
+ ],
+ "altersbereiche": [
+  "U18+"
+ ],
+ "duration_minutes": 15,
+ "players_min": 11,
+ "players_max": 11,
+ "field_size": "18 x 25 m",
+ "description": "Fünf gegen vier mit zwei Torhütern auf einem kurzen Feld mit drei Zonen. Team Neon baut mit Dreierkette und zwei Mittelfeldspielern auf, vier Rote pressen. Neon erkennt, ob Rot eng oder breit presst, findet den freien Mittelfeldspieler und kommt mit Pass oder erstem Kontakt in die Abschlusszone. Dort bleiben fünf Sekunden für den Treffer.",
+ "organisation": [
+  "Aufbauen: Ein Feld von 18 mal 25 Metern mit zwei großen Toren. Es hat drei Zonen: hinten eine schmale Zone vor dem Tor von Neon, in der Mitte die Ballbesitzzone, vorn die Abschlusszone.",
+  "Verteilen: Team Neon mit Dreierkette, Achter und Zehner in der Ballbesitzzone. Team Rot mit vier Spielern, vorn der Neuner, zwei außen und dahinter der Sechser. In beiden Toren ein Torwart. Der Trainer steht mit Bällen neben dem Tor von Neon.",
+  "Ablauf: Neon startet in der Ballbesitzzone und sucht einen freien Mittelfeldspieler. In die Abschlusszone geht es nur mit einem Pass oder dem ersten Kontakt, nicht mit Dribbling. Ab dann hat Neon fünf Sekunden für den Abschluss.",
+  "Wertung: Ein Treffer in fünf Sekunden gibt einen Punkt für Team Neon. Fängt Rot den Ball ab und trifft im Konter am Torwart vorbei, gibt das einen Punkt für Team Rot. Danach bringt der Trainer den nächsten Ball zur Dreierkette."
+ ],
+ "organisation_show": [
+  "lines",
+  "cones",
+  "players",
+  "balls,arrows"
+ ],
+ "coaching_points": [
+  "Eng gepresst? Außen herum spielen",
+  "Breit gepresst? Durch die Mitte",
+  "Tief gestanden? Festmachen und verlagern",
+  "Scharf und genau in den Lauf"
+ ],
+ "materials": [
+  "2 große Tore",
+  "Hütchen für Feld und Zonen",
+  "Leibchen in zwei Farben",
+  "Viele Bälle"
+ ],
+ "access": "abo",
+ "hidden": true,
+ "wartet_auf_ton": true,
+ "say_intro": "Pressing lesen, frei spielen. Fünf gegen vier mit zwei Torhütern. Neon baut mit Dreierkette, Achter und Zehner auf, vier Rote pressen. Wer erkennt, wie Rot presst, findet den freien Mann und hat dann fünf Sekunden zum Abschluss.",
+ "board": {
+  "lines": [
+   {
+    "type": "rect",
+    "x": 12,
+    "y": 4,
+    "w": 74,
+    "h": 47
+   },
+   {
+    "type": "line",
+    "x1": 27,
+    "y1": 4,
+    "x2": 27,
+    "y2": 51,
+    "dashed": true
+   },
+   {
+    "type": "line",
+    "x1": 55.7,
+    "y1": 4,
+    "x2": 55.7,
+    "y2": 51,
+    "dashed": true
+   }
+  ],
+  "goals": [
+   {
+    "x": 12,
+    "y": 27.5,
+    "side": "left",
+    "size": "gross"
+   },
+   {
+    "x": 86,
+    "y": 27.5,
+    "side": "right",
+    "size": "gross"
+   }
+  ],
+  "cones": [],
+  "players": [
+   {
+    "id": "k2",
+    "team": "t",
+    "x": 15,
+    "y": 27.5,
+    "label": "TW"
+   },
+   {
+    "id": "n4",
+    "team": "a",
+    "x": 29,
+    "y": 28,
+    "label": "4"
+   },
+   {
+    "id": "n5",
+    "team": "a",
+    "x": 32,
+    "y": 10,
+    "label": "5"
+   },
+   {
+    "id": "n3",
+    "team": "a",
+    "x": 36,
+    "y": 49,
+    "label": "3"
+   },
+   {
+    "id": "r19",
+    "team": "b",
+    "x": 38,
+    "y": 27.5,
+    "label": "19"
+   },
+   {
+    "id": "r21",
+    "team": "b",
+    "x": 45,
+    "y": 12,
+    "label": "21"
+   },
+   {
+    "id": "r17",
+    "team": "b",
+    "x": 46.5,
+    "y": 41,
+    "label": "17"
+   },
+   {
+    "id": "n8",
+    "team": "a",
+    "x": 53.5,
+    "y": 11,
+    "label": "8"
+   },
+   {
+    "id": "r16",
+    "team": "b",
+    "x": 55,
+    "y": 27.5,
+    "label": "16"
+   },
+   {
+    "id": "n10",
+    "team": "a",
+    "x": 55,
+    "y": 44,
+    "label": "10"
+   },
+   {
+    "id": "k1",
+    "team": "t",
+    "x": 79,
+    "y": 27.5,
+    "label": "TW"
+   },
+   {
+    "id": "T",
+    "team": "c",
+    "x": 22,
+    "y": 55.3,
+    "label": "T"
+   }
+  ],
+  "balls": [
+   {
+    "id": "b1",
+    "x": 29.6,
+    "y": 28.6
+   },
+   {
+    "id": "s1",
+    "x": 25.5,
+    "y": 55.8
+   },
+   {
+    "id": "s2",
+    "x": 28,
+    "y": 55.8
+   }
+  ],
+  "steps": [
+   {
+    "label": "Der Neuner presst, Ball nach außen",
+    "say": "Der mittlere Innenverteidiger hat den Ball. Der rote Neuner läuft ihn an, also geht der Ball raus zum äußeren Innenverteidiger.",
+    "moves": [
+     {
+      "who": "r19",
+      "to": [
+       33.5,
+       31
+      ],
+      "type": "lauf",
+      "delay": 0.4
+     },
+     {
+      "who": "b1",
+      "to": [
+       36.6,
+       49.6
+      ],
+      "type": "pass",
+      "delay": 4.4
+     }
+    ]
+   },
+   {
+    "label": "Zehner startet, Pass in die Tiefe",
+    "say": "Vorn startet der Zehner hinter die Roten. Der Innenverteidiger sieht den Lauf und spielt scharf in die Abschlusszone. Ab jetzt laufen fünf Sekunden.",
+    "moves": [
+     {
+      "who": "n10",
+      "to": [
+       66,
+       46.5
+      ],
+      "type": "lauf",
+      "delay": 0.4
+     },
+     {
+      "who": "n3",
+      "to": [
+       56.0,
+       47.8
+      ],
+      "type": "blick",
+      "delay": 1.6
+     },
+     {
+      "who": "b1",
+      "to": [
+       66.6,
+       47.1
+      ],
+      "type": "pass",
+      "after": true
+     }
+    ]
+   },
+   {
+    "label": "Quer und Abschluss: Punkt",
+    "say": "Der Achter läuft mit ein. Der Zehner legt quer, und der Achter schiebt am Torwart vorbei. Das gibt einen Punkt für Team Neon. Danach bringt der Trainer den nächsten Ball zur Dreierkette.",
+    "moves": [
+     {
+      "who": "n8",
+      "to": [
+       70,
+       24
+      ],
+      "type": "lauf",
+      "delay": 0.3
+     },
+     {
+      "who": "b1",
+      "to": [
+       70.6,
+       24.6
+      ],
+      "type": "pass",
+      "delay": 2.4
+     },
+     {
+      "who": "k1",
+      "to": [
+       80,
+       30
+      ],
+      "type": "lauf",
+      "delay": 3.6
+     },
+     {
+      "who": "b1",
+      "to": [
+       86.9,
+       23.5
+      ],
+      "type": "pass",
+      "after": true
+     }
+    ]
+   }
+  ],
+  "dims": [
+   {
+    "x1": 12,
+    "y1": 58.6,
+    "x2": 86,
+    "y2": 58.6,
+    "text": "25 m"
+   }
+  ]
+ },
+ "versions": [
+  {
+   "label": "Coaching-Punkt",
+   "say": "Jetzt zum Coaching-Punkt: Presst Rot eng durch die Mitte, spielt Neon außen herum.",
+   "title": "Enges Pressing: außen herum",
+   "text": "Rot macht die Mitte zu und steht eng. Dann ist außen Platz. Der äußere Innenverteidiger lässt den Ball an seinem Körper vorbei laufen und spielt mit dem hinteren Fuß direkt in den Lauf. Der Mittelfeldspieler startet im Rücken des ersten Roten, weg vom roten Sechser. Je schärfer der Pass, desto weniger Zeit hat Rot zum Verschieben.",
+   "board": {
+    "players": [
+     {
+      "id": "k2",
+      "team": "t",
+      "x": 15,
+      "y": 27.5,
+      "label": "TW"
+     },
+     {
+      "id": "n4",
+      "team": "a",
+      "x": 28,
+      "y": 28,
+      "label": "4"
+     },
+     {
+      "id": "n5",
+      "team": "a",
+      "x": 32,
+      "y": 10,
+      "label": "5"
+     },
+     {
+      "id": "n3",
+      "team": "a",
+      "x": 36,
+      "y": 49,
+      "label": "3"
+     },
+     {
+      "id": "r19",
+      "team": "b",
+      "x": 36.5,
+      "y": 28,
+      "label": "19"
+     },
+     {
+      "id": "r21",
+      "team": "b",
+      "x": 45,
+      "y": 20,
+      "label": "21"
+     },
+     {
+      "id": "r17",
+      "team": "b",
+      "x": 45,
+      "y": 36,
+      "label": "17"
+     },
+     {
+      "id": "n8",
+      "team": "a",
+      "x": 53.5,
+      "y": 11,
+      "label": "8"
+     },
+     {
+      "id": "r16",
+      "team": "b",
+      "x": 55,
+      "y": 27.5,
+      "label": "16"
+     },
+     {
+      "id": "n10",
+      "team": "a",
+      "x": 55,
+      "y": 44,
+      "label": "10"
+     },
+     {
+      "id": "k1",
+      "team": "t",
+      "x": 79,
+      "y": 27.5,
+      "label": "TW"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 22,
+      "y": 55.3,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b1",
+      "x": 28.6,
+      "y": 28.6
+     },
+     {
+      "id": "s1",
+      "x": 25.5,
+      "y": 55.8
+     },
+     {
+      "id": "s2",
+      "x": 28,
+      "y": 55.8
+     }
+    ],
+    "steps": [
+     {
+      "label": "Rot steht eng, Ball nach außen",
+      "say": "Rot macht die Mitte dicht. Also spielt der mittlere Innenverteidiger außen herum auf seinen Nebenmann.",
+      "moves": [
+       {
+        "who": "b1",
+        "to": [
+         32.6,
+         10.6
+        ],
+        "type": "pass",
+        "delay": 2.6
+       }
+      ]
+     },
+     {
+      "label": "Direkt in den Lauf des Achters",
+      "say": "Der Achter startet im Rücken der Roten in die Abschlusszone. Der Innenverteidiger spielt direkt mit dem hinteren Fuß in seinen Lauf.",
+      "moves": [
+       {
+        "who": "n8",
+        "to": [
+         66,
+         8.5
+        ],
+        "type": "lauf",
+        "delay": 0.4
+       },
+       {
+        "who": "n5",
+        "to": [
+         52.0,
+         9.5
+        ],
+        "type": "blick",
+        "delay": 2.8
+       },
+       {
+        "who": "b1",
+        "to": [
+         66.6,
+         9.1
+        ],
+        "type": "pass",
+        "after": true
+       }
+      ]
+     },
+     {
+      "label": "Quer auf den Zehner und rein",
+      "say": "Der Zehner läuft mit ein. Der Achter legt quer, und der Zehner schiebt ein.",
+      "moves": [
+       {
+        "who": "n10",
+        "to": [
+         70,
+         30
+        ],
+        "type": "lauf",
+        "delay": 0.3
+       },
+       {
+        "who": "b1",
+        "to": [
+         70.6,
+         30.6
+        ],
+        "type": "pass",
+        "delay": 2.0
+       },
+       {
+        "who": "k1",
+        "to": [
+         80,
+         25
+        ],
+        "type": "lauf",
+        "delay": 3.0
+       },
+       {
+        "who": "b1",
+        "to": [
+         86.9,
+         33
+        ],
+        "type": "pass",
+        "after": true
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "label": "Coaching-Punkt",
+   "say": "Der zweite Coaching-Punkt: Presst Rot breit, geht der Pass durch die Mitte.",
+   "title": "Breit gepresst: mittendurch",
+   "text": "Rot stellt außen zu und lässt die Mitte offen. Jetzt geht der Pass diagonal durch die Lücke auf den Mittelfeldspieler der anderen Seite. Der Passgeber steht dabei offen nach vorn, als wollte er gerade spielen. So kann der rote Sechser nicht beide Mittelfeldspieler zugleich abdecken. Mit dem ersten Kontakt geht es in die Abschlusszone.",
+   "board": {
+    "players": [
+     {
+      "id": "k2",
+      "team": "t",
+      "x": 15,
+      "y": 27.5,
+      "label": "TW"
+     },
+     {
+      "id": "n4",
+      "team": "a",
+      "x": 29,
+      "y": 28,
+      "label": "4"
+     },
+     {
+      "id": "n5",
+      "team": "a",
+      "x": 32,
+      "y": 10,
+      "label": "5"
+     },
+     {
+      "id": "n3",
+      "team": "a",
+      "x": 36,
+      "y": 49,
+      "label": "3"
+     },
+     {
+      "id": "r19",
+      "team": "b",
+      "x": 38,
+      "y": 28,
+      "label": "19"
+     },
+     {
+      "id": "r21",
+      "team": "b",
+      "x": 44,
+      "y": 9,
+      "label": "21"
+     },
+     {
+      "id": "r17",
+      "team": "b",
+      "x": 45,
+      "y": 45.5,
+      "label": "17"
+     },
+     {
+      "id": "n8",
+      "team": "a",
+      "x": 53.5,
+      "y": 11,
+      "label": "8"
+     },
+     {
+      "id": "r16",
+      "team": "b",
+      "x": 55,
+      "y": 27.5,
+      "label": "16"
+     },
+     {
+      "id": "n10",
+      "team": "a",
+      "x": 55,
+      "y": 44,
+      "label": "10"
+     },
+     {
+      "id": "k1",
+      "team": "t",
+      "x": 79,
+      "y": 27.5,
+      "label": "TW"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 22,
+      "y": 55.3,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b1",
+      "x": 29.6,
+      "y": 28.6
+     },
+     {
+      "id": "s1",
+      "x": 25.5,
+      "y": 55.8
+     },
+     {
+      "id": "s2",
+      "x": 28,
+      "y": 55.8
+     }
+    ],
+    "steps": [
+     {
+      "label": "Rot presst breit, Ball nach außen",
+      "say": "Die Roten stehen breit. Der Ball geht raus zum äußeren Innenverteidiger, und der rote Außen läuft ihn an.",
+      "moves": [
+       {
+        "who": "b1",
+        "to": [
+         36.6,
+         49.6
+        ],
+        "type": "pass",
+        "delay": 1.6
+       },
+       {
+        "who": "r17",
+        "to": [
+         44,
+         47
+        ],
+        "type": "lauf",
+        "delay": 4.2
+       }
+      ]
+     },
+     {
+      "label": "Diagonal durch die Mitte",
+      "say": "Er steht offen nach vorn, als ginge der Ball geradeaus. Dann spielt er diagonal durch die Mitte auf den Achter. Der rote Sechser kommt nicht mehr dran.",
+      "moves": [
+       {
+        "who": "b1",
+        "to": [
+         54.1,
+         11.6
+        ],
+        "type": "pass",
+        "delay": 3.4
+       },
+       {
+        "who": "r16",
+        "to": [
+         52,
+         24
+        ],
+        "type": "lauf",
+        "delay": 4.2
+       }
+      ]
+     },
+     {
+      "label": "Erster Kontakt nach vorn, Abschluss",
+      "say": "Mit dem ersten Kontakt nimmt der Achter den Ball mit in die Abschlusszone und schließt sofort ab.",
+      "moves": [
+       {
+        "who": "n8",
+        "to": [
+         62,
+         13
+        ],
+        "type": "dribbling",
+        "delay": 0.3,
+        "ball": "b1"
+       },
+       {
+        "who": "b1",
+        "to": [
+         86.9,
+         24.5
+        ],
+        "type": "pass",
+        "after": true
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

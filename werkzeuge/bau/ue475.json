@@ -1,0 +1,801 @@
+{
+ "title": "Vier Springer, drei Zonen",
+ "code": "UE-475",
+ "kind": "Spielform",
+ "focuses": [
+  "Passspiel",
+  "Zusammenspiel",
+  "Umschalten"
+ ],
+ "age_groups": [
+  "A-Jugend",
+  "Amateure"
+ ],
+ "altersbereiche": [
+  "U18+"
+ ],
+ "duration_minutes": 15,
+ "players_min": 12,
+ "players_max": 12,
+ "field_size": "35 x 35 m",
+ "description": "Vier gegen vier plus vier Springer auf einem Feld mit drei Zonen. Hinten und vorn steht es eins gegen eins, in der Mitte zwei gegen zwei. Team Neon spielt über den Springer an der Stirnseite in die Mitte, rückt nach und spielt steil auf den Neuner. Einer läuft mit, und vorn wird es zwei gegen eins.",
+ "organisation": [
+  "Aufbauen: Ein Feld von 35 mal 35 Metern, in drei gleich breite Zonen geteilt. Zwei Minitore an der Stirnseite, auf die Neon spielt, zwei weitere an einer Seitenlinie für Rot.",
+  "Verteilen: In der hinteren Zone ein Neon-Spieler gegen die rote Spitze, in der Mitte zwei gegen zwei, vorn der Neuner gegen einen roten Verteidiger. Vier Springer stehen außen, je einer an den Stirnseiten und an den Seitenlinien der Mittelzone. Der Trainer steht mit Bällen an der hinteren Zone.",
+  "Ablauf: Der Trainer spielt den hinteren Mann an, der lässt auf den Springer an der Stirnseite prallen. Der spielt in die Mitte, und der hintere Mann darf nachrücken. Die zwei in der Mitte spielen sich frei und stecken auf den Neuner durch. Einer läuft mit, vorn heißt es zwei gegen eins.",
+  "Wertung und Wechsel: Jeder Treffer von Neon gibt einen Punkt für Team Neon. Erobert Rot den Ball und trifft in eines der Minitore an der Seite, gibt das einen Punkt für Team Rot. Nach jedem Treffer spielt der Trainer neu ein, nach einigen Minuten tauschen die Teams die Aufgaben."
+ ],
+ "organisation_show": [
+  "lines",
+  "cones",
+  "players",
+  "balls,arrows"
+ ],
+ "coaching_points": [
+  "Prallpass scharf und direkt",
+  "In der Mitte anders anbieten",
+  "Nach dem Pass nach vorn rücken",
+  "Im richtigen Moment mitlaufen"
+ ],
+ "materials": [
+  "4 Minitore",
+  "8 Hütchen",
+  "Leibchen in drei Farben",
+  "Viele Bälle"
+ ],
+ "access": "abo",
+ "hidden": true,
+ "wartet_auf_ton": true,
+ "say_intro": "Vier Springer, drei Zonen. Vier gegen vier, dazu vier Springer außen herum. Hinten und vorn heißt es eins gegen eins, in der Mitte zwei gegen zwei. Neon spielt sich Zone für Zone nach vorn und schließt auf die Minitore ab.",
+ "board": {
+  "lines": [
+   {
+    "type": "rect",
+    "x": 23,
+    "y": 5,
+    "w": 50,
+    "h": 46
+   },
+   {
+    "type": "line",
+    "x1": 39.7,
+    "y1": 5,
+    "x2": 39.7,
+    "y2": 51,
+    "dashed": true
+   },
+   {
+    "type": "line",
+    "x1": 56.3,
+    "y1": 5,
+    "x2": 56.3,
+    "y2": 51,
+    "dashed": true
+   }
+  ],
+  "goals": [
+   {
+    "x": 73,
+    "y": 12,
+    "side": "right"
+   },
+   {
+    "x": 73,
+    "y": 44,
+    "side": "right"
+   },
+   {
+    "x": 30,
+    "y": 5,
+    "side": "top"
+   },
+   {
+    "x": 66,
+    "y": 5,
+    "side": "top"
+   }
+  ],
+  "cones": [
+   {
+    "x": 23,
+    "y": 5,
+    "color": "orange"
+   },
+   {
+    "x": 73,
+    "y": 5,
+    "color": "orange"
+   },
+   {
+    "x": 23,
+    "y": 51,
+    "color": "orange"
+   },
+   {
+    "x": 73,
+    "y": 51,
+    "color": "orange"
+   },
+   {
+    "x": 39.7,
+    "y": 5,
+    "color": "orange"
+   },
+   {
+    "x": 56.3,
+    "y": 5,
+    "color": "orange"
+   },
+   {
+    "x": 39.7,
+    "y": 51,
+    "color": "orange"
+   },
+   {
+    "x": 56.3,
+    "y": 51,
+    "color": "orange"
+   }
+  ],
+  "players": [
+   {
+    "id": "n4",
+    "team": "a",
+    "x": 28,
+    "y": 39.5,
+    "label": "4"
+   },
+   {
+    "id": "n8",
+    "team": "a",
+    "x": 44,
+    "y": 18.5,
+    "label": "8"
+   },
+   {
+    "id": "n10",
+    "team": "a",
+    "x": 52.5,
+    "y": 38,
+    "label": "10"
+   },
+   {
+    "id": "n9",
+    "team": "a",
+    "x": 65,
+    "y": 22,
+    "label": "9"
+   },
+   {
+    "id": "r19",
+    "team": "b",
+    "x": 35.5,
+    "y": 18,
+    "label": "19"
+   },
+   {
+    "id": "r18",
+    "team": "b",
+    "x": 44,
+    "y": 34,
+    "label": "18"
+   },
+   {
+    "id": "r16",
+    "team": "b",
+    "x": 52.5,
+    "y": 20,
+    "label": "16"
+   },
+   {
+    "id": "r14",
+    "team": "b",
+    "x": 65,
+    "y": 40,
+    "label": "14"
+   },
+   {
+    "id": "f1",
+    "team": "t",
+    "x": 19.5,
+    "y": 24,
+    "label": "F"
+   },
+   {
+    "id": "f2",
+    "team": "t",
+    "x": 48,
+    "y": 2,
+    "label": "F"
+   },
+   {
+    "id": "f3",
+    "team": "t",
+    "x": 77,
+    "y": 28,
+    "label": "F"
+   },
+   {
+    "id": "f4",
+    "team": "t",
+    "x": 48,
+    "y": 55,
+    "label": "F"
+   },
+   {
+    "id": "T",
+    "team": "c",
+    "x": 22,
+    "y": 55.5,
+    "label": "T"
+   }
+  ],
+  "balls": [
+   {
+    "id": "b1",
+    "x": 22.6,
+    "y": 56.1
+   },
+   {
+    "id": "s1",
+    "x": 25.5,
+    "y": 55.8
+   },
+   {
+    "id": "s2",
+    "x": 28,
+    "y": 55.8
+   }
+  ],
+  "steps": [
+   {
+    "label": "Einspielen und prallen lassen",
+    "say": "Der Trainer spielt den hinteren Mann an. Die rote Spitze läuft an. Er lässt den Ball direkt auf den Springer prallen.",
+    "moves": [
+     {
+      "who": "b1",
+      "to": [
+       28.6,
+       40.1
+      ],
+      "type": "pass",
+      "delay": 0.4
+     },
+     {
+      "who": "r19",
+      "to": [
+       32,
+       33
+      ],
+      "type": "lauf",
+      "delay": 1.6
+     },
+     {
+      "who": "b1",
+      "to": [
+       20.1,
+       24.6
+      ],
+      "type": "pass",
+      "delay": 3.4
+     }
+    ]
+   },
+   {
+    "label": "Der Springer spielt in die Mitte",
+    "say": "Der Springer schaut in die Mitte und findet den Achter. Mit dem Pass rückt der hintere Mann nach vorn.",
+    "moves": [
+     {
+      "who": "f1",
+      "to": [
+       44.6,
+       19.1
+      ],
+      "type": "blick",
+      "delay": 0.3
+     },
+     {
+      "who": "b1",
+      "to": [
+       44.6,
+       19.1
+      ],
+      "type": "pass",
+      "after": true
+     },
+     {
+      "who": "n4",
+      "to": [
+       42,
+       44
+      ],
+      "type": "lauf",
+      "delay": 2.4
+     }
+    ]
+   },
+   {
+    "label": "In der Mitte frei spielen",
+    "say": "Der Zehner bietet sich in einer anderen Höhe an. Der Achter spielt ihn sofort an.",
+    "moves": [
+     {
+      "who": "n10",
+      "to": [
+       53,
+       31
+      ],
+      "type": "lauf",
+      "delay": 0.3
+     },
+     {
+      "who": "b1",
+      "to": [
+       53.6,
+       31.6
+      ],
+      "type": "pass",
+      "delay": 1.8
+     }
+    ]
+   },
+   {
+    "label": "Steil auf den Neuner, der Achter geht mit",
+    "say": "Jetzt steil auf den Neuner. Gleichzeitig sprintet der Achter in die vordere Zone.",
+    "moves": [
+     {
+      "who": "b1",
+      "to": [
+       65.6,
+       22.6
+      ],
+      "type": "pass",
+      "delay": 0.3
+     },
+     {
+      "who": "n8",
+      "to": [
+       60,
+       12
+      ],
+      "type": "lauf",
+      "delay": 0.6
+     }
+    ]
+   },
+   {
+    "label": "Zwei gegen eins, Abschluss: Punkt",
+    "say": "Zwei gegen eins. Der rote Verteidiger geht auf den Neuner, also legt der ab, und der Achter schießt ins Minitor. Das gibt einen Punkt für Team Neon. Dann spielt der Trainer den nächsten Ball ein.",
+    "moves": [
+     {
+      "who": "r14",
+      "to": [
+       64,
+       31
+      ],
+      "type": "lauf",
+      "delay": 0.3
+     },
+     {
+      "who": "b1",
+      "to": [
+       60.6,
+       12.6
+      ],
+      "type": "pass",
+      "delay": 1.6
+     },
+     {
+      "who": "b1",
+      "to": [
+       73.5,
+       12
+      ],
+      "type": "pass",
+      "after": true
+     }
+    ]
+   }
+  ],
+  "dims": [
+   {
+    "x1": 23,
+    "y1": 58.6,
+    "x2": 73,
+    "y2": 58.6,
+    "text": "35 m"
+   },
+   {
+    "x1": 84,
+    "y1": 5,
+    "x2": 84,
+    "y2": 51,
+    "text": "35 m"
+   }
+  ]
+ },
+ "versions": [
+  {
+   "label": "Coaching-Punkt",
+   "say": "Jetzt zum Coaching-Punkt: Über den Springer an der Seite, und der Zehner sucht den besten Winkel.",
+   "title": "Springer an der Seite",
+   "text": "In der Mitte hilft der Springer an der Seitenlinie. Der Achter spielt ihn an, der Zehner geht in den Raum hinter seinem Gegenspieler und steht offen. Der Springer legt in den Lauf. Der Zehner nimmt an, dreht auf und spielt steil auf den Neuner.",
+   "board": {
+    "players": [
+     {
+      "id": "n4",
+      "team": "a",
+      "x": 28,
+      "y": 39.5,
+      "label": "4"
+     },
+     {
+      "id": "n8",
+      "team": "a",
+      "x": 44,
+      "y": 18.5,
+      "label": "8"
+     },
+     {
+      "id": "n10",
+      "team": "a",
+      "x": 52.5,
+      "y": 38,
+      "label": "10"
+     },
+     {
+      "id": "n9",
+      "team": "a",
+      "x": 65,
+      "y": 22,
+      "label": "9"
+     },
+     {
+      "id": "r19",
+      "team": "b",
+      "x": 35.5,
+      "y": 18,
+      "label": "19"
+     },
+     {
+      "id": "r18",
+      "team": "b",
+      "x": 44,
+      "y": 34,
+      "label": "18"
+     },
+     {
+      "id": "r16",
+      "team": "b",
+      "x": 52.5,
+      "y": 20,
+      "label": "16"
+     },
+     {
+      "id": "r14",
+      "team": "b",
+      "x": 65,
+      "y": 40,
+      "label": "14"
+     },
+     {
+      "id": "f1",
+      "team": "t",
+      "x": 19.5,
+      "y": 24,
+      "label": "F"
+     },
+     {
+      "id": "f2",
+      "team": "t",
+      "x": 48,
+      "y": 2,
+      "label": "F"
+     },
+     {
+      "id": "f3",
+      "team": "t",
+      "x": 77,
+      "y": 28,
+      "label": "F"
+     },
+     {
+      "id": "f4",
+      "team": "t",
+      "x": 48,
+      "y": 55,
+      "label": "F"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 22,
+      "y": 55.5,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b1",
+      "x": 44.6,
+      "y": 19.1
+     },
+     {
+      "id": "s1",
+      "x": 25.5,
+      "y": 55.8
+     },
+     {
+      "id": "s2",
+      "x": 28,
+      "y": 55.8
+     }
+    ],
+    "steps": [
+     {
+      "label": "Ablage über den Springer",
+      "say": "Der Achter hat den Ball und spielt den Springer an der Seite an.",
+      "moves": [
+       {
+        "who": "b1",
+        "to": [
+         48.6,
+         2.6
+        ],
+        "type": "pass",
+        "delay": 0.4
+       }
+      ]
+     },
+     {
+      "label": "Der Zehner sucht den besten Winkel",
+      "say": "Der Zehner geht in den Raum hinter seinem Gegenspieler. Er steht offen, und der Springer spielt ihn an.",
+      "moves": [
+       {
+        "who": "n10",
+        "to": [
+         58,
+         25
+        ],
+        "type": "lauf",
+        "delay": 0.3
+       },
+       {
+        "who": "n10",
+        "to": [
+         55,
+         12
+        ],
+        "type": "lauf",
+        "after": true
+       },
+       {
+        "who": "n10",
+        "to": [
+         48.6,
+         2.6
+        ],
+        "type": "blick",
+        "after": true
+       },
+       {
+        "who": "b1",
+        "to": [
+         55.6,
+         12.6
+        ],
+        "type": "pass",
+        "after": true
+       }
+      ]
+     },
+     {
+      "label": "Aufdrehen, steil auf den Neuner",
+      "say": "Mit der Annahme dreht er auf. Und schon geht der Ball steil auf den Neuner.",
+      "moves": [
+       {
+        "who": "n10",
+        "to": [
+         65.6,
+         22.6
+        ],
+        "type": "blick",
+        "von": [
+         48.6,
+         2.6
+        ],
+        "dauer": 1.3
+       },
+       {
+        "who": "n10",
+        "to": [
+         65.6,
+         22.6
+        ],
+        "type": "dreh",
+        "delay": 0.4
+       },
+       {
+        "who": "b1",
+        "to": [
+         65.6,
+         22.6
+        ],
+        "type": "pass",
+        "after": true
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "label": "Coaching-Punkt",
+   "say": "Der zweite Coaching-Punkt: Fängt Rot den Ball ab, geht's sofort auf die Minitore an der Seite.",
+   "title": "Abgefangen, sofort kontern",
+   "text": "Spielt Neon in der Mitte unsauber, läuft ein Roter in den Pass und fängt ihn ab. Dann schaltet Rot sofort um. Es dribbelt los und schießt auf eines der zwei Minitore an der Seitenlinie. Schnell muss es gehen, bevor Neon zurück ist.",
+   "board": {
+    "players": [
+     {
+      "id": "n4",
+      "team": "a",
+      "x": 28,
+      "y": 39.5,
+      "label": "4"
+     },
+     {
+      "id": "n8",
+      "team": "a",
+      "x": 44,
+      "y": 18.5,
+      "label": "8"
+     },
+     {
+      "id": "n10",
+      "team": "a",
+      "x": 52.5,
+      "y": 38,
+      "label": "10"
+     },
+     {
+      "id": "n9",
+      "team": "a",
+      "x": 65,
+      "y": 22,
+      "label": "9"
+     },
+     {
+      "id": "r19",
+      "team": "b",
+      "x": 35.5,
+      "y": 18,
+      "label": "19"
+     },
+     {
+      "id": "r18",
+      "team": "b",
+      "x": 44,
+      "y": 34,
+      "label": "18"
+     },
+     {
+      "id": "r16",
+      "team": "b",
+      "x": 52.5,
+      "y": 20,
+      "label": "16"
+     },
+     {
+      "id": "r14",
+      "team": "b",
+      "x": 65,
+      "y": 40,
+      "label": "14"
+     },
+     {
+      "id": "f1",
+      "team": "t",
+      "x": 19.5,
+      "y": 24,
+      "label": "F"
+     },
+     {
+      "id": "f2",
+      "team": "t",
+      "x": 48,
+      "y": 2,
+      "label": "F"
+     },
+     {
+      "id": "f3",
+      "team": "t",
+      "x": 77,
+      "y": 28,
+      "label": "F"
+     },
+     {
+      "id": "f4",
+      "team": "t",
+      "x": 48,
+      "y": 55,
+      "label": "F"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 22,
+      "y": 55.5,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b1",
+      "x": 44.6,
+      "y": 19.1
+     },
+     {
+      "id": "s1",
+      "x": 25.5,
+      "y": 55.8
+     },
+     {
+      "id": "s2",
+      "x": 28,
+      "y": 55.8
+     }
+    ],
+    "steps": [
+     {
+      "label": "Rot fängt den Pass ab",
+      "say": "Der Achter will den Zehner anspielen. Doch der rote Mittelfeldspieler läuft in den Pass und fängt ihn ab.",
+      "moves": [
+       {
+        "who": "r16",
+        "to": [
+         48.3,
+         28.6
+        ],
+        "type": "lauf",
+        "delay": 0.3
+       },
+       {
+        "who": "b1",
+        "to": [
+         48.9,
+         29.2
+        ],
+        "type": "pass",
+        "delay": 0.9
+       }
+      ]
+     },
+     {
+      "label": "Sofort umschalten: Punkt für Rot",
+      "say": "Sofort geht's los. Er dribbelt Richtung Seitenlinie und schießt ins Minitor. Das gibt einen Punkt für Team Rot.",
+      "moves": [
+       {
+        "who": "r16",
+        "to": [
+         60,
+         13
+        ],
+        "type": "dribbling",
+        "delay": 0.3,
+        "ball": "b1"
+       },
+       {
+        "who": "b1",
+        "to": [
+         66,
+         4.5
+        ],
+        "type": "pass",
+        "after": true
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}
