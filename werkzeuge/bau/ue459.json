@@ -1,0 +1,1068 @@
+{
+ "title": "Auf Zuruf stellen und sprinten",
+ "code": "UE-459",
+ "kind": "Übungsform",
+ "focuses": [
+  "Verteidigen",
+  "Schnelligkeit",
+  "Erwärmung"
+ ],
+ "age_groups": [
+  "A-Jugend",
+  "Amateure"
+ ],
+ "altersbereiche": [
+  "U18+"
+ ],
+ "duration_minutes": 10,
+ "players_min": 6,
+ "players_max": 9,
+ "field_size": "14 x 25 m",
+ "description": "Ein Aufwärmen nur für Verteidiger, in drei gleichen Bahnen. Auf den Farbruf des Trainers sprinten sie um ein Hütchen, stellen dann den Ball an der Stange und gehen nicht rein. Erst auf den nächsten Ruf geht es mit kurzen Schritten um den Dummy und zurück zum Start. Trainiert werden Reaktion, Stellungsspiel und Antritt.",
+ "organisation": [
+  "Aufbauen: Ein Feld von 14 mal 25 Metern mit drei gleichen Bahnen. In jeder Bahn steht unten eine Startstange, davor links ein oranges und rechts ein gelbes Hütchen, weiter vorn eine Stange mit einem Ball und am Ende ein Dummy.",
+  "Verteilen: An jeder Startstange warten zwei oder drei Verteidiger. Der Trainer steht unten zwischen den Bahnen.",
+  "Ablauf: Der Trainer ruft Orange oder Gelb. Die Ersten sprinten um das Hütchen dieser Farbe und stellen den Ball an der Stange wie einen Gegenspieler. Auf den nächsten Ruf sprinten sie um den Dummy und außen zurück zum Start. Später ruft er auch zwei Farben hintereinander.",
+  "Wechsel: Am Start ist sofort der Nächste dran. Wer zurück ist, erholt sich kurz. Nach zehn Minuten ist Schluss."
+ ],
+ "organisation_show": [
+  "lines",
+  "cones",
+  "players",
+  "balls,arrows"
+ ],
+ "coaching_points": [
+  "Sofort los, wenn die Farbe kommt",
+  "Tief bleiben, Arme raus",
+  "Seitlich stehen, nicht reingehen",
+  "Kurze Schritte um den Dummy"
+ ],
+ "materials": [
+  "6 Stangen",
+  "3 orange Hütchen",
+  "3 gelbe Hütchen",
+  "3 Dummys",
+  "Bälle"
+ ],
+ "access": "abo",
+ "hidden": true,
+ "wartet_auf_ton": true,
+ "say_intro": "Auf Zuruf stellen und sprinten. Ein Aufwärmen für Verteidiger in drei gleichen Bahnen. Der Ball an der Stange ist der Gegenspieler. Den stellst du, aber du gehst nicht rein.",
+ "board": {
+  "lines": [
+   {
+    "type": "rect",
+    "x": 9,
+    "y": 4,
+    "w": 80,
+    "h": 48
+   }
+  ],
+  "goals": [],
+  "cones": [
+   {
+    "x": 22.3,
+    "y": 46,
+    "color": "neon",
+    "shape": "stange"
+   },
+   {
+    "x": 14.3,
+    "y": 35,
+    "color": "orange"
+   },
+   {
+    "x": 30.3,
+    "y": 35,
+    "color": "neon"
+   },
+   {
+    "x": 22.3,
+    "y": 23.5,
+    "color": "orange",
+    "shape": "stange"
+   },
+   {
+    "x": 23.3,
+    "y": 11,
+    "color": "orange",
+    "shape": "dummy"
+   },
+   {
+    "x": 49,
+    "y": 46,
+    "color": "neon",
+    "shape": "stange"
+   },
+   {
+    "x": 41,
+    "y": 35,
+    "color": "orange"
+   },
+   {
+    "x": 57,
+    "y": 35,
+    "color": "neon"
+   },
+   {
+    "x": 49,
+    "y": 23.5,
+    "color": "orange",
+    "shape": "stange"
+   },
+   {
+    "x": 50,
+    "y": 11,
+    "color": "orange",
+    "shape": "dummy"
+   },
+   {
+    "x": 75.7,
+    "y": 46,
+    "color": "neon",
+    "shape": "stange"
+   },
+   {
+    "x": 67.7,
+    "y": 35,
+    "color": "orange"
+   },
+   {
+    "x": 83.7,
+    "y": 35,
+    "color": "neon"
+   },
+   {
+    "x": 75.7,
+    "y": 23.5,
+    "color": "orange",
+    "shape": "stange"
+   },
+   {
+    "x": 76.7,
+    "y": 11,
+    "color": "orange",
+    "shape": "dummy"
+   }
+  ],
+  "players": [
+   {
+    "id": "n3",
+    "team": "a",
+    "x": 19.8,
+    "y": 48.5,
+    "label": "3"
+   },
+   {
+    "id": "n2",
+    "team": "a",
+    "x": 46.5,
+    "y": 48.5,
+    "label": "2"
+   },
+   {
+    "id": "n8",
+    "team": "a",
+    "x": 73.2,
+    "y": 48.5,
+    "label": "8"
+   },
+   {
+    "id": "T",
+    "team": "c",
+    "x": 35.6,
+    "y": 55.3,
+    "label": "T"
+   }
+  ],
+  "balls": [
+   {
+    "id": "b1",
+    "x": 24.9,
+    "y": 25
+   },
+   {
+    "id": "b2",
+    "x": 51.6,
+    "y": 25
+   },
+   {
+    "id": "b3",
+    "x": 78.3,
+    "y": 25
+   },
+   {
+    "id": "s1",
+    "x": 38.6,
+    "y": 55.8
+   },
+   {
+    "id": "s2",
+    "x": 41.1,
+    "y": 55.8
+   }
+  ],
+  "steps": [
+   {
+    "label": "Farbruf: Sprint ums Hütchen",
+    "say": "Der Trainer ruft eine Farbe, hier Orange. Sofort sprinten alle drei Verteidiger los, einmal ums orange Hütchen herum und dann zum Ball an der Stange.",
+    "moves": [
+     {
+      "who": "n3",
+      "to": [
+       10.8,
+       36.5
+      ],
+      "type": "lauf",
+      "delay": 2.4
+     },
+     {
+      "who": "n3",
+      "to": [
+       12.3,
+       31
+      ],
+      "type": "lauf",
+      "after": true
+     },
+     {
+      "who": "n3",
+      "to": [
+       24.9,
+       28.8
+      ],
+      "type": "lauf",
+      "after": true
+     },
+     {
+      "who": "n2",
+      "to": [
+       37.5,
+       36.5
+      ],
+      "type": "lauf",
+      "delay": 2.4
+     },
+     {
+      "who": "n2",
+      "to": [
+       39,
+       31
+      ],
+      "type": "lauf",
+      "after": true
+     },
+     {
+      "who": "n2",
+      "to": [
+       51.6,
+       28.8
+      ],
+      "type": "lauf",
+      "after": true
+     },
+     {
+      "who": "n8",
+      "to": [
+       64.2,
+       36.5
+      ],
+      "type": "lauf",
+      "delay": 2.4
+     },
+     {
+      "who": "n8",
+      "to": [
+       65.7,
+       31
+      ],
+      "type": "lauf",
+      "after": true
+     },
+     {
+      "who": "n8",
+      "to": [
+       78.3,
+       28.8
+      ],
+      "type": "lauf",
+      "after": true
+     }
+    ]
+   },
+   {
+    "label": "Seitlich stellen, nicht reingehen",
+    "say": "Jetzt stellen sie den Ball. Seitlich stehen, tief bleiben, auf den Fußballen. Mit kleinen Schritten hin und her, aber nicht reingehen.",
+    "moves": [
+     {
+      "who": "n3",
+      "to": [
+       27.3,
+       28.8
+      ],
+      "type": "lauf",
+      "delay": 1.6
+     },
+     {
+      "who": "n3",
+      "to": [
+       22.8,
+       28.8
+      ],
+      "type": "lauf",
+      "after": true
+     },
+     {
+      "who": "n3",
+      "to": [
+       24.9,
+       28.8
+      ],
+      "type": "lauf",
+      "after": true
+     },
+     {
+      "who": "n3",
+      "to": [
+       27.3,
+       28.8
+      ],
+      "type": "lauf",
+      "after": true
+     },
+     {
+      "who": "n3",
+      "to": [
+       24.9,
+       28.8
+      ],
+      "type": "lauf",
+      "after": true
+     },
+     {
+      "who": "n2",
+      "to": [
+       54,
+       28.8
+      ],
+      "type": "lauf",
+      "delay": 1.6
+     },
+     {
+      "who": "n2",
+      "to": [
+       49.5,
+       28.8
+      ],
+      "type": "lauf",
+      "after": true
+     },
+     {
+      "who": "n2",
+      "to": [
+       51.6,
+       28.8
+      ],
+      "type": "lauf",
+      "after": true
+     },
+     {
+      "who": "n2",
+      "to": [
+       54,
+       28.8
+      ],
+      "type": "lauf",
+      "after": true
+     },
+     {
+      "who": "n2",
+      "to": [
+       51.6,
+       28.8
+      ],
+      "type": "lauf",
+      "after": true
+     },
+     {
+      "who": "n8",
+      "to": [
+       80.7,
+       28.8
+      ],
+      "type": "lauf",
+      "delay": 1.6
+     },
+     {
+      "who": "n8",
+      "to": [
+       76.2,
+       28.8
+      ],
+      "type": "lauf",
+      "after": true
+     },
+     {
+      "who": "n8",
+      "to": [
+       78.3,
+       28.8
+      ],
+      "type": "lauf",
+      "after": true
+     },
+     {
+      "who": "n8",
+      "to": [
+       80.7,
+       28.8
+      ],
+      "type": "lauf",
+      "after": true
+     },
+     {
+      "who": "n8",
+      "to": [
+       78.3,
+       28.8
+      ],
+      "type": "lauf",
+      "after": true
+     }
+    ]
+   },
+   {
+    "label": "Nächster Ruf: um den Dummy und zurück",
+    "say": "Auf den nächsten Ruf geht's sofort los. Mit kurzen Schritten um den Dummy herum und außen zurück zum Start. Dort ist gleich der Nächste dran.",
+    "moves": [
+     {
+      "who": "n3",
+      "to": [
+       18.3,
+       22
+      ],
+      "type": "lauf",
+      "delay": 0.8
+     },
+     {
+      "who": "n3",
+      "to": [
+       19.3,
+       7
+      ],
+      "type": "lauf",
+      "after": true
+     },
+     {
+      "who": "n3",
+      "to": [
+       27.3,
+       7
+      ],
+      "type": "lauf",
+      "after": true
+     },
+     {
+      "who": "n3",
+      "to": [
+       34.3,
+       37
+      ],
+      "type": "lauf",
+      "after": true
+     },
+     {
+      "who": "n3",
+      "to": [
+       26.3,
+       50.5
+      ],
+      "type": "lauf",
+      "after": true
+     },
+     {
+      "who": "n3",
+      "to": [
+       19.8,
+       48.5
+      ],
+      "type": "lauf",
+      "after": true
+     },
+     {
+      "who": "n2",
+      "to": [
+       45,
+       22
+      ],
+      "type": "lauf",
+      "delay": 0.8
+     },
+     {
+      "who": "n2",
+      "to": [
+       46,
+       7
+      ],
+      "type": "lauf",
+      "after": true
+     },
+     {
+      "who": "n2",
+      "to": [
+       54,
+       7
+      ],
+      "type": "lauf",
+      "after": true
+     },
+     {
+      "who": "n2",
+      "to": [
+       61,
+       37
+      ],
+      "type": "lauf",
+      "after": true
+     },
+     {
+      "who": "n2",
+      "to": [
+       53,
+       50.5
+      ],
+      "type": "lauf",
+      "after": true
+     },
+     {
+      "who": "n2",
+      "to": [
+       46.5,
+       48.5
+      ],
+      "type": "lauf",
+      "after": true
+     },
+     {
+      "who": "n8",
+      "to": [
+       71.7,
+       22
+      ],
+      "type": "lauf",
+      "delay": 0.8
+     },
+     {
+      "who": "n8",
+      "to": [
+       72.7,
+       7
+      ],
+      "type": "lauf",
+      "after": true
+     },
+     {
+      "who": "n8",
+      "to": [
+       80.7,
+       7
+      ],
+      "type": "lauf",
+      "after": true
+     },
+     {
+      "who": "n8",
+      "to": [
+       87.7,
+       37
+      ],
+      "type": "lauf",
+      "after": true
+     },
+     {
+      "who": "n8",
+      "to": [
+       79.7,
+       50.5
+      ],
+      "type": "lauf",
+      "after": true
+     },
+     {
+      "who": "n8",
+      "to": [
+       73.2,
+       48.5
+      ],
+      "type": "lauf",
+      "after": true
+     }
+    ]
+   }
+  ],
+  "dims": [
+   {
+    "x1": 9,
+    "y1": 58.6,
+    "x2": 89,
+    "y2": 58.6,
+    "text": "25 m"
+   },
+   {
+    "x1": 97,
+    "y1": 4,
+    "x2": 97,
+    "y2": 52,
+    "text": "14 m"
+   }
+  ]
+ },
+ "versions": [
+  {
+   "label": "Coaching-Punkt",
+   "say": "Jetzt zum Coaching-Punkt: Beim Stellen tief bleiben, die Arme raus und seitlich stehen.",
+   "title": "Tief bleiben, Arme raus",
+   "text": "Wer aufrecht steht, ist zu langsam. Die Verteidiger bleiben tief in den Knien, die Arme leicht raus für das Gleichgewicht, und sie stehen seitlich zum Ball. So können sie jederzeit die Richtung wechseln, wie im Spiel gegen einen Stürmer. Erst auf den Ruf geht es los.",
+   "board": {
+    "players": [
+     {
+      "id": "n3",
+      "team": "a",
+      "x": 24.9,
+      "y": 28.8,
+      "label": "3"
+     },
+     {
+      "id": "n2",
+      "team": "a",
+      "x": 51.6,
+      "y": 28.8,
+      "label": "2"
+     },
+     {
+      "id": "n8",
+      "team": "a",
+      "x": 78.3,
+      "y": 28.8,
+      "label": "8"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 35.6,
+      "y": 55.3,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b1",
+      "x": 24.9,
+      "y": 25
+     },
+     {
+      "id": "b2",
+      "x": 51.6,
+      "y": 25
+     },
+     {
+      "id": "b3",
+      "x": 78.3,
+      "y": 25
+     },
+     {
+      "id": "s1",
+      "x": 38.6,
+      "y": 55.8
+     },
+     {
+      "id": "s2",
+      "x": 41.1,
+      "y": 55.8
+     }
+    ],
+    "steps": [
+     {
+      "label": "Tief und seitlich hin und her",
+      "say": "Tief in die Knie, Arme leicht raus. Sie stehen seitlich und schieben mit kleinen, schnellen Schritten hin und her. Die Füße kreuzen nie.",
+      "moves": [
+       {
+        "who": "n3",
+        "to": [
+         27.3,
+         28.8
+        ],
+        "type": "lauf",
+        "delay": 1.4
+       },
+       {
+        "who": "n3",
+        "to": [
+         22.8,
+         28.8
+        ],
+        "type": "lauf",
+        "after": true
+       },
+       {
+        "who": "n3",
+        "to": [
+         24.9,
+         28.8
+        ],
+        "type": "lauf",
+        "after": true
+       },
+       {
+        "who": "n3",
+        "to": [
+         27.3,
+         28.8
+        ],
+        "type": "lauf",
+        "after": true
+       },
+       {
+        "who": "n3",
+        "to": [
+         24.9,
+         28.8
+        ],
+        "type": "lauf",
+        "after": true
+       },
+       {
+        "who": "n2",
+        "to": [
+         54,
+         28.8
+        ],
+        "type": "lauf",
+        "delay": 1.4
+       },
+       {
+        "who": "n2",
+        "to": [
+         49.5,
+         28.8
+        ],
+        "type": "lauf",
+        "after": true
+       },
+       {
+        "who": "n2",
+        "to": [
+         51.6,
+         28.8
+        ],
+        "type": "lauf",
+        "after": true
+       },
+       {
+        "who": "n2",
+        "to": [
+         54,
+         28.8
+        ],
+        "type": "lauf",
+        "after": true
+       },
+       {
+        "who": "n2",
+        "to": [
+         51.6,
+         28.8
+        ],
+        "type": "lauf",
+        "after": true
+       },
+       {
+        "who": "n8",
+        "to": [
+         80.7,
+         28.8
+        ],
+        "type": "lauf",
+        "delay": 1.4
+       },
+       {
+        "who": "n8",
+        "to": [
+         76.2,
+         28.8
+        ],
+        "type": "lauf",
+        "after": true
+       },
+       {
+        "who": "n8",
+        "to": [
+         78.3,
+         28.8
+        ],
+        "type": "lauf",
+        "after": true
+       },
+       {
+        "who": "n8",
+        "to": [
+         80.7,
+         28.8
+        ],
+        "type": "lauf",
+        "after": true
+       },
+       {
+        "who": "n8",
+        "to": [
+         78.3,
+         28.8
+        ],
+        "type": "lauf",
+        "after": true
+       }
+      ]
+     },
+     {
+      "label": "Ruf: kurze Schritte um den Dummy",
+      "say": "Jetzt kommt der Ruf. Sofort umdrehen und mit kurzen Schritten eng um den Dummy herum.",
+      "moves": [
+       {
+        "who": "n3",
+        "to": [
+         18.3,
+         22
+        ],
+        "type": "lauf",
+        "delay": 1.2
+       },
+       {
+        "who": "n3",
+        "to": [
+         19.3,
+         7
+        ],
+        "type": "lauf",
+        "after": true
+       },
+       {
+        "who": "n3",
+        "to": [
+         27.3,
+         7
+        ],
+        "type": "lauf",
+        "after": true
+       },
+       {
+        "who": "n2",
+        "to": [
+         45,
+         22
+        ],
+        "type": "lauf",
+        "delay": 1.2
+       },
+       {
+        "who": "n2",
+        "to": [
+         46,
+         7
+        ],
+        "type": "lauf",
+        "after": true
+       },
+       {
+        "who": "n2",
+        "to": [
+         54,
+         7
+        ],
+        "type": "lauf",
+        "after": true
+       },
+       {
+        "who": "n8",
+        "to": [
+         71.7,
+         22
+        ],
+        "type": "lauf",
+        "delay": 1.2
+       },
+       {
+        "who": "n8",
+        "to": [
+         72.7,
+         7
+        ],
+        "type": "lauf",
+        "after": true
+       },
+       {
+        "who": "n8",
+        "to": [
+         80.7,
+         7
+        ],
+        "type": "lauf",
+        "after": true
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "label": "Steigerung",
+   "say": "Und jetzt die Steigerung: Am Dummy wirft der Trainer den Ball hoch, und der Verteidiger köpft ihn über den Dummy zurück.",
+   "title": "Kopfball über den Dummy",
+   "text": "Der Trainer steht neben dem Dummy und wirft nacheinander in jede Bahn. Hier siehst du die mittlere Bahn. Der Verteidiger köpft den Ball im Bogen über den Dummy genau zurück zum Trainer, mal kurz, mal weit. Danach sprintet er um den Dummy und zurück zum Start.",
+   "board": {
+    "players": [
+     {
+      "id": "n2",
+      "team": "a",
+      "x": 51.6,
+      "y": 28.8,
+      "label": "2"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 62,
+      "y": 6,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b1",
+      "x": 24.9,
+      "y": 25
+     },
+     {
+      "id": "b2",
+      "x": 51.6,
+      "y": 25
+     },
+     {
+      "id": "b3",
+      "x": 78.3,
+      "y": 25
+     },
+     {
+      "id": "t1",
+      "x": 62.6,
+      "y": 6.6
+     },
+     {
+      "id": "s1",
+      "x": 65.5,
+      "y": 5.5
+     },
+     {
+      "id": "s2",
+      "x": 68,
+      "y": 5.5
+     }
+    ],
+    "steps": [
+     {
+      "label": "Hoch geworfen, Kopfball zurück",
+      "say": "Der Verteidiger kommt nach vorn. Der Trainer wirft den Ball hoch, und er köpft ihn im Bogen über den Dummy zurück in seine Hände.",
+      "moves": [
+       {
+        "who": "n2",
+        "to": [
+         46,
+         24
+        ],
+        "type": "lauf",
+        "delay": 0.4
+       },
+       {
+        "who": "n2",
+        "to": [
+         45,
+         17
+        ],
+        "type": "lauf",
+        "after": true
+       },
+       {
+        "who": "t1",
+        "to": [
+         45.6,
+         17.6
+        ],
+        "type": "pass",
+        "delay": 2.4
+       },
+       {
+        "who": "t1",
+        "to": [
+         62.6,
+         6.6
+        ],
+        "type": "pass",
+        "after": true
+       }
+      ]
+     },
+     {
+      "label": "Um den Dummy und zurück zum Start",
+      "say": "Dann sofort um den Dummy herum und außen zurück zum Start. Der Nächste wartet schon.",
+      "moves": [
+       {
+        "who": "n2",
+        "to": [
+         46,
+         7
+        ],
+        "type": "lauf",
+        "delay": 0.3
+       },
+       {
+        "who": "n2",
+        "to": [
+         54,
+         7
+        ],
+        "type": "lauf",
+        "after": true
+       },
+       {
+        "who": "n2",
+        "to": [
+         61,
+         37
+        ],
+        "type": "lauf",
+        "after": true
+       },
+       {
+        "who": "n2",
+        "to": [
+         53,
+         50.5
+        ],
+        "type": "lauf",
+        "after": true
+       },
+       {
+        "who": "n2",
+        "to": [
+         46.5,
+         48.5
+        ],
+        "type": "lauf",
+        "after": true
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

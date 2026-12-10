@@ -1,0 +1,911 @@
+{
+ "title": "Flügelwellen im Drei gegen zwei",
+ "code": "UE-458",
+ "kind": "Spielform",
+ "focuses": [
+  "Zusammenspiel",
+  "Umschalten",
+  "Torschuss"
+ ],
+ "age_groups": [
+  "A-Jugend",
+  "Amateure"
+ ],
+ "altersbereiche": [
+  "U18+"
+ ],
+ "duration_minutes": 15,
+ "players_min": 14,
+ "players_max": 16,
+ "field_size": "25 x 35 m",
+ "description": "Zwei Teams greifen im Wechsel auf zwei große Tore an, immer drei gegen zwei. Jeder Angriff beginnt mit einem Seitenwechsel auf den Flügel. Der Flügelspieler zieht nach innen, damit außen Platz für die Nachrücker entsteht. Nach dem Abschluss geht es sofort in die andere Richtung.",
+ "organisation": [
+  "Aufbauen: Ein Feld von 25 mal 35 Metern, in drei gleich große Zonen geteilt. An den kurzen Seiten steht je ein großes Tor mit Torwart. Zwei Hütchen an den Seitenlinien markieren, wo die Flügelspieler warten.",
+  "Verteilen: Jedes Team steht in drei Reihen, zwei neben dem eigenen Tor und eine außen an der Seitenlinie. Zwei Rote verteidigen im Feld. Der Trainer steht mit Bällen an der Ecke.",
+  "Ablauf: Neon spielt den Seitenwechsel auf den Flügelspieler gegenüber, der kommt ins Feld, und Neon greift drei gegen zwei an. Der Angriff endet mit einem Abschluss oder einem Ballverlust.",
+  "Wertung und Wechsel: Jeder Treffer gibt einen Punkt. Wer abgeschlossen hat, geht raus. Sofort greift Rot mit seinen zwei Verteidigern und dem eigenen Flügelspieler gegen die zwei übrigen von Neon an. Erobert das verteidigende Team den Ball, kontert es auf das andere Tor."
+ ],
+ "organisation_show": [
+  "lines",
+  "cones",
+  "players",
+  "balls,arrows"
+ ],
+ "coaching_points": [
+  "Mit Ball nach innen ziehen",
+  "Flügel, bleib breit und starte spät",
+  "Überzahl schnell ausspielen",
+  "Abschluss, und sofort umschalten"
+ ],
+ "materials": [
+  "2 große Tore",
+  "2 Hütchen",
+  "Viele Bälle",
+  "Leibchen in zwei Farben"
+ ],
+ "access": "abo",
+ "hidden": true,
+ "wartet_auf_ton": true,
+ "say_intro": "Flügelwellen im Drei gegen zwei. Zwei Teams greifen im Wechsel auf zwei große Tore an. Jeder Angriff beginnt mit einem Seitenwechsel auf den Flügel, und dann ist es drei gegen zwei.",
+ "board": {
+  "lines": [
+   {
+    "type": "rect",
+    "x": 22,
+    "y": 6,
+    "w": 56,
+    "h": 46
+   },
+   {
+    "type": "line",
+    "x1": 40.7,
+    "y1": 6,
+    "x2": 40.7,
+    "y2": 52,
+    "dashed": true
+   },
+   {
+    "type": "line",
+    "x1": 59.3,
+    "y1": 6,
+    "x2": 59.3,
+    "y2": 52,
+    "dashed": true
+   }
+  ],
+  "goals": [
+   {
+    "x": 22,
+    "y": 29.0,
+    "side": "left",
+    "size": "gross"
+   },
+   {
+    "x": 78,
+    "y": 29.0,
+    "side": "right",
+    "size": "gross"
+   }
+  ],
+  "cones": [
+   {
+    "x": 40.7,
+    "y": 6,
+    "color": "orange"
+   },
+   {
+    "x": 59.3,
+    "y": 52,
+    "color": "orange"
+   }
+  ],
+  "players": [
+   {
+    "id": "k1",
+    "team": "t",
+    "x": 23.5,
+    "y": 29,
+    "label": "TW"
+   },
+   {
+    "id": "k2",
+    "team": "t",
+    "x": 76.5,
+    "y": 29,
+    "label": "TW"
+   },
+   {
+    "id": "n4",
+    "team": "a",
+    "x": 27,
+    "y": 45,
+    "label": "4"
+   },
+   {
+    "id": "n8",
+    "team": "a",
+    "x": 27,
+    "y": 13,
+    "label": "8"
+   },
+   {
+    "id": "n11",
+    "team": "a",
+    "x": 44.5,
+    "y": 3.5,
+    "label": "11"
+   },
+   {
+    "id": "r14",
+    "team": "b",
+    "x": 36,
+    "y": 40,
+    "label": "14"
+   },
+   {
+    "id": "r15",
+    "team": "b",
+    "x": 44.5,
+    "y": 28,
+    "label": "15"
+   },
+   {
+    "id": "r16",
+    "team": "b",
+    "x": 84,
+    "y": 5,
+    "label": "16"
+   },
+   {
+    "id": "r17",
+    "team": "b",
+    "x": 57,
+    "y": 54.8,
+    "label": "17"
+   },
+   {
+    "id": "T",
+    "team": "c",
+    "x": 12,
+    "y": 50,
+    "label": "T"
+   }
+  ],
+  "balls": [
+   {
+    "id": "b1",
+    "x": 27.6,
+    "y": 45.6
+   },
+   {
+    "id": "b2",
+    "x": 84.6,
+    "y": 5.6
+   },
+   {
+    "id": "s1",
+    "x": 15.5,
+    "y": 50.5
+   },
+   {
+    "id": "s2",
+    "x": 18,
+    "y": 50.5
+   }
+  ],
+  "steps": [
+   {
+    "label": "Seitenwechsel auf den Flügel",
+    "say": "Der Erste spielt den Seitenwechsel, weit rüber auf den Flügel. Der Flügelspieler kommt ins Feld und nimmt an. Jetzt ist es drei gegen zwei.",
+    "moves": [
+     {
+      "who": "b1",
+      "to": [
+       44.6,
+       10.1
+      ],
+      "type": "pass",
+      "delay": 0.6
+     },
+     {
+      "who": "n11",
+      "to": [
+       44,
+       9.5
+      ],
+      "type": "lauf",
+      "delay": 1.4
+     },
+     {
+      "who": "r15",
+      "to": [
+       47.5,
+       24
+      ],
+      "type": "lauf",
+      "delay": 4.4
+     },
+     {
+      "who": "r14",
+      "to": [
+       44,
+       36
+      ],
+      "type": "lauf",
+      "delay": 4.6
+     }
+    ]
+   },
+   {
+    "label": "Nach innen ziehen, die anderen rücken nach",
+    "say": "Er zieht mit Ball nach innen. Ein Verteidiger muss raus zu ihm. Dadurch wird außen Platz frei. Von hinten kommen die beiden anderen nach, einer außen, einer durch die Mitte.",
+    "moves": [
+     {
+      "who": "n11",
+      "to": [
+       52,
+       19
+      ],
+      "type": "dribbling",
+      "delay": 0.4,
+      "ball": "b1"
+     },
+     {
+      "who": "r15",
+      "to": [
+       56.5,
+       28
+      ],
+      "type": "lauf",
+      "delay": 1.6
+     },
+     {
+      "who": "r14",
+      "to": [
+       52,
+       33
+      ],
+      "type": "lauf",
+      "delay": 2.2
+     },
+     {
+      "who": "n8",
+      "to": [
+       62,
+       9
+      ],
+      "type": "lauf",
+      "delay": 4.6
+     },
+     {
+      "who": "n4",
+      "to": [
+       60,
+       38
+      ],
+      "type": "lauf",
+      "delay": 5.4
+     }
+    ]
+   },
+   {
+    "label": "Ablage außen, quer und Abschluss",
+    "say": "Kopf hoch, außen ist sein Nebenmann frei. Ablage nach außen. Der legt flach quer, und der Erste zieht ab.",
+    "moves": [
+     {
+      "who": "n11",
+      "to": [
+       62.6,
+       9.6
+      ],
+      "type": "blick",
+      "delay": 0.3
+     },
+     {
+      "who": "b1",
+      "to": [
+       62.6,
+       9.6
+      ],
+      "type": "pass",
+      "after": true
+     },
+     {
+      "who": "b1",
+      "to": [
+       60.6,
+       38.6
+      ],
+      "type": "pass",
+      "delay": 3.0
+     },
+     {
+      "who": "b1",
+      "to": [
+       77.5,
+       33
+      ],
+      "type": "pass",
+      "delay": 5.4
+     }
+    ]
+   },
+   {
+    "label": "Punkt, dann greift Rot an",
+    "say": "Das gibt einen Punkt für Team Neon. Der Schütze geht raus. Sofort ist Rot dran, mit einem Seitenwechsel auf den eigenen Flügel. Die zwei Roten aus der Abwehr greifen mit an, und die zwei von Neon verteidigen.",
+    "moves": [
+     {
+      "who": "n4",
+      "to": [
+       52,
+       55.5
+      ],
+      "type": "lauf",
+      "delay": 1.8
+     },
+     {
+      "who": "b2",
+      "to": [
+       59.6,
+       50.6
+      ],
+      "type": "pass",
+      "delay": 4.0
+     },
+     {
+      "who": "r17",
+      "to": [
+       59,
+       50
+      ],
+      "type": "lauf",
+      "delay": 4.4
+     },
+     {
+      "who": "r15",
+      "to": [
+       47,
+       22
+      ],
+      "type": "lauf",
+      "delay": 6.6
+     },
+     {
+      "who": "r14",
+      "to": [
+       45,
+       38
+      ],
+      "type": "lauf",
+      "delay": 6.8
+     },
+     {
+      "who": "n11",
+      "to": [
+       38,
+       24
+      ],
+      "type": "lauf",
+      "delay": 8.6
+     },
+     {
+      "who": "n8",
+      "to": [
+       40,
+       12
+      ],
+      "type": "lauf",
+      "delay": 8.8
+     }
+    ]
+   }
+  ],
+  "dims": [
+   {
+    "x1": 22,
+    "y1": 58.6,
+    "x2": 78,
+    "y2": 58.6,
+    "text": "35 m"
+   }
+  ]
+ },
+ "versions": [
+  {
+   "label": "Steigerung",
+   "say": "Und jetzt die Steigerung: Nach dem Abschluss muss ein Angreifer erst den Pfosten am gegnerischen Tor berühren. Erst dann sprintet er zurück.",
+   "title": "Erst Pfosten, dann zurück",
+   "text": "Nach dem Abschluss muss ein Angreifer erst den Pfosten am gegnerischen Tor berühren, bevor er wieder verteidigen darf. Rot hat dadurch kurz einen Mann mehr. Der Pfostenläufer muss mit vollem Tempo zurück und hinter den Ball kommen.",
+   "board": {
+    "players": [
+     {
+      "id": "k1",
+      "team": "t",
+      "x": 23.5,
+      "y": 29,
+      "label": "TW"
+     },
+     {
+      "id": "k2",
+      "team": "t",
+      "x": 76.5,
+      "y": 29,
+      "label": "TW"
+     },
+     {
+      "id": "n4",
+      "team": "a",
+      "x": 63,
+      "y": 38,
+      "label": "4"
+     },
+     {
+      "id": "n8",
+      "team": "a",
+      "x": 66,
+      "y": 10,
+      "label": "8"
+     },
+     {
+      "id": "n11",
+      "team": "a",
+      "x": 52,
+      "y": 8,
+      "label": "11"
+     },
+     {
+      "id": "r14",
+      "team": "b",
+      "x": 43,
+      "y": 38,
+      "label": "14"
+     },
+     {
+      "id": "r15",
+      "team": "b",
+      "x": 52,
+      "y": 26,
+      "label": "15"
+     },
+     {
+      "id": "r16",
+      "team": "b",
+      "x": 84,
+      "y": 5,
+      "label": "16"
+     },
+     {
+      "id": "r17",
+      "team": "b",
+      "x": 57,
+      "y": 54.8,
+      "label": "17"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 12,
+      "y": 50,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b1",
+      "x": 66.6,
+      "y": 10.6
+     },
+     {
+      "id": "b2",
+      "x": 84.6,
+      "y": 5.6
+     },
+     {
+      "id": "s1",
+      "x": 15.5,
+      "y": 50.5
+     },
+     {
+      "id": "s2",
+      "x": 18,
+      "y": 50.5
+     }
+    ],
+    "steps": [
+     {
+      "label": "Abschluss, dann ab zum Pfosten",
+      "say": "Der Nebenmann zieht ab. Der Erste sprintet sofort zum Pfosten und berührt ihn.",
+      "moves": [
+       {
+        "who": "b1",
+        "to": [
+         77.5,
+         25.5
+        ],
+        "type": "pass",
+        "delay": 0.6
+       },
+       {
+        "who": "n4",
+        "to": [
+         76.5,
+         35.5
+        ],
+        "type": "lauf",
+        "delay": 1.8
+       }
+      ]
+     },
+     {
+      "label": "Rot greift an, einer verteidigt allein",
+      "say": "Der Schütze geht raus. Rot spielt sofort den Seitenwechsel. Vorn verteidigt erst mal nur einer von Neon, und der Pfostenläufer sprintet zurück.",
+      "moves": [
+       {
+        "who": "n8",
+        "to": [
+         70,
+         2.5
+        ],
+        "type": "lauf",
+        "delay": 0.4
+       },
+       {
+        "who": "b2",
+        "to": [
+         59.6,
+         50.6
+        ],
+        "type": "pass",
+        "delay": 1.6
+       },
+       {
+        "who": "r17",
+        "to": [
+         59,
+         50
+        ],
+        "type": "lauf",
+        "delay": 1.8
+       },
+       {
+        "who": "n11",
+        "to": [
+         40,
+         26
+        ],
+        "type": "lauf",
+        "delay": 3.4
+       },
+       {
+        "who": "n4",
+        "to": [
+         50,
+         31
+        ],
+        "type": "lauf",
+        "after": true
+       }
+      ]
+     },
+     {
+      "label": "Schnell spielen, bevor er zurück ist",
+      "say": "Rot spielt schnell. Der Flügelspieler legt in die Mitte, und der Rote schießt, bevor Neon wieder zu zweit ist. Punkt für Team Rot.",
+      "moves": [
+       {
+        "who": "r17",
+        "to": [
+         50,
+         46
+        ],
+        "type": "dribbling",
+        "delay": 0.4,
+        "ball": "b2"
+       },
+       {
+        "who": "b2",
+        "to": [
+         42.6,
+         36.6
+        ],
+        "type": "pass",
+        "delay": 2.2
+       },
+       {
+        "who": "r14",
+        "to": [
+         42,
+         36
+        ],
+        "type": "lauf",
+        "delay": 0.6
+       },
+       {
+        "who": "b2",
+        "to": [
+         22.5,
+         33
+        ],
+        "type": "pass",
+        "delay": 4.6
+       }
+      ]
+     }
+    ],
+    "dims": [
+     {
+      "x1": 22,
+      "y1": 58.6,
+      "x2": 78,
+      "y2": 58.6,
+      "text": "35 m"
+     }
+    ]
+   }
+  },
+  {
+   "label": "Steigerung",
+   "say": "Und jetzt die zweite Steigerung: Rot bekommt einen dritten Verteidiger, jetzt ist es drei gegen drei.",
+   "title": "Drei gegen drei",
+   "text": "Ein dritter Roter kommt neben dem Tor sofort ins Feld, und Rot setzt den Ball gleich unter Druck. Neon hat keine Überzahl mehr. Jetzt hilft nur schnelles Zusammenspiel oder ein gewonnenes Eins gegen eins.",
+   "board": {
+    "players": [
+     {
+      "id": "k1",
+      "team": "t",
+      "x": 23.5,
+      "y": 29,
+      "label": "TW"
+     },
+     {
+      "id": "k2",
+      "team": "t",
+      "x": 76.5,
+      "y": 29,
+      "label": "TW"
+     },
+     {
+      "id": "n4",
+      "team": "a",
+      "x": 27,
+      "y": 45,
+      "label": "4"
+     },
+     {
+      "id": "n8",
+      "team": "a",
+      "x": 27,
+      "y": 13,
+      "label": "8"
+     },
+     {
+      "id": "n11",
+      "team": "a",
+      "x": 44.5,
+      "y": 3.5,
+      "label": "11"
+     },
+     {
+      "id": "r14",
+      "team": "b",
+      "x": 36,
+      "y": 40,
+      "label": "14"
+     },
+     {
+      "id": "r15",
+      "team": "b",
+      "x": 44.5,
+      "y": 28,
+      "label": "15"
+     },
+     {
+      "id": "r16",
+      "team": "b",
+      "x": 84,
+      "y": 5,
+      "label": "16"
+     },
+     {
+      "id": "r17",
+      "team": "b",
+      "x": 57,
+      "y": 54.8,
+      "label": "17"
+     },
+     {
+      "id": "r13",
+      "team": "b",
+      "x": 84,
+      "y": 46,
+      "label": "13"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 12,
+      "y": 50,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b1",
+      "x": 27.6,
+      "y": 45.6
+     },
+     {
+      "id": "b2",
+      "x": 84.6,
+      "y": 5.6
+     },
+     {
+      "id": "s1",
+      "x": 15.5,
+      "y": 50.5
+     },
+     {
+      "id": "s2",
+      "x": 18,
+      "y": 50.5
+     }
+    ],
+    "steps": [
+     {
+      "label": "Seitenwechsel, Rot geht sofort drauf",
+      "say": "Der Seitenwechsel kommt auf den Flügel. Rot geht sofort drauf, und der dritte Rote läuft von hinten ins Feld.",
+      "moves": [
+       {
+        "who": "b1",
+        "to": [
+         44.6,
+         10.1
+        ],
+        "type": "pass",
+        "delay": 0.6
+       },
+       {
+        "who": "n11",
+        "to": [
+         44,
+         9.5
+        ],
+        "type": "lauf",
+        "delay": 1.4
+       },
+       {
+        "who": "r15",
+        "to": [
+         47,
+         14
+        ],
+        "type": "lauf",
+        "delay": 3.6
+       },
+       {
+        "who": "r13",
+        "to": [
+         62,
+         38
+        ],
+        "type": "lauf",
+        "delay": 4.0
+       },
+       {
+        "who": "n8",
+        "to": [
+         50,
+         6.5
+        ],
+        "type": "lauf",
+        "delay": 4.4
+       },
+       {
+        "who": "n4",
+        "to": [
+         40,
+         47
+        ],
+        "type": "lauf",
+        "delay": 4.8
+       },
+       {
+        "who": "r14",
+        "to": [
+         44,
+         40
+        ],
+        "type": "lauf",
+        "delay": 5.0
+       }
+      ]
+     },
+     {
+      "label": "Doppelpass am Verteidiger vorbei",
+      "say": "Kopf hoch. Er spielt seinen Nebenmann an und läuft am Verteidiger vorbei. Der Ball kommt direkt zurück in den Lauf.",
+      "moves": [
+       {
+        "who": "n11",
+        "to": [
+         50.6,
+         7.1
+        ],
+        "type": "blick",
+        "delay": 0.3
+       },
+       {
+        "who": "b1",
+        "to": [
+         50.6,
+         7.1
+        ],
+        "type": "pass",
+        "after": true
+       },
+       {
+        "who": "n11",
+        "to": [
+         43.5,
+         17
+        ],
+        "type": "lauf",
+        "delay": 2.6
+       },
+       {
+        "who": "n11",
+        "to": [
+         53,
+         19
+        ],
+        "type": "lauf",
+        "after": true
+       },
+       {
+        "who": "b1",
+        "to": [
+         53.6,
+         19.6
+        ],
+        "type": "pass",
+        "delay": 3.8
+       }
+      ]
+     },
+     {
+      "label": "Abschluss: Punkt",
+      "say": "Er nimmt den Ball mit Richtung Tor und schießt. Punkt für Team Neon.",
+      "moves": [
+       {
+        "who": "n11",
+        "to": [
+         63,
+         23.5
+        ],
+        "type": "dribbling",
+        "delay": 0.4,
+        "ball": "b1"
+       },
+       {
+        "who": "b1",
+        "to": [
+         77.5,
+         25.5
+        ],
+        "type": "pass",
+        "after": true
+       }
+      ]
+     }
+    ],
+    "dims": [
+     {
+      "x1": 22,
+      "y1": 58.6,
+      "x2": 78,
+      "y2": 58.6,
+      "text": "35 m"
+     }
+    ]
+   }
+  }
+ ]
+}
