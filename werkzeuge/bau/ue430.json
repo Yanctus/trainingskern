@@ -1,0 +1,981 @@
+{
+ "title": "Aufbau über zwei Hälften",
+ "code": "UE-430",
+ "kind": "Spielform",
+ "focuses": [
+  "Passspiel",
+  "Zusammenspiel",
+  "Ballannahme"
+ ],
+ "age_groups": [
+  "A-Jugend",
+  "Amateure"
+ ],
+ "altersbereiche": [
+  "U18+"
+ ],
+ "duration_minutes": 15,
+ "players_min": 10,
+ "players_max": 13,
+ "field_size": "25 x 25 m",
+ "description": "Ein enges Feld mit zwei Hälften, in jeder Hälfte spielen zwei gegen zwei. Fünf Springer mit einem Kontakt helfen dem Team am Ball: je einer an beiden Grundlinien, zwei an den Seiten und einer in der Mitte. Der Ball muss durch beide Hälften, und in jeder Hälfte müssen beide Spieler am Ball gewesen sein. Am Ende steht der Abschluss auf eines von zwei Minitoren.",
+ "organisation": [
+  "Aufbauen: Ein Feld von 25 mal 25 Metern, durch eine Mittellinie in zwei Hälften geteilt. An jeder Grundlinie stehen zwei Minitore.",
+  "Verteilen: In jeder Hälfte stehen zwei Spieler von Team Neon und zwei von Team Rot, sie bleiben in ihrer Hälfte. Fünf Springer verteilen sich: je einer an beiden Grundlinien zwischen den Minitoren, je einer außen an der Mittellinie und einer in der Mitte. Der Trainer steht mit Bällen am Rand.",
+  "Ablauf: Der Springer an der eigenen Grundlinie eröffnet. In jeder Hälfte müssen beide Spieler den Ball berühren, erst dann darf er weiter. Die Springer haben einen Kontakt und spielen nie zu einem anderen Springer. Abgeschlossen wird mit höchstens zwei Kontakten oder direkt nach einer Ablage. Erobert das andere Team den Ball, baut es in die Gegenrichtung auf.",
+  "Wertung und Wechsel: Ein Treffer in ein Minitor gibt einen Punkt. Nach einem Treffer startet das andere Team bei seinem Springer. Nach einigen Minuten tauschen die Springer mit einem der beiden Teams."
+ ],
+ "organisation_show": [
+  "lines",
+  "cones",
+  "players",
+  "balls,arrows"
+ ],
+ "coaching_points": [
+  "Nach vorn spielen oder Geduld haben: Was ist offen?",
+  "Pässe scharf, flach und genau in den Fuß",
+  "Freilaufen und Passwege für den Mitspieler öffnen",
+  "Vor dem Ball schauen: Wo geht ein Raum auf?"
+ ],
+ "materials": [
+  "4 Minitore",
+  "4 Hütchen",
+  "Flache Markierungen für die Mittellinie",
+  "Leibchen in drei Farben",
+  "Viele Bälle"
+ ],
+ "access": "abo",
+ "hidden": true,
+ "wartet_auf_ton": true,
+ "say_intro": "Aufbau über zwei Hälften. In jeder Hälfte spielen zwei gegen zwei, dazu kommen fünf Springer mit einem Kontakt. Team Neon baut von hinten auf, spielt sich durch beide Hälften und schließt auf die Minitore ab.",
+ "board": {
+  "lines": [
+   {
+    "type": "rect",
+    "x": 24,
+    "y": 6,
+    "w": 52,
+    "h": 43
+   },
+   {
+    "type": "line",
+    "x1": 24,
+    "y1": 27.5,
+    "x2": 76,
+    "y2": 27.5,
+    "dashed": true
+   }
+  ],
+  "goals": [
+   {
+    "x": 36,
+    "y": 6,
+    "side": "top"
+   },
+   {
+    "x": 64,
+    "y": 6,
+    "side": "top"
+   },
+   {
+    "x": 36,
+    "y": 49,
+    "side": "bottom"
+   },
+   {
+    "x": 64,
+    "y": 49,
+    "side": "bottom"
+   }
+  ],
+  "cones": [
+   {
+    "x": 24,
+    "y": 6,
+    "color": "orange"
+   },
+   {
+    "x": 76,
+    "y": 6,
+    "color": "orange"
+   },
+   {
+    "x": 24,
+    "y": 49,
+    "color": "orange"
+   },
+   {
+    "x": 76,
+    "y": 49,
+    "color": "orange"
+   }
+  ],
+  "players": [
+   {
+    "id": "n4",
+    "team": "a",
+    "x": 33,
+    "y": 43,
+    "label": "4"
+   },
+   {
+    "id": "n5",
+    "team": "a",
+    "x": 67,
+    "y": 43,
+    "label": "5"
+   },
+   {
+    "id": "n6",
+    "team": "a",
+    "x": 33,
+    "y": 20,
+    "label": "6"
+   },
+   {
+    "id": "n8",
+    "team": "a",
+    "x": 67,
+    "y": 20,
+    "label": "8"
+   },
+   {
+    "id": "r19",
+    "team": "b",
+    "x": 41.5,
+    "y": 34,
+    "label": "19"
+   },
+   {
+    "id": "r20",
+    "team": "b",
+    "x": 58.5,
+    "y": 34,
+    "label": "20"
+   },
+   {
+    "id": "r17",
+    "team": "b",
+    "x": 41.5,
+    "y": 12.5,
+    "label": "17"
+   },
+   {
+    "id": "r21",
+    "team": "b",
+    "x": 58.5,
+    "y": 12.5,
+    "label": "21"
+   },
+   {
+    "id": "f1",
+    "team": "t",
+    "x": 50,
+    "y": 51.5,
+    "label": "F"
+   },
+   {
+    "id": "f2",
+    "team": "t",
+    "x": 50,
+    "y": 3.5,
+    "label": "F"
+   },
+   {
+    "id": "f3",
+    "team": "t",
+    "x": 19.5,
+    "y": 27.5,
+    "label": "F"
+   },
+   {
+    "id": "f4",
+    "team": "t",
+    "x": 80.5,
+    "y": 27.5,
+    "label": "F"
+   },
+   {
+    "id": "f5",
+    "team": "t",
+    "x": 50,
+    "y": 27.5,
+    "label": "F"
+   },
+   {
+    "id": "T",
+    "team": "c",
+    "x": 10,
+    "y": 47,
+    "label": "T"
+   }
+  ],
+  "balls": [
+   {
+    "id": "b1",
+    "x": 50.6,
+    "y": 52.1
+   },
+   {
+    "id": "s1",
+    "x": 13.6,
+    "y": 50.5
+   },
+   {
+    "id": "s2",
+    "x": 10,
+    "y": 50.5
+   }
+  ],
+  "steps": [
+   {
+    "label": "Der Springer eröffnet",
+    "say": "Der Springer hinten eröffnet flach auf den rechten Innenverteidiger. Der rote Zehner läuft an. Quer rüber zum zweiten Innenverteidiger. Jetzt waren beide am Ball, und erst dann darf er raus aus der Hälfte.",
+    "moves": [
+     {
+      "who": "b1",
+      "to": [
+       67.6,
+       43.6
+      ],
+      "type": "pass",
+      "delay": 1.6
+     },
+     {
+      "who": "r20",
+      "to": [
+       60.5,
+       39.5
+      ],
+      "type": "lauf",
+      "delay": 4.2
+     },
+     {
+      "who": "b1",
+      "to": [
+       33.6,
+       43.6
+      ],
+      "type": "pass",
+      "delay": 6.0
+     },
+     {
+      "who": "r19",
+      "to": [
+       41,
+       38.5
+      ],
+      "type": "lauf",
+      "delay": 6.6
+     }
+    ]
+   },
+   {
+    "label": "Über den Springer in die nächste Hälfte",
+    "say": "Der Innenverteidiger spielt raus auf den Springer an der Seite. Der Sechser schaut zum Ball und steht offen. Ein Kontakt, und der Springer leitet direkt weiter zu ihm.",
+    "moves": [
+     {
+      "who": "b1",
+      "to": [
+       20.1,
+       28.1
+      ],
+      "type": "pass",
+      "delay": 3.4
+     },
+     {
+      "who": "n6",
+      "to": [
+       20.1,
+       28.1
+      ],
+      "type": "blick",
+      "delay": 4.0,
+      "dauer": 2.6
+     },
+     {
+      "who": "b1",
+      "to": [
+       33.6,
+       20.6
+      ],
+      "type": "pass",
+      "after": true
+     },
+     {
+      "who": "r17",
+      "to": [
+       41.5,
+       19.5
+      ],
+      "type": "lauf",
+      "delay": 7.0
+     }
+    ]
+   },
+   {
+    "label": "Aufdrehen und steil nach vorn",
+    "say": "Mit dem ersten Kontakt dreht der Sechser auf, der Blick geht nach vorn. Steil auf den Springer an der Grundlinie, und der Achter startet durch.",
+    "moves": [
+     {
+      "who": "n6",
+      "to": [
+       50.6,
+       4.1
+      ],
+      "type": "blick",
+      "von": [
+       20.1,
+       28.1
+      ],
+      "dauer": 1.3
+     },
+     {
+      "who": "n6",
+      "to": [
+       50.6,
+       4.1
+      ],
+      "type": "dreh",
+      "delay": 0.4
+     },
+     {
+      "who": "b1",
+      "to": [
+       50.6,
+       4.1
+      ],
+      "type": "pass",
+      "delay": 2.8,
+      "after": true
+     },
+     {
+      "who": "r21",
+      "to": [
+       55,
+       16.5
+      ],
+      "type": "lauf",
+      "delay": 1.6
+     },
+     {
+      "who": "n8",
+      "to": [
+       67,
+       15
+      ],
+      "type": "lauf",
+      "delay": 6.0
+     }
+    ]
+   },
+   {
+    "label": "Ablage, Direktabschluss: Punkt",
+    "say": "Der Springer legt mit einem Kontakt ab, und der Achter schiebt direkt ins Minitor. In beiden Hälften waren beide am Ball, also zählt der Treffer. Das gibt einen Punkt für Team Neon.",
+    "moves": [
+     {
+      "who": "b1",
+      "to": [
+       67.6,
+       15.6
+      ],
+      "type": "pass",
+      "delay": 1.6
+     },
+     {
+      "who": "b1",
+      "to": [
+       64.6,
+       5.4
+      ],
+      "type": "pass",
+      "delay": 2.9
+     }
+    ]
+   }
+  ],
+  "dims": [
+   {
+    "x1": 24,
+    "y1": 58.6,
+    "x2": 76,
+    "y2": 58.6,
+    "text": "25 m"
+   },
+   {
+    "x1": 89,
+    "y1": 6,
+    "x2": 89,
+    "y2": 49,
+    "text": "25 m"
+   }
+  ]
+ },
+ "versions": [
+  {
+   "label": "Steigerung",
+   "say": "Und jetzt die Steigerung: Ein Springer an der Seite und ein Spieler aus dem Feld dürfen die Plätze tauschen.",
+   "title": "Außen und innen tauschen",
+   "text": "Die Springer an der Seite dürfen jetzt mit einem Spieler aus dem Feld tauschen: Der Spieler zieht raus an die Linie, der Springer kommt dafür ins Feld. So gehen neue Passwege auf, wenn der Moment stimmt. Wer außen steht, hat einen Kontakt. Abgeschlossen wird nur noch direkt.",
+   "board": {
+    "players": [
+     {
+      "id": "n4",
+      "team": "a",
+      "x": 33,
+      "y": 43,
+      "label": "4"
+     },
+     {
+      "id": "n5",
+      "team": "a",
+      "x": 67,
+      "y": 43,
+      "label": "5"
+     },
+     {
+      "id": "n6",
+      "team": "a",
+      "x": 33,
+      "y": 20,
+      "label": "6"
+     },
+     {
+      "id": "n8",
+      "team": "a",
+      "x": 67,
+      "y": 20,
+      "label": "8"
+     },
+     {
+      "id": "r19",
+      "team": "b",
+      "x": 41.5,
+      "y": 34,
+      "label": "19"
+     },
+     {
+      "id": "r20",
+      "team": "b",
+      "x": 58.5,
+      "y": 34,
+      "label": "20"
+     },
+     {
+      "id": "r17",
+      "team": "b",
+      "x": 41.5,
+      "y": 12.5,
+      "label": "17"
+     },
+     {
+      "id": "r21",
+      "team": "b",
+      "x": 58.5,
+      "y": 12.5,
+      "label": "21"
+     },
+     {
+      "id": "f1",
+      "team": "t",
+      "x": 50,
+      "y": 51.5,
+      "label": "F"
+     },
+     {
+      "id": "f2",
+      "team": "t",
+      "x": 50,
+      "y": 3.5,
+      "label": "F"
+     },
+     {
+      "id": "f3",
+      "team": "t",
+      "x": 19.5,
+      "y": 27.5,
+      "label": "F"
+     },
+     {
+      "id": "f4",
+      "team": "t",
+      "x": 80.5,
+      "y": 27.5,
+      "label": "F"
+     },
+     {
+      "id": "f5",
+      "team": "t",
+      "x": 50,
+      "y": 27.5,
+      "label": "F"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 10,
+      "y": 47,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b1",
+      "x": 50.6,
+      "y": 52.1
+     },
+     {
+      "id": "s1",
+      "x": 13.6,
+      "y": 50.5
+     },
+     {
+      "id": "s2",
+      "x": 10,
+      "y": 50.5
+     }
+    ],
+    "steps": [
+     {
+      "label": "Innenverteidiger raus, Springer rein",
+      "say": "Der Springer hinten eröffnet auf den rechten Innenverteidiger. Im selben Moment tauschen links zwei die Plätze: Der Innenverteidiger zieht raus an die Linie, der Springer kommt dafür ins Feld. Der rote Neuner geht mit nach außen.",
+      "moves": [
+       {
+        "who": "b1",
+        "to": [
+         67.6,
+         43.6
+        ],
+        "type": "pass",
+        "delay": 1.0
+       },
+       {
+        "who": "r20",
+        "to": [
+         60,
+         38
+        ],
+        "type": "lauf",
+        "delay": 3.4
+       },
+       {
+        "who": "n4",
+        "to": [
+         21,
+         41
+        ],
+        "type": "lauf",
+        "delay": 6.4
+       },
+       {
+        "who": "n4",
+        "to": [
+         17.5,
+         27.5
+        ],
+        "type": "lauf",
+        "after": true
+       },
+       {
+        "who": "f3",
+        "to": [
+         35,
+         37
+        ],
+        "type": "lauf",
+        "delay": 8.8
+       },
+       {
+        "who": "r19",
+        "to": [
+         26.5,
+         31.5
+        ],
+        "type": "lauf",
+        "delay": 12.2
+       }
+      ]
+     },
+     {
+      "label": "Kopf hoch: Der Passweg ist frei",
+      "say": "Der Innenverteidiger hebt den Kopf: Der Weg zum Springer ist frei. Flacher Pass in den Fuß, und der Springer leitet mit einem Kontakt weiter auf den Sechser.",
+      "moves": [
+       {
+        "who": "n5",
+        "to": [
+         35.6,
+         37.6
+        ],
+        "type": "blick",
+        "delay": 0.6,
+        "dauer": 3.0
+       },
+       {
+        "who": "b1",
+        "to": [
+         35.6,
+         37.6
+        ],
+        "type": "pass",
+        "after": true
+       },
+       {
+        "who": "b1",
+        "to": [
+         33.6,
+         20.6
+        ],
+        "type": "pass",
+        "delay": 5.8
+       },
+       {
+        "who": "r17",
+        "to": [
+         41.5,
+         16.5
+        ],
+        "type": "lauf",
+        "delay": 6.4
+       }
+      ]
+     },
+     {
+      "label": "Quer, Direktabschluss: Punkt",
+      "say": "Der Sechser legt quer auf den Achter, und der schließt mit dem ersten Kontakt ab. In dieser Stufe zählt nur der direkte Abschluss. Das gibt einen Punkt für Team Neon.",
+      "moves": [
+       {
+        "who": "b1",
+        "to": [
+         67.6,
+         20.6
+        ],
+        "type": "pass",
+        "delay": 0.8
+       },
+       {
+        "who": "r21",
+        "to": [
+         60,
+         16
+        ],
+        "type": "lauf",
+        "delay": 1.0
+       },
+       {
+        "who": "b1",
+        "to": [
+         64.6,
+         5.4
+        ],
+        "type": "pass",
+        "delay": 2.6
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "label": "Steigerung",
+   "say": "Und jetzt die zweite Steigerung: Der Springer in der Mitte darf sich zum Ball fallen lassen.",
+   "title": "Der Springer kommt entgegen",
+   "text": "Der Springer in der Mitte darf sich jetzt in die Hälfte fallen lassen, in der der Ball ist, und hilft dort als Anspielstation. Dafür darf ein Verteidiger aus der anderen Hälfte nachrücken und ihn anlaufen. Team Neon nutzt die Überzahl vorn schnell aus, bevor der Verteidiger wieder zurück ist. Als letzte Stufe pressen alle vier Roten frei, und die Mittellinie gilt als Abseitslinie.",
+   "board": {
+    "players": [
+     {
+      "id": "n4",
+      "team": "a",
+      "x": 33,
+      "y": 43,
+      "label": "4"
+     },
+     {
+      "id": "n5",
+      "team": "a",
+      "x": 67,
+      "y": 43,
+      "label": "5"
+     },
+     {
+      "id": "n6",
+      "team": "a",
+      "x": 33,
+      "y": 20,
+      "label": "6"
+     },
+     {
+      "id": "n8",
+      "team": "a",
+      "x": 67,
+      "y": 20,
+      "label": "8"
+     },
+     {
+      "id": "r19",
+      "team": "b",
+      "x": 41.5,
+      "y": 34,
+      "label": "19"
+     },
+     {
+      "id": "r20",
+      "team": "b",
+      "x": 58.5,
+      "y": 34,
+      "label": "20"
+     },
+     {
+      "id": "r17",
+      "team": "b",
+      "x": 41.5,
+      "y": 12.5,
+      "label": "17"
+     },
+     {
+      "id": "r21",
+      "team": "b",
+      "x": 58.5,
+      "y": 12.5,
+      "label": "21"
+     },
+     {
+      "id": "f1",
+      "team": "t",
+      "x": 50,
+      "y": 51.5,
+      "label": "F"
+     },
+     {
+      "id": "f2",
+      "team": "t",
+      "x": 50,
+      "y": 3.5,
+      "label": "F"
+     },
+     {
+      "id": "f3",
+      "team": "t",
+      "x": 19.5,
+      "y": 27.5,
+      "label": "F"
+     },
+     {
+      "id": "f4",
+      "team": "t",
+      "x": 80.5,
+      "y": 27.5,
+      "label": "F"
+     },
+     {
+      "id": "f5",
+      "team": "t",
+      "x": 50,
+      "y": 27.5,
+      "label": "F"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 10,
+      "y": 47,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b1",
+      "x": 67.6,
+      "y": 43.6
+     },
+     {
+      "id": "s1",
+      "x": 13.6,
+      "y": 50.5
+     },
+     {
+      "id": "s2",
+      "x": 10,
+      "y": 50.5
+     }
+    ],
+    "steps": [
+     {
+      "label": "Der Springer lässt sich fallen",
+      "say": "Der Ball läuft quer zum linken Innenverteidiger, der rote Neuner läuft im Bogen an. Jetzt lässt sich der Springer aus der Mitte fallen. Sofort rückt ein Roter aus der vorderen Hälfte nach.",
+      "moves": [
+       {
+        "who": "b1",
+        "to": [
+         33.6,
+         43.6
+        ],
+        "type": "pass",
+        "delay": 0.6
+       },
+       {
+        "who": "r19",
+        "to": [
+         44,
+         39
+        ],
+        "type": "lauf",
+        "delay": 2.6
+       },
+       {
+        "who": "r19",
+        "to": [
+         41,
+         43.5
+        ],
+        "type": "lauf",
+        "after": true
+       },
+       {
+        "who": "f5",
+        "to": [
+         50,
+         33.5
+        ],
+        "type": "lauf",
+        "delay": 5.4
+       },
+       {
+        "who": "r17",
+        "to": [
+         55,
+         27.5
+        ],
+        "type": "lauf",
+        "delay": 8.4
+       }
+      ]
+     },
+     {
+      "label": "Pass auf den Springer, direkt weiter",
+      "say": "Der Innenverteidiger spielt flach auf den Springer. Der Sechser vorn ist jetzt frei und schaut zum Ball. Ein Kontakt, und der Springer lässt klatschen.",
+      "moves": [
+       {
+        "who": "b1",
+        "to": [
+         50.6,
+         34.1
+        ],
+        "type": "pass",
+        "delay": 2.6
+       },
+       {
+        "who": "n6",
+        "to": [
+         50.6,
+         34.1
+        ],
+        "type": "blick",
+        "delay": 3.4,
+        "dauer": 2.4
+       },
+       {
+        "who": "b1",
+        "to": [
+         33.6,
+         20.6
+        ],
+        "type": "pass",
+        "after": true
+       }
+      ]
+     },
+     {
+      "label": "Aufdrehen: zwei gegen eins",
+      "say": "Der Sechser dreht auf, der Blick geht nach vorn. Vor ihm ist nur noch ein Roter, das ist zwei gegen eins. Er dribbelt an, bis der Rote rausrückt.",
+      "moves": [
+       {
+        "who": "n6",
+        "to": [
+         42.6,
+         14.1
+        ],
+        "type": "blick",
+        "von": [
+         50.6,
+         34.1
+        ],
+        "dauer": 1.3
+       },
+       {
+        "who": "n6",
+        "to": [
+         42.6,
+         14.1
+        ],
+        "type": "dreh",
+        "delay": 0.4
+       },
+       {
+        "who": "n6",
+        "to": [
+         42,
+         13.5
+        ],
+        "type": "dribbling",
+        "delay": 4.6,
+        "after": true,
+        "ball": "b1"
+       },
+       {
+        "who": "r17",
+        "to": [
+         47,
+         22
+        ],
+        "type": "lauf",
+        "delay": 3.0
+       },
+       {
+        "who": "n8",
+        "to": [
+         65,
+         13.5
+        ],
+        "type": "lauf",
+        "delay": 5.0
+       },
+       {
+        "who": "r21",
+        "to": [
+         48.5,
+         9.5
+        ],
+        "type": "lauf",
+        "delay": 7.0
+       }
+      ]
+     },
+     {
+      "label": "Querpass, Abschluss: Punkt",
+      "say": "Der Rote muss raus, also quer auf den Achter. Der schiebt direkt ein, bevor der zweite Rote zurück ist. Das gibt einen Punkt für Team Neon.",
+      "moves": [
+       {
+        "who": "b1",
+        "to": [
+         65.6,
+         14.1
+        ],
+        "type": "pass",
+        "delay": 1.4
+       },
+       {
+        "who": "b1",
+        "to": [
+         64.6,
+         5.4
+        ],
+        "type": "pass",
+        "delay": 2.9
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

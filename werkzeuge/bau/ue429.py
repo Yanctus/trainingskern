@@ -5,7 +5,7 @@ import json, sys; sys.path.insert(0, __file__.rsplit("/", 1)[0]); from hilfe imp
 # hochkant wie ue311.py, x 22-78, y 4-52, in der Breite gestreckt (3D-Abstand). Das PDF liegt quer (großes Tor links),
 # hier um 90 Grad gedreht (nicht gespiegelt): großes Tor unten, Team Neon baut nach oben auf zwei Minitore auf.
 # Die schrägen Minitore stehen gerade auf der Grundlinie. Strafraum und Halbkreis der Skizze weggelassen.
-# PDF weiß/blau (Aufbau) -> Team Neon, grüne 1 -> Torwart von Team Neon, PDF rot (im Text „Blues“) -> Team Rot 7, 9, 11.
+# PDF weiß/blau (Aufbau) -> Team Neon, grüne 1 -> Torwart von Team Neon, PDF rot (im Text „Blues“) -> Team Rot 17, 19, 21 (Rolle plus zehn; im PDF 7, 9, 11).
 # Nummern von Team Neon der Sprache angepasst: Innenverteidiger 4 und 5 (im PDF 6 und 5), Sechser 6 und Achter 8
 # (im PDF 4 und 8), Außenverteidiger 3 und 2 wie im PDF.
 # Im PDF steht die 8 knapp in der Zone; nach Text und Video warten beide Mittelfeldspieler hinter der Zone.
@@ -24,7 +24,7 @@ ZX0, ZX1, ZY0, ZY1 = 30, 70, 14, 31.5  # Zone der Roten
 T = P("T", "c", 12, 43, "T")
 ERSATZ = [B("s1", 15.6, 46.5), B("s2", 12, 46.5)]
 POS = {"n1": (50, 49), "n4": (37, 40), "n5": (62.5, 40), "n3": (26, 22.7), "n2": (75, 23.7), "n8": (41.5, 8), "n6": (60, 8),
-       "r9": (50, 28.5), "r7": (36, 24), "r11": (64, 24)}
+       "r19": (50, 28.5), "r17": (36, 24), "r21": (64, 24)}
 def sp(**k):
     d = dict(POS); d.update(k)
     return [P(i, "a" if i[0] == "n" else "b", x, y, "TW" if i == "n1" else i[1:]) for i, (x, y) in d.items()] + [T]
@@ -61,35 +61,35 @@ u = {"title": "Aufbau durch die Pressingzone", "code": "UE-429", "kind": "Spielf
   "steps": [
    # Die delay-Werte folgen dem Sprechtext (etwa 17 Zeichen je Sekunde)
    S("Der Torwart eröffnet", "Der Torwart hat den Ball und spielt flach raus auf den rechten Innenverteidiger. Die drei Roten schieben rüber. Raus aus ihrer Zone dürfen sie nicht.",
-     ps("b1", fu("n5"), delay=1.6), mv("r9", [54.5, 29.5], delay=4.6), mv("r11", [65.5, 27], delay=4.8), mv("r7", [39, 25], delay=5.0)),
+     ps("b1", fu("n5"), delay=1.6), mv("r19", [54.5, 29.5], delay=4.6), mv("r21", [65.5, 27], delay=4.8), mv("r17", [39, 25], delay=5.0)),
    S("Geduldig von Seite zu Seite", "Durch die Mitte ist kein Weg, also Geduld. Quer rüber auf den linken Innenverteidiger, raus auf den Außenverteidiger und wieder zurück. Rot schiebt jedes Mal mit.",
-     ps("b1", fu("n4"), delay=2.8), mv("r9", [46, 30], delay=3.1), mv("r7", [35, 27], delay=3.2), mv("r11", [60, 25], delay=3.3),
-     ps("b1", fu("n3"), delay=5.6), mv("r7", [31.5, 24], delay=5.9), mv("r9", [42.5, 28.5], delay=6.0),
+     ps("b1", fu("n4"), delay=2.8), mv("r19", [46, 30], delay=3.1), mv("r17", [35, 27], delay=3.2), mv("r21", [60, 25], delay=3.3),
+     ps("b1", fu("n3"), delay=5.6), mv("r17", [31.5, 24], delay=5.9), mv("r19", [42.5, 28.5], delay=6.0),
      ps("b1", fu("n4"), delay=7.8)),
    S("Kopf hoch: Die Lücke ist auf", "Der rote Neuner rückt weit raus zur Ballseite. Kopf hoch! Zwischen ihm und dem Flügelspieler drüben ist die Lücke auf. Jetzt kommt der scharfe Pass durch die Zone, diagonal auf den Sechser.",
-     mv("r9", [40, 30.5], delay=0.4), bl("n4", [50.5, 22], delay=3.2), ps("b1", fu("n6"), delay=8.6)),
+     mv("r19", [40, 30.5], delay=0.4), bl("n4", [50.5, 22], delay=3.2), ps("b1", fu("n6"), delay=8.6)),
    S("Direkt kombinieren: Punkt", "Der Sechser lässt direkt klatschen auf den Achter, und der schiebt mit dem ersten Kontakt ins Minitor. Das gibt einen Punkt für Team Neon. Der nächste Ball startet wieder beim Torwart.",
-     ps("b1", fu("n8"), delay=0.5), mv("r11", [58.5, 16], delay=0.6), ps("b1", MT_L, delay=3.4))],
+     ps("b1", fu("n8"), delay=0.5), mv("r21", [58.5, 16], delay=0.6), ps("b1", MT_L, delay=3.4))],
   "dims": DIMS},
  "versions": [
   V("Steigerung", "Und jetzt die Steigerung: Rot darf raus aus der Zone und überall pressen.", "Rot presst überall",
     "Die drei Roten dürfen ihre Zone jetzt verlassen und die Verteidiger anlaufen. Team Neon muss schneller spielen und sich früher anbieten. Wer zu lange wartet, verliert den Ball, und dann kontert Team Rot drei gegen drei auf das große Tor.",
     sp(), [B("b1", *fu("n1"))] + ERSATZ,
     [S("Rot läuft an", "Der Torwart spielt auf den linken Innenverteidiger. Jetzt kommt der rote Neuner raus aus der Zone und läuft ihn im Bogen an. Die beiden anderen rücken nach.",
-       ps("b1", fu("n4"), delay=0.8), *kette("r9", [[47, 34], [42.5, 36.5]], delay=3.6), mv("r7", [31, 26.5], delay=8.0), mv("r11", [59, 31], delay=8.2)),
+       ps("b1", fu("n4"), delay=0.8), *kette("r19", [[47, 34], [42.5, 36.5]], delay=3.6), mv("r17", [31, 26.5], delay=8.0), mv("r21", [59, 31], delay=8.2)),
      S("Zu lange gewartet: Ball weg", "Der Innenverteidiger schaut zu lange. Der Neuner ist da und nimmt ihm den Ball ab.",
-       abnehmen("r9", "b1", delay=2.4)),
+       abnehmen("r19", "b1", delay=2.4)),
      S("Konter drei gegen drei: Punkt", "Sofort geht's aufs große Tor, drei gegen drei. Der Neuner zieht nach innen und legt quer. Der Flügelspieler schiebt ein, und das gibt einen Punkt für Team Rot.",
-       dr("r9", "b1", [43.5, 42.5], delay=0.6), mv("r11", [58, 42], delay=0.8), mv("r7", [34, 37], delay=0.9), mv("n5", [51, 37], delay=1.2),
+       dr("r19", "b1", [43.5, 42.5], delay=0.6), mv("r21", [58, 42], delay=0.8), mv("r17", [34, 37], delay=0.9), mv("n5", [51, 37], delay=1.2),
        ps("b1", fu(58, 42), delay=4.6), ps("b1", [56.5, 53], delay=6.6))]),
   V("Steigerung", "Und jetzt die zweite Steigerung: Der Sechser darf sich in die Zone fallen lassen.", "Sechser kommt in die Zone",
     "Einer der beiden Mittelfeldspieler darf jetzt in die Zone kommen. Er löst sich in den Rücken der roten Angreifer und bietet sich dort kurz an. Mit dem ersten Kontakt dreht er auf und spielt den Achter frei. Als nächste Stufe dürfen sich beide Mittelfeldspieler fallen lassen.",
     sp(), [B("b1", *fu("n5"))] + ERSATZ,
     [S("Der Sechser löst sich", "Der Ball läuft quer zum linken Innenverteidiger, und der rote Neuner schiebt mit. In seinem Rücken kommt der Sechser in die Zone.",
-       ps("b1", fu("n4"), delay=0.6), mv("r9", [40.5, 30.5], delay=2.6), mv("n6", [51, 21], delay=5.2)),
+       ps("b1", fu("n4"), delay=0.6), mv("r19", [40.5, 30.5], delay=2.6), mv("n6", [51, 21], delay=5.2)),
      S("Anbieten, Pass in den Fuß", "Der Sechser schaut zum Ball und zeigt an, dass er frei ist. Der Pass kommt flach am Neuner vorbei.",
        bl("n6", [37, 40], delay=0.3), ps("b1", fu(51, 21), after=True)),
      S("Aufdrehen, Achter trifft: Punkt", "Mit dem ersten Kontakt dreht er auf, der Blick geht nach vorn. Pass auf den Achter, und der schiebt direkt ins Minitor. Das gibt einen Punkt für Team Neon.",
        bl("n6", fu("n8"), von=[37, 40], dauer=1.3), drehen("n6", fu("n8"), delay=0.4), ps("b1", fu("n8"), after=True),
-       mv("r11", [57, 22.5], delay=1.0), ps("b1", MT_L, delay=5.6))])]}
+       mv("r21", [57, 22.5], delay=1.0), ps("b1", MT_L, delay=5.6))])]}
 json.dump(u, open(sys.argv[1], "w"), ensure_ascii=False, indent=1)

@@ -1,0 +1,1055 @@
+{
+ "title": "Neuner lenkt, Kette greift zu",
+ "code": "UE-440",
+ "kind": "Spielform",
+ "focuses": [
+  "Verteidigen",
+  "Umschalten",
+  "Zusammenspiel"
+ ],
+ "age_groups": [
+  "A-Jugend",
+  "Amateure"
+ ],
+ "altersbereiche": [
+  "U18+"
+ ],
+ "duration_minutes": 15,
+ "players_min": 17,
+ "players_max": 17,
+ "field_size": "40 x 35 m",
+ "description": "Elf gegen sechs im Ballbesitz, ohne Tore. Ein Team hält mit fünf Springern den Ball, das andere verteidigt kompakt im 1-4-1. Der Neuner lenkt das Spiel auf eine Seite, die Viererkette im Mittelfeld schiebt rüber und greift gemeinsam zu, dahinter sichert der Sechser. Wer den Ball erobert, hält ihn sofort selbst mit den Springern, und das andere Team muss sich ordnen.",
+ "organisation": [
+  "Aufbauen: Ein Feld von 40 mal 35 Metern, mit zwei Linien quer in drei Zonen geteilt. Tore gibt es keine.",
+  "Verteilen: Team Neon und Team Rot mit je sechs Spielern, dazu fünf Springer, die immer mit dem Team in Ballbesitz spielen. Das verteidigende Team steht im 1-4-1, der Neuner in der ersten Zone, die Viererkette in der Mitte, der Sechser dahinter. Der Trainer steht mit Bällen am Rand.",
+  "Ablauf: Das Team in Ballbesitz lässt den Ball mit den Springern laufen, elf gegen sechs. Der Neuner des verteidigenden Teams lenkt das Spiel auf eine Seite und stellt den Rückpass zu. Dann schiebt die Kette rüber, rückt vor und greift gemeinsam zu.",
+  "Wertung und Wechsel: Punkte gibt es keine. Wer den Ball erobert, macht das Feld breit und hält ihn mit den Springern. Das andere Team ordnet sich sofort im 1-4-1. Geht der Ball ins Aus, spielt der Trainer einen neuen ein."
+ ],
+ "organisation_show": [
+  "lines",
+  "cones",
+  "players",
+  "balls,arrows"
+ ],
+ "coaching_points": [
+  "Als Neuner im Bogen anlaufen, eine Seite zumachen",
+  "Abstände in der Kette klein halten",
+  "Erst lenken, dann alle zusammen drauf",
+  "Ball erobert? Sofort breit machen"
+ ],
+ "materials": [
+  "Hütchen für Feld und Zonen",
+  "Leibchen in drei Farben",
+  "Viele Bälle"
+ ],
+ "access": "abo",
+ "hidden": true,
+ "wartet_auf_ton": true,
+ "say_intro": "Neuner lenkt, Kette greift zu. Elf gegen sechs im Ballbesitz, ohne Tore. Team Rot hält mit fünf Springern den Ball, Team Neon verteidigt im Eins-Vier-Eins. Erobert Neon den Ball, wechseln sofort die Rollen.",
+ "board": {
+  "massstab": "gross",
+  "lines": [
+   {
+    "type": "rect",
+    "x": 18,
+    "y": 4,
+    "w": 64,
+    "h": 47
+   },
+   {
+    "type": "line",
+    "x1": 18,
+    "y1": 18,
+    "x2": 82,
+    "y2": 18,
+    "dashed": true
+   },
+   {
+    "type": "line",
+    "x1": 18,
+    "y1": 37,
+    "x2": 82,
+    "y2": 37,
+    "dashed": true
+   }
+  ],
+  "goals": [],
+  "cones": [],
+  "players": [
+   {
+    "id": "f1",
+    "team": "t",
+    "x": 27,
+    "y": 9,
+    "label": "F"
+   },
+   {
+    "id": "n6",
+    "team": "a",
+    "x": 46,
+    "y": 7.5,
+    "label": "6"
+   },
+   {
+    "id": "r19",
+    "team": "b",
+    "x": 53,
+    "y": 13,
+    "label": "19"
+   },
+   {
+    "id": "f2",
+    "team": "t",
+    "x": 73,
+    "y": 9,
+    "label": "F"
+   },
+   {
+    "id": "r21",
+    "team": "b",
+    "x": 22,
+    "y": 20.5,
+    "label": "21"
+   },
+   {
+    "id": "r17",
+    "team": "b",
+    "x": 78,
+    "y": 20.5,
+    "label": "17"
+   },
+   {
+    "id": "n7",
+    "team": "a",
+    "x": 28.5,
+    "y": 27,
+    "label": "7"
+   },
+   {
+    "id": "n8",
+    "team": "a",
+    "x": 41,
+    "y": 25.5,
+    "label": "8"
+   },
+   {
+    "id": "n10",
+    "team": "a",
+    "x": 59.5,
+    "y": 25.5,
+    "label": "10"
+   },
+   {
+    "id": "n11",
+    "team": "a",
+    "x": 71.5,
+    "y": 27,
+    "label": "11"
+   },
+   {
+    "id": "f3",
+    "team": "t",
+    "x": 50,
+    "y": 30,
+    "label": "F"
+   },
+   {
+    "id": "r20",
+    "team": "b",
+    "x": 35,
+    "y": 34.5,
+    "label": "20"
+   },
+   {
+    "id": "r18",
+    "team": "b",
+    "x": 65.5,
+    "y": 34.5,
+    "label": "18"
+   },
+   {
+    "id": "n9",
+    "team": "a",
+    "x": 43,
+    "y": 42,
+    "label": "9"
+   },
+   {
+    "id": "r16",
+    "team": "b",
+    "x": 50,
+    "y": 47.5,
+    "label": "16"
+   },
+   {
+    "id": "f4",
+    "team": "t",
+    "x": 24,
+    "y": 48,
+    "label": "F"
+   },
+   {
+    "id": "f5",
+    "team": "t",
+    "x": 76,
+    "y": 48,
+    "label": "F"
+   },
+   {
+    "id": "T",
+    "team": "c",
+    "x": 62,
+    "y": 55.3,
+    "label": "T"
+   }
+  ],
+  "balls": [
+   {
+    "id": "b1",
+    "x": 76.6,
+    "y": 48.6
+   },
+   {
+    "id": "s1",
+    "x": 65.5,
+    "y": 55.8
+   },
+   {
+    "id": "s2",
+    "x": 68,
+    "y": 55.8
+   }
+  ],
+  "dims": [
+   {
+    "x1": 18,
+    "y1": 58.6,
+    "x2": 82,
+    "y2": 58.6,
+    "text": "40 m"
+   },
+   {
+    "x1": 90,
+    "y1": 4,
+    "x2": 90,
+    "y2": 51,
+    "text": "35 m"
+   }
+  ],
+  "steps": [
+   {
+    "label": "Elf gegen sechs, Neon im Eins-Vier-Eins",
+    "say": "Team Rot hält mit den fünf Springern den Ball, elf gegen sechs. Neon steht im Eins-Vier-Eins. Vorn der Neuner, dahinter die Viererkette, ganz hinten der Sechser. Rot spielt hinten quer, vom Springer über den roten Sechser auf die andere Seite. Die Kette schiebt mit.",
+    "moves": [
+     {
+      "who": "b1",
+      "to": [
+       50.6,
+       48.1
+      ],
+      "type": "pass",
+      "delay": 9.8
+     },
+     {
+      "who": "n9",
+      "to": [
+       46,
+       44.5
+      ],
+      "type": "lauf",
+      "delay": 10.2
+     },
+     {
+      "who": "b1",
+      "to": [
+       24.6,
+       48.6
+      ],
+      "type": "pass",
+      "delay": 12.0
+     },
+     {
+      "who": "n7",
+      "to": [
+       26.5,
+       28
+      ],
+      "type": "lauf",
+      "delay": 13.6
+     },
+     {
+      "who": "n8",
+      "to": [
+       38.5,
+       27
+      ],
+      "type": "lauf",
+      "delay": 13.6
+     },
+     {
+      "who": "n10",
+      "to": [
+       56.5,
+       26.5
+      ],
+      "type": "lauf",
+      "delay": 13.6
+     },
+     {
+      "who": "n11",
+      "to": [
+       68,
+       27.5
+      ],
+      "type": "lauf",
+      "delay": 13.6
+     },
+     {
+      "who": "n6",
+      "to": [
+       43.5,
+       8
+      ],
+      "type": "lauf",
+      "delay": 13.9
+     }
+    ]
+   },
+   {
+    "label": "Neuner läuft im Bogen an, Rückpass zu",
+    "say": "Jetzt läuft der Neuner an, im Bogen von innen. Damit ist der Rückpass auf den roten Sechser zu, und der Ball bleibt auf dieser Seite. Das ist das Zeichen für die Kette. Alle vier schieben rüber und rücken vor.",
+    "moves": [
+     {
+      "who": "n9",
+      "to": [
+       41.5,
+       47.5
+      ],
+      "type": "lauf",
+      "delay": 0.6
+     },
+     {
+      "who": "n9",
+      "to": [
+       34,
+       47.5
+      ],
+      "type": "lauf",
+      "after": true
+     },
+     {
+      "who": "n7",
+      "to": [
+       26,
+       32
+      ],
+      "type": "lauf",
+      "delay": 9.6
+     },
+     {
+      "who": "n8",
+      "to": [
+       37.5,
+       30
+      ],
+      "type": "lauf",
+      "delay": 9.6
+     },
+     {
+      "who": "n10",
+      "to": [
+       55,
+       28.5
+      ],
+      "type": "lauf",
+      "delay": 9.6
+     },
+     {
+      "who": "n11",
+      "to": [
+       66,
+       29.5
+      ],
+      "type": "lauf",
+      "delay": 9.6
+     },
+     {
+      "who": "n6",
+      "to": [
+       42,
+       9
+      ],
+      "type": "lauf",
+      "delay": 9.9
+     }
+    ]
+   },
+   {
+    "label": "Pass ins Zentrum, die Kette greift zu",
+    "say": "Dem Springer bleibt nur der Pass nach vorn auf den roten Zehner. Darauf hat Neon gewartet. Der Mann außen und der Neuner machen zu, und der Achter geht drauf. Er nimmt dem roten Zehner den Ball ab.",
+    "moves": [
+     {
+      "who": "b1",
+      "to": [
+       35.6,
+       35.1
+      ],
+      "type": "pass",
+      "delay": 1.6
+     },
+     {
+      "who": "n7",
+      "to": [
+       31,
+       33
+      ],
+      "type": "lauf",
+      "delay": 5.6
+     },
+     {
+      "who": "n9",
+      "to": [
+       37.5,
+       39.5
+      ],
+      "type": "lauf",
+      "delay": 5.8
+     },
+     {
+      "who": "n8",
+      "type": "abnehmen",
+      "delay": 8.2,
+      "ball": "b1"
+     }
+    ]
+   },
+   {
+    "label": "Ball erobert, die Rollen wechseln",
+    "say": "Ball erobert, und sofort wechseln die Rollen. Der Achter spielt auf den Springer in der Mitte, und Neon macht das Feld breit. Team Rot muss sich jetzt selbst im Eins-Vier-Eins ordnen. Punkte gibt's keine. Neon hält den Ball mit den Springern, bis Rot ihn zurückholt.",
+    "moves": [
+     {
+      "who": "b1",
+      "to": [
+       50.6,
+       30.6
+      ],
+      "type": "pass",
+      "delay": 2.8
+     },
+     {
+      "who": "n8",
+      "to": [
+       33,
+       40
+      ],
+      "type": "lauf",
+      "delay": 4.4
+     },
+     {
+      "who": "n7",
+      "to": [
+       21.5,
+       32
+      ],
+      "type": "lauf",
+      "delay": 4.6
+     },
+     {
+      "who": "n11",
+      "to": [
+       78.5,
+       31
+      ],
+      "type": "lauf",
+      "delay": 4.6
+     },
+     {
+      "who": "n10",
+      "to": [
+       61,
+       21.5
+      ],
+      "type": "lauf",
+      "delay": 4.8
+     },
+     {
+      "who": "n9",
+      "to": [
+       44,
+       46
+      ],
+      "type": "lauf",
+      "delay": 4.8
+     },
+     {
+      "who": "r21",
+      "to": [
+       26.5,
+       25
+      ],
+      "type": "lauf",
+      "delay": 7.4
+     },
+     {
+      "who": "r20",
+      "to": [
+       41,
+       27.5
+      ],
+      "type": "lauf",
+      "delay": 7.4
+     },
+     {
+      "who": "r18",
+      "to": [
+       59,
+       27.5
+      ],
+      "type": "lauf",
+      "delay": 7.4
+     },
+     {
+      "who": "r17",
+      "to": [
+       73.5,
+       25
+      ],
+      "type": "lauf",
+      "delay": 7.4
+     },
+     {
+      "who": "r16",
+      "to": [
+       50,
+       40
+      ],
+      "type": "lauf",
+      "delay": 7.7
+     }
+    ]
+   }
+  ]
+ },
+ "versions": [
+  {
+   "label": "Coaching-Punkt",
+   "say": "Jetzt zum Coaching-Punkt: Der Neuner stellt den Rückpass zu, erst dann geht die Kette drauf.",
+   "title": "Rückpass zustellen",
+   "text": "Der Neuner läuft nicht gerade auf den Ball zu. Er kommt im Bogen von innen und nimmt dem Ballführenden den Pass zurück auf den roten Sechser und auf die andere Seite. Jetzt weiß die Kette, wohin das Spiel geht. Sie rückt vor, greift früh zu und holt den Ball weit vorn.",
+   "board": {
+    "players": [
+     {
+      "id": "f1",
+      "team": "t",
+      "x": 27,
+      "y": 9,
+      "label": "F"
+     },
+     {
+      "id": "n6",
+      "team": "a",
+      "x": 46,
+      "y": 7.5,
+      "label": "6"
+     },
+     {
+      "id": "r19",
+      "team": "b",
+      "x": 53,
+      "y": 13,
+      "label": "19"
+     },
+     {
+      "id": "f2",
+      "team": "t",
+      "x": 73,
+      "y": 9,
+      "label": "F"
+     },
+     {
+      "id": "r21",
+      "team": "b",
+      "x": 22,
+      "y": 20.5,
+      "label": "21"
+     },
+     {
+      "id": "r17",
+      "team": "b",
+      "x": 78,
+      "y": 20.5,
+      "label": "17"
+     },
+     {
+      "id": "n7",
+      "team": "a",
+      "x": 28.5,
+      "y": 27,
+      "label": "7"
+     },
+     {
+      "id": "n8",
+      "team": "a",
+      "x": 41,
+      "y": 25.5,
+      "label": "8"
+     },
+     {
+      "id": "n10",
+      "team": "a",
+      "x": 59.5,
+      "y": 25.5,
+      "label": "10"
+     },
+     {
+      "id": "n11",
+      "team": "a",
+      "x": 71.5,
+      "y": 27,
+      "label": "11"
+     },
+     {
+      "id": "f3",
+      "team": "t",
+      "x": 50,
+      "y": 30,
+      "label": "F"
+     },
+     {
+      "id": "r20",
+      "team": "b",
+      "x": 35,
+      "y": 34.5,
+      "label": "20"
+     },
+     {
+      "id": "r18",
+      "team": "b",
+      "x": 65.5,
+      "y": 34.5,
+      "label": "18"
+     },
+     {
+      "id": "n9",
+      "team": "a",
+      "x": 43,
+      "y": 42,
+      "label": "9"
+     },
+     {
+      "id": "r16",
+      "team": "b",
+      "x": 50,
+      "y": 47.5,
+      "label": "16"
+     },
+     {
+      "id": "f4",
+      "team": "t",
+      "x": 24,
+      "y": 48,
+      "label": "F"
+     },
+     {
+      "id": "f5",
+      "team": "t",
+      "x": 76,
+      "y": 48,
+      "label": "F"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 62,
+      "y": 55.3,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b1",
+      "x": 24.6,
+      "y": 48.6
+     },
+     {
+      "id": "s1",
+      "x": 65.5,
+      "y": 55.8
+     },
+     {
+      "id": "s2",
+      "x": 68,
+      "y": 55.8
+     }
+    ],
+    "steps": [
+     {
+      "label": "Im Bogen anlaufen, nicht gerade",
+      "say": "Der Springer hat den Ball. Der Neuner läuft ihn nicht gerade an, er kommt im Bogen von innen. So steht er genau im Rückpass auf den roten Sechser, und der Weg auf die andere Seite ist zu.",
+      "moves": [
+       {
+        "who": "n9",
+        "to": [
+         41,
+         46.5
+        ],
+        "type": "lauf",
+        "delay": 2.4
+       },
+       {
+        "who": "n9",
+        "to": [
+         34,
+         47.5
+        ],
+        "type": "lauf",
+        "after": true
+       }
+      ]
+     },
+     {
+      "label": "Die Kette schiebt rüber und rückt vor",
+      "say": "Jetzt weiß jeder, wo der Ball bleibt. Die Kette schiebt rüber und rückt ein paar Meter vor. Die Abstände bleiben klein, der Sechser schiebt hinten mit und dirigiert.",
+      "moves": [
+       {
+        "who": "n7",
+        "to": [
+         26,
+         31.5
+        ],
+        "type": "lauf",
+        "delay": 2.6
+       },
+       {
+        "who": "n8",
+        "to": [
+         37.5,
+         29.5
+        ],
+        "type": "lauf",
+        "delay": 2.6
+       },
+       {
+        "who": "n10",
+        "to": [
+         55,
+         28.5
+        ],
+        "type": "lauf",
+        "delay": 2.6
+       },
+       {
+        "who": "n11",
+        "to": [
+         66,
+         29.5
+        ],
+        "type": "lauf",
+        "delay": 2.6
+       },
+       {
+        "who": "n6",
+        "to": [
+         42.5,
+         8.5
+        ],
+        "type": "lauf",
+        "delay": 7.6
+       }
+      ]
+     },
+     {
+      "label": "Früh zugreifen, Ball weit vorn erobert",
+      "say": "Der rote Linksaußen kommt an der Linie entgegen und kriegt den Ball. Aber der Neon-Spieler außen ist sofort da und nimmt ihm den Ball ab. Weit vorn erobert, und zurück konnte Rot nicht mehr.",
+      "moves": [
+       {
+        "who": "r21",
+        "to": [
+         21.5,
+         36.5
+        ],
+        "type": "lauf",
+        "delay": 0.4
+       },
+       {
+        "who": "b1",
+        "to": [
+         22.1,
+         37.1
+        ],
+        "type": "pass",
+        "delay": 3.0
+       },
+       {
+        "who": "n7",
+        "type": "abnehmen",
+        "delay": 5.4,
+        "ball": "b1"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "label": "Coaching-Punkt",
+   "say": "Der zweite Coaching-Punkt: Gemeinsam pressen und das Feld abschneiden.",
+   "title": "Feld abschneiden",
+   "text": "Ist der Ball außen, presst die ganze Kette zusammen. Der Mann außen läuft an, der Nächste sichert schräg dahinter, der Sechser schiebt mit. So bleibt für Rot nur ein kleines Stück Feld. Dann kommt der Pass, auf den Neon wartet.",
+   "board": {
+    "players": [
+     {
+      "id": "f1",
+      "team": "t",
+      "x": 27,
+      "y": 9,
+      "label": "F"
+     },
+     {
+      "id": "n6",
+      "team": "a",
+      "x": 46,
+      "y": 7.5,
+      "label": "6"
+     },
+     {
+      "id": "r19",
+      "team": "b",
+      "x": 53,
+      "y": 13,
+      "label": "19"
+     },
+     {
+      "id": "f2",
+      "team": "t",
+      "x": 73,
+      "y": 9,
+      "label": "F"
+     },
+     {
+      "id": "r21",
+      "team": "b",
+      "x": 22,
+      "y": 20.5,
+      "label": "21"
+     },
+     {
+      "id": "r17",
+      "team": "b",
+      "x": 78,
+      "y": 30.5,
+      "label": "17"
+     },
+     {
+      "id": "n7",
+      "team": "a",
+      "x": 28.5,
+      "y": 27,
+      "label": "7"
+     },
+     {
+      "id": "n8",
+      "team": "a",
+      "x": 41,
+      "y": 25.5,
+      "label": "8"
+     },
+     {
+      "id": "n10",
+      "team": "a",
+      "x": 59.5,
+      "y": 25.5,
+      "label": "10"
+     },
+     {
+      "id": "n11",
+      "team": "a",
+      "x": 71.5,
+      "y": 27,
+      "label": "11"
+     },
+     {
+      "id": "f3",
+      "team": "t",
+      "x": 50,
+      "y": 30,
+      "label": "F"
+     },
+     {
+      "id": "r20",
+      "team": "b",
+      "x": 35,
+      "y": 34.5,
+      "label": "20"
+     },
+     {
+      "id": "r18",
+      "team": "b",
+      "x": 65.5,
+      "y": 34.5,
+      "label": "18"
+     },
+     {
+      "id": "n9",
+      "team": "a",
+      "x": 43,
+      "y": 42,
+      "label": "9"
+     },
+     {
+      "id": "r16",
+      "team": "b",
+      "x": 50,
+      "y": 47.5,
+      "label": "16"
+     },
+     {
+      "id": "f4",
+      "team": "t",
+      "x": 24,
+      "y": 48,
+      "label": "F"
+     },
+     {
+      "id": "f5",
+      "team": "t",
+      "x": 76,
+      "y": 48,
+      "label": "F"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 62,
+      "y": 55.3,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b1",
+      "x": 76.6,
+      "y": 48.6
+     },
+     {
+      "id": "s1",
+      "x": 65.5,
+      "y": 55.8
+     },
+     {
+      "id": "s2",
+      "x": 68,
+      "y": 55.8
+     }
+    ],
+    "steps": [
+     {
+      "label": "Ball nach außen, alle schieben rüber",
+      "say": "Der Springer spielt außen auf den roten Rechtsaußen. Sofort läuft ihn der Neon-Spieler außen von innen an. Die ganze Kette schiebt mit rüber, und der Neuner macht den Weg zurück durch die Mitte zu.",
+      "moves": [
+       {
+        "who": "b1",
+        "to": [
+         78.6,
+         31.1
+        ],
+        "type": "pass",
+        "delay": 0.8
+       },
+       {
+        "who": "n11",
+        "to": [
+         75.5,
+         26.5
+        ],
+        "type": "lauf",
+        "delay": 3.4
+       },
+       {
+        "who": "n10",
+        "to": [
+         66.5,
+         27.5
+        ],
+        "type": "lauf",
+        "delay": 6.8
+       },
+       {
+        "who": "n8",
+        "to": [
+         51.5,
+         25.5
+        ],
+        "type": "lauf",
+        "delay": 6.8
+       },
+       {
+        "who": "n7",
+        "to": [
+         38,
+         27
+        ],
+        "type": "lauf",
+        "delay": 6.8
+       },
+       {
+        "who": "n9",
+        "to": [
+         56,
+         43.5
+        ],
+        "type": "lauf",
+        "delay": 9.0
+       }
+      ]
+     },
+     {
+      "label": "Sichern, und das Feld wird klein",
+      "say": "Der Zehner sichert schräg dahinter. Hinten schiebt der Sechser rüber und macht die Linie zu. Nach vorn geht für den Roten nichts mehr, ihm bleibt nur ein kleines Stück Feld.",
+      "moves": [
+       {
+        "who": "n10",
+        "to": [
+         69.5,
+         30
+        ],
+        "type": "lauf",
+        "delay": 0.4
+       },
+       {
+        "who": "n6",
+        "to": [
+         64,
+         10.5
+        ],
+        "type": "lauf",
+        "delay": 2.6
+       }
+      ]
+     },
+     {
+      "label": "Der Pass kommt, der Zehner greift zu",
+      "say": "Also spielt er quer auf den roten Achter. Genau auf den Pass hat der Zehner gewartet. Er geht drauf und nimmt ihm den Ball ab.",
+      "moves": [
+       {
+        "who": "b1",
+        "to": [
+         66.1,
+         35.1
+        ],
+        "type": "pass",
+        "delay": 0.8
+       },
+       {
+        "who": "n10",
+        "type": "abnehmen",
+        "delay": 4.6,
+        "ball": "b1"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

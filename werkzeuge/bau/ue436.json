@@ -1,0 +1,1004 @@
+{
+ "title": "Sechser im Rondo unter Druck",
+ "code": "UE-436",
+ "kind": "Spielform",
+ "focuses": [
+  "Ballannahme",
+  "Passspiel",
+  "Zusammenspiel"
+ ],
+ "age_groups": [
+  "A-Jugend",
+  "Amateure"
+ ],
+ "altersbereiche": [
+  "U18+"
+ ],
+ "duration_minutes": 15,
+ "players_min": 8,
+ "players_max": 8,
+ "field_size": "9 x 14 m",
+ "description": "Drei gegen drei plus zwei Springer auf engem Raum. Team Neon hält den Ball und spielt immer wieder über seinen Sechser in der Mitte, der unter Druck annimmt und weiterleitet. Acht Pässe am Stück mit dem Sechser geben einen Punkt. Erobert Team Rot den Ball, tauschen die Teams sofort die Rollen.",
+ "organisation": [
+  "Aufbauen: Ein Feld von 9 mal 14 Metern mit Hütchen an den Ecken abstecken.",
+  "Verteilen: Drei gegen drei plus zwei Springer. Team Neon hat den Ball: ein Sechser in der Mitte und je ein Außenspieler an den beiden langen Linien. Die Springer stehen an den kurzen Seiten und spielen immer mit dem Team am Ball. Team Rot jagt mit drei Spielern im Feld. Der Trainer steht mit Bällen am Rand.",
+  "Ablauf: Team Neon hält den Ball. Außenspieler und Springer bleiben auf ihren Linien, nur der Sechser bewegt sich frei im Feld. Die Roten dürfen überall hin. Der Ball soll immer wieder über den Sechser laufen.",
+  "Wertung und Wechsel: Acht Pässe am Stück, bei denen der Sechser mindestens einmal am Ball war, geben einen Punkt. Erobert Team Rot den Ball, wird sofort getauscht: Zwei Rote gehen an die Linien, einer bleibt als Sechser in der Mitte, und Neon jagt im Feld. Die Springer bleiben."
+ ],
+ "organisation_show": [
+  "lines",
+  "cones",
+  "players",
+  "balls,arrows"
+ ],
+ "coaching_points": [
+  "Umschauen, bevor der Ball kommt",
+  "Wenige Kontakte, der Ball läuft schnell",
+  "Weg vom Ball stehen, im richtigen Moment kommen",
+  "Offen annehmen und nach vorn spielen"
+ ],
+ "materials": [
+  "4 Hütchen",
+  "Leibchen in drei Farben",
+  "Viele Bälle"
+ ],
+ "access": "abo",
+ "hidden": true,
+ "wartet_auf_ton": true,
+ "say_intro": "Sechser im Rondo unter Druck. Drei gegen drei plus zwei Springer. Team Neon hält den Ball, und der soll immer wieder über den Sechser in der Mitte laufen. Acht Pässe am Stück mit dem Sechser geben einen Punkt. Holen sich die Roten den Ball, wird sofort getauscht.",
+ "board": {
+  "lines": [
+   {
+    "type": "rect",
+    "x": 14,
+    "y": 4,
+    "w": 72,
+    "h": 46
+   }
+  ],
+  "cones": [
+   {
+    "x": 14,
+    "y": 4,
+    "color": "orange"
+   },
+   {
+    "x": 86,
+    "y": 4,
+    "color": "orange"
+   },
+   {
+    "x": 14,
+    "y": 50,
+    "color": "orange"
+   },
+   {
+    "x": 86,
+    "y": 50,
+    "color": "orange"
+   }
+  ],
+  "players": [
+   {
+    "id": "f1",
+    "team": "t",
+    "x": 14,
+    "y": 27,
+    "label": "F"
+   },
+   {
+    "id": "f2",
+    "team": "t",
+    "x": 86,
+    "y": 27,
+    "label": "F"
+   },
+   {
+    "id": "n5",
+    "team": "a",
+    "x": 30,
+    "y": 4,
+    "label": "5"
+   },
+   {
+    "id": "n2",
+    "team": "a",
+    "x": 40,
+    "y": 50,
+    "label": "2"
+   },
+   {
+    "id": "n6",
+    "team": "a",
+    "x": 45,
+    "y": 29,
+    "label": "6"
+   },
+   {
+    "id": "r18",
+    "team": "b",
+    "x": 53.5,
+    "y": 25.5,
+    "label": "18"
+   },
+   {
+    "id": "r16",
+    "team": "b",
+    "x": 36,
+    "y": 20.5,
+    "label": "16"
+   },
+   {
+    "id": "r19",
+    "team": "b",
+    "x": 27,
+    "y": 38.5,
+    "label": "19"
+   },
+   {
+    "id": "T",
+    "team": "c",
+    "x": 66,
+    "y": 55.5,
+    "label": "T"
+   }
+  ],
+  "balls": [
+   {
+    "id": "b1",
+    "x": 14.6,
+    "y": 27.6
+   },
+   {
+    "id": "s1",
+    "x": 62.5,
+    "y": 56
+   },
+   {
+    "id": "s2",
+    "x": 60,
+    "y": 56
+   }
+  ],
+  "steps": [
+   {
+    "label": "Anspiel auf den Sechser: eins",
+    "say": "Der Springer links hat den Ball. In der Mitte wartet der Sechser, ein Roter steht direkt in seinem Rücken. Der Sechser löst sich zwei Schritte, schaut zum Ball und bekommt ihn in den Fuß. Das ist Pass eins.",
+    "moves": [
+     {
+      "who": "n6",
+      "to": [
+       42,
+       31
+      ],
+      "type": "lauf",
+      "delay": 6.6
+     },
+     {
+      "who": "n6",
+      "to": [
+       20.2,
+       28.3
+      ],
+      "type": "blick",
+      "delay": 8.4,
+      "dauer": 1.4
+     },
+     {
+      "who": "b1",
+      "to": [
+       42.6,
+       31.6
+      ],
+      "type": "pass",
+      "after": true
+     },
+     {
+      "who": "r18",
+      "to": [
+       47.5,
+       27.5
+      ],
+      "type": "lauf",
+      "delay": 9.4
+     },
+     {
+      "who": "r16",
+      "to": [
+       33,
+       24
+      ],
+      "type": "lauf",
+      "delay": 9.8
+     }
+    ]
+   },
+   {
+    "label": "Aufdrehen, raus an die Linie: zwei",
+    "say": "Der Rote drückt von hinten. Aber der Sechser steht offen, und sein Blick geht raus zur Linie. Dort hat sich der Außenspieler freigelaufen. Der Sechser dreht auf und spielt ihn an. Zwei.",
+    "moves": [
+     {
+      "who": "n5",
+      "to": [
+       45,
+       4
+      ],
+      "type": "lauf",
+      "delay": 2.0
+     },
+     {
+      "who": "n6",
+      "to": [
+       45.0,
+       9.2
+      ],
+      "type": "blick",
+      "delay": 3.6,
+      "von": [
+       20.2,
+       28.3
+      ],
+      "dauer": 1.3
+     },
+     {
+      "who": "n6",
+      "to": [
+       45.6,
+       4.6
+      ],
+      "type": "dreh",
+      "delay": 8.4
+     },
+     {
+      "who": "b1",
+      "to": [
+       45.6,
+       4.6
+      ],
+      "type": "pass",
+      "after": true
+     },
+     {
+      "who": "r16",
+      "to": [
+       40,
+       14
+      ],
+      "type": "lauf",
+      "delay": 10.4
+     },
+     {
+      "who": "r19",
+      "to": [
+       36,
+       32
+      ],
+      "type": "lauf",
+      "delay": 10.6
+     }
+    ]
+   },
+   {
+    "label": "Durch zum Springer: drei, vier",
+    "say": "Der Außenspieler spielt sofort nach vorn, zum Springer rechts. Drei. Vom einen Ende zum anderen, und der Sechser war dabei. Die Roten müssen hinterher. Der Springer legt raus an die andere Linie. Vier.",
+    "moves": [
+     {
+      "who": "b1",
+      "to": [
+       86.6,
+       27.6
+      ],
+      "type": "pass",
+      "delay": 1.2
+     },
+     {
+      "who": "r18",
+      "to": [
+       70,
+       23
+      ],
+      "type": "lauf",
+      "delay": 4.6
+     },
+     {
+      "who": "n6",
+      "to": [
+       56,
+       34
+      ],
+      "type": "lauf",
+      "delay": 5.4
+     },
+     {
+      "who": "n2",
+      "to": [
+       64,
+       50
+      ],
+      "type": "lauf",
+      "delay": 6.0
+     },
+     {
+      "who": "r16",
+      "to": [
+       52,
+       17
+      ],
+      "type": "lauf",
+      "delay": 7.6
+     },
+     {
+      "who": "r19",
+      "to": [
+       54,
+       42
+      ],
+      "type": "lauf",
+      "delay": 7.8
+     },
+     {
+      "who": "b1",
+      "to": [
+       64.6,
+       50.6
+      ],
+      "type": "pass",
+      "delay": 9.6
+     }
+    ]
+   },
+   {
+    "label": "Fünf bis acht: Punkt",
+    "say": "Weiter geht's. Rein zum Sechser, fünf. Der dreht auf und spielt lang zum Springer links, sechs. Raus an die Linie, sieben. Und wieder zurück, acht. Acht Pässe am Stück, und der Sechser war dabei. Das gibt einen Punkt für Team Neon.",
+    "moves": [
+     {
+      "who": "n5",
+      "to": [
+       28,
+       4
+      ],
+      "type": "lauf",
+      "delay": 0.3
+     },
+     {
+      "who": "b1",
+      "to": [
+       56.6,
+       34.6
+      ],
+      "type": "pass",
+      "delay": 1.0
+     },
+     {
+      "who": "n6",
+      "to": [
+       14.6,
+       27.6
+      ],
+      "type": "dreh",
+      "delay": 2.6
+     },
+     {
+      "who": "b1",
+      "to": [
+       14.6,
+       27.6
+      ],
+      "type": "pass",
+      "after": true
+     },
+     {
+      "who": "r16",
+      "to": [
+       36,
+       21
+      ],
+      "type": "lauf",
+      "delay": 5.6
+     },
+     {
+      "who": "b1",
+      "to": [
+       28.6,
+       4.6
+      ],
+      "type": "pass",
+      "delay": 6.2
+     },
+     {
+      "who": "n6",
+      "to": [
+       45,
+       29
+      ],
+      "type": "lauf",
+      "delay": 6.6
+     },
+     {
+      "who": "r19",
+      "to": [
+       38,
+       37
+      ],
+      "type": "lauf",
+      "delay": 6.8
+     },
+     {
+      "who": "r18",
+      "to": [
+       54,
+       26
+      ],
+      "type": "lauf",
+      "delay": 7.0
+     },
+     {
+      "who": "b1",
+      "to": [
+       14.6,
+       27.6
+      ],
+      "type": "pass",
+      "delay": 7.9
+     }
+    ]
+   },
+   {
+    "label": "Rot fängt ab: Rollen tauschen",
+    "say": "Der Springer sucht wieder den Sechser. Aber ein Roter läuft in den Pass und hat den Ball. Sofort wird getauscht. Er legt ab zum Springer, seine zwei Mitspieler laufen raus an die Linien, und er selbst bleibt als Sechser in der Mitte. Die beiden Außenspieler von Neon kommen rein und jagen mit. Die Springer bleiben. Ab jetzt zählt Team Rot seine Pässe.",
+    "moves": [
+     {
+      "who": "r16",
+      "to": [
+       31,
+       28
+      ],
+      "type": "lauf",
+      "delay": 2.4
+     },
+     {
+      "who": "b1",
+      "to": [
+       31.6,
+       28.6
+      ],
+      "type": "pass",
+      "delay": 2.6
+     },
+     {
+      "who": "b1",
+      "to": [
+       14.6,
+       27.6
+      ],
+      "type": "pass",
+      "delay": 7.0
+     },
+     {
+      "who": "r18",
+      "to": [
+       56,
+       4
+      ],
+      "type": "lauf",
+      "delay": 8.4
+     },
+     {
+      "who": "r19",
+      "to": [
+       46,
+       50
+      ],
+      "type": "lauf",
+      "delay": 8.8
+     },
+     {
+      "who": "r16",
+      "to": [
+       37,
+       27
+      ],
+      "type": "lauf",
+      "delay": 11.6
+     },
+     {
+      "who": "n5",
+      "to": [
+       26,
+       16
+      ],
+      "type": "lauf",
+      "delay": 14.2
+     },
+     {
+      "who": "n2",
+      "to": [
+       56,
+       38
+      ],
+      "type": "lauf",
+      "delay": 14.5
+     }
+    ]
+   }
+  ],
+  "dims": [
+   {
+    "x1": 14,
+    "y1": 58.6,
+    "x2": 86,
+    "y2": 58.6,
+    "text": "14 m"
+   },
+   {
+    "x1": 94,
+    "y1": 4,
+    "x2": 94,
+    "y2": 50,
+    "text": "9 m"
+   }
+  ]
+ },
+ "versions": [
+  {
+   "label": "Coaching-Punkt",
+   "say": "Jetzt zum Coaching-Punkt: Der Sechser steht auf der Seite weg vom Ball.",
+   "title": "Sechser weg vom Ball",
+   "text": "Ist der Ball außen, läuft der Sechser nicht hin, sondern geht auf die andere Seite. So steht er frei oder zieht einen Roten mit, und für den Mitspieler am Ball gehen zwei Passwege auf: rein zum Sechser und nach vorn zum Springer. Erst wenn der Mitspieler unter Druck kommt, läuft der Sechser entgegen und holt sich den Ball.",
+   "board": {
+    "players": [
+     {
+      "id": "f1",
+      "team": "t",
+      "x": 14,
+      "y": 27,
+      "label": "F"
+     },
+     {
+      "id": "f2",
+      "team": "t",
+      "x": 86,
+      "y": 14,
+      "label": "F"
+     },
+     {
+      "id": "n5",
+      "team": "a",
+      "x": 33,
+      "y": 4,
+      "label": "5"
+     },
+     {
+      "id": "n2",
+      "team": "a",
+      "x": 40,
+      "y": 50,
+      "label": "2"
+     },
+     {
+      "id": "n6",
+      "team": "a",
+      "x": 44.5,
+      "y": 27,
+      "label": "6"
+     },
+     {
+      "id": "r18",
+      "team": "b",
+      "x": 53,
+      "y": 22,
+      "label": "18"
+     },
+     {
+      "id": "r16",
+      "team": "b",
+      "x": 36,
+      "y": 20.5,
+      "label": "16"
+     },
+     {
+      "id": "r19",
+      "team": "b",
+      "x": 27,
+      "y": 38.5,
+      "label": "19"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 66,
+      "y": 55.5,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b1",
+      "x": 14.6,
+      "y": 27.6
+     },
+     {
+      "id": "s1",
+      "x": 62.5,
+      "y": 56
+     },
+     {
+      "id": "s2",
+      "x": 60,
+      "y": 56
+     }
+    ],
+    "steps": [
+     {
+      "label": "Ball außen: Der Sechser geht weg",
+      "say": "Der Springer spielt raus an die Linie. Zwei Rote schieben sofort zum Ball. Und der Sechser? Der läuft nicht hinterher. Er geht auf die andere Seite, weg vom Ball und weg vom Druck.",
+      "moves": [
+       {
+        "who": "b1",
+        "to": [
+         33.6,
+         4.6
+        ],
+        "type": "pass",
+        "delay": 0.6
+       },
+       {
+        "who": "r16",
+        "to": [
+         41.5,
+         13
+        ],
+        "type": "lauf",
+        "delay": 2.6
+       },
+       {
+        "who": "r18",
+        "to": [
+         51,
+         20
+        ],
+        "type": "lauf",
+        "delay": 2.9
+       },
+       {
+        "who": "r19",
+        "to": [
+         32,
+         26
+        ],
+        "type": "lauf",
+        "delay": 3.4
+       },
+       {
+        "who": "n6",
+        "to": [
+         46,
+         34
+        ],
+        "type": "lauf",
+        "delay": 7.4
+       }
+      ]
+     },
+     {
+      "label": "Kopf hoch: Zwei Wege sind offen",
+      "say": "Der Außenspieler nimmt den Kopf hoch. Zwei Wege sind offen. Nach vorn zum Springer, oder rein zum freien Sechser. Beides können die Roten nicht zustellen. Er spielt rein zum Sechser.",
+      "moves": [
+       {
+        "who": "n5",
+        "to": [
+         41.9,
+         24.1
+        ],
+        "type": "blick",
+        "delay": 0.4,
+        "von": [
+         54.6,
+         8.3
+        ],
+        "dauer": 4.0
+       },
+       {
+        "who": "n5",
+        "to": [
+         86.6,
+         14.6
+        ],
+        "type": "option",
+        "delay": 3.6
+       },
+       {
+        "who": "n5",
+        "to": [
+         46.6,
+         34.6
+        ],
+        "type": "option",
+        "delay": 5.4
+       },
+       {
+        "who": "b1",
+        "to": [
+         46.6,
+         34.6
+        ],
+        "type": "pass",
+        "delay": 9.8
+       }
+      ]
+     },
+     {
+      "label": "Offen annehmen, nach vorn spielen",
+      "say": "Der Sechser hat Zeit, weil er weg vom Ball stand. Er nimmt offen an, der erste Kontakt geht nach vorn. Und dann spielt er durch zum Springer rechts.",
+      "moves": [
+       {
+        "who": "n6",
+        "to": [
+         50,
+         33
+        ],
+        "type": "dribbling",
+        "delay": 3.6,
+        "ball": "b1"
+       },
+       {
+        "who": "r18",
+        "to": [
+         53,
+         25
+        ],
+        "type": "lauf",
+        "delay": 4.2
+       },
+       {
+        "who": "b1",
+        "to": [
+         86.6,
+         14.6
+        ],
+        "type": "pass",
+        "delay": 6.8
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "label": "Steigerung",
+   "say": "Und jetzt die Steigerung: Eine Linie teilt das Feld. Steht der Sechser in der Hälfte mit dem Ball, hat er nur einen Kontakt.",
+   "title": "Ballhälfte: nur ein Kontakt",
+   "text": "Eine gestrichelte Linie teilt das Feld in zwei Hälften. Steht der Sechser in derselben Hälfte wie der Ball, darf er nur direkt spielen, am besten auf einen Mitspieler, der nach vorn schaut. In der anderen Hälfte hat er freie Kontakte. Braucht er in der Ballhälfte mehr als einen Kontakt, ruft der Trainer, und der Ball geht an Team Rot.",
+   "board": {
+    "players": [
+     {
+      "id": "f1",
+      "team": "t",
+      "x": 14,
+      "y": 27,
+      "label": "F"
+     },
+     {
+      "id": "f2",
+      "team": "t",
+      "x": 86,
+      "y": 27,
+      "label": "F"
+     },
+     {
+      "id": "n5",
+      "team": "a",
+      "x": 30,
+      "y": 4,
+      "label": "5"
+     },
+     {
+      "id": "n2",
+      "team": "a",
+      "x": 44,
+      "y": 50,
+      "label": "2"
+     },
+     {
+      "id": "n6",
+      "team": "a",
+      "x": 43,
+      "y": 28,
+      "label": "6"
+     },
+     {
+      "id": "r18",
+      "team": "b",
+      "x": 51.5,
+      "y": 25,
+      "label": "18"
+     },
+     {
+      "id": "r16",
+      "team": "b",
+      "x": 34,
+      "y": 20,
+      "label": "16"
+     },
+     {
+      "id": "r19",
+      "team": "b",
+      "x": 34.5,
+      "y": 38.5,
+      "label": "19"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 66,
+      "y": 55.5,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b1",
+      "x": 14.6,
+      "y": 27.6
+     },
+     {
+      "id": "s1",
+      "x": 62.5,
+      "y": 56
+     },
+     {
+      "id": "s2",
+      "x": 60,
+      "y": 56
+     }
+    ],
+    "steps": [
+     {
+      "label": "Sechser in der Ballhälfte",
+      "say": "Eine Linie teilt jetzt das Feld in zwei Hälften. Der Ball ist beim Springer links, und der Sechser steht in derselben Hälfte. Für ihn heißt das: nur ein Kontakt. Der Außenspieler bietet sich schon an.",
+      "moves": [
+       {
+        "who": "r18",
+        "to": [
+         48,
+         27.5
+        ],
+        "type": "lauf",
+        "delay": 6.0
+       },
+       {
+        "who": "n5",
+        "to": [
+         42,
+         4
+        ],
+        "type": "lauf",
+        "delay": 9.8
+       }
+      ]
+     },
+     {
+      "label": "Ein Kontakt: prallen lassen",
+      "say": "Der Pass kommt, der Rote ist sofort da. Der Sechser lässt direkt prallen, raus zum Außenspieler. Der sieht das ganze Feld vor sich und spielt weiter, rüber in die andere Hälfte zum Springer.",
+      "moves": [
+       {
+        "who": "b1",
+        "to": [
+         43.6,
+         28.6
+        ],
+        "type": "pass",
+        "delay": 1.8
+       },
+       {
+        "who": "b1",
+        "to": [
+         42.6,
+         4.6
+        ],
+        "type": "pass",
+        "after": true
+       },
+       {
+        "who": "b1",
+        "to": [
+         86.6,
+         27.6
+        ],
+        "type": "pass",
+        "delay": 8.8
+       }
+      ]
+     },
+     {
+      "label": "Andere Hälfte: freie Kontakte",
+      "say": "Jetzt ist der Ball drüben, und die Roten laufen hinterher. Der Sechser bleibt weg, in der anderen Hälfte. Dort hat er freie Kontakte. Der Springer spielt ihn lang an. Er nimmt mit, hat Zeit und spielt raus an die Linie.",
+      "moves": [
+       {
+        "who": "r18",
+        "to": [
+         66,
+         22
+        ],
+        "type": "lauf",
+        "delay": 1.2
+       },
+       {
+        "who": "r16",
+        "to": [
+         54,
+         13
+        ],
+        "type": "lauf",
+        "delay": 1.5
+       },
+       {
+        "who": "r19",
+        "to": [
+         57,
+         41
+        ],
+        "type": "lauf",
+        "delay": 1.8
+       },
+       {
+        "who": "n6",
+        "to": [
+         43,
+         34
+        ],
+        "type": "lauf",
+        "delay": 4.0
+       },
+       {
+        "who": "b1",
+        "to": [
+         43.6,
+         34.6
+        ],
+        "type": "pass",
+        "delay": 8.4
+       },
+       {
+        "who": "n6",
+        "to": [
+         46,
+         38
+        ],
+        "type": "dribbling",
+        "delay": 10.6,
+        "ball": "b1"
+       },
+       {
+        "who": "b1",
+        "to": [
+         44.6,
+         50.6
+        ],
+        "type": "pass",
+        "delay": 12.0
+       }
+      ]
+     }
+    ],
+    "lines": [
+     {
+      "type": "rect",
+      "x": 14,
+      "y": 4,
+      "w": 72,
+      "h": 46
+     },
+     {
+      "type": "line",
+      "x1": 50,
+      "y1": 4,
+      "x2": 50,
+      "y2": 50,
+      "dashed": true
+     }
+    ]
+   }
+  }
+ ]
+}

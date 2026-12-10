@@ -266,4 +266,14 @@ def regeln(u):
                           r"fünfzehn|sechzehn|siebzehn|achtzehn|neunzehn)\b", t)
             if m:
                 out.append(f"{where}: '{m.group(0)}' -> Position oder Rolle nennen (der Sechser, der Erste, sein Partner)")
+    if "U18+" in (u.get("altersbereiche") or []) and int(re.sub(r"\D", "", code or "0") or 0) >= 420:
+        for v in u.get("versions") or []:
+            if len(v.get("title") or "") > 28:
+                out.append(f"{code} Fassung '{v.get('title')}': Titel hat {len(v['title'])} Zeichen, höchstens 28")
+            for st in (v.get("steps") or (v.get("board") or {}).get("steps") or []):
+                if len(st.get("label") or "") > 44:
+                    out.append(f"{code} Fassung '{v.get('title')}': Label '{st['label']}' hat {len(st['label'])} Zeichen, höchstens 44")
+        for st in (u.get("board") or {}).get("steps") or []:
+            if len(st.get("label") or "") > 44:
+                out.append(f"{code} Grundform: Label '{st['label']}' hat {len(st['label'])} Zeichen, höchstens 44")
     return out

@@ -1,0 +1,1096 @@
+{
+ "title": "Zehn Pässe öffnen die Minitore",
+ "code": "UE-443",
+ "kind": "Spielform",
+ "focuses": [
+  "Passspiel",
+  "Verteidigen",
+  "Umschalten"
+ ],
+ "age_groups": [
+  "A-Jugend",
+  "Amateure"
+ ],
+ "altersbereiche": [
+  "U18+"
+ ],
+ "duration_minutes": 15,
+ "players_min": 17,
+ "players_max": 17,
+ "field_size": "25 x 25 m",
+ "description": "Fünf gegen fünf mit fünf Springern auf einem Feld mit zwei Hälften. Team Neon hält den Ball und darf nach zehn Pässen in Folge in eins der beiden Minitore an der Mittellinie abschließen. Team Rot presst als Block. Erobert es den Ball, kontert es sofort auf eins der beiden großen Tore.",
+ "organisation": [
+  "Aufbauen: Ein Feld von 25 mal 25 Metern mit Mittellinie. An beiden Enden steht ein großes Tor. Genau in der Mitte stehen zwei Minitore Rücken an Rücken, jedes zeigt in eine Hälfte.",
+  "Verteilen: Team Neon und Team Rot spielen fünf gegen fünf. Dazu kommen fünf Springer, die immer mit dem Team am Ball spielen. Zwei stehen an jeder Seitenlinie, einer bewegt sich im Feld. In jedem großen Tor steht ein Torwart. Der Trainer steht mit Bällen am Rand.",
+  "Ablauf: Team Neon hält den Ball und zählt die Pässe laut mit, auch die zu den Springern. Die Hälfte darf es jederzeit wechseln. Nach zehn Pässen in Folge sind beide Minitore frei. Team Rot presst gemeinsam. Erobert es den Ball, kombiniert es kurz und schließt auf eins der beiden großen Tore ab.",
+  "Wertung und Wechsel: Ein Treffer ins Minitor nach zehn Pässen gibt einen Punkt, ein Treffer ins große Tor nach Ballgewinn auch. Nach jedem Angriff mit Abschluss tauschen die Teams die Aufgaben, spätestens nach drei Minuten."
+ ],
+ "organisation_show": [
+  "lines",
+  "cones",
+  "players",
+  "balls,arrows"
+ ],
+ "coaching_points": [
+  "Laut mitzählen, den zehnten Pass vorbereiten",
+  "Wird's eng, raus in die andere Hälfte",
+  "Ohne Ball bewegen, immer anspielbar sein",
+  "Zusammen pressen, nach Ballgewinn sofort aufs Tor"
+ ],
+ "materials": [
+  "2 große Tore",
+  "2 Minitore",
+  "6 Hütchen",
+  "Leibchen in drei Farben",
+  "Viele Bälle"
+ ],
+ "access": "abo",
+ "hidden": true,
+ "wartet_auf_ton": true,
+ "say_intro": "Zehn Pässe öffnen die Minitore. Fünf gegen fünf, dazu fünf Springer. Team Neon hält den Ball. Nach zehn Pässen in Folge darf es in eins der beiden Minitore in der Mitte abschließen. Team Rot presst und kontert nach Ballgewinn auf die großen Tore.",
+ "board": {
+  "lines": [
+   {
+    "type": "rect",
+    "x": 22,
+    "y": 6,
+    "w": 56,
+    "h": 46
+   },
+   {
+    "type": "line",
+    "x1": 50,
+    "y1": 6,
+    "x2": 50,
+    "y2": 52,
+    "dashed": true
+   }
+  ],
+  "goals": [
+   {
+    "x": 22,
+    "y": 29,
+    "side": "left",
+    "size": "gross"
+   },
+   {
+    "x": 78,
+    "y": 29,
+    "side": "right",
+    "size": "gross"
+   },
+   {
+    "x": 46.8,
+    "y": 29,
+    "side": "right"
+   },
+   {
+    "x": 53.2,
+    "y": 29,
+    "side": "left"
+   }
+  ],
+  "cones": [
+   {
+    "x": 22,
+    "y": 6,
+    "color": "orange"
+   },
+   {
+    "x": 78,
+    "y": 6,
+    "color": "orange"
+   },
+   {
+    "x": 22,
+    "y": 52,
+    "color": "orange"
+   },
+   {
+    "x": 78,
+    "y": 52,
+    "color": "orange"
+   },
+   {
+    "x": 50,
+    "y": 6,
+    "color": "orange"
+   },
+   {
+    "x": 50,
+    "y": 52,
+    "color": "orange"
+   }
+  ],
+  "players": [
+   {
+    "id": "k1",
+    "team": "t",
+    "x": 24.5,
+    "y": 29,
+    "label": "TW"
+   },
+   {
+    "id": "k2",
+    "team": "t",
+    "x": 75.5,
+    "y": 29,
+    "label": "TW"
+   },
+   {
+    "id": "f1",
+    "team": "t",
+    "x": 36,
+    "y": 3,
+    "label": "F"
+   },
+   {
+    "id": "f2",
+    "team": "t",
+    "x": 67,
+    "y": 3,
+    "label": "F"
+   },
+   {
+    "id": "f3",
+    "team": "t",
+    "x": 36,
+    "y": 54.8,
+    "label": "F"
+   },
+   {
+    "id": "f4",
+    "team": "t",
+    "x": 66.8,
+    "y": 54.8,
+    "label": "F"
+   },
+   {
+    "id": "f5",
+    "team": "t",
+    "x": 45.1,
+    "y": 22,
+    "label": "F"
+   },
+   {
+    "id": "n5",
+    "team": "a",
+    "x": 27.5,
+    "y": 12.5,
+    "label": "5"
+   },
+   {
+    "id": "n6",
+    "team": "a",
+    "x": 41.8,
+    "y": 38,
+    "label": "6"
+   },
+   {
+    "id": "n4",
+    "team": "a",
+    "x": 25,
+    "y": 46.5,
+    "label": "4"
+   },
+   {
+    "id": "n10",
+    "team": "a",
+    "x": 58.5,
+    "y": 43.5,
+    "label": "10"
+   },
+   {
+    "id": "n9",
+    "team": "a",
+    "x": 63,
+    "y": 18.5,
+    "label": "9"
+   },
+   {
+    "id": "r15",
+    "team": "b",
+    "x": 36.8,
+    "y": 19.5,
+    "label": "15"
+   },
+   {
+    "id": "r18",
+    "team": "b",
+    "x": 33.5,
+    "y": 35.5,
+    "label": "18"
+   },
+   {
+    "id": "r14",
+    "team": "b",
+    "x": 50,
+    "y": 48.5,
+    "label": "14"
+   },
+   {
+    "id": "r13",
+    "team": "b",
+    "x": 53.4,
+    "y": 12,
+    "label": "13"
+   },
+   {
+    "id": "r16",
+    "team": "b",
+    "x": 67,
+    "y": 34,
+    "label": "16"
+   },
+   {
+    "id": "T",
+    "team": "c",
+    "x": 75.2,
+    "y": 55.5,
+    "label": "T"
+   }
+  ],
+  "balls": [
+   {
+    "id": "b1",
+    "x": 28.1,
+    "y": 13.1
+   },
+   {
+    "id": "b2",
+    "x": 75.8,
+    "y": 56.1
+   },
+   {
+    "id": "s1",
+    "x": 78.4,
+    "y": 56
+   },
+   {
+    "id": "s2",
+    "x": 80.9,
+    "y": 56
+   }
+  ],
+  "dims": [
+   {
+    "x1": 22,
+    "y1": 58.6,
+    "x2": 78,
+    "y2": 58.6,
+    "text": "25 m"
+   }
+  ],
+  "steps": [
+   {
+    "label": "Drei Pässe, Team Rot jagt hinterher",
+    "say": "Team Neon hat den Ball in der Ecke, ein Roter läuft schon an. Raus zum Springer an der Seitenlinie, rein zum Springer in der Mitte, weiter zum Sechser. Drei Pässe, und alle zählen laut mit.",
+    "moves": [
+     {
+      "who": "r15",
+      "to": [
+       32,
+       15.5
+      ],
+      "type": "lauf",
+      "delay": 1.6
+     },
+     {
+      "who": "b1",
+      "to": [
+       36.6,
+       3.6
+      ],
+      "type": "pass",
+      "delay": 4.2
+     },
+     {
+      "who": "b1",
+      "to": [
+       45.7,
+       22.6
+      ],
+      "type": "pass",
+      "delay": 6.4
+     },
+     {
+      "who": "r18",
+      "to": [
+       38,
+       30
+      ],
+      "type": "lauf",
+      "delay": 6.8
+     },
+     {
+      "who": "b1",
+      "to": [
+       42.4,
+       38.6
+      ],
+      "type": "pass",
+      "delay": 8.4
+     },
+     {
+      "who": "r14",
+      "to": [
+       47,
+       45.5
+      ],
+      "type": "lauf",
+      "delay": 9.0
+     }
+    ]
+   },
+   {
+    "label": "Zu eng? Rüber in die andere Hälfte",
+    "say": "Rot macht die Hälfte eng. Kein Problem, Neon darf jederzeit rüber. Der Sechser spielt flach über die Mittellinie auf den Zehner. Der legt raus zum Springer, und der Neuner kommt ihm entgegen. Das sind sechs.",
+    "moves": [
+     {
+      "who": "r18",
+      "to": [
+       39.5,
+       35
+      ],
+      "type": "lauf",
+      "delay": 0.3
+     },
+     {
+      "who": "r15",
+      "to": [
+       42.5,
+       30.5
+      ],
+      "type": "lauf",
+      "delay": 0.5
+     },
+     {
+      "who": "b1",
+      "to": [
+       59.1,
+       44.1
+      ],
+      "type": "pass",
+      "delay": 4.6
+     },
+     {
+      "who": "r14",
+      "to": [
+       55,
+       46.5
+      ],
+      "type": "lauf",
+      "delay": 5.4
+     },
+     {
+      "who": "b1",
+      "to": [
+       67.4,
+       55.4
+      ],
+      "type": "pass",
+      "delay": 8.2
+     },
+     {
+      "who": "n9",
+      "to": [
+       71.5,
+       39
+      ],
+      "type": "lauf",
+      "delay": 8.6
+     },
+     {
+      "who": "r16",
+      "to": [
+       63.5,
+       47.5
+      ],
+      "type": "lauf",
+      "delay": 8.7
+     },
+     {
+      "who": "r13",
+      "to": [
+       57.5,
+       21
+      ],
+      "type": "lauf",
+      "delay": 9.2
+     },
+     {
+      "who": "b1",
+      "to": [
+       72.1,
+       39.6
+      ],
+      "type": "pass",
+      "delay": 10.6
+     }
+    ]
+   },
+   {
+    "label": "Sieben, acht, neun, zehn",
+    "say": "Der Neuner spielt in die Mitte auf den Zehner. Sieben. Raus zum Springer auf der anderen Seite. Acht. Der Neuner läuft hinterher und kriegt den Ball zurück. Neun. Und wieder rein zum Zehner. Das war der zehnte Pass, jetzt sind beide Minitore frei.",
+    "moves": [
+     {
+      "who": "n10",
+      "to": [
+       62,
+       31
+      ],
+      "type": "lauf",
+      "delay": 0.2
+     },
+     {
+      "who": "r16",
+      "to": [
+       68.5,
+       43
+      ],
+      "type": "lauf",
+      "delay": 0.4
+     },
+     {
+      "who": "b1",
+      "to": [
+       62.6,
+       31.6
+      ],
+      "type": "pass",
+      "delay": 2.0
+     },
+     {
+      "who": "r14",
+      "to": [
+       58.5,
+       37.5
+      ],
+      "type": "lauf",
+      "delay": 2.4
+     },
+     {
+      "who": "r13",
+      "to": [
+       58,
+       26
+      ],
+      "type": "lauf",
+      "delay": 2.6
+     },
+     {
+      "who": "b1",
+      "to": [
+       67.6,
+       3.6
+      ],
+      "type": "pass",
+      "delay": 4.8
+     },
+     {
+      "who": "n9",
+      "to": [
+       71,
+       17
+      ],
+      "type": "lauf",
+      "delay": 5.2
+     },
+     {
+      "who": "r13",
+      "to": [
+       63.5,
+       12.5
+      ],
+      "type": "lauf",
+      "delay": 6.0
+     },
+     {
+      "who": "b1",
+      "to": [
+       71.6,
+       17.6
+      ],
+      "type": "pass",
+      "delay": 8.6
+     },
+     {
+      "who": "b1",
+      "to": [
+       62.6,
+       31.6
+      ],
+      "type": "pass",
+      "delay": 11.2
+     }
+    ]
+   },
+   {
+    "label": "Zehn geschafft, Minitor: Punkt",
+    "say": "Der Zehner nimmt an und schiebt flach ins Minitor. Das gibt einen Punkt für Team Neon. Danach tauschen die Teams die Aufgaben. Der Trainer spielt den nächsten Ball zu Team Rot, und jetzt presst Neon.",
+    "moves": [
+     {
+      "who": "r14",
+      "to": [
+       58.5,
+       34
+      ],
+      "type": "lauf",
+      "delay": 0.4
+     },
+     {
+      "who": "b1",
+      "to": [
+       52.2,
+       29.4
+      ],
+      "type": "pass",
+      "delay": 1.6
+     },
+     {
+      "who": "b2",
+      "to": [
+       69.1,
+       43.6
+      ],
+      "type": "pass",
+      "delay": 8.6
+     }
+    ]
+   }
+  ]
+ },
+ "versions": [
+  {
+   "label": "Coaching-Punkt",
+   "say": "Jetzt zum Coaching-Punkt: Nach dem Ballgewinn geht es sofort aufs große Tor, ohne Umweg.",
+   "title": "Ballgewinn, sofort aufs Tor",
+   "text": "Fängt Team Rot einen Pass ab, ist Neon offen und weit auseinander. Genau dann geht es mit Tempo nach vorn. Zwei, drei schnelle Pässe, ein Lauf in den freien Raum und der Abschluss am Torwart vorbei. Welches der beiden großen Tore Rot angreift, ist egal. Wer erst quer spielt, gibt Neon Zeit zum Ordnen.",
+   "board": {
+    "players": [
+     {
+      "id": "k1",
+      "team": "t",
+      "x": 24.5,
+      "y": 29,
+      "label": "TW"
+     },
+     {
+      "id": "k2",
+      "team": "t",
+      "x": 75.5,
+      "y": 29,
+      "label": "TW"
+     },
+     {
+      "id": "f1",
+      "team": "t",
+      "x": 36,
+      "y": 3,
+      "label": "F"
+     },
+     {
+      "id": "f2",
+      "team": "t",
+      "x": 67,
+      "y": 3,
+      "label": "F"
+     },
+     {
+      "id": "f3",
+      "team": "t",
+      "x": 36,
+      "y": 54.8,
+      "label": "F"
+     },
+     {
+      "id": "f4",
+      "team": "t",
+      "x": 66.8,
+      "y": 54.8,
+      "label": "F"
+     },
+     {
+      "id": "f5",
+      "team": "t",
+      "x": 45.1,
+      "y": 22,
+      "label": "F"
+     },
+     {
+      "id": "n5",
+      "team": "a",
+      "x": 27.5,
+      "y": 12.5,
+      "label": "5"
+     },
+     {
+      "id": "n6",
+      "team": "a",
+      "x": 41.8,
+      "y": 38,
+      "label": "6"
+     },
+     {
+      "id": "n4",
+      "team": "a",
+      "x": 25,
+      "y": 46.5,
+      "label": "4"
+     },
+     {
+      "id": "n10",
+      "team": "a",
+      "x": 58.5,
+      "y": 43.5,
+      "label": "10"
+     },
+     {
+      "id": "n9",
+      "team": "a",
+      "x": 63,
+      "y": 18.5,
+      "label": "9"
+     },
+     {
+      "id": "r15",
+      "team": "b",
+      "x": 36.8,
+      "y": 19.5,
+      "label": "15"
+     },
+     {
+      "id": "r18",
+      "team": "b",
+      "x": 33.5,
+      "y": 35.5,
+      "label": "18"
+     },
+     {
+      "id": "r14",
+      "team": "b",
+      "x": 50,
+      "y": 48.5,
+      "label": "14"
+     },
+     {
+      "id": "r13",
+      "team": "b",
+      "x": 53.4,
+      "y": 12,
+      "label": "13"
+     },
+     {
+      "id": "r16",
+      "team": "b",
+      "x": 67,
+      "y": 34,
+      "label": "16"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 75.2,
+      "y": 55.5,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b1",
+      "x": 42.4,
+      "y": 38.6
+     },
+     {
+      "id": "b2",
+      "x": 75.8,
+      "y": 56.1
+     },
+     {
+      "id": "s1",
+      "x": 78.4,
+      "y": 56
+     },
+     {
+      "id": "s2",
+      "x": 80.9,
+      "y": 56
+     }
+    ],
+    "steps": [
+     {
+      "label": "Pass gelesen, Ball abgefangen",
+      "say": "Neon hat schon acht Pässe und will rüber in die andere Hälfte. Der Sechser spielt quer auf den Zehner. Aber der Rote an der Mittellinie hat das kommen sehen. Er läuft in die Passbahn und fängt den Ball ab.",
+      "moves": [
+       {
+        "who": "r18",
+        "to": [
+         38.5,
+         37
+        ],
+        "type": "lauf",
+        "delay": 0.5
+       },
+       {
+        "who": "b1",
+        "to": [
+         52.1,
+         42.3
+        ],
+        "type": "pass",
+        "delay": 7.6
+       },
+       {
+        "who": "r14",
+        "to": [
+         51.5,
+         41.7
+        ],
+        "type": "lauf",
+        "delay": 7.4
+       }
+      ]
+     },
+     {
+      "label": "Sofort steil, mit einem Kontakt weiter",
+      "say": "Jetzt zählt jede Sekunde. Er spielt sofort nach vorn auf den roten Sechser, der kommt ihm entgegen. Mit einem Kontakt lässt der klatschen, und ein Mitspieler startet in den freien Raum.",
+      "moves": [
+       {
+        "who": "n10",
+        "to": [
+         55.5,
+         45.5
+        ],
+        "type": "lauf",
+        "delay": 0.6
+       },
+       {
+        "who": "r16",
+        "to": [
+         63,
+         37
+        ],
+        "type": "lauf",
+        "delay": 1.4
+       },
+       {
+        "who": "b1",
+        "to": [
+         63.6,
+         37.6
+        ],
+        "type": "pass",
+        "delay": 2.4
+       },
+       {
+        "who": "r13",
+        "to": [
+         58,
+         23
+        ],
+        "type": "lauf",
+        "delay": 5.6
+       },
+       {
+        "who": "r13",
+        "to": [
+         66.5,
+         25.5
+        ],
+        "type": "lauf",
+        "after": true
+       },
+       {
+        "who": "b1",
+        "to": [
+         67.1,
+         26.1
+        ],
+        "type": "pass",
+        "delay": 8.4
+       }
+      ]
+     },
+     {
+      "label": "Am Torwart vorbei: Punkt",
+      "say": "Er nimmt den Ball mit, der Neuner kommt nicht mehr ran. Flach am Torwart vorbei ins Eck. Das gibt einen Punkt für Team Rot. Auch danach tauschen die Teams die Aufgaben.",
+      "moves": [
+       {
+        "who": "r13",
+        "to": [
+         70,
+         24.5
+        ],
+        "type": "dribbling",
+        "delay": 0.3,
+        "ball": "b1"
+       },
+       {
+        "who": "n9",
+        "to": [
+         66.5,
+         20.5
+        ],
+        "type": "lauf",
+        "delay": 0.6
+       },
+       {
+        "who": "b1",
+        "to": [
+         78.9,
+         21.5
+        ],
+        "type": "pass",
+        "delay": 4.0
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "label": "Coaching-Punkt",
+   "say": "Der zweite Coaching-Punkt: Ohne Ball bewegen, damit der Mann am Ball immer mehrere Anspielstationen hat.",
+   "title": "Freilaufen, Winkel schaffen",
+   "text": "Wer hinter einem Gegner stehen bleibt, ist nicht anspielbar. Ein paar Schritte zur Seite oder dem Ball entgegen reichen oft schon. Dann ist die Passbahn offen. Hat der Mann am Ball zwei oder drei Möglichkeiten, kommt das Pressing zu spät, und Neon bestimmt das Tempo.",
+   "board": {
+    "players": [
+     {
+      "id": "k1",
+      "team": "t",
+      "x": 24.5,
+      "y": 29,
+      "label": "TW"
+     },
+     {
+      "id": "k2",
+      "team": "t",
+      "x": 75.5,
+      "y": 29,
+      "label": "TW"
+     },
+     {
+      "id": "f1",
+      "team": "t",
+      "x": 36,
+      "y": 3,
+      "label": "F"
+     },
+     {
+      "id": "f2",
+      "team": "t",
+      "x": 67,
+      "y": 3,
+      "label": "F"
+     },
+     {
+      "id": "f3",
+      "team": "t",
+      "x": 36,
+      "y": 54.8,
+      "label": "F"
+     },
+     {
+      "id": "f4",
+      "team": "t",
+      "x": 66.8,
+      "y": 54.8,
+      "label": "F"
+     },
+     {
+      "id": "f5",
+      "team": "t",
+      "x": 37,
+      "y": 22,
+      "label": "F"
+     },
+     {
+      "id": "n5",
+      "team": "a",
+      "x": 27.5,
+      "y": 12.5,
+      "label": "5"
+     },
+     {
+      "id": "n4",
+      "team": "a",
+      "x": 25,
+      "y": 46.5,
+      "label": "4"
+     },
+     {
+      "id": "n9",
+      "team": "a",
+      "x": 48.3,
+      "y": 14.8,
+      "label": "9"
+     },
+     {
+      "id": "n10",
+      "team": "a",
+      "x": 66.7,
+      "y": 35.5,
+      "label": "10"
+     },
+     {
+      "id": "n6",
+      "team": "a",
+      "x": 58.4,
+      "y": 48.5,
+      "label": "6"
+     },
+     {
+      "id": "r18",
+      "team": "b",
+      "x": 33.5,
+      "y": 38,
+      "label": "18"
+     },
+     {
+      "id": "r15",
+      "team": "b",
+      "x": 41.8,
+      "y": 38,
+      "label": "15"
+     },
+     {
+      "id": "r14",
+      "team": "b",
+      "x": 50.1,
+      "y": 48.5,
+      "label": "14"
+     },
+     {
+      "id": "r13",
+      "team": "b",
+      "x": 56.7,
+      "y": 9.5,
+      "label": "13"
+     },
+     {
+      "id": "r16",
+      "team": "b",
+      "x": 66.9,
+      "y": 19,
+      "label": "16"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 75.2,
+      "y": 55.5,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b1",
+      "x": 67.6,
+      "y": 3.6
+     },
+     {
+      "id": "b2",
+      "x": 75.8,
+      "y": 56.1
+     },
+     {
+      "id": "s1",
+      "x": 78.4,
+      "y": 56
+     },
+     {
+      "id": "s2",
+      "x": 80.9,
+      "y": 56
+     }
+    ],
+    "steps": [
+     {
+      "label": "Zugestellt? Raus aus dem Schatten",
+      "say": "Der Springer an der Seitenlinie hat den Ball. Zehner und Neuner stehen beide genau hinter einem Roten, da kommt kein Pass an. Also bewegen. Der Zehner löst sich nach innen, der Neuner kommt ein paar Schritte entgegen.",
+      "moves": [
+       {
+        "who": "n10",
+        "to": [
+         58,
+         32.5
+        ],
+        "type": "lauf",
+        "delay": 8.6
+       },
+       {
+        "who": "n9",
+        "to": [
+         55.5,
+         20
+        ],
+        "type": "lauf",
+        "delay": 10.4
+       },
+       {
+        "who": "f2",
+        "to": [
+         58.6,
+         33.1
+        ],
+        "type": "option",
+        "delay": 11.6
+       },
+       {
+        "who": "f2",
+        "to": [
+         56.1,
+         20.6
+        ],
+        "type": "option",
+        "delay": 11.8
+       }
+      ]
+     },
+     {
+      "label": "Zwei Anspielstationen, weiter geht's",
+      "say": "Jetzt hat der Springer zwei Anspielstationen. Er nimmt den Zehner. Der rote Sechser kommt zu spät. Und der Zehner spielt gleich weiter auf den Sechser, der von hinten nachrückt. Der Ball bleibt bei Neon.",
+      "moves": [
+       {
+        "who": "b1",
+        "to": [
+         58.6,
+         33.1
+        ],
+        "type": "pass",
+        "delay": 3.6
+       },
+       {
+        "who": "r16",
+        "to": [
+         62,
+         28
+        ],
+        "type": "lauf",
+        "delay": 4.2
+       },
+       {
+        "who": "n6",
+        "to": [
+         62,
+         42.5
+        ],
+        "type": "lauf",
+        "delay": 6.0
+       },
+       {
+        "who": "b1",
+        "to": [
+         62.6,
+         43.1
+        ],
+        "type": "pass",
+        "delay": 8.6
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}
