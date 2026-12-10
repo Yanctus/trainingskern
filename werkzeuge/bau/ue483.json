@@ -1,0 +1,1024 @@
+{
+ "title": "Doppelsechs lenkt, Kette fängt",
+ "code": "UE-483",
+ "kind": "Spielform",
+ "focuses": [
+  "Verteidigen",
+  "Umschalten",
+  "Zusammenspiel"
+ ],
+ "age_groups": [
+  "A-Jugend",
+  "Amateure"
+ ],
+ "altersbereiche": [
+  "U18+"
+ ],
+ "duration_minutes": 15,
+ "players_min": 18,
+ "players_max": 18,
+ "field_size": "25 x 30 m",
+ "description": "Drei Teams zu sechst in drei Zonen. Team Neon verteidigt wie im Vier-zwei-drei-eins: die Viererkette in der Mittelzone, davor zwei Sechser, die in die Zone von Rot pressen. Rot braucht drei Pässe, dann darf es durch die Mitte zum dritten Team spielen. Holt Neon den Ball, geht er sofort rüber, und Rot muss in die Mitte und verteidigen.",
+ "organisation": [
+  "Aufbauen: Ein Feld von 25 mal 30 Metern, in drei Zonen nebeneinander geteilt. Die Mittelzone ist etwas schmaler als die beiden äußeren.",
+  "Verteilen: Team Rot mit sechs Spielern in der ersten Zone am Ball. Team Neon mit Viererkette in der Mittelzone und zwei Sechsern davor in der Zone von Rot. Das dritte Team wartet mit sechs Spielern in der letzten Zone. Der Trainer steht mit Bällen an der Seite.",
+  "Ablauf: Rot spielt sich den Ball zu und darf nach drei Pässen durch die Mitte zum dritten Team spielen. Die zwei Sechser pressen und lenken, die Kette schiebt mit und fängt ab. Holt Neon den Ball oder geht er ins Aus, tauschen die Rollen: Das Team, das den Ball verloren hat, verteidigt jetzt in der Mitte.",
+  "Wertung: Ein Pass durch die Mitte nach drei Pässen gibt einen Punkt für das Team am Ball. Jeder Ballgewinn gibt einen Punkt für das verteidigende Team. Fünf Minuten Vollgas, dann eine Minute Pause."
+ ],
+ "organisation_show": [
+  "lines",
+  "cones",
+  "players",
+  "balls,arrows"
+ ],
+ "coaching_points": [
+  "Schräg anlaufen, nach außen zeigen",
+  "Ball weg? Sofort in die Mitte sprinten",
+  "Kette, redet und schiebt zusammen",
+  "Erst rausrücken, wenn der Pass kommt"
+ ],
+ "materials": [
+  "Hütchen für Feld und Zonen",
+  "Leibchen in drei Farben",
+  "Viele Bälle"
+ ],
+ "access": "abo",
+ "hidden": true,
+ "wartet_auf_ton": true,
+ "say_intro": "Doppelsechs lenkt, Kette fängt. Drei Teams, drei Zonen. Team Neon verteidigt in der Mitte mit Viererkette und zwei Sechsern davor. Rot will nach drei Pässen durch die Mitte zum dritten Team. Die zwei Sechser lenken, die Kette fängt ab.",
+ "board": {
+  "massstab": "gross",
+  "lines": [
+   {
+    "type": "rect",
+    "x": 14,
+    "y": 5,
+    "w": 70,
+    "h": 46
+   },
+   {
+    "type": "line",
+    "x1": 42.3,
+    "y1": 5,
+    "x2": 42.3,
+    "y2": 51,
+    "dashed": true
+   },
+   {
+    "type": "line",
+    "x1": 59.4,
+    "y1": 5,
+    "x2": 59.4,
+    "y2": 51,
+    "dashed": true
+   }
+  ],
+  "goals": [],
+  "cones": [
+   {
+    "x": 14,
+    "y": 5,
+    "color": "orange"
+   },
+   {
+    "x": 84,
+    "y": 5,
+    "color": "orange"
+   },
+   {
+    "x": 14,
+    "y": 51,
+    "color": "orange"
+   },
+   {
+    "x": 84,
+    "y": 51,
+    "color": "orange"
+   },
+   {
+    "x": 42.3,
+    "y": 5,
+    "color": "orange"
+   },
+   {
+    "x": 42.3,
+    "y": 51,
+    "color": "orange"
+   },
+   {
+    "x": 59.4,
+    "y": 5,
+    "color": "orange"
+   },
+   {
+    "x": 59.4,
+    "y": 51,
+    "color": "orange"
+   }
+  ],
+  "players": [
+   {
+    "id": "r12",
+    "team": "b",
+    "x": 24.5,
+    "y": 7.5,
+    "label": "12"
+   },
+   {
+    "id": "r15",
+    "team": "b",
+    "x": 18,
+    "y": 22,
+    "label": "15"
+   },
+   {
+    "id": "r16",
+    "team": "b",
+    "x": 37.5,
+    "y": 22,
+    "label": "16"
+   },
+   {
+    "id": "r14",
+    "team": "b",
+    "x": 18,
+    "y": 35,
+    "label": "14"
+   },
+   {
+    "id": "r18",
+    "team": "b",
+    "x": 37.5,
+    "y": 35,
+    "label": "18"
+   },
+   {
+    "id": "r13",
+    "team": "b",
+    "x": 27.5,
+    "y": 47.5,
+    "label": "13"
+   },
+   {
+    "id": "n6",
+    "team": "a",
+    "x": 30.5,
+    "y": 13,
+    "label": "6"
+   },
+   {
+    "id": "n8",
+    "team": "a",
+    "x": 29,
+    "y": 29,
+    "label": "8"
+   },
+   {
+    "id": "n2",
+    "team": "a",
+    "x": 51,
+    "y": 9,
+    "label": "2"
+   },
+   {
+    "id": "n5",
+    "team": "a",
+    "x": 51,
+    "y": 21,
+    "label": "5"
+   },
+   {
+    "id": "n4",
+    "team": "a",
+    "x": 51,
+    "y": 33,
+    "label": "4"
+   },
+   {
+    "id": "n3",
+    "team": "a",
+    "x": 51,
+    "y": 45,
+    "label": "3"
+   },
+   {
+    "id": "t22",
+    "team": "t",
+    "x": 72,
+    "y": 7,
+    "label": "22"
+   },
+   {
+    "id": "t25",
+    "team": "t",
+    "x": 67,
+    "y": 20,
+    "label": "25"
+   },
+   {
+    "id": "t26",
+    "team": "t",
+    "x": 78,
+    "y": 20,
+    "label": "26"
+   },
+   {
+    "id": "t24",
+    "team": "t",
+    "x": 65,
+    "y": 34,
+    "label": "24"
+   },
+   {
+    "id": "t28",
+    "team": "t",
+    "x": 79,
+    "y": 36,
+    "label": "28"
+   },
+   {
+    "id": "t23",
+    "team": "t",
+    "x": 72.5,
+    "y": 47.5,
+    "label": "23"
+   },
+   {
+    "id": "T",
+    "team": "c",
+    "x": 41,
+    "y": 55.3,
+    "label": "T"
+   }
+  ],
+  "balls": [
+   {
+    "id": "b1",
+    "x": 25.1,
+    "y": 8.1
+   },
+   {
+    "id": "s1",
+    "x": 44.5,
+    "y": 55.8
+   },
+   {
+    "id": "s2",
+    "x": 47,
+    "y": 55.8
+   }
+  ],
+  "steps": [
+   {
+    "label": "Rot zählt, der Sechser presst",
+    "say": "Rot hat den Ball und braucht drei Pässe. Der erste geht runter auf den linken Spieler. Sofort presst unser Sechser, schräg von innen. Also weiter nach unten, das ist der zweite Pass.",
+    "moves": [
+     {
+      "who": "b1",
+      "to": [
+       18.6,
+       22.6
+      ],
+      "type": "pass",
+      "delay": 2.8
+     },
+     {
+      "who": "n6",
+      "to": [
+       24,
+       18
+      ],
+      "type": "lauf",
+      "delay": 4.4
+     },
+     {
+      "who": "b1",
+      "to": [
+       18.6,
+       35.6
+      ],
+      "type": "pass",
+      "delay": 8.2
+     }
+    ]
+   },
+   {
+    "label": "Der Achter lenkt nach außen",
+    "say": "Jetzt kommt der Achter von innen und zeigt nach außen. Der dritte Pass geht an die Linie. Die Kette schiebt mit zur Ballseite.",
+    "moves": [
+     {
+      "who": "n8",
+      "to": [
+       26,
+       36.5
+      ],
+      "type": "lauf",
+      "delay": 0.4
+     },
+     {
+      "who": "b1",
+      "to": [
+       28.1,
+       48.1
+      ],
+      "type": "pass",
+      "delay": 3.4
+     },
+     {
+      "who": "n2",
+      "to": [
+       51,
+       15
+      ],
+      "type": "lauf",
+      "delay": 5.2
+     },
+     {
+      "who": "n5",
+      "to": [
+       51,
+       26
+      ],
+      "type": "lauf",
+      "delay": 5.4
+     },
+     {
+      "who": "n4",
+      "to": [
+       51,
+       37.5
+      ],
+      "type": "lauf",
+      "delay": 5.6
+     }
+    ]
+   },
+   {
+    "label": "Pass durch die Mitte, abgefangen",
+    "say": "Innen ist zu. Also versucht es Rot an der Linie entlang zum dritten Team. Unser Außenverteidiger hat genau darauf gewartet. Ein Schritt, und der Ball ist weg.",
+    "moves": [
+     {
+      "who": "b1",
+      "to": [
+       50.1,
+       48.6
+      ],
+      "type": "pass",
+      "delay": 2.6
+     },
+     {
+      "who": "n3",
+      "to": [
+       49.5,
+       48
+      ],
+      "type": "lauf",
+      "delay": 2.8
+     }
+    ]
+   },
+   {
+    "label": "Ball rüber, Rollen tauschen: Punkt",
+    "say": "Kopf hoch, und der Ball geht sofort rüber zum dritten Team. Das gibt einen Punkt für Team Neon. Jetzt tauschen die Rollen. Rot sprintet in die Mitte und verteidigt, Neon geht in die erste Zone.",
+    "moves": [
+     {
+      "who": "n3",
+      "to": [
+       63.3,
+       36.5
+      ],
+      "type": "blick",
+      "delay": 0.3
+     },
+     {
+      "who": "b1",
+      "to": [
+       65.6,
+       34.6
+      ],
+      "type": "pass",
+      "after": true
+     },
+     {
+      "who": "r12",
+      "to": [
+       56,
+       9
+      ],
+      "type": "lauf",
+      "delay": 5.6
+     },
+     {
+      "who": "r16",
+      "to": [
+       56,
+       21
+      ],
+      "type": "lauf",
+      "delay": 5.8
+     },
+     {
+      "who": "r18",
+      "to": [
+       56,
+       31
+      ],
+      "type": "lauf",
+      "delay": 6.0
+     },
+     {
+      "who": "r13",
+      "to": [
+       57,
+       42
+      ],
+      "type": "lauf",
+      "delay": 6.2
+     },
+     {
+      "who": "n2",
+      "to": [
+       33,
+       12
+      ],
+      "type": "lauf",
+      "delay": 6.6
+     },
+     {
+      "who": "n5",
+      "to": [
+       31,
+       28.5
+      ],
+      "type": "lauf",
+      "delay": 6.8
+     },
+     {
+      "who": "n4",
+      "to": [
+       33,
+       41
+      ],
+      "type": "lauf",
+      "delay": 7.0
+     },
+     {
+      "who": "n3",
+      "to": [
+       40,
+       47
+      ],
+      "type": "lauf",
+      "delay": 7.2
+     }
+    ]
+   }
+  ],
+  "dims": [
+   {
+    "x1": 14,
+    "y1": 58.6,
+    "x2": 84,
+    "y2": 58.6,
+    "text": "30 m"
+   },
+   {
+    "x1": 91,
+    "y1": 5,
+    "x2": 91,
+    "y2": 51,
+    "text": "25 m"
+   }
+  ]
+ },
+ "versions": [
+  {
+   "label": "Coaching-Punkt",
+   "say": "Jetzt zum Coaching-Punkt: Wie die zwei Sechser stehen, entscheidet, wohin Rot spielen muss.",
+   "title": "Innen zu, außen fangen",
+   "text": "Sechser und Achter stellen sich so, dass jeder Pass nach innen zu ist. Sie laufen schräg an und zeigen nach außen. Rot bleibt nur der Pass zur Seite und dann die Linie entlang. Weil die Kette weiß, wohin der Ball muss, kann der Außenverteidiger früh rausrücken und abfangen.",
+   "board": {
+    "players": [
+     {
+      "id": "r12",
+      "team": "b",
+      "x": 24.5,
+      "y": 7.5,
+      "label": "12"
+     },
+     {
+      "id": "r15",
+      "team": "b",
+      "x": 18,
+      "y": 22,
+      "label": "15"
+     },
+     {
+      "id": "r16",
+      "team": "b",
+      "x": 37.5,
+      "y": 22,
+      "label": "16"
+     },
+     {
+      "id": "r14",
+      "team": "b",
+      "x": 18,
+      "y": 35,
+      "label": "14"
+     },
+     {
+      "id": "r18",
+      "team": "b",
+      "x": 37.5,
+      "y": 35,
+      "label": "18"
+     },
+     {
+      "id": "r13",
+      "team": "b",
+      "x": 27.5,
+      "y": 47.5,
+      "label": "13"
+     },
+     {
+      "id": "n6",
+      "team": "a",
+      "x": 31,
+      "y": 16,
+      "label": "6"
+     },
+     {
+      "id": "n8",
+      "team": "a",
+      "x": 30,
+      "y": 28,
+      "label": "8"
+     },
+     {
+      "id": "n2",
+      "team": "a",
+      "x": 51,
+      "y": 9,
+      "label": "2"
+     },
+     {
+      "id": "n5",
+      "team": "a",
+      "x": 51,
+      "y": 21,
+      "label": "5"
+     },
+     {
+      "id": "n4",
+      "team": "a",
+      "x": 51,
+      "y": 33,
+      "label": "4"
+     },
+     {
+      "id": "n3",
+      "team": "a",
+      "x": 51,
+      "y": 45,
+      "label": "3"
+     },
+     {
+      "id": "t22",
+      "team": "t",
+      "x": 72,
+      "y": 7,
+      "label": "22"
+     },
+     {
+      "id": "t25",
+      "team": "t",
+      "x": 67,
+      "y": 20,
+      "label": "25"
+     },
+     {
+      "id": "t26",
+      "team": "t",
+      "x": 78,
+      "y": 20,
+      "label": "26"
+     },
+     {
+      "id": "t24",
+      "team": "t",
+      "x": 65,
+      "y": 34,
+      "label": "24"
+     },
+     {
+      "id": "t28",
+      "team": "t",
+      "x": 79,
+      "y": 36,
+      "label": "28"
+     },
+     {
+      "id": "t23",
+      "team": "t",
+      "x": 72.5,
+      "y": 47.5,
+      "label": "23"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 41,
+      "y": 55.3,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b1",
+      "x": 18.6,
+      "y": 22.6
+     },
+     {
+      "id": "s1",
+      "x": 44.5,
+      "y": 55.8
+     },
+     {
+      "id": "s2",
+      "x": 47,
+      "y": 55.8
+     }
+    ],
+    "steps": [
+     {
+      "label": "Innen zu, nur nach außen",
+      "say": "Der Rote links hat den Ball. Unser Sechser steht schräg vor ihm, der Achter macht den Weg in die Mitte zu. Bleibt nur der Pass nach außen.",
+      "moves": [
+       {
+        "who": "n6",
+        "to": [
+         24,
+         18.5
+        ],
+        "type": "lauf",
+        "delay": 0.4
+       },
+       {
+        "who": "n8",
+        "to": [
+         31,
+         24.5
+        ],
+        "type": "lauf",
+        "delay": 2.4
+       },
+       {
+        "who": "b1",
+        "to": [
+         25.1,
+         8.1
+        ],
+        "type": "pass",
+        "delay": 5.6
+       }
+      ]
+     },
+     {
+      "label": "Die Kette liest den Pass",
+      "say": "Der Außenverteidiger sieht, wohin der Ball muss. Der Pass geht an der Linie entlang, und er ist schon da.",
+      "moves": [
+       {
+        "who": "n2",
+        "to": [
+         51,
+         11.5
+        ],
+        "type": "lauf",
+        "delay": 0.4
+       },
+       {
+        "who": "b1",
+        "to": [
+         50.1,
+         7.1
+        ],
+        "type": "pass",
+        "delay": 2.6
+       },
+       {
+        "who": "n2",
+        "to": [
+         49.5,
+         6.5
+        ],
+        "type": "lauf",
+        "delay": 3.0
+       }
+      ]
+     },
+     {
+      "label": "Ball rüber: Punkt",
+      "say": "Kopf hoch und rüber zum dritten Team. Das gibt einen Punkt für Team Neon.",
+      "moves": [
+       {
+        "who": "n2",
+        "to": [
+         63.7,
+         17.6
+        ],
+        "type": "blick",
+        "delay": 0.3
+       },
+       {
+        "who": "b1",
+        "to": [
+         67.6,
+         20.6
+        ],
+        "type": "pass",
+        "after": true
+       }
+      ]
+     }
+    ],
+    "dims": [
+     {
+      "x1": 14,
+      "y1": 58.6,
+      "x2": 84,
+      "y2": 58.6,
+      "text": "30 m"
+     },
+     {
+      "x1": 91,
+      "y1": 5,
+      "x2": 91,
+      "y2": 51,
+      "text": "25 m"
+     }
+    ]
+   }
+  },
+  {
+   "label": "Steigerung",
+   "say": "Und jetzt die Steigerung: Ein Verteidiger aus der Kette darf mit rauspressen.",
+   "title": "Einer rückt mit raus",
+   "text": "Jetzt darf ein Verteidiger aus der Kette mit nach vorn pressen. In der Zone von Rot stehen damit drei gegen sechs, und der Druck kommt früher. Die drei hinten schieben zusammen und machen die Mitte zu. Rot muss schneller spielen, macht Fehler, und Neon holt sich den Ball.",
+   "board": {
+    "players": [
+     {
+      "id": "r12",
+      "team": "b",
+      "x": 24.5,
+      "y": 7.5,
+      "label": "12"
+     },
+     {
+      "id": "r15",
+      "team": "b",
+      "x": 18,
+      "y": 22,
+      "label": "15"
+     },
+     {
+      "id": "r16",
+      "team": "b",
+      "x": 37.5,
+      "y": 22,
+      "label": "16"
+     },
+     {
+      "id": "r14",
+      "team": "b",
+      "x": 18,
+      "y": 35,
+      "label": "14"
+     },
+     {
+      "id": "r18",
+      "team": "b",
+      "x": 37.5,
+      "y": 35,
+      "label": "18"
+     },
+     {
+      "id": "r13",
+      "team": "b",
+      "x": 27.5,
+      "y": 47.5,
+      "label": "13"
+     },
+     {
+      "id": "n6",
+      "team": "a",
+      "x": 30.5,
+      "y": 13,
+      "label": "6"
+     },
+     {
+      "id": "n8",
+      "team": "a",
+      "x": 29,
+      "y": 29,
+      "label": "8"
+     },
+     {
+      "id": "n2",
+      "team": "a",
+      "x": 51,
+      "y": 9,
+      "label": "2"
+     },
+     {
+      "id": "n5",
+      "team": "a",
+      "x": 51,
+      "y": 21,
+      "label": "5"
+     },
+     {
+      "id": "n4",
+      "team": "a",
+      "x": 51,
+      "y": 33,
+      "label": "4"
+     },
+     {
+      "id": "n3",
+      "team": "a",
+      "x": 51,
+      "y": 45,
+      "label": "3"
+     },
+     {
+      "id": "t22",
+      "team": "t",
+      "x": 72,
+      "y": 7,
+      "label": "22"
+     },
+     {
+      "id": "t25",
+      "team": "t",
+      "x": 67,
+      "y": 20,
+      "label": "25"
+     },
+     {
+      "id": "t26",
+      "team": "t",
+      "x": 78,
+      "y": 20,
+      "label": "26"
+     },
+     {
+      "id": "t24",
+      "team": "t",
+      "x": 65,
+      "y": 34,
+      "label": "24"
+     },
+     {
+      "id": "t28",
+      "team": "t",
+      "x": 79,
+      "y": 36,
+      "label": "28"
+     },
+     {
+      "id": "t23",
+      "team": "t",
+      "x": 72.5,
+      "y": 47.5,
+      "label": "23"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 41,
+      "y": 55.3,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b1",
+      "x": 38.1,
+      "y": 35.6
+     },
+     {
+      "id": "s1",
+      "x": 44.5,
+      "y": 55.8
+     },
+     {
+      "id": "s2",
+      "x": 47,
+      "y": 55.8
+     }
+    ],
+    "steps": [
+     {
+      "label": "Der Innenverteidiger rückt raus",
+      "say": "Rot hat den Ball vorn an der Mittelzone. Diesmal rückt der Innenverteidiger sofort raus und läuft ihn an. Die anderen drei schieben zusammen.",
+      "moves": [
+       {
+        "who": "n4",
+        "to": [
+         43.5,
+         33
+        ],
+        "type": "lauf",
+        "delay": 2.8
+       },
+       {
+        "who": "n5",
+        "to": [
+         51,
+         25
+        ],
+        "type": "lauf",
+        "delay": 4.8
+       },
+       {
+        "who": "n3",
+        "to": [
+         51,
+         40
+        ],
+        "type": "lauf",
+        "delay": 5.0
+       }
+      ]
+     },
+     {
+      "label": "Querpass, der Sechser ist dran",
+      "say": "Unter Druck spielt er quer zum Nebenmann. Darauf hat unser Sechser gewartet. Er ist sofort da und nimmt ihm den Ball ab.",
+      "moves": [
+       {
+        "who": "b1",
+        "to": [
+         38.1,
+         22.6
+        ],
+        "type": "pass",
+        "delay": 1.0
+       },
+       {
+        "who": "n6",
+        "to": [
+         41,
+         15
+        ],
+        "type": "abnehmen",
+        "delay": 3.4,
+        "ball": "b1"
+       }
+      ]
+     },
+     {
+      "label": "Ball rüber: Punkt",
+      "say": "Kopf hoch, und rüber zum dritten Team. Das gibt einen Punkt für Team Neon. Danach tauschen die Rollen wie gehabt.",
+      "moves": [
+       {
+        "who": "n6",
+        "to": [
+         58.6,
+         18.7
+        ],
+        "type": "blick",
+        "delay": 0.3
+       },
+       {
+        "who": "b1",
+        "to": [
+         67.6,
+         20.6
+        ],
+        "type": "pass",
+        "after": true
+       }
+      ]
+     }
+    ],
+    "dims": [
+     {
+      "x1": 14,
+      "y1": 58.6,
+      "x2": 84,
+      "y2": 58.6,
+      "text": "30 m"
+     },
+     {
+      "x1": 91,
+      "y1": 5,
+      "x2": 91,
+      "y2": 51,
+      "text": "25 m"
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,918 @@
+{
+ "title": "Welle hin, Welle zurück",
+ "code": "UE-479",
+ "kind": "Spielform",
+ "focuses": [
+  "Zusammenspiel",
+  "Torschuss",
+  "Umschalten"
+ ],
+ "age_groups": [
+  "A-Jugend",
+  "Amateure"
+ ],
+ "altersbereiche": [
+  "U18+"
+ ],
+ "duration_minutes": 15,
+ "players_min": 14,
+ "players_max": 14,
+ "field_size": "45 x 35 m",
+ "description": "Wellen auf zwei große Tore. In jeder Hälfte stehen zwei Stürmer gegen zwei Verteidiger, dazu kommen zwei Springer. Nach einem langen Ball greifen die beiden vorn mit einem Springer im Drei gegen zwei an. Danach läuft die Welle sofort in die andere Richtung, und erobern die Verteidiger den Ball, kontern sie selbst.",
+ "organisation": [
+  "Aufbauen: Ein Feld von 45 mal 35 Metern mit zwei großen Toren, Strafräumen und Mittellinie.",
+  "Verteilen: In jeder Hälfte zwei Stürmer des einen Teams gegen zwei Verteidiger des anderen Teams und ein Torwart. An zwei Ecken wartet je ein Anspieler mit Bällen, Neon oben rechts, Rot unten links. Zwei Springer bewegen sich im Mittelfeld. Der Trainer steht mit Bällen an der Mittellinie.",
+  "Ablauf: Der Anspieler schlägt den Ball lang auf die eigenen Stürmer. Ein Springer kommt dazu, und es geht drei gegen zwei aufs Tor. Danach startet der andere Anspieler die Welle in die andere Richtung. Erobern die Verteidiger den Ball, spielen sie ihn sofort lang auf ihre Stürmer, und einer von ihnen rückt mit nach.",
+  "Wertung: Jeder Treffer gibt einen Punkt für das Team, das trifft. Wechsel: Nach jeder Welle tauscht ein Verteidiger mit dem Anspieler an der Ecke."
+ ],
+ "organisation_show": [
+  "lines",
+  "cones",
+  "players",
+  "balls,arrows"
+ ],
+ "coaching_points": [
+  "Breit werden, die Verteidiger auseinanderziehen",
+  "Mit Ball mutig nach vorn",
+  "Überzahl nutzen, den Freien finden",
+  "Im Strafraum eiskalt abschließen"
+ ],
+ "materials": [
+  "2 große Tore",
+  "Hütchen für Feld und Strafräume",
+  "Leibchen in drei Farben",
+  "Viele Bälle"
+ ],
+ "access": "abo",
+ "hidden": true,
+ "wartet_auf_ton": true,
+ "say_intro": "Welle hin, Welle zurück. In jeder Hälfte zwei gegen zwei, dazu zwei Springer in der Mitte. Wer angreift, holt sich einen Springer dazu und hat drei gegen zwei. Danach geht's sofort in die andere Richtung.",
+ "board": {
+  "lines": [
+   {
+    "type": "rect",
+    "x": 12,
+    "y": 4,
+    "w": 74,
+    "h": 47
+   },
+   {
+    "type": "line",
+    "x1": 49,
+    "y1": 4,
+    "x2": 49,
+    "y2": 51,
+    "dashed": false
+   },
+   {
+    "type": "rect",
+    "x": 12,
+    "y": 14.5,
+    "w": 12.7,
+    "h": 26
+   },
+   {
+    "type": "rect",
+    "x": 73.3,
+    "y": 14.5,
+    "w": 12.7,
+    "h": 26
+   }
+  ],
+  "goals": [
+   {
+    "x": 12,
+    "y": 27.5,
+    "side": "left",
+    "size": "gross"
+   },
+   {
+    "x": 86,
+    "y": 27.5,
+    "side": "right",
+    "size": "gross"
+   }
+  ],
+  "cones": [],
+  "players": [
+   {
+    "id": "k1",
+    "team": "t",
+    "x": 15.5,
+    "y": 27.5,
+    "label": "TW"
+   },
+   {
+    "id": "r15",
+    "team": "b",
+    "x": 24,
+    "y": 19,
+    "label": "15"
+   },
+   {
+    "id": "r16",
+    "team": "b",
+    "x": 24,
+    "y": 37,
+    "label": "16"
+   },
+   {
+    "id": "n10",
+    "team": "a",
+    "x": 34,
+    "y": 15.5,
+    "label": "10"
+   },
+   {
+    "id": "n9",
+    "team": "a",
+    "x": 34,
+    "y": 39.5,
+    "label": "9"
+   },
+   {
+    "id": "f1",
+    "team": "t",
+    "x": 43,
+    "y": 31,
+    "label": "F"
+   },
+   {
+    "id": "f2",
+    "team": "t",
+    "x": 55,
+    "y": 27.5,
+    "label": "F"
+   },
+   {
+    "id": "r19",
+    "team": "b",
+    "x": 64,
+    "y": 15.5,
+    "label": "19"
+   },
+   {
+    "id": "r20",
+    "team": "b",
+    "x": 64,
+    "y": 39.5,
+    "label": "20"
+   },
+   {
+    "id": "n5",
+    "team": "a",
+    "x": 74,
+    "y": 19,
+    "label": "5"
+   },
+   {
+    "id": "n4",
+    "team": "a",
+    "x": 74,
+    "y": 37,
+    "label": "4"
+   },
+   {
+    "id": "k2",
+    "team": "t",
+    "x": 82.5,
+    "y": 27.5,
+    "label": "TW"
+   },
+   {
+    "id": "n6",
+    "team": "a",
+    "x": 89.5,
+    "y": 5.5,
+    "label": "6"
+   },
+   {
+    "id": "r14",
+    "team": "b",
+    "x": 8.5,
+    "y": 50,
+    "label": "14"
+   },
+   {
+    "id": "T",
+    "team": "c",
+    "x": 49,
+    "y": 55.3,
+    "label": "T"
+   }
+  ],
+  "balls": [
+   {
+    "id": "b1",
+    "x": 90.1,
+    "y": 6.1
+   },
+   {
+    "id": "b2",
+    "x": 9.1,
+    "y": 50.6
+   },
+   {
+    "id": "s1",
+    "x": 52.5,
+    "y": 55.8
+   },
+   {
+    "id": "s2",
+    "x": 55,
+    "y": 55.8
+   }
+  ],
+  "steps": [
+   {
+    "label": "Langer Ball auf den Zehner",
+    "say": "Der Neon-Spieler an der Ecke schlägt den Ball lang auf den Zehner. Vorn verteidigen die beiden Roten ihr Tor zu zweit.",
+    "moves": [
+     {
+      "who": "b1",
+      "to": [
+       34.6,
+       16.1
+      ],
+      "type": "pass",
+      "delay": 0.6
+     }
+    ]
+   },
+   {
+    "label": "Der Springer kommt: drei gegen zwei",
+    "say": "Der Springer kommt dazu, jetzt sind's drei gegen zwei. Der Zehner dribbelt an, ein Roter muss raus. Also geht der Ball zum Springer.",
+    "moves": [
+     {
+      "who": "f1",
+      "to": [
+       37,
+       27
+      ],
+      "type": "lauf",
+      "delay": 0.4
+     },
+     {
+      "who": "n10",
+      "to": [
+       30,
+       17.5
+      ],
+      "type": "dribbling",
+      "delay": 2.6,
+      "ball": "b1"
+     },
+     {
+      "who": "r15",
+      "to": [
+       27,
+       19.5
+      ],
+      "type": "lauf",
+      "delay": 3.6
+     },
+     {
+      "who": "b1",
+      "to": [
+       37.6,
+       27.6
+      ],
+      "type": "pass",
+      "delay": 5.8
+     }
+    ]
+   },
+   {
+    "label": "Querpass, Abschluss: Punkt",
+    "say": "Der zweite Rote rückt auf den Springer. Damit ist der Neuner frei. Querpass, und er schließt ab. Das gibt einen Punkt für Team Neon.",
+    "moves": [
+     {
+      "who": "r16",
+      "to": [
+       30.5,
+       31.5
+      ],
+      "type": "lauf",
+      "delay": 0.4
+     },
+     {
+      "who": "n9",
+      "to": [
+       29,
+       38
+      ],
+      "type": "lauf",
+      "delay": 1.6
+     },
+     {
+      "who": "b1",
+      "to": [
+       29.6,
+       38.6
+      ],
+      "type": "pass",
+      "delay": 2.8
+     },
+     {
+      "who": "k1",
+      "to": [
+       15,
+       30.5
+      ],
+      "type": "lauf",
+      "delay": 4.4
+     },
+     {
+      "who": "b1",
+      "to": [
+       12.4,
+       31.5
+      ],
+      "type": "pass",
+      "delay": 4.8
+     }
+    ]
+   },
+   {
+    "label": "Die Welle läuft zurück",
+    "say": "Jetzt dreht sich die Welle. Der Rote an der anderen Ecke spielt lang auf seinen Zehner. Der zweite Springer kommt ihm entgegen.",
+    "moves": [
+     {
+      "who": "b2",
+      "to": [
+       64.6,
+       40.1
+      ],
+      "type": "pass",
+      "delay": 1.8
+     },
+     {
+      "who": "f2",
+      "to": [
+       66,
+       28
+      ],
+      "type": "lauf",
+      "delay": 3.6
+     }
+    ]
+   },
+   {
+    "label": "Drei gegen zwei für Rot: Punkt",
+    "say": "Wieder drei gegen zwei. Der Springer zieht einen Verteidiger, der Neuner läuft frei und schließt ab. Punkt für Team Rot. Danach tauscht ein Verteidiger mit dem Anspieler, und Neon startet die nächste Welle.",
+    "moves": [
+     {
+      "who": "b2",
+      "to": [
+       66.6,
+       28.6
+      ],
+      "type": "pass",
+      "delay": 0.4
+     },
+     {
+      "who": "n5",
+      "to": [
+       70.5,
+       28
+      ],
+      "type": "lauf",
+      "delay": 1.0
+     },
+     {
+      "who": "r19",
+      "to": [
+       74,
+       17
+      ],
+      "type": "lauf",
+      "delay": 1.6
+     },
+     {
+      "who": "b2",
+      "to": [
+       74.6,
+       17.6
+      ],
+      "type": "pass",
+      "delay": 2.8
+     },
+     {
+      "who": "k2",
+      "to": [
+       83,
+       24.5
+      ],
+      "type": "lauf",
+      "delay": 4.2
+     },
+     {
+      "who": "b2",
+      "to": [
+       85.6,
+       23.5
+      ],
+      "type": "pass",
+      "delay": 4.6
+     }
+    ]
+   }
+  ],
+  "dims": [
+   {
+    "x1": 12,
+    "y1": 58.6,
+    "x2": 86,
+    "y2": 58.6,
+    "text": "45 m"
+   }
+  ]
+ },
+ "versions": [
+  {
+   "label": "Coaching-Punkt",
+   "say": "Jetzt zum Coaching-Punkt: Erobern die Verteidiger den Ball, wird sofort umgeschaltet.",
+   "title": "Ballgewinn, sofort kontern",
+   "text": "Fängt ein Verteidiger den Ball ab, spielt er ihn sofort lang auf seine Stürmer in der anderen Hälfte. Einer der beiden Verteidiger rückt mit nach, der Springer kommt dazu. So wird aus dem Ballgewinn ein Vier gegen zwei. Wer nachrückt, kommt von hinten und steht so nicht im Abseits.",
+   "board": {
+    "players": [
+     {
+      "id": "k1",
+      "team": "t",
+      "x": 15.5,
+      "y": 27.5,
+      "label": "TW"
+     },
+     {
+      "id": "r15",
+      "team": "b",
+      "x": 24,
+      "y": 19,
+      "label": "15"
+     },
+     {
+      "id": "r16",
+      "team": "b",
+      "x": 24,
+      "y": 37,
+      "label": "16"
+     },
+     {
+      "id": "n10",
+      "team": "a",
+      "x": 34,
+      "y": 15.5,
+      "label": "10"
+     },
+     {
+      "id": "n9",
+      "team": "a",
+      "x": 34,
+      "y": 39.5,
+      "label": "9"
+     },
+     {
+      "id": "f1",
+      "team": "t",
+      "x": 43,
+      "y": 31,
+      "label": "F"
+     },
+     {
+      "id": "f2",
+      "team": "t",
+      "x": 55,
+      "y": 27.5,
+      "label": "F"
+     },
+     {
+      "id": "r19",
+      "team": "b",
+      "x": 64,
+      "y": 15.5,
+      "label": "19"
+     },
+     {
+      "id": "r20",
+      "team": "b",
+      "x": 64,
+      "y": 39.5,
+      "label": "20"
+     },
+     {
+      "id": "n5",
+      "team": "a",
+      "x": 74,
+      "y": 19,
+      "label": "5"
+     },
+     {
+      "id": "n4",
+      "team": "a",
+      "x": 74,
+      "y": 37,
+      "label": "4"
+     },
+     {
+      "id": "k2",
+      "team": "t",
+      "x": 82.5,
+      "y": 27.5,
+      "label": "TW"
+     },
+     {
+      "id": "n6",
+      "team": "a",
+      "x": 89.5,
+      "y": 5.5,
+      "label": "6"
+     },
+     {
+      "id": "r14",
+      "team": "b",
+      "x": 8.5,
+      "y": 50,
+      "label": "14"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 49,
+      "y": 55.3,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b1",
+      "x": 34.6,
+      "y": 16.1
+     },
+     {
+      "id": "s1",
+      "x": 52.5,
+      "y": 55.8
+     },
+     {
+      "id": "s2",
+      "x": 55,
+      "y": 55.8
+     }
+    ],
+    "steps": [
+     {
+      "label": "Pass abgefangen",
+      "say": "Der Zehner will den Neuner anspielen. Aber der rote Verteidiger läuft in den Pass und hat den Ball.",
+      "moves": [
+       {
+        "who": "b1",
+        "to": [
+         29.6,
+         30
+        ],
+        "type": "pass",
+        "delay": 1.6
+       },
+       {
+        "who": "r16",
+        "to": [
+         29,
+         29.4
+        ],
+        "type": "lauf",
+        "delay": 2.0
+       }
+      ]
+     },
+     {
+      "label": "Sofort lang, einer rückt nach",
+      "say": "Sofort lang auf den Neuner von Rot in der anderen Hälfte. Der zweite Verteidiger sprintet mit nach vorn, der Springer kommt auch.",
+      "moves": [
+       {
+        "who": "b1",
+        "to": [
+         64.6,
+         16.1
+        ],
+        "type": "pass",
+        "delay": 0.4
+       },
+       {
+        "who": "r15",
+        "to": [
+         58,
+         25
+        ],
+        "type": "lauf",
+        "delay": 2.4
+       },
+       {
+        "who": "f2",
+        "to": [
+         66,
+         28
+        ],
+        "type": "lauf",
+        "delay": 3.2
+       }
+      ]
+     },
+     {
+      "label": "Vier gegen zwei: Punkt für Team Rot",
+      "say": "Vier gegen zwei. Der Neuner dribbelt an und zieht einen Verteidiger. Dann legt er quer auf den Nachrückenden, und der trifft. Punkt für Team Rot.",
+      "moves": [
+       {
+        "who": "r19",
+        "to": [
+         69,
+         17
+        ],
+        "type": "dribbling",
+        "delay": 0.3,
+        "ball": "b1"
+       },
+       {
+        "who": "n5",
+        "to": [
+         73,
+         21
+        ],
+        "type": "lauf",
+        "delay": 1.6
+       },
+       {
+        "who": "r15",
+        "to": [
+         68,
+         26.5
+        ],
+        "type": "lauf",
+        "delay": 1.6
+       },
+       {
+        "who": "b1",
+        "to": [
+         68.6,
+         27.1
+        ],
+        "type": "pass",
+        "delay": 3.6
+       },
+       {
+        "who": "k2",
+        "to": [
+         83,
+         27
+        ],
+        "type": "lauf",
+        "delay": 5.2
+       },
+       {
+        "who": "b1",
+        "to": [
+         85.6,
+         28.5
+        ],
+        "type": "pass",
+        "delay": 5.6
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "label": "Steigerung",
+   "say": "Und jetzt die Steigerung: Rot verteidigt zu dritt, dafür greifen beide Springer mit an.",
+   "title": "Vier gegen drei",
+   "text": "Ein dritter Verteidiger kommt dazu. Der Trainer spielt den Ball ein, und beide Springer helfen dem Team, das angreift. So wird es vier gegen drei, und die Angreifer müssen schneller entscheiden und sauberer kombinieren.",
+   "board": {
+    "players": [
+     {
+      "id": "k1",
+      "team": "t",
+      "x": 14.5,
+      "y": 27.5,
+      "label": "TW"
+     },
+     {
+      "id": "r15",
+      "team": "b",
+      "x": 23,
+      "y": 14,
+      "label": "15"
+     },
+     {
+      "id": "r16",
+      "team": "b",
+      "x": 23,
+      "y": 46,
+      "label": "16"
+     },
+     {
+      "id": "n10",
+      "team": "a",
+      "x": 34,
+      "y": 15.5,
+      "label": "10"
+     },
+     {
+      "id": "n9",
+      "team": "a",
+      "x": 34,
+      "y": 39.5,
+      "label": "9"
+     },
+     {
+      "id": "f1",
+      "team": "t",
+      "x": 43,
+      "y": 31,
+      "label": "F"
+     },
+     {
+      "id": "f2",
+      "team": "t",
+      "x": 55,
+      "y": 27.5,
+      "label": "F"
+     },
+     {
+      "id": "r19",
+      "team": "b",
+      "x": 64,
+      "y": 15.5,
+      "label": "19"
+     },
+     {
+      "id": "r20",
+      "team": "b",
+      "x": 64,
+      "y": 39.5,
+      "label": "20"
+     },
+     {
+      "id": "n5",
+      "team": "a",
+      "x": 74,
+      "y": 19,
+      "label": "5"
+     },
+     {
+      "id": "n4",
+      "team": "a",
+      "x": 74,
+      "y": 37,
+      "label": "4"
+     },
+     {
+      "id": "k2",
+      "team": "t",
+      "x": 82.5,
+      "y": 27.5,
+      "label": "TW"
+     },
+     {
+      "id": "n6",
+      "team": "a",
+      "x": 89.5,
+      "y": 5.5,
+      "label": "6"
+     },
+     {
+      "id": "r14",
+      "team": "b",
+      "x": 24.5,
+      "y": 30,
+      "label": "14"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 49,
+      "y": 55.3,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b1",
+      "x": 49.6,
+      "y": 55.9
+     },
+     {
+      "id": "s1",
+      "x": 52.5,
+      "y": 55.8
+     },
+     {
+      "id": "s2",
+      "x": 55,
+      "y": 55.8
+     }
+    ],
+    "steps": [
+     {
+      "label": "Trainer spielt ein, beide Springer kommen",
+      "say": "Der Trainer spielt den Neuner an. Beide Springer kommen sofort dazu, jetzt sind's vier gegen drei.",
+      "moves": [
+       {
+        "who": "b1",
+        "to": [
+         34.6,
+         40.1
+        ],
+        "type": "pass",
+        "delay": 0.4
+       },
+       {
+        "who": "f1",
+        "to": [
+         40,
+         24
+        ],
+        "type": "lauf",
+        "delay": 2.6
+       },
+       {
+        "who": "f2",
+        "to": [
+         43,
+         36
+        ],
+        "type": "lauf",
+        "delay": 2.6
+       }
+      ]
+     },
+     {
+      "label": "Über den Springer in die Lücke",
+      "say": "Der Neuner spielt den Springer an, ein Roter rückt raus. Hinter ihm ist Platz. Der Zehner läuft hinein und bekommt den Ball.",
+      "moves": [
+       {
+        "who": "b1",
+        "to": [
+         40.6,
+         24.6
+        ],
+        "type": "pass",
+        "delay": 0.4
+       },
+       {
+        "who": "r14",
+        "to": [
+         32,
+         28.5
+        ],
+        "type": "lauf",
+        "delay": 1.6
+       },
+       {
+        "who": "n10",
+        "to": [
+         27,
+         22
+        ],
+        "type": "lauf",
+        "delay": 3.0
+       },
+       {
+        "who": "b1",
+        "to": [
+         27.6,
+         22.6
+        ],
+        "type": "pass",
+        "delay": 4.4
+       }
+      ]
+     },
+     {
+      "label": "Abschluss: Punkt für Team Neon",
+      "say": "Er schließt sofort ab. Punkt für Team Neon.",
+      "moves": [
+       {
+        "who": "k1",
+        "to": [
+         14.5,
+         25
+        ],
+        "type": "lauf",
+        "delay": 0.4
+       },
+       {
+        "who": "b1",
+        "to": [
+         12.4,
+         24.5
+        ],
+        "type": "pass",
+        "delay": 0.6
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

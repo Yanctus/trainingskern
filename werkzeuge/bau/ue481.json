@@ -1,0 +1,793 @@
+{
+ "title": "Aufbau auf sechs Minitore",
+ "code": "UE-481",
+ "kind": "Spielform",
+ "focuses": [
+  "Passspiel",
+  "Zusammenspiel",
+  "Ballannahme"
+ ],
+ "age_groups": [
+  "A-Jugend",
+  "Amateure"
+ ],
+ "altersbereiche": [
+  "U18+"
+ ],
+ "duration_minutes": 15,
+ "players_min": 12,
+ "players_max": 12,
+ "field_size": "35 x 25 m",
+ "description": "Spielaufbau im Vier-zwei-drei-eins. Team Neon baut mit Viererkette und Doppelsechs gegen sechs Rote auf, die wie im Vier-zwei-drei-eins stehen. Neon lässt den Ball geduldig laufen, zieht Rot auf eine Seite und spielt dann steil zwischen die Linien. Ziel sind drei Minitore vorn, erobert Rot den Ball, muss es nach spätestens drei Pässen in eines der drei Minitore hinten treffen.",
+ "organisation": [
+  "Aufbauen: Ein Feld von 35 mal 25 Metern. Auf jeder Grundlinie stehen drei Minitore.",
+  "Verteilen: Team Neon mit zwei Innenverteidigern, zwei Außenverteidigern, Sechser und Achter. Team Rot mit einem Neuner vorn, dahinter drei Spielern und zwei Sechsern. Der Trainer steht mit Bällen neben dem Feld.",
+  "Ablauf: Neon beginnt hinten und spielt sich geduldig durch die Reihen von Rot. Rot steht kompakt, schiebt mit dem Ball und presst, wenn es passt.",
+  "Wertung: Jeder Treffer in ein Minitor vorn gibt einen Punkt für Team Neon. Erobert Rot den Ball und trifft nach spätestens drei Pässen, gibt das einen Punkt für Team Rot. Nach jedem Treffer und jedem Aus beginnt Neon wieder hinten."
+ ],
+ "organisation_show": [
+  "lines",
+  "cones",
+  "players",
+  "balls,arrows"
+ ],
+ "coaching_points": [
+  "Kopf hoch, wo ist hinter der Reihe Platz?",
+  "Rot auf eine Seite ziehen, dann rüber",
+  "Unter Druck direkt spielen",
+  "Rotieren und Platz für den Nebenmann machen"
+ ],
+ "materials": [
+  "6 Minitore",
+  "Leibchen in zwei Farben",
+  "Viele Bälle"
+ ],
+ "access": "abo",
+ "hidden": true,
+ "wartet_auf_ton": true,
+ "say_intro": "Aufbau auf sechs Minitore. Team Neon baut mit Viererkette und Doppelsechs auf, sechs Rote stehen dagegen. Neon will durch die Reihen von Rot und vorn in ein Minitor treffen.",
+ "board": {
+  "lines": [
+   {
+    "type": "rect",
+    "x": 16,
+    "y": 4,
+    "w": 63,
+    "h": 47
+   }
+  ],
+  "goals": [
+   {
+    "x": 24,
+    "y": 4,
+    "side": "top"
+   },
+   {
+    "x": 47.5,
+    "y": 4,
+    "side": "top"
+   },
+   {
+    "x": 71,
+    "y": 4,
+    "side": "top"
+   },
+   {
+    "x": 24,
+    "y": 51,
+    "side": "bottom"
+   },
+   {
+    "x": 47.5,
+    "y": 51,
+    "side": "bottom"
+   },
+   {
+    "x": 71,
+    "y": 51,
+    "side": "bottom"
+   }
+  ],
+  "cones": [],
+  "players": [
+   {
+    "id": "r18",
+    "team": "b",
+    "x": 38,
+    "y": 10,
+    "label": "18"
+   },
+   {
+    "id": "r16",
+    "team": "b",
+    "x": 58,
+    "y": 10,
+    "label": "16"
+   },
+   {
+    "id": "r17",
+    "team": "b",
+    "x": 26.5,
+    "y": 26,
+    "label": "17"
+   },
+   {
+    "id": "n6",
+    "team": "a",
+    "x": 36,
+    "y": 27.5,
+    "label": "6"
+   },
+   {
+    "id": "r20",
+    "team": "b",
+    "x": 45,
+    "y": 26,
+    "label": "20"
+   },
+   {
+    "id": "n8",
+    "team": "a",
+    "x": 60,
+    "y": 27.5,
+    "label": "8"
+   },
+   {
+    "id": "r21",
+    "team": "b",
+    "x": 69.5,
+    "y": 26,
+    "label": "21"
+   },
+   {
+    "id": "n3",
+    "team": "a",
+    "x": 18,
+    "y": 36,
+    "label": "3"
+   },
+   {
+    "id": "n2",
+    "team": "a",
+    "x": 78,
+    "y": 37,
+    "label": "2"
+   },
+   {
+    "id": "n5",
+    "team": "a",
+    "x": 34,
+    "y": 44,
+    "label": "5"
+   },
+   {
+    "id": "r19",
+    "team": "b",
+    "x": 47,
+    "y": 44,
+    "label": "19"
+   },
+   {
+    "id": "n4",
+    "team": "a",
+    "x": 60,
+    "y": 44,
+    "label": "4"
+   },
+   {
+    "id": "T",
+    "team": "c",
+    "x": 10,
+    "y": 55.3,
+    "label": "T"
+   }
+  ],
+  "balls": [
+   {
+    "id": "b1",
+    "x": 60.6,
+    "y": 44.6
+   },
+   {
+    "id": "s1",
+    "x": 13.5,
+    "y": 55.8
+   },
+   {
+    "id": "s2",
+    "x": 16,
+    "y": 55.8
+   }
+  ],
+  "steps": [
+   {
+    "label": "Raus zum Außenverteidiger",
+    "say": "Der rechte Innenverteidiger spielt raus zum Außenverteidiger. Der rote Flügel schiebt sofort rüber.",
+    "moves": [
+     {
+      "who": "b1",
+      "to": [
+       78.6,
+       37.6
+      ],
+      "type": "pass",
+      "delay": 1.6
+     },
+     {
+      "who": "r21",
+      "to": [
+       74,
+       30
+      ],
+      "type": "lauf",
+      "delay": 3.6
+     }
+    ]
+   },
+   {
+    "label": "Über den Achter zurück auf links",
+    "say": "Der Ball geht rein zum Achter. Rot schiebt mit zum Ball. Und der Achter spielt diagonal zurück auf den linken Innenverteidiger.",
+    "moves": [
+     {
+      "who": "b1",
+      "to": [
+       60.6,
+       28.1
+      ],
+      "type": "pass",
+      "delay": 0.4
+     },
+     {
+      "who": "r20",
+      "to": [
+       52,
+       27
+      ],
+      "type": "lauf",
+      "delay": 2.2
+     },
+     {
+      "who": "r19",
+      "to": [
+       54,
+       41.5
+      ],
+      "type": "lauf",
+      "delay": 2.4
+     },
+     {
+      "who": "b1",
+      "to": [
+       34.6,
+       44.6
+      ],
+      "type": "pass",
+      "delay": 4.6
+     }
+    ]
+   },
+   {
+    "label": "Steil in den Sechser, Blick zum Ball",
+    "say": "Jetzt ist die Mitte offen. Der Sechser steht zwischen den Linien, schaut zum Ball, und der kommt steil.",
+    "moves": [
+     {
+      "who": "n6",
+      "to": [
+       34.6,
+       44.6
+      ],
+      "type": "blick",
+      "delay": 1.6
+     },
+     {
+      "who": "b1",
+      "to": [
+       36.6,
+       28.1
+      ],
+      "type": "pass",
+      "delay": 3.4
+     }
+    ]
+   },
+   {
+    "label": "Aufdrehen, durchstecken",
+    "say": "Mit der Annahme dreht er auf. Der linke Außenverteidiger startet hinter den Roten, und der Ball kommt in seinen Lauf.",
+    "moves": [
+     {
+      "who": "n6",
+      "to": [
+       22.6,
+       13.6
+      ],
+      "type": "blick",
+      "von": [
+       34.6,
+       44.6
+      ],
+      "dauer": 1.3
+     },
+     {
+      "who": "n6",
+      "to": [
+       22.6,
+       13.6
+      ],
+      "type": "dreh",
+      "delay": 0.4
+     },
+     {
+      "who": "n3",
+      "to": [
+       22,
+       13
+      ],
+      "type": "lauf",
+      "delay": 1.6
+     },
+     {
+      "who": "b1",
+      "to": [
+       22.6,
+       13.6
+      ],
+      "type": "pass",
+      "delay": 3.6
+     }
+    ]
+   },
+   {
+    "label": "Abschluss ins Minitor: Punkt",
+    "say": "Er schiebt ins Minitor. Das gibt einen Punkt für Team Neon. Danach beginnt Neon wieder hinten.",
+    "moves": [
+     {
+      "who": "n3",
+      "to": [
+       23,
+       8.5
+      ],
+      "type": "dribbling",
+      "delay": 0.3,
+      "ball": "b1"
+     },
+     {
+      "who": "b1",
+      "to": [
+       24,
+       4.4
+      ],
+      "type": "pass",
+      "after": true
+     }
+    ]
+   }
+  ],
+  "dims": [
+   {
+    "x1": 16,
+    "y1": 58.6,
+    "x2": 79,
+    "y2": 58.6,
+    "text": "35 m"
+   },
+   {
+    "x1": 87,
+    "y1": 4,
+    "x2": 87,
+    "y2": 51,
+    "text": "25 m"
+   }
+  ]
+ },
+ "versions": [
+  {
+   "label": "Coaching-Punkt",
+   "say": "Jetzt zum Coaching-Punkt: Presst der Neuner, prallt der Ball im Mittelfeld auf den anderen Innenverteidiger.",
+   "title": "Abpraller im Mittelfeld",
+   "text": "Läuft der rote Neuner den Innenverteidiger an, spielt der in den Sechser. Der lässt den Ball direkt auf den anderen Innenverteidiger prallen. Damit ist der Neuner aus dem Spiel, und von dort geht der Ball raus auf den freien Außenverteidiger.",
+   "board": {
+    "players": [
+     {
+      "id": "r18",
+      "team": "b",
+      "x": 38,
+      "y": 10,
+      "label": "18"
+     },
+     {
+      "id": "r16",
+      "team": "b",
+      "x": 58,
+      "y": 10,
+      "label": "16"
+     },
+     {
+      "id": "r17",
+      "team": "b",
+      "x": 26.5,
+      "y": 26,
+      "label": "17"
+     },
+     {
+      "id": "n6",
+      "team": "a",
+      "x": 36,
+      "y": 27.5,
+      "label": "6"
+     },
+     {
+      "id": "r20",
+      "team": "b",
+      "x": 45,
+      "y": 26,
+      "label": "20"
+     },
+     {
+      "id": "n8",
+      "team": "a",
+      "x": 60,
+      "y": 27.5,
+      "label": "8"
+     },
+     {
+      "id": "r21",
+      "team": "b",
+      "x": 69.5,
+      "y": 26,
+      "label": "21"
+     },
+     {
+      "id": "n3",
+      "team": "a",
+      "x": 18,
+      "y": 36,
+      "label": "3"
+     },
+     {
+      "id": "n2",
+      "team": "a",
+      "x": 78,
+      "y": 37,
+      "label": "2"
+     },
+     {
+      "id": "n5",
+      "team": "a",
+      "x": 34,
+      "y": 44,
+      "label": "5"
+     },
+     {
+      "id": "r19",
+      "team": "b",
+      "x": 47,
+      "y": 44,
+      "label": "19"
+     },
+     {
+      "id": "n4",
+      "team": "a",
+      "x": 60,
+      "y": 44,
+      "label": "4"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 10,
+      "y": 55.3,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b1",
+      "x": 34.6,
+      "y": 44.6
+     },
+     {
+      "id": "s1",
+      "x": 13.5,
+      "y": 55.8
+     },
+     {
+      "id": "s2",
+      "x": 16,
+      "y": 55.8
+     }
+    ],
+    "steps": [
+     {
+      "label": "Der Neuner presst, Ball in den Sechser",
+      "say": "Der rote Neuner läuft den linken Innenverteidiger an. Der Sechser schaut zum Ball und wird angespielt.",
+      "moves": [
+       {
+        "who": "r19",
+        "to": [
+         40,
+         41.5
+        ],
+        "type": "lauf",
+        "delay": 0.4
+       },
+       {
+        "who": "n6",
+        "to": [
+         34.6,
+         44.6
+        ],
+        "type": "blick",
+        "delay": 2.6
+       },
+       {
+        "who": "b1",
+        "to": [
+         36.6,
+         28.1
+        ],
+        "type": "pass",
+        "delay": 3.6
+       }
+      ]
+     },
+     {
+      "label": "Direkt auf den anderen Innenverteidiger",
+      "say": "Der Sechser hat den anderen Innenverteidiger gesehen und lässt den Ball direkt zu ihm prallen. Der Neuner ist aus dem Spiel.",
+      "moves": [
+       {
+        "who": "n6",
+        "to": [
+         52.4,
+         38.9
+        ],
+        "type": "blick",
+        "delay": 1.4,
+        "von": [
+         34.6,
+         44.6
+        ],
+        "dauer": 1.0
+       },
+       {
+        "who": "b1",
+        "to": [
+         60.6,
+         44.6
+        ],
+        "type": "pass",
+        "after": true
+       }
+      ]
+     },
+     {
+      "label": "Raus auf den Freien",
+      "say": "Von dort raus auf den Außenverteidiger. Der hat Platz und dribbelt die Linie hoch.",
+      "moves": [
+       {
+        "who": "b1",
+        "to": [
+         78.6,
+         37.6
+        ],
+        "type": "pass",
+        "delay": 0.6
+       },
+       {
+        "who": "n2",
+        "to": [
+         78,
+         22
+        ],
+        "type": "dribbling",
+        "delay": 2.6,
+        "ball": "b1"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "label": "Coaching-Punkt",
+   "say": "Der zweite Coaching-Punkt: Außenverteidiger und Achter spielen den roten Flügel mit einem Doppelpass aus.",
+   "title": "Doppelpass am Flügel",
+   "text": "Läuft der rote Flügel den Außenverteidiger an, kommt der Achter nach außen. Zwei gegen einen. Der Außenverteidiger spielt den Achter an und startet sofort die Linie hoch. Der Achter spielt direkt zurück in seinen Lauf, hinter den Roten.",
+   "board": {
+    "players": [
+     {
+      "id": "r18",
+      "team": "b",
+      "x": 38,
+      "y": 10,
+      "label": "18"
+     },
+     {
+      "id": "r16",
+      "team": "b",
+      "x": 58,
+      "y": 10,
+      "label": "16"
+     },
+     {
+      "id": "r17",
+      "team": "b",
+      "x": 26.5,
+      "y": 26,
+      "label": "17"
+     },
+     {
+      "id": "n6",
+      "team": "a",
+      "x": 36,
+      "y": 27.5,
+      "label": "6"
+     },
+     {
+      "id": "r20",
+      "team": "b",
+      "x": 45,
+      "y": 26,
+      "label": "20"
+     },
+     {
+      "id": "n8",
+      "team": "a",
+      "x": 60,
+      "y": 27.5,
+      "label": "8"
+     },
+     {
+      "id": "r21",
+      "team": "b",
+      "x": 69.5,
+      "y": 26,
+      "label": "21"
+     },
+     {
+      "id": "n3",
+      "team": "a",
+      "x": 18,
+      "y": 36,
+      "label": "3"
+     },
+     {
+      "id": "n2",
+      "team": "a",
+      "x": 78,
+      "y": 37,
+      "label": "2"
+     },
+     {
+      "id": "n5",
+      "team": "a",
+      "x": 34,
+      "y": 44,
+      "label": "5"
+     },
+     {
+      "id": "r19",
+      "team": "b",
+      "x": 47,
+      "y": 44,
+      "label": "19"
+     },
+     {
+      "id": "n4",
+      "team": "a",
+      "x": 60,
+      "y": 44,
+      "label": "4"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 10,
+      "y": 55.3,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b1",
+      "x": 78.6,
+      "y": 37.6
+     },
+     {
+      "id": "s1",
+      "x": 13.5,
+      "y": 55.8
+     },
+     {
+      "id": "s2",
+      "x": 16,
+      "y": 55.8
+     }
+    ],
+    "steps": [
+     {
+      "label": "Der Flügel presst, der Achter kommt",
+      "say": "Der rote Flügel läuft den Außenverteidiger an. Der Achter kommt nach außen, jetzt sind's zwei gegen einen. Der Ball geht zu ihm.",
+      "moves": [
+       {
+        "who": "r21",
+        "to": [
+         75,
+         31
+        ],
+        "type": "lauf",
+        "delay": 0.4
+       },
+       {
+        "who": "n8",
+        "to": [
+         66,
+         36
+        ],
+        "type": "lauf",
+        "delay": 2.4
+       },
+       {
+        "who": "b1",
+        "to": [
+         66.6,
+         36.6
+        ],
+        "type": "pass",
+        "delay": 4.6
+       }
+      ]
+     },
+     {
+      "label": "Doppelpass hinter den Roten",
+      "say": "Der Außenverteidiger startet sofort die Linie hoch. Der Achter spielt direkt zurück in den Lauf.",
+      "moves": [
+       {
+        "who": "n2",
+        "to": [
+         78.5,
+         20
+        ],
+        "type": "lauf",
+        "delay": 0.4
+       },
+       {
+        "who": "b1",
+        "to": [
+         79.1,
+         20.6
+        ],
+        "type": "pass",
+        "delay": 1.6
+       }
+      ]
+     },
+     {
+      "label": "Abschluss ins Minitor: Punkt",
+      "say": "Er zieht nach innen und schiebt ins Minitor. Punkt für Team Neon.",
+      "moves": [
+       {
+        "who": "n2",
+        "to": [
+         73,
+         9
+        ],
+        "type": "dribbling",
+        "delay": 0.3,
+        "ball": "b1"
+       },
+       {
+        "who": "b1",
+        "to": [
+         71,
+         4.4
+        ],
+        "type": "pass",
+        "after": true
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

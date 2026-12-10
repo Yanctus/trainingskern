@@ -23,7 +23,7 @@ MX = 47.5
 AL = 22.5   # Abseitslinie
 T = P("T", "c", 9, 55.3, "T")
 ERSATZ = [B("s1", 12.5, 55.8), B("s2", 15, 55.8)]
-POS = {"k2": (47.5, 6.8), "r14": (56.5, 15), "r13": (30, 18.5), "r12": (66, 18.5),
+POS = {"k2": (47.5, 6.8), "r14": (56.5, 15), "r13": (29.5, 18.5), "r12": (66, 18.5),
        "n11": (19.5, 26), "n9": (47.5, 26), "n7": (75.5, 26), "r16": (57, 32), "n6": (38, 33),
        "r19": (29, 41), "n4": (66.5, 41), "n5": (20, 43), "k1": (47.5, 48)}
 def sp(**k):
@@ -43,11 +43,13 @@ CONES = [C(FX0 + 9.5, FY0), C(FX0, FY0 + 14), C(FX1 - 9.5, FY0), C(FX1, FY0 + 14
          C(FX0, FY1 - 14), C(FX0 + 9.5, FY1), C(FX1, FY1 - 14), C(FX1 - 9.5, FY1), C(FX0, AL), C(FX1, AL)]
 TORE = [{"x": MX, "y": FY0, "side": "top", "size": "gross"}, {"x": MX, "y": FY1, "side": "bottom", "size": "gross"}]
 DIMS = dims(FX0, FX1, FY0, FY1, "35 m", "25 m")
-N9 = (51, 30)          # dorthin lässt sich der Neuner fallen
+N9 = (51, 31)          # dorthin lässt sich der Neuner fallen
 R16 = (63, 34)         # dorthin rückt der rote Sechser raus
+W11a = (22.5, 16)      # Zwischenpunkt: der Linksaußen läuft außen um den Außenverteidiger
 L11 = (33, 10.5)       # dort bekommt der Linksaußen den Ball hinter dem Außenverteidiger
 # Fassung 1: Außenverteidiger rückt ein, Ball weit auf den Rechtsaußen
 L7 = (64, 9.5)
+N9v = (48.5, 31)       # Neuner nach dem Fallenlassen (Fassung 1, 3D-Abstand zum roten Sechser)
 # Fassung 2: der Neuner lässt sich fallen, der Innenverteidiger geht mit
 V2 = dict(r19=(29.5, 46))
 N9b = (36, 28)
@@ -56,7 +58,7 @@ W11 = (27, 12.5)       # Zwischenpunkt: der Linksaußen läuft hinter dem Außen
 L11b = (33.5, 10.5)
 
 u = {"title": "Sechser schickt den Flügel steil", "code": "UE-478", "kind": "Spielform",
- "focuses": ["Zusammenspiel", "Passspiel", "Torabschluss"], "age_groups": ["A-Jugend", "Amateure"],
+ "focuses": ["Zusammenspiel", "Passspiel", "Torschuss"], "age_groups": ["A-Jugend", "Amateure"],
  "altersbereiche": ["U18+"], "duration_minutes": 15, "players_min": 13, "players_max": 13,
  "field_size": "35 x 25 m",
  "description": "Sechs plus Torwart gegen fünf plus Torwart auf zwei große Tore. Team Neon spielt den Ball über den Neuner auf den freien Sechser, und der schickt einen Flügel hinter die Abwehr. Die Flügel starten erst mit dem Pass, sonst stehen sie im Abseits. Erobert Rot den Ball, kontert es auf das andere Tor.",
@@ -77,16 +79,16 @@ u = {"title": "Sechser schickt den Flügel steil", "code": "UE-478", "kind": "Sp
    S("Ablage auf den Sechser", "Der Sechser steht offen und schaut zum Neuner. Der legt direkt ab.",
      bl("n6", fu(N9), delay=0.3), ps("b1", fu("n6"), delay=2.6)),
    S("Linksaußen startet, Ball hinter die Kette", "Mit der Annahme sieht der Sechser den Linksaußen. Der startet genau jetzt hinter den Außenverteidiger, und der Ball kommt flach in seinen Lauf.",
-     bl("n6", kurz(POS["n6"], fu(L11)), von=fu(N9), dauer=1.3), mv("n11", list(L11), delay=2.6), ps("b1", fu(L11), delay=4.4)),
+     bl("n6", kurz(POS["n6"], fu(L11)), von=fu(N9), dauer=1.3), mv("n11", list(W11a), delay=2.4), mv("n11", list(L11), after=True), ps("b1", fu(L11), delay=4.4)),
    S("Abschluss: Punkt für Team Neon", "Er zieht nach innen und schließt ab. Das gibt einen Punkt für Team Neon. Danach spielt der Trainer den nächsten Ball zum Torwart von Neon.",
      dr("n11", "b1", [38, 9.5], delay=0.3), mv("r13", [31, 13], delay=0.6), mv("k2", [44.5, 7], delay=1.0), ps("b1", [44.5, 3.8], after=True))],
   "dims": DIMS},
  "versions": [
   V("Coaching-Punkt", "Jetzt zum Coaching-Punkt: Rückt der Außenverteidiger ein, ist der Flügel auf der anderen Seite frei.", "Flügel auf der anderen Seite",
     "Wieder kommt der Ball über den Neuner zum Sechser. Diesmal rückt der rote Außenverteidiger ein und macht den Weg zum Linksaußen zu. Dann ist auf der anderen Seite Platz. Der Rechtsaußen startet hinter seinen Gegenspieler, und der Sechser spielt den Ball weit rüber.",
-    sp(n9=N9, r16=R16), [B("b1", *fu(N9))] + ERSATZ,
+    sp(n9=N9v), [B("b1", *fu(N9v))] + ERSATZ,
     [S("Ablage auf den Sechser", "Wie eben, der Neuner hat sich fallen lassen. Er legt ab auf den Sechser, und der schaut zu ihm.",
-       bl("n6", fu(N9), delay=1.6), ps("b1", fu("n6"), delay=3.4)),
+       bl("n6", fu(N9v), delay=1.6), ps("b1", fu("n6"), delay=3.4)),
      S("Innen zu, weit rüber auf rechts", "Jetzt rückt der Außenverteidiger ein, innen ist zu. Der Sechser sieht es und schaut rüber. Der Rechtsaußen startet, und der Ball geht weit in seinen Lauf.",
        mv("r13", [36, 21], delay=0.4), mv("r14", [49, 17], delay=0.6), bl("n6", kurz(POS["n6"], fu(L7)), von=[34, 14], dauer=1.3, delay=2.6),
        mv("n7", list(L7), delay=4.6), ps("b1", fu(L7), delay=5.8)),

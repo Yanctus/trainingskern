@@ -1,0 +1,857 @@
+{
+ "title": "Über den Flügelkanal zum Tor",
+ "code": "UE-480",
+ "kind": "Spielform",
+ "focuses": [
+  "Zusammenspiel",
+  "Dribbling",
+  "Torschuss"
+ ],
+ "age_groups": [
+  "A-Jugend",
+  "Amateure"
+ ],
+ "altersbereiche": [
+  "U18+"
+ ],
+ "duration_minutes": 15,
+ "players_min": 15,
+ "players_max": 15,
+ "field_size": "45 x 40 m",
+ "description": "Acht gegen sechs vor dem großen Tor. Team Neon lässt den Ball laufen und sucht die Flügel in den Kanälen außen. Dort geht der Flügel ins Eins gegen eins oder spielt mit einem Mitspieler zusammen, um zur Flanke oder in den Strafraum zu kommen. Erobert Rot den Ball, kontert es auf drei Minitore.",
+ "organisation": [
+  "Aufbauen: Ein Feld von 45 mal 40 Metern mit großem Tor und Strafraum auf einer Seite und drei Minitoren auf der anderen. Links und rechts ist je ein schmaler Flügelkanal abgesteckt.",
+  "Verteilen: Team Neon mit Innenverteidiger, zwei Außenverteidigern, Zehner, Achter, zwei Flügeln in den Kanälen und Neuner. Team Rot mit Torwart, Innenverteidiger, zwei Außenverteidigern, Sechser, Achter und Neuner. Der Trainer steht mit Bällen neben dem Feld.",
+  "Ablauf: Der Trainer spielt den Innenverteidiger von Neon an. Neon lässt den Ball laufen, bis ein Flügel im Kanal frei ist. Der geht ins Eins gegen eins oder kombiniert mit Außenverteidiger oder Zehner, dann Flanke oder Abschluss.",
+  "Wertung: Jeder Treffer ins große Tor gibt einen Punkt für Team Neon. Erobert Rot den Ball und trifft in eines der drei Minitore, gibt das einen Punkt für Team Rot. Danach spielt der Trainer den nächsten Ball zum Innenverteidiger."
+ ],
+ "organisation_show": [
+  "lines",
+  "cones",
+  "players",
+  "balls,arrows"
+ ],
+ "coaching_points": [
+  "Außen breit bleiben, den Kanal nutzen",
+  "Presst er den Flügel? Innen hinterlaufen",
+  "Gerader Pass, diagonaler Lauf dahinter",
+  "Doppelpass am Verteidiger vorbei"
+ ],
+ "materials": [
+  "1 großes Tor",
+  "3 Minitore",
+  "Hütchen für Feld und Kanäle",
+  "Leibchen in zwei Farben",
+  "Viele Bälle"
+ ],
+ "access": "abo",
+ "hidden": true,
+ "wartet_auf_ton": true,
+ "say_intro": "Über den Flügelkanal zum Tor. Acht gegen sechs vor dem großen Tor. Außen gibt's links und rechts einen Kanal für die Flügel. Neon sucht den Flügel und spielt ihn dort frei.",
+ "board": {
+  "lines": [
+   {
+    "type": "rect",
+    "x": 16,
+    "y": 4,
+    "w": 64,
+    "h": 47
+   },
+   {
+    "type": "line",
+    "x1": 27.6,
+    "y1": 17,
+    "x2": 27.6,
+    "y2": 51,
+    "dashed": true
+   },
+   {
+    "type": "line",
+    "x1": 68.4,
+    "y1": 17,
+    "x2": 68.4,
+    "y2": 51,
+    "dashed": true
+   },
+   {
+    "type": "rect",
+    "x": 27.6,
+    "y": 4,
+    "w": 40.8,
+    "h": 13
+   },
+   {
+    "type": "rect",
+    "x": 37.8,
+    "y": 4,
+    "w": 20.4,
+    "h": 5.2
+   }
+  ],
+  "goals": [
+   {
+    "x": 48,
+    "y": 4,
+    "side": "top",
+    "size": "gross"
+   },
+   {
+    "x": 21.5,
+    "y": 51,
+    "side": "bottom"
+   },
+   {
+    "x": 48,
+    "y": 51,
+    "side": "bottom"
+   },
+   {
+    "x": 74.5,
+    "y": 51,
+    "side": "bottom"
+   }
+  ],
+  "cones": [
+   {
+    "x": 27.6,
+    "y": 4,
+    "color": "orange"
+   },
+   {
+    "x": 68.4,
+    "y": 4,
+    "color": "orange"
+   },
+   {
+    "x": 27.6,
+    "y": 51,
+    "color": "orange"
+   },
+   {
+    "x": 68.4,
+    "y": 51,
+    "color": "orange"
+   }
+  ],
+  "players": [
+   {
+    "id": "k",
+    "team": "t",
+    "x": 48,
+    "y": 6.8,
+    "label": "TW"
+   },
+   {
+    "id": "r15",
+    "team": "b",
+    "x": 39.5,
+    "y": 12.5,
+    "label": "15"
+   },
+   {
+    "id": "n9",
+    "team": "a",
+    "x": 48,
+    "y": 22.5,
+    "label": "9"
+   },
+   {
+    "id": "r12",
+    "team": "b",
+    "x": 29,
+    "y": 20,
+    "label": "12"
+   },
+   {
+    "id": "r13",
+    "team": "b",
+    "x": 67,
+    "y": 20,
+    "label": "13"
+   },
+   {
+    "id": "n11",
+    "team": "a",
+    "x": 19.5,
+    "y": 25,
+    "label": "11"
+   },
+   {
+    "id": "n7",
+    "team": "a",
+    "x": 76,
+    "y": 25,
+    "label": "7"
+   },
+   {
+    "id": "r16",
+    "team": "b",
+    "x": 39.5,
+    "y": 28.5,
+    "label": "16"
+   },
+   {
+    "id": "r18",
+    "team": "b",
+    "x": 57.5,
+    "y": 28.5,
+    "label": "18"
+   },
+   {
+    "id": "n10",
+    "team": "a",
+    "x": 31,
+    "y": 36,
+    "label": "10"
+   },
+   {
+    "id": "n8",
+    "team": "a",
+    "x": 66,
+    "y": 36,
+    "label": "8"
+   },
+   {
+    "id": "r19",
+    "team": "b",
+    "x": 48,
+    "y": 38.5,
+    "label": "19"
+   },
+   {
+    "id": "n3",
+    "team": "a",
+    "x": 22,
+    "y": 42,
+    "label": "3"
+   },
+   {
+    "id": "n2",
+    "team": "a",
+    "x": 74.5,
+    "y": 41,
+    "label": "2"
+   },
+   {
+    "id": "n4",
+    "team": "a",
+    "x": 57,
+    "y": 46,
+    "label": "4"
+   },
+   {
+    "id": "T",
+    "team": "c",
+    "x": 66,
+    "y": 55.3,
+    "label": "T"
+   }
+  ],
+  "balls": [
+   {
+    "id": "b1",
+    "x": 57.6,
+    "y": 46.6
+   },
+   {
+    "id": "s1",
+    "x": 69.5,
+    "y": 55.8
+   },
+   {
+    "id": "s2",
+    "x": 72,
+    "y": 55.8
+   }
+  ],
+  "steps": [
+   {
+    "label": "Raus zum Außenverteidiger",
+    "say": "Der Innenverteidiger hat den Ball und spielt raus zum Außenverteidiger auf der rechten Seite.",
+    "moves": [
+     {
+      "who": "b1",
+      "to": [
+       75.1,
+       41.6
+      ],
+      "type": "pass",
+      "delay": 2.4
+     }
+    ]
+   },
+   {
+    "label": "Pass in den Kanal",
+    "say": "Der spielt den Rechtsaußen im Kanal an. Der rote Außenverteidiger muss raus zu ihm.",
+    "moves": [
+     {
+      "who": "b1",
+      "to": [
+       76.6,
+       25.6
+      ],
+      "type": "pass",
+      "delay": 0.6
+     },
+     {
+      "who": "r13",
+      "to": [
+       73.5,
+       20
+      ],
+      "type": "lauf",
+      "delay": 2.4
+     }
+    ]
+   },
+   {
+    "label": "Eins gegen eins, dann die Flanke",
+    "say": "Jetzt das Eins gegen eins. Der Rechtsaußen geht außen vorbei und flankt. Der Neuner läuft in den Strafraum.",
+    "moves": [
+     {
+      "who": "n7",
+      "to": [
+       78.5,
+       18
+      ],
+      "type": "dribbling",
+      "delay": 1.4,
+      "ball": "b1"
+     },
+     {
+      "who": "n7",
+      "to": [
+       76,
+       10.5
+      ],
+      "type": "dribbling",
+      "after": true,
+      "ball": "b1"
+     },
+     {
+      "who": "n9",
+      "to": [
+       51,
+       11
+      ],
+      "type": "lauf",
+      "delay": 3.4
+     },
+     {
+      "who": "b1",
+      "to": [
+       51.6,
+       11.6
+      ],
+      "type": "pass",
+      "delay": 5.0
+     }
+    ]
+   },
+   {
+    "label": "Abschluss: Punkt für Team Neon",
+    "say": "Der Neuner trifft direkt. Das gibt einen Punkt für Team Neon. Danach spielt der Trainer den nächsten Ball zum Innenverteidiger.",
+    "moves": [
+     {
+      "who": "k",
+      "to": [
+       52.5,
+       7
+      ],
+      "type": "lauf",
+      "delay": 0.2
+     },
+     {
+      "who": "b1",
+      "to": [
+       43.5,
+       3.8
+      ],
+      "type": "pass",
+      "delay": 0.6
+     }
+    ]
+   }
+  ],
+  "dims": [
+   {
+    "x1": 16,
+    "y1": 58.6,
+    "x2": 80,
+    "y2": 58.6,
+    "text": "45 m"
+   },
+   {
+    "x1": 88,
+    "y1": 4,
+    "x2": 88,
+    "y2": 51,
+    "text": "40 m"
+   }
+  ]
+ },
+ "versions": [
+  {
+   "label": "Coaching-Punkt",
+   "say": "Jetzt zum Coaching-Punkt: Presst der Verteidiger den Flügel, hinterläuft der Außenverteidiger innen.",
+   "title": "Innen hinterlaufen",
+   "text": "Bekommt der Rechtsaußen den Ball und der rote Außenverteidiger läuft ihn an, ist hinter dem Verteidiger Platz. Der Außenverteidiger von Neon startet von hinten, innen am Flügel vorbei, in diesen Raum. Der Flügel legt ihn in den Lauf, und der spielt flach in die Mitte.",
+   "board": {
+    "players": [
+     {
+      "id": "k",
+      "team": "t",
+      "x": 48,
+      "y": 6.8,
+      "label": "TW"
+     },
+     {
+      "id": "r15",
+      "team": "b",
+      "x": 39.5,
+      "y": 12.5,
+      "label": "15"
+     },
+     {
+      "id": "n9",
+      "team": "a",
+      "x": 48,
+      "y": 22.5,
+      "label": "9"
+     },
+     {
+      "id": "r12",
+      "team": "b",
+      "x": 29,
+      "y": 20,
+      "label": "12"
+     },
+     {
+      "id": "r13",
+      "team": "b",
+      "x": 67,
+      "y": 20,
+      "label": "13"
+     },
+     {
+      "id": "n11",
+      "team": "a",
+      "x": 19.5,
+      "y": 25,
+      "label": "11"
+     },
+     {
+      "id": "n7",
+      "team": "a",
+      "x": 76,
+      "y": 25,
+      "label": "7"
+     },
+     {
+      "id": "r16",
+      "team": "b",
+      "x": 39.5,
+      "y": 28.5,
+      "label": "16"
+     },
+     {
+      "id": "r18",
+      "team": "b",
+      "x": 57.5,
+      "y": 28.5,
+      "label": "18"
+     },
+     {
+      "id": "n10",
+      "team": "a",
+      "x": 31,
+      "y": 36,
+      "label": "10"
+     },
+     {
+      "id": "n8",
+      "team": "a",
+      "x": 66,
+      "y": 36,
+      "label": "8"
+     },
+     {
+      "id": "r19",
+      "team": "b",
+      "x": 48,
+      "y": 38.5,
+      "label": "19"
+     },
+     {
+      "id": "n3",
+      "team": "a",
+      "x": 22,
+      "y": 42,
+      "label": "3"
+     },
+     {
+      "id": "n2",
+      "team": "a",
+      "x": 74.5,
+      "y": 41,
+      "label": "2"
+     },
+     {
+      "id": "n4",
+      "team": "a",
+      "x": 57,
+      "y": 46,
+      "label": "4"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 66,
+      "y": 55.3,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b1",
+      "x": 66.6,
+      "y": 36.6
+     },
+     {
+      "id": "s1",
+      "x": 69.5,
+      "y": 55.8
+     },
+     {
+      "id": "s2",
+      "x": 72,
+      "y": 55.8
+     }
+    ],
+    "steps": [
+     {
+      "label": "Pass zum Flügel, der Rote presst",
+      "say": "Der Achter spielt den Rechtsaußen an. Sofort presst ihn der rote Außenverteidiger von vorn.",
+      "moves": [
+       {
+        "who": "b1",
+        "to": [
+         76.6,
+         25.6
+        ],
+        "type": "pass",
+        "delay": 0.6
+       },
+       {
+        "who": "r13",
+        "to": [
+         76.5,
+         20.5
+        ],
+        "type": "lauf",
+        "delay": 2.6
+       }
+      ]
+     },
+     {
+      "label": "Innen hinterlaufen, Ball in den Lauf",
+      "say": "Hinter dem Roten ist jetzt Platz. Der Außenverteidiger startet von hinten innen vorbei, und der Flügel legt ihm den Ball in den Lauf.",
+      "moves": [
+       {
+        "who": "n2",
+        "to": [
+         66,
+         14
+        ],
+        "type": "lauf",
+        "delay": 1.6
+       },
+       {
+        "who": "b1",
+        "to": [
+         66.6,
+         14.6
+        ],
+        "type": "pass",
+        "delay": 4.8
+       }
+      ]
+     },
+     {
+      "label": "Flach in die Mitte: Punkt",
+      "say": "Flach in die Mitte, der Neuner schiebt ein. Punkt für Team Neon.",
+      "moves": [
+       {
+        "who": "n9",
+        "to": [
+         50,
+         12
+        ],
+        "type": "lauf",
+        "delay": 0.2
+       },
+       {
+        "who": "b1",
+        "to": [
+         50.6,
+         12.6
+        ],
+        "type": "pass",
+        "delay": 0.6
+       },
+       {
+        "who": "k",
+        "to": [
+         52.5,
+         7
+        ],
+        "type": "lauf",
+        "delay": 1.6
+       },
+       {
+        "who": "b1",
+        "to": [
+         43.5,
+         3.8
+        ],
+        "type": "pass",
+        "after": true
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "label": "Coaching-Punkt",
+   "say": "Der zweite Coaching-Punkt: Ein gerader Pass die Linie hoch, und der Flügel läuft diagonal dahinter.",
+   "title": "Gerader Pass, schräger Lauf",
+   "text": "Geht der rote Außenverteidiger raus auf den Linksaußen, spielt der Außenverteidiger von Neon den Ball gerade die Linie hoch in den Raum hinter ihm. Der Linksaußen dreht sich weg und läuft diagonal hinter den Roten. Pass und Lauf müssen genau zusammenpassen.",
+   "board": {
+    "players": [
+     {
+      "id": "k",
+      "team": "t",
+      "x": 48,
+      "y": 6.8,
+      "label": "TW"
+     },
+     {
+      "id": "r15",
+      "team": "b",
+      "x": 39.5,
+      "y": 12.5,
+      "label": "15"
+     },
+     {
+      "id": "n9",
+      "team": "a",
+      "x": 48,
+      "y": 22.5,
+      "label": "9"
+     },
+     {
+      "id": "r12",
+      "team": "b",
+      "x": 29,
+      "y": 20,
+      "label": "12"
+     },
+     {
+      "id": "r13",
+      "team": "b",
+      "x": 67,
+      "y": 20,
+      "label": "13"
+     },
+     {
+      "id": "n11",
+      "team": "a",
+      "x": 19.5,
+      "y": 25,
+      "label": "11"
+     },
+     {
+      "id": "n7",
+      "team": "a",
+      "x": 76,
+      "y": 25,
+      "label": "7"
+     },
+     {
+      "id": "r16",
+      "team": "b",
+      "x": 39.5,
+      "y": 28.5,
+      "label": "16"
+     },
+     {
+      "id": "r18",
+      "team": "b",
+      "x": 57.5,
+      "y": 28.5,
+      "label": "18"
+     },
+     {
+      "id": "n10",
+      "team": "a",
+      "x": 31,
+      "y": 36,
+      "label": "10"
+     },
+     {
+      "id": "n8",
+      "team": "a",
+      "x": 66,
+      "y": 36,
+      "label": "8"
+     },
+     {
+      "id": "r19",
+      "team": "b",
+      "x": 48,
+      "y": 38.5,
+      "label": "19"
+     },
+     {
+      "id": "n3",
+      "team": "a",
+      "x": 22,
+      "y": 42,
+      "label": "3"
+     },
+     {
+      "id": "n2",
+      "team": "a",
+      "x": 74.5,
+      "y": 41,
+      "label": "2"
+     },
+     {
+      "id": "n4",
+      "team": "a",
+      "x": 57,
+      "y": 46,
+      "label": "4"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 66,
+      "y": 55.3,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b1",
+      "x": 22.6,
+      "y": 42.6
+     },
+     {
+      "id": "s1",
+      "x": 69.5,
+      "y": 55.8
+     },
+     {
+      "id": "s2",
+      "x": 72,
+      "y": 55.8
+     }
+    ],
+    "steps": [
+     {
+      "label": "Der Rote geht auf den Flügel",
+      "say": "Der linke Außenverteidiger von Neon hat den Ball. Der rote Außenverteidiger geht raus auf den Linksaußen.",
+      "moves": [
+       {
+        "who": "r12",
+        "to": [
+         20,
+         21
+        ],
+        "type": "lauf",
+        "delay": 2.4
+       }
+      ]
+     },
+     {
+      "label": "Gerader Pass, diagonaler Lauf",
+      "say": "Jetzt der Pass gerade hoch in den Raum hinter ihm. Der Linksaußen läuft diagonal dahinter und nimmt den Ball mit.",
+      "moves": [
+       {
+        "who": "n11",
+        "to": [
+         26,
+         24
+        ],
+        "type": "lauf",
+        "delay": 0.6
+       },
+       {
+        "who": "n11",
+        "to": [
+         29,
+         12.5
+        ],
+        "type": "lauf",
+        "after": true
+       },
+       {
+        "who": "b1",
+        "to": [
+         29.6,
+         13.1
+        ],
+        "type": "pass",
+        "delay": 1.8
+       }
+      ]
+     },
+     {
+      "label": "Zurückgelegt: Punkt für Team Neon",
+      "say": "Er legt zurück auf den Zehner, und der schießt ins lange Eck. Punkt für Team Neon.",
+      "moves": [
+       {
+        "who": "n10",
+        "to": [
+         36,
+         22
+        ],
+        "type": "lauf",
+        "delay": 0.2
+       },
+       {
+        "who": "b1",
+        "to": [
+         36.6,
+         22.6
+        ],
+        "type": "pass",
+        "delay": 1.0
+       },
+       {
+        "who": "k",
+        "to": [
+         45,
+         7
+        ],
+        "type": "lauf",
+        "delay": 2.4
+       },
+       {
+        "who": "b1",
+        "to": [
+         51,
+         3.8
+        ],
+        "type": "pass",
+        "after": true
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

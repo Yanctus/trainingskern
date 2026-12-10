@@ -1,0 +1,954 @@
+{
+ "title": "Sechser schickt den Flügel steil",
+ "code": "UE-478",
+ "kind": "Spielform",
+ "focuses": [
+  "Zusammenspiel",
+  "Passspiel",
+  "Torschuss"
+ ],
+ "age_groups": [
+  "A-Jugend",
+  "Amateure"
+ ],
+ "altersbereiche": [
+  "U18+"
+ ],
+ "duration_minutes": 15,
+ "players_min": 13,
+ "players_max": 13,
+ "field_size": "35 x 25 m",
+ "description": "Sechs plus Torwart gegen fünf plus Torwart auf zwei große Tore. Team Neon spielt den Ball über den Neuner auf den freien Sechser, und der schickt einen Flügel hinter die Abwehr. Die Flügel starten erst mit dem Pass, sonst stehen sie im Abseits. Erobert Rot den Ball, kontert es auf das andere Tor.",
+ "organisation": [
+  "Aufbauen: Ein Feld von 35 mal 25 Metern mit zwei großen Toren. Die vier Ecken sind schräg abgeschnitten. Quer durch die vordere Hälfte läuft eine gestrichelte Abseitslinie.",
+  "Verteilen: Team Neon mit Torwart, zwei Innenverteidigern, Sechser, Neuner und zwei Flügeln. Team Rot mit Torwart, Innenverteidiger, zwei Außenverteidigern, Sechser und Neuner. Der Trainer steht mit Bällen in einer Ecke.",
+  "Ablauf: Neon baut von hinten auf und sucht den Weg hinter die Abwehr. Der Ball läuft über den Neuner auf den freien Sechser, der Flügel startet mit dem Pass. Über die Abseitslinie darf ein Neon-Spieler erst, wenn der Ball gespielt ist.",
+  "Wertung: Jeder Treffer von Neon gibt einen Punkt für Team Neon. Erobert Rot den Ball und trifft, gibt das einen Punkt für Team Rot. Danach spielt der Trainer den nächsten Ball zum Torwart von Neon."
+ ],
+ "organisation_show": [
+  "lines",
+  "cones",
+  "players",
+  "balls,arrows"
+ ],
+ "coaching_points": [
+  "Flügel, erst mit dem Pass starten",
+  "Den Pass verstecken, dann spielen",
+  "Ansagen, wann der Läufer geht",
+  "Steht der Sechser zu? Lang vom Innenverteidiger"
+ ],
+ "materials": [
+  "2 große Tore",
+  "10 Hütchen",
+  "Leibchen in zwei Farben",
+  "Viele Bälle"
+ ],
+ "access": "abo",
+ "hidden": true,
+ "wartet_auf_ton": true,
+ "say_intro": "Sechser schickt den Flügel steil. Sechs gegen fünf, dazu zwei Torhüter. Team Neon greift nach oben an und will einen Flügel hinter die Abwehr schicken. Die gestrichelte Linie ist die Abseitslinie.",
+ "board": {
+  "lines": [
+   {
+    "type": "rect",
+    "x": 16,
+    "y": 4,
+    "w": 63,
+    "h": 47
+   },
+   {
+    "type": "line",
+    "x1": 25.5,
+    "y1": 4,
+    "x2": 16,
+    "y2": 18,
+    "dashed": false
+   },
+   {
+    "type": "line",
+    "x1": 69.5,
+    "y1": 4,
+    "x2": 79,
+    "y2": 18,
+    "dashed": false
+   },
+   {
+    "type": "line",
+    "x1": 16,
+    "y1": 37,
+    "x2": 25.5,
+    "y2": 51,
+    "dashed": false
+   },
+   {
+    "type": "line",
+    "x1": 79,
+    "y1": 37,
+    "x2": 69.5,
+    "y2": 51,
+    "dashed": false
+   },
+   {
+    "type": "rect",
+    "x": 37,
+    "y": 4,
+    "w": 21,
+    "h": 8
+   },
+   {
+    "type": "rect",
+    "x": 37,
+    "y": 43,
+    "w": 21,
+    "h": 8
+   },
+   {
+    "type": "line",
+    "x1": 16,
+    "y1": 22.5,
+    "x2": 79,
+    "y2": 22.5,
+    "dashed": true
+   }
+  ],
+  "goals": [
+   {
+    "x": 47.5,
+    "y": 4,
+    "side": "top",
+    "size": "gross"
+   },
+   {
+    "x": 47.5,
+    "y": 51,
+    "side": "bottom",
+    "size": "gross"
+   }
+  ],
+  "cones": [
+   {
+    "x": 25.5,
+    "y": 4,
+    "color": "orange"
+   },
+   {
+    "x": 16,
+    "y": 18,
+    "color": "orange"
+   },
+   {
+    "x": 69.5,
+    "y": 4,
+    "color": "orange"
+   },
+   {
+    "x": 79,
+    "y": 18,
+    "color": "orange"
+   },
+   {
+    "x": 16,
+    "y": 37,
+    "color": "orange"
+   },
+   {
+    "x": 25.5,
+    "y": 51,
+    "color": "orange"
+   },
+   {
+    "x": 79,
+    "y": 37,
+    "color": "orange"
+   },
+   {
+    "x": 69.5,
+    "y": 51,
+    "color": "orange"
+   },
+   {
+    "x": 16,
+    "y": 22.5,
+    "color": "orange"
+   },
+   {
+    "x": 79,
+    "y": 22.5,
+    "color": "orange"
+   }
+  ],
+  "players": [
+   {
+    "id": "k2",
+    "team": "t",
+    "x": 47.5,
+    "y": 6.8,
+    "label": "TW"
+   },
+   {
+    "id": "r14",
+    "team": "b",
+    "x": 56.5,
+    "y": 15,
+    "label": "14"
+   },
+   {
+    "id": "r13",
+    "team": "b",
+    "x": 29.5,
+    "y": 18.5,
+    "label": "13"
+   },
+   {
+    "id": "r12",
+    "team": "b",
+    "x": 66,
+    "y": 18.5,
+    "label": "12"
+   },
+   {
+    "id": "n11",
+    "team": "a",
+    "x": 19.5,
+    "y": 26,
+    "label": "11"
+   },
+   {
+    "id": "n9",
+    "team": "a",
+    "x": 47.5,
+    "y": 26,
+    "label": "9"
+   },
+   {
+    "id": "n7",
+    "team": "a",
+    "x": 75.5,
+    "y": 26,
+    "label": "7"
+   },
+   {
+    "id": "r16",
+    "team": "b",
+    "x": 57,
+    "y": 32,
+    "label": "16"
+   },
+   {
+    "id": "n6",
+    "team": "a",
+    "x": 38,
+    "y": 33,
+    "label": "6"
+   },
+   {
+    "id": "r19",
+    "team": "b",
+    "x": 29,
+    "y": 41,
+    "label": "19"
+   },
+   {
+    "id": "n4",
+    "team": "a",
+    "x": 66.5,
+    "y": 41,
+    "label": "4"
+   },
+   {
+    "id": "n5",
+    "team": "a",
+    "x": 20,
+    "y": 43,
+    "label": "5"
+   },
+   {
+    "id": "k1",
+    "team": "t",
+    "x": 47.5,
+    "y": 48,
+    "label": "TW"
+   },
+   {
+    "id": "T",
+    "team": "c",
+    "x": 9,
+    "y": 55.3,
+    "label": "T"
+   }
+  ],
+  "balls": [
+   {
+    "id": "b1",
+    "x": 67.1,
+    "y": 41.6
+   },
+   {
+    "id": "s1",
+    "x": 12.5,
+    "y": 55.8
+   },
+   {
+    "id": "s2",
+    "x": 15,
+    "y": 55.8
+   }
+  ],
+  "steps": [
+   {
+    "label": "Der rote Sechser rückt raus",
+    "say": "Der rechte Innenverteidiger hat den Ball. Der rote Sechser rückt raus und will ihn stören. Dahinter wird's frei, der Neuner lässt sich fallen und bekommt den Ball.",
+    "moves": [
+     {
+      "who": "r16",
+      "to": [
+       63,
+       34
+      ],
+      "type": "lauf",
+      "delay": 2.6
+     },
+     {
+      "who": "n9",
+      "to": [
+       51,
+       31
+      ],
+      "type": "lauf",
+      "delay": 4.8
+     },
+     {
+      "who": "b1",
+      "to": [
+       51.6,
+       31.6
+      ],
+      "type": "pass",
+      "delay": 6.8
+     }
+    ]
+   },
+   {
+    "label": "Ablage auf den Sechser",
+    "say": "Der Sechser steht offen und schaut zum Neuner. Der legt direkt ab.",
+    "moves": [
+     {
+      "who": "n6",
+      "to": [
+       51.6,
+       31.6
+      ],
+      "type": "blick",
+      "delay": 0.3
+     },
+     {
+      "who": "b1",
+      "to": [
+       38.6,
+       33.6
+      ],
+      "type": "pass",
+      "delay": 2.6
+     }
+    ]
+   },
+   {
+    "label": "Linksaußen startet, Ball hinter die Kette",
+    "say": "Mit der Annahme sieht der Sechser den Linksaußen. Der startet genau jetzt hinter den Außenverteidiger, und der Ball kommt flach in seinen Lauf.",
+    "moves": [
+     {
+      "who": "n6",
+      "to": [
+       34.1,
+       13.4
+      ],
+      "type": "blick",
+      "von": [
+       51.6,
+       31.6
+      ],
+      "dauer": 1.3
+     },
+     {
+      "who": "n11",
+      "to": [
+       22.5,
+       16
+      ],
+      "type": "lauf",
+      "delay": 2.4
+     },
+     {
+      "who": "n11",
+      "to": [
+       33,
+       10.5
+      ],
+      "type": "lauf",
+      "after": true
+     },
+     {
+      "who": "b1",
+      "to": [
+       33.6,
+       11.1
+      ],
+      "type": "pass",
+      "delay": 4.4
+     }
+    ]
+   },
+   {
+    "label": "Abschluss: Punkt für Team Neon",
+    "say": "Er zieht nach innen und schließt ab. Das gibt einen Punkt für Team Neon. Danach spielt der Trainer den nächsten Ball zum Torwart von Neon.",
+    "moves": [
+     {
+      "who": "n11",
+      "to": [
+       38,
+       9.5
+      ],
+      "type": "dribbling",
+      "delay": 0.3,
+      "ball": "b1"
+     },
+     {
+      "who": "r13",
+      "to": [
+       31,
+       13
+      ],
+      "type": "lauf",
+      "delay": 0.6
+     },
+     {
+      "who": "k2",
+      "to": [
+       44.5,
+       7
+      ],
+      "type": "lauf",
+      "delay": 1.0
+     },
+     {
+      "who": "b1",
+      "to": [
+       44.5,
+       3.8
+      ],
+      "type": "pass",
+      "after": true
+     }
+    ]
+   }
+  ],
+  "dims": [
+   {
+    "x1": 16,
+    "y1": 58.6,
+    "x2": 79,
+    "y2": 58.6,
+    "text": "35 m"
+   },
+   {
+    "x1": 87,
+    "y1": 4,
+    "x2": 87,
+    "y2": 51,
+    "text": "25 m"
+   }
+  ]
+ },
+ "versions": [
+  {
+   "label": "Coaching-Punkt",
+   "say": "Jetzt zum Coaching-Punkt: Rückt der Außenverteidiger ein, ist der Flügel auf der anderen Seite frei.",
+   "title": "Flügel auf der anderen Seite",
+   "text": "Wieder kommt der Ball über den Neuner zum Sechser. Diesmal rückt der rote Außenverteidiger ein und macht den Weg zum Linksaußen zu. Dann ist auf der anderen Seite Platz. Der Rechtsaußen startet hinter seinen Gegenspieler, und der Sechser spielt den Ball weit rüber.",
+   "board": {
+    "players": [
+     {
+      "id": "k2",
+      "team": "t",
+      "x": 47.5,
+      "y": 6.8,
+      "label": "TW"
+     },
+     {
+      "id": "r14",
+      "team": "b",
+      "x": 56.5,
+      "y": 15,
+      "label": "14"
+     },
+     {
+      "id": "r13",
+      "team": "b",
+      "x": 29.5,
+      "y": 18.5,
+      "label": "13"
+     },
+     {
+      "id": "r12",
+      "team": "b",
+      "x": 66,
+      "y": 18.5,
+      "label": "12"
+     },
+     {
+      "id": "n11",
+      "team": "a",
+      "x": 19.5,
+      "y": 26,
+      "label": "11"
+     },
+     {
+      "id": "n9",
+      "team": "a",
+      "x": 48.5,
+      "y": 31,
+      "label": "9"
+     },
+     {
+      "id": "n7",
+      "team": "a",
+      "x": 75.5,
+      "y": 26,
+      "label": "7"
+     },
+     {
+      "id": "r16",
+      "team": "b",
+      "x": 57,
+      "y": 32,
+      "label": "16"
+     },
+     {
+      "id": "n6",
+      "team": "a",
+      "x": 38,
+      "y": 33,
+      "label": "6"
+     },
+     {
+      "id": "r19",
+      "team": "b",
+      "x": 29,
+      "y": 41,
+      "label": "19"
+     },
+     {
+      "id": "n4",
+      "team": "a",
+      "x": 66.5,
+      "y": 41,
+      "label": "4"
+     },
+     {
+      "id": "n5",
+      "team": "a",
+      "x": 20,
+      "y": 43,
+      "label": "5"
+     },
+     {
+      "id": "k1",
+      "team": "t",
+      "x": 47.5,
+      "y": 48,
+      "label": "TW"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 9,
+      "y": 55.3,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b1",
+      "x": 49.1,
+      "y": 31.6
+     },
+     {
+      "id": "s1",
+      "x": 12.5,
+      "y": 55.8
+     },
+     {
+      "id": "s2",
+      "x": 15,
+      "y": 55.8
+     }
+    ],
+    "steps": [
+     {
+      "label": "Ablage auf den Sechser",
+      "say": "Wie eben, der Neuner hat sich fallen lassen. Er legt ab auf den Sechser, und der schaut zu ihm.",
+      "moves": [
+       {
+        "who": "n6",
+        "to": [
+         49.1,
+         31.6
+        ],
+        "type": "blick",
+        "delay": 1.6
+       },
+       {
+        "who": "b1",
+        "to": [
+         38.6,
+         33.6
+        ],
+        "type": "pass",
+        "delay": 3.4
+       }
+      ]
+     },
+     {
+      "label": "Innen zu, weit rüber auf rechts",
+      "say": "Jetzt rückt der Außenverteidiger ein, innen ist zu. Der Sechser sieht es und schaut rüber. Der Rechtsaußen startet, und der Ball geht weit in seinen Lauf.",
+      "moves": [
+       {
+        "who": "r13",
+        "to": [
+         36,
+         21
+        ],
+        "type": "lauf",
+        "delay": 0.4
+       },
+       {
+        "who": "r14",
+        "to": [
+         49,
+         17
+        ],
+        "type": "lauf",
+        "delay": 0.6
+       },
+       {
+        "who": "n6",
+        "to": [
+         53.2,
+         20.0
+        ],
+        "type": "blick",
+        "delay": 2.6,
+        "von": [
+         34,
+         14
+        ],
+        "dauer": 1.3
+       },
+       {
+        "who": "n7",
+        "to": [
+         64,
+         9.5
+        ],
+        "type": "lauf",
+        "delay": 4.6
+       },
+       {
+        "who": "b1",
+        "to": [
+         64.6,
+         10.1
+        ],
+        "type": "pass",
+        "delay": 5.8
+       }
+      ]
+     },
+     {
+      "label": "Abschluss: Punkt",
+      "say": "Er nimmt den Ball mit und schließt ab. Punkt für Team Neon.",
+      "moves": [
+       {
+        "who": "n7",
+        "to": [
+         57.5,
+         9.5
+        ],
+        "type": "dribbling",
+        "delay": 0.3,
+        "ball": "b1"
+       },
+       {
+        "who": "k2",
+        "to": [
+         50.5,
+         7
+        ],
+        "type": "lauf",
+        "delay": 0.6
+       },
+       {
+        "who": "b1",
+        "to": [
+         50.5,
+         3.8
+        ],
+        "type": "pass",
+        "after": true
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "label": "Coaching-Punkt",
+   "say": "Der zweite Coaching-Punkt: Der Neuner lässt sich fallen und nimmt den Innenverteidiger mit.",
+   "title": "Neuner kommt, Flügel geht",
+   "text": "Jetzt ist der Neuner das Bindeglied. Er lässt sich fallen, und der rote Innenverteidiger geht mit. Hinter ihm ist eine Lücke. Der Linksaußen läuft hinter dem Außenverteidiger nach innen in diese Lücke, und der Neuner legt den Ball direkt hinein. Ist Platz, geht der Ball auch gleich ohne den Neuner in die Lücke.",
+   "board": {
+    "players": [
+     {
+      "id": "k2",
+      "team": "t",
+      "x": 47.5,
+      "y": 6.8,
+      "label": "TW"
+     },
+     {
+      "id": "r14",
+      "team": "b",
+      "x": 56.5,
+      "y": 15,
+      "label": "14"
+     },
+     {
+      "id": "r13",
+      "team": "b",
+      "x": 29.5,
+      "y": 18.5,
+      "label": "13"
+     },
+     {
+      "id": "r12",
+      "team": "b",
+      "x": 66,
+      "y": 18.5,
+      "label": "12"
+     },
+     {
+      "id": "n11",
+      "team": "a",
+      "x": 19.5,
+      "y": 26,
+      "label": "11"
+     },
+     {
+      "id": "n9",
+      "team": "a",
+      "x": 47.5,
+      "y": 26,
+      "label": "9"
+     },
+     {
+      "id": "n7",
+      "team": "a",
+      "x": 75.5,
+      "y": 26,
+      "label": "7"
+     },
+     {
+      "id": "r16",
+      "team": "b",
+      "x": 57,
+      "y": 32,
+      "label": "16"
+     },
+     {
+      "id": "n6",
+      "team": "a",
+      "x": 38,
+      "y": 33,
+      "label": "6"
+     },
+     {
+      "id": "r19",
+      "team": "b",
+      "x": 29.5,
+      "y": 46,
+      "label": "19"
+     },
+     {
+      "id": "n4",
+      "team": "a",
+      "x": 66.5,
+      "y": 41,
+      "label": "4"
+     },
+     {
+      "id": "n5",
+      "team": "a",
+      "x": 20,
+      "y": 43,
+      "label": "5"
+     },
+     {
+      "id": "k1",
+      "team": "t",
+      "x": 47.5,
+      "y": 48,
+      "label": "TW"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 9,
+      "y": 55.3,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b1",
+      "x": 20.6,
+      "y": 43.6
+     },
+     {
+      "id": "s1",
+      "x": 12.5,
+      "y": 55.8
+     },
+     {
+      "id": "s2",
+      "x": 15,
+      "y": 55.8
+     }
+    ],
+    "steps": [
+     {
+      "label": "Der Neuner kommt, der Rote geht mit",
+      "say": "Der linke Innenverteidiger hat den Ball. Der Neuner lässt sich fallen, und der rote Innenverteidiger geht mit. Der Neuner schaut zum Ball und bekommt ihn.",
+      "moves": [
+       {
+        "who": "n9",
+        "to": [
+         36,
+         28
+        ],
+        "type": "lauf",
+        "delay": 1.8
+       },
+       {
+        "who": "r14",
+        "to": [
+         41.5,
+         24.5
+        ],
+        "type": "lauf",
+        "delay": 2.4
+       },
+       {
+        "who": "n9",
+        "to": [
+         20.6,
+         43.6
+        ],
+        "type": "blick",
+        "delay": 5.6
+       },
+       {
+        "who": "b1",
+        "to": [
+         36.6,
+         28.6
+        ],
+        "type": "pass",
+        "delay": 6.4
+       }
+      ]
+     },
+     {
+      "label": "Linksaußen läuft innen in die Lücke",
+      "say": "Hinter ihm ist jetzt eine Lücke. Der Linksaußen läuft hinter dem Außenverteidiger nach innen, und der Neuner legt direkt in den Lauf.",
+      "moves": [
+       {
+        "who": "n9",
+        "to": [
+         34.1,
+         11.1
+        ],
+        "type": "blick",
+        "von": [
+         20.6,
+         43.6
+        ],
+        "dauer": 1.3
+       },
+       {
+        "who": "n11",
+        "to": [
+         27,
+         12.5
+        ],
+        "type": "lauf",
+        "delay": 1.6
+       },
+       {
+        "who": "n11",
+        "to": [
+         33.5,
+         10.5
+        ],
+        "type": "lauf",
+        "after": true
+       },
+       {
+        "who": "b1",
+        "to": [
+         34.1,
+         11.1
+        ],
+        "type": "pass",
+        "delay": 4.2
+       }
+      ]
+     },
+     {
+      "label": "Abschluss: Punkt",
+      "say": "Er ist allein vor dem Torwart und schiebt ein. Punkt für Team Neon.",
+      "moves": [
+       {
+        "who": "n11",
+        "to": [
+         38.5,
+         9.5
+        ],
+        "type": "dribbling",
+        "delay": 0.3,
+        "ball": "b1"
+       },
+       {
+        "who": "k2",
+        "to": [
+         44.5,
+         7
+        ],
+        "type": "lauf",
+        "delay": 0.6
+       },
+       {
+        "who": "b1",
+        "to": [
+         44.5,
+         3.8
+        ],
+        "type": "pass",
+        "after": true
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}
