@@ -77,21 +77,21 @@ u = {"title": "Nur per Pass in die Torzone", "code": "UE-468", "kind": "Spielfor
   "dims": DIMS},
  "versions": [
   V("Coaching-Punkt", "Jetzt zum Coaching-Punkt: Steht Rot auf einer Seite, schnell auf die andere Seite zum freien Mann.", "Seitenwechsel, freier Mann",
-    "Neon spielt auf einer Seite, und Rot schiebt mit allen dorthin. Auf der anderen Seite ist dann der Flügelspieler frei. Mit zwei schnellen Pässen über Zehner und Achter kommt der Ball zu ihm. Er spielt sofort in die Zone, bevor Rot wieder rüberschiebt.",
+    "Neon spielt auf einer Seite, und Rot schiebt mit allen dorthin. Auf der anderen Seite ist dann der Flügelspieler frei. Mit schnellen, direkten Pässen über Zehner und Achter kommt der Ball zu ihm. Er spielt sofort in die Zone, bevor Rot wieder rüberschiebt.",
     sp(), [B("b1", *fu(POS["n7"]))] + ERSATZ,
     [S("Rot schiebt zur Ballseite", "Der Ball ist beim Rechtsaußen. Rot schiebt mit allen vier zur Ballseite. Auf der anderen Seite steht unser Linksaußen jetzt ganz allein.",
        *[mv(i, p, delay=0.6 + 0.3 * n) for n, (i, p) in enumerate(V1R.items())]),
-     S("Schneller Seitenwechsel", "Jetzt schnell. Zurück auf den Zehner, quer zum Achter, und der spielt den Linksaußen an. Zwei Kontakte, und der Ball ist auf der anderen Seite.",
+     S("Schneller Seitenwechsel", "Jetzt schnell. Zurück auf den Zehner, quer zum Achter, und der spielt den Linksaußen an. Drei schnelle Pässe, und der Ball ist auf der anderen Seite.",
        zu("b1", POS["n10"], delay=0.4), zu("b1", POS["n8"], after=True), zu("b1", POS["n11"], after=True)),
      S("Steil in die Zone: Punkt", "Kopf hoch. Der Neuner startet hinter die Kette, und der Linksaußen spielt ihn in der Zone an. Der Neuner schließt ab. Das gibt einen Punkt für Team Neon.",
        bl("n11", [62, 19.5], von=fu(POS["n8"]), dauer=1.3, delay=0.3), mv("n9", N9Z, delay=1.4), zu("b1", N9Z, delay=2.4),
-       ps("b1", [75.1, 24.5], delay=5.0))]),
+       ps("b1", [75.1, 24.5], delay=5.0))], dims=DIMS),
   V("Coaching-Punkt", "Der zweite Coaching-Punkt: Ein Pass durch die Linie zwischen die Ketten, dann direkt durch auf den Neuner.", "Zwischen die Linien, direkt",
     "Der Zehner läuft sich zwischen den Mittelfeldspielern und den Innenverteidigern von Rot frei. Der Achter spielt ihn genau dort an. Der Zehner hat vorher geschaut und spielt mit dem ersten Kontakt in den Lauf des Neuners hinter die Kette. Der Neuner startet erst mit dem Pass, so steht er nicht im Abseits.",
     sp(), [B("b1", *fu(POS["n8"]))] + ERSATZ,
     [S("Pass zwischen die Linien", "Der Zehner läuft sich zwischen die Linien frei. Der Achter schaut hoch und spielt ihn durch die Lücke an.",
-       mv("n10", N10L, delay=0.4), bl("n8", [46, 37], weite=None, after=True), zu("b1", N10L, after=True)),
+       mv("n10", N10L, delay=0.4), bl("n8", [41.5, 29.3], after=True), zu("b1", N10L, after=True)),
      S("Direkt durch auf den Neuner: Punkt", "Der Zehner hat den Neuner schon gesehen. Ein Kontakt, und der Ball geht durch die Kette. Der Neuner startet mit dem Pass und schließt ab. Das gibt einen Punkt für Team Neon.",
        bl("n10", [63, 25.5], von=fu(POS["n8"]), dauer=1.3, delay=0.2), mv("n9", N9Z2, delay=1.4), zu("b1", N9Z2, delay=1.6),
-       ps("b1", [75.1, 23], delay=4.4))])]}
+       ps("b1", [75.1, 23], delay=4.4))], dims=DIMS)]}
 json.dump(u, open(sys.argv[1], "w"), ensure_ascii=False, indent=1)

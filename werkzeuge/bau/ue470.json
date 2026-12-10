@@ -1,0 +1,924 @@
+{
+ "title": "Torwart lockt, Ablage befreit",
+ "code": "UE-470",
+ "kind": "Spielform",
+ "focuses": [
+  "Passspiel",
+  "Zusammenspiel",
+  "Ballannahme"
+ ],
+ "age_groups": [
+  "A-Jugend",
+  "Amateure"
+ ],
+ "altersbereiche": [
+  "U18+"
+ ],
+ "duration_minutes": 15,
+ "players_min": 16,
+ "players_max": 16,
+ "field_size": "35 x 55 m",
+ "description": "Acht gegen acht mit Torhütern auf zwei große Tore. Team Neon baut im Drei-vier-drei von hinten auf und nimmt den Torwart als zusätzlichen Mann dazu. Team Rot presst hoch, mal mit dem Flügel auf den Torwart, mal Mann gegen Mann. Neon erkennt, wie Rot presst, spielt sich mit Ablagen frei und schließt ab, und erobert Rot den Ball, kontert es sofort.",
+ "organisation": [
+  "Aufbauen: Ein Feld von 35 mal 55 Metern mit zwei großen Toren, Strafräumen und Mittellinie.",
+  "Verteilen: Zwei Teams mit je sieben Feldspielern und Torwart. Team Neon mit Dreierkette, Sechser und Achter und vorn Zehner und Neuner. Team Rot mit zwei Innenverteidigern, zwei Mittelfeldspielern, zwei Flügeln und einem Neuner. Der Trainer steht mit Bällen an der Seitenlinie neben dem Strafraum von Neon.",
+  "Ablauf: Jeder Angriff beginnt beim Torwart von Neon. Rot presst sofort, Neon spielt sich mit Torwart, Dreierkette und den beiden Sechsern aus dem Pressing und greift das Tor von Rot an. Erobert Rot den Ball, schaltet es sofort um und schließt ab.",
+  "Wertung: Jeder Treffer gibt einen Punkt für das Team, das trifft. Danach bringt der Trainer den nächsten Ball zum Torwart von Neon."
+ ],
+ "organisation_show": [
+  "lines",
+  "cones",
+  "players",
+  "balls,arrows"
+ ],
+ "coaching_points": [
+  "Erst schauen, wie Rot presst",
+  "Wer kurz kommt, legt direkt ab",
+  "Der Torwart spielt mit, ganz ruhig",
+  "Alles zu? Über den Zehner, Sechser läuft ein"
+ ],
+ "materials": [
+  "2 große Tore",
+  "Hütchen für Feld und Strafräume",
+  "Leibchen in zwei Farben",
+  "Viele Bälle"
+ ],
+ "access": "abo",
+ "hidden": true,
+ "wartet_auf_ton": true,
+ "say_intro": "Torwart lockt, Ablage befreit. Acht gegen acht auf zwei große Tore. Neon baut im Drei-vier-drei von hinten auf, der Torwart spielt mit. Rot presst hoch, und Neon muss erkennen, wo der freie Mann ist.",
+ "board": {
+  "lines": [
+   {
+    "type": "rect",
+    "x": 9,
+    "y": 4,
+    "w": 80,
+    "h": 47
+   },
+   {
+    "type": "line",
+    "x1": 49,
+    "y1": 4,
+    "x2": 49,
+    "y2": 51,
+    "dashed": false
+   },
+   {
+    "type": "rect",
+    "x": 9,
+    "y": 15.3,
+    "w": 14,
+    "h": 24.4
+   },
+   {
+    "type": "rect",
+    "x": 75,
+    "y": 15.3,
+    "w": 14,
+    "h": 24.4
+   }
+  ],
+  "goals": [
+   {
+    "x": 9,
+    "y": 27.5,
+    "side": "left",
+    "size": "gross"
+   },
+   {
+    "x": 89,
+    "y": 27.5,
+    "side": "right",
+    "size": "gross"
+   }
+  ],
+  "cones": [],
+  "players": [
+   {
+    "id": "k1",
+    "team": "t",
+    "x": 13,
+    "y": 31,
+    "label": "TW"
+   },
+   {
+    "id": "n4",
+    "team": "a",
+    "x": 21.5,
+    "y": 20,
+    "label": "4"
+   },
+   {
+    "id": "n5",
+    "team": "a",
+    "x": 30,
+    "y": 7,
+    "label": "5"
+   },
+   {
+    "id": "n3",
+    "team": "a",
+    "x": 30,
+    "y": 47.5,
+    "label": "3"
+   },
+   {
+    "id": "r19",
+    "team": "b",
+    "x": 31,
+    "y": 27.5,
+    "label": "19"
+   },
+   {
+    "id": "r17",
+    "team": "b",
+    "x": 39,
+    "y": 9.5,
+    "label": "17"
+   },
+   {
+    "id": "r21",
+    "team": "b",
+    "x": 38.5,
+    "y": 45,
+    "label": "21"
+   },
+   {
+    "id": "n6",
+    "team": "a",
+    "x": 47.5,
+    "y": 19,
+    "label": "6"
+   },
+   {
+    "id": "n8",
+    "team": "a",
+    "x": 47.5,
+    "y": 36.5,
+    "label": "8"
+   },
+   {
+    "id": "r16",
+    "team": "b",
+    "x": 56,
+    "y": 20.5,
+    "label": "16"
+   },
+   {
+    "id": "r18",
+    "team": "b",
+    "x": 56,
+    "y": 36.5,
+    "label": "18"
+   },
+   {
+    "id": "n10",
+    "team": "a",
+    "x": 64.5,
+    "y": 13,
+    "label": "10"
+   },
+   {
+    "id": "n9",
+    "team": "a",
+    "x": 64.5,
+    "y": 41,
+    "label": "9"
+   },
+   {
+    "id": "r14",
+    "team": "b",
+    "x": 73,
+    "y": 20,
+    "label": "14"
+   },
+   {
+    "id": "r15",
+    "team": "b",
+    "x": 73,
+    "y": 36,
+    "label": "15"
+   },
+   {
+    "id": "k2",
+    "team": "t",
+    "x": 85.5,
+    "y": 27.5,
+    "label": "TW"
+   },
+   {
+    "id": "T",
+    "team": "c",
+    "x": 21.5,
+    "y": 55.3,
+    "label": "T"
+   }
+  ],
+  "balls": [
+   {
+    "id": "b1",
+    "x": 22.1,
+    "y": 55.9
+   },
+   {
+    "id": "s1",
+    "x": 25,
+    "y": 55.8
+   },
+   {
+    "id": "s2",
+    "x": 27.5,
+    "y": 55.8
+   }
+  ],
+  "steps": [
+   {
+    "label": "Trainer spielt ein, Rot presst hoch",
+    "say": "Der Trainer spielt den Torwart an. Sofort presst Rot. Der rote Neuner läuft auf den mittleren Innenverteidiger, die Flügel schieben auf die äußeren.",
+    "moves": [
+     {
+      "who": "b1",
+      "to": [
+       13.6,
+       31.6
+      ],
+      "type": "pass",
+      "delay": 0.4
+     },
+     {
+      "who": "r19",
+      "to": [
+       26,
+       22.5
+      ],
+      "type": "lauf",
+      "delay": 2.6
+     },
+     {
+      "who": "r17",
+      "to": [
+       35,
+       9
+      ],
+      "type": "lauf",
+      "delay": 5.0
+     },
+     {
+      "who": "r21",
+      "to": [
+       35,
+       45.5
+      ],
+      "type": "lauf",
+      "delay": 5.0
+     }
+    ]
+   },
+   {
+    "label": "Der Achter kommt kurz",
+    "say": "Der Achter kommt dem Torwart ein paar Meter entgegen. Sein Gegenspieler läuft mit. Der Torwart spielt ihn flach an.",
+    "moves": [
+     {
+      "who": "n8",
+      "to": [
+       39.5,
+       36
+      ],
+      "type": "lauf",
+      "delay": 0.4
+     },
+     {
+      "who": "r18",
+      "to": [
+       48.5,
+       37.5
+      ],
+      "type": "lauf",
+      "delay": 1.6
+     },
+     {
+      "who": "b1",
+      "to": [
+       40.1,
+       36.6
+      ],
+      "type": "pass",
+      "delay": 4.2
+     }
+    ]
+   },
+   {
+    "label": "Quer zum Sechser",
+    "say": "Der Achter hat den Roten im Rücken. Also direkt quer zum Sechser, der steht offen und schaut zum Ball.",
+    "moves": [
+     {
+      "who": "n6",
+      "to": [
+       40.1,
+       36.6
+      ],
+      "type": "blick",
+      "delay": 0.4
+     },
+     {
+      "who": "b1",
+      "to": [
+       48.1,
+       19.6
+      ],
+      "type": "pass",
+      "delay": 2.6
+     }
+    ]
+   },
+   {
+    "label": "Aufdrehen und steil auf den Neuner",
+    "say": "Mit der Annahme dreht der Sechser auf. Vorn startet der Neuner, und der Ball kommt steil in seinen Lauf.",
+    "moves": [
+     {
+      "who": "n6",
+      "to": [
+       60.6,
+       34.1
+      ],
+      "type": "blick",
+      "von": [
+       40.1,
+       36.6
+      ],
+      "dauer": 1.3
+     },
+     {
+      "who": "n6",
+      "to": [
+       69.6,
+       44.6
+      ],
+      "type": "dreh",
+      "delay": 0.4,
+      "bend": -1
+     },
+     {
+      "who": "n9",
+      "to": [
+       69,
+       44
+      ],
+      "type": "lauf",
+      "delay": 0.6
+     },
+     {
+      "who": "b1",
+      "to": [
+       69.6,
+       44.6
+      ],
+      "type": "pass",
+      "after": true
+     }
+    ]
+   },
+   {
+    "label": "Abschluss: Punkt",
+    "say": "Der Neuner zieht zum Tor und schließt flach ab. Das gibt einen Punkt für Team Neon. Danach bringt der Trainer den nächsten Ball zum Torwart.",
+    "moves": [
+     {
+      "who": "n9",
+      "to": [
+       78,
+       39
+      ],
+      "type": "dribbling",
+      "delay": 0.3,
+      "ball": "b1"
+     },
+     {
+      "who": "k2",
+      "to": [
+       86,
+       30.5
+      ],
+      "type": "lauf",
+      "delay": 1.6
+     },
+     {
+      "who": "b1",
+      "to": [
+       89.6,
+       32
+      ],
+      "type": "pass",
+      "after": true
+     }
+    ]
+   }
+  ],
+  "dims": [
+   {
+    "x1": 9,
+    "y1": 58.6,
+    "x2": 89,
+    "y2": 58.6,
+    "text": "55 m"
+   }
+  ]
+ },
+ "versions": [
+  {
+   "label": "Coaching-Punkt",
+   "say": "Jetzt zum Coaching-Punkt: Läuft der rote Flügel den Torwart an, ist außen einer frei.",
+   "title": "Flügel presst den Torwart",
+   "text": "Verlässt der rote Flügel seinen Mann und läuft den Torwart an, ist der äußere Innenverteidiger frei. Der Torwart spielt nicht direkt zu ihm, der Flügel steht im Weg. Er spielt den Achter an, der kurz kommt und direkt nach außen ablegt. Der Freie dribbelt an und spielt nach vorn.",
+   "board": {
+    "players": [
+     {
+      "id": "k1",
+      "team": "t",
+      "x": 13,
+      "y": 33,
+      "label": "TW"
+     },
+     {
+      "id": "n4",
+      "team": "a",
+      "x": 21.5,
+      "y": 20,
+      "label": "4"
+     },
+     {
+      "id": "n5",
+      "team": "a",
+      "x": 30,
+      "y": 7,
+      "label": "5"
+     },
+     {
+      "id": "n3",
+      "team": "a",
+      "x": 30,
+      "y": 47.5,
+      "label": "3"
+     },
+     {
+      "id": "r19",
+      "team": "b",
+      "x": 31,
+      "y": 27.5,
+      "label": "19"
+     },
+     {
+      "id": "r17",
+      "team": "b",
+      "x": 39,
+      "y": 9.5,
+      "label": "17"
+     },
+     {
+      "id": "r21",
+      "team": "b",
+      "x": 38.5,
+      "y": 45,
+      "label": "21"
+     },
+     {
+      "id": "n6",
+      "team": "a",
+      "x": 47.5,
+      "y": 19,
+      "label": "6"
+     },
+     {
+      "id": "n8",
+      "team": "a",
+      "x": 47.5,
+      "y": 36.5,
+      "label": "8"
+     },
+     {
+      "id": "r16",
+      "team": "b",
+      "x": 56,
+      "y": 20.5,
+      "label": "16"
+     },
+     {
+      "id": "r18",
+      "team": "b",
+      "x": 56,
+      "y": 36.5,
+      "label": "18"
+     },
+     {
+      "id": "n10",
+      "team": "a",
+      "x": 64.5,
+      "y": 13,
+      "label": "10"
+     },
+     {
+      "id": "n9",
+      "team": "a",
+      "x": 64.5,
+      "y": 41,
+      "label": "9"
+     },
+     {
+      "id": "r14",
+      "team": "b",
+      "x": 73,
+      "y": 20,
+      "label": "14"
+     },
+     {
+      "id": "r15",
+      "team": "b",
+      "x": 73,
+      "y": 36,
+      "label": "15"
+     },
+     {
+      "id": "k2",
+      "team": "t",
+      "x": 85.5,
+      "y": 27.5,
+      "label": "TW"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 21.5,
+      "y": 55.3,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b1",
+      "x": 22.1,
+      "y": 20.6
+     },
+     {
+      "id": "s1",
+      "x": 25,
+      "y": 55.8
+     },
+     {
+      "id": "s2",
+      "x": 27.5,
+      "y": 55.8
+     }
+    ],
+    "steps": [
+     {
+      "label": "Zum Torwart, der Flügel läuft an",
+      "say": "Der mittlere Innenverteidiger spielt zurück zum Torwart. Jetzt verlässt der rote Flügel seinen Mann und läuft den Torwart an.",
+      "moves": [
+       {
+        "who": "b1",
+        "to": [
+         13.6,
+         33.6
+        ],
+        "type": "pass",
+        "delay": 0.4
+       },
+       {
+        "who": "r21",
+        "to": [
+         19,
+         40.5
+        ],
+        "type": "lauf",
+        "delay": 3.6
+       }
+      ]
+     },
+     {
+      "label": "Torwart sieht es, Achter kommt kurz",
+      "say": "Der Torwart sieht ihn kommen. Außen ist jetzt einer frei, aber der Weg ist zu. Also kommt der Achter kurz, und der Torwart spielt ihn an.",
+      "moves": [
+       {
+        "who": "n8",
+        "to": [
+         38,
+         35
+        ],
+        "type": "lauf",
+        "delay": 2.0
+       },
+       {
+        "who": "k1",
+        "to": [
+         38.6,
+         35.6
+        ],
+        "type": "blick",
+        "delay": 3.0
+       },
+       {
+        "who": "b1",
+        "to": [
+         38.6,
+         35.6
+        ],
+        "type": "pass",
+        "after": true
+       }
+      ]
+     },
+     {
+      "label": "Ablage nach außen, raus aus dem Druck",
+      "say": "Der Achter legt direkt ab, raus auf den äußeren Innenverteidiger. Der ist frei, dribbelt an, und Neon ist aus dem Pressing raus.",
+      "moves": [
+       {
+        "who": "b1",
+        "to": [
+         30.6,
+         48.1
+        ],
+        "type": "pass",
+        "delay": 0.4
+       },
+       {
+        "who": "n3",
+        "to": [
+         44,
+         48.5
+        ],
+        "type": "dribbling",
+        "delay": 3.6,
+        "ball": "b1"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "label": "Coaching-Punkt",
+   "say": "Der zweite Coaching-Punkt: Presst Rot Mann gegen Mann, lockt der Torwart den roten Neuner heraus.",
+   "title": "Rot presst Mann gegen Mann",
+   "text": "Rot geht Mann gegen Mann, jeder hat einen Gegenspieler. Dann lockt der Torwart mit dem Ball den roten Neuner heraus, und der mittlere Innenverteidiger wird frei. Der Sechser lässt sich fallen und legt direkt auf ihn ab. Der Innenverteidiger rückt in das Loch, das der Sechser gelassen hat, zieht den nächsten Roten auf sich und spielt den Freien an.",
+   "board": {
+    "players": [
+     {
+      "id": "k1",
+      "team": "t",
+      "x": 13,
+      "y": 33,
+      "label": "TW"
+     },
+     {
+      "id": "n4",
+      "team": "a",
+      "x": 21.5,
+      "y": 20,
+      "label": "4"
+     },
+     {
+      "id": "n5",
+      "team": "a",
+      "x": 30,
+      "y": 7,
+      "label": "5"
+     },
+     {
+      "id": "n3",
+      "team": "a",
+      "x": 30,
+      "y": 47.5,
+      "label": "3"
+     },
+     {
+      "id": "r19",
+      "team": "b",
+      "x": 30,
+      "y": 30.5,
+      "label": "19"
+     },
+     {
+      "id": "r17",
+      "team": "b",
+      "x": 38.5,
+      "y": 8,
+      "label": "17"
+     },
+     {
+      "id": "r21",
+      "team": "b",
+      "x": 38.5,
+      "y": 44.5,
+      "label": "21"
+     },
+     {
+      "id": "n6",
+      "team": "a",
+      "x": 39,
+      "y": 24.5,
+      "label": "6"
+     },
+     {
+      "id": "n8",
+      "team": "a",
+      "x": 49,
+      "y": 41.5,
+      "label": "8"
+     },
+     {
+      "id": "r16",
+      "team": "b",
+      "x": 47.5,
+      "y": 25,
+      "label": "16"
+     },
+     {
+      "id": "r18",
+      "team": "b",
+      "x": 57.5,
+      "y": 41,
+      "label": "18"
+     },
+     {
+      "id": "n10",
+      "team": "a",
+      "x": 64.5,
+      "y": 13,
+      "label": "10"
+     },
+     {
+      "id": "n9",
+      "team": "a",
+      "x": 66,
+      "y": 41,
+      "label": "9"
+     },
+     {
+      "id": "r14",
+      "team": "b",
+      "x": 73,
+      "y": 20,
+      "label": "14"
+     },
+     {
+      "id": "r15",
+      "team": "b",
+      "x": 74.5,
+      "y": 36,
+      "label": "15"
+     },
+     {
+      "id": "k2",
+      "team": "t",
+      "x": 85.5,
+      "y": 27.5,
+      "label": "TW"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 21.5,
+      "y": 55.3,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b1",
+      "x": 22.1,
+      "y": 20.6
+     },
+     {
+      "id": "s1",
+      "x": 25,
+      "y": 55.8
+     },
+     {
+      "id": "s2",
+      "x": 27.5,
+      "y": 55.8
+     }
+    ],
+    "steps": [
+     {
+      "label": "Zum Torwart, der Neuner folgt",
+      "say": "Jeder Rote hat seinen Mann. Also spielt der mittlere Innenverteidiger zum Torwart. Der rote Neuner läuft hinterher und presst den Torwart.",
+      "moves": [
+       {
+        "who": "b1",
+        "to": [
+         13.6,
+         33.6
+        ],
+        "type": "pass",
+        "delay": 2.6
+       },
+       {
+        "who": "r19",
+        "to": [
+         17.5,
+         26
+        ],
+        "type": "lauf",
+        "delay": 5.0
+       }
+      ]
+     },
+     {
+      "label": "Sechser fällt, Innenverteidiger rückt",
+      "say": "Der Sechser lässt sich fallen, sein Gegenspieler geht mit. Der Torwart spielt ihn an, und er legt direkt ab. Der Innenverteidiger rückt in das Loch und kriegt den Ball in den Lauf.",
+      "moves": [
+       {
+        "who": "n6",
+        "to": [
+         32,
+         31
+        ],
+        "type": "lauf",
+        "delay": 0.4
+       },
+       {
+        "who": "r16",
+        "to": [
+         40,
+         30
+        ],
+        "type": "lauf",
+        "delay": 1.2
+       },
+       {
+        "who": "b1",
+        "to": [
+         32.6,
+         31.6
+        ],
+        "type": "pass",
+        "delay": 3.4
+       },
+       {
+        "who": "n4",
+        "to": [
+         36,
+         20
+        ],
+        "type": "lauf",
+        "delay": 4.6
+       },
+       {
+        "who": "b1",
+        "to": [
+         36.6,
+         20.6
+        ],
+        "type": "pass",
+        "delay": 6.6
+       }
+      ]
+     },
+     {
+      "label": "Der Flügel kommt, außen ist frei",
+      "say": "Jetzt muss der rote Flügel einrücken und ihn stellen. Der Innenverteidiger hebt den Kopf. Außen ist sein Nebenmann frei und schon hochgeschoben, und genau da geht der Ball hin.",
+      "moves": [
+       {
+        "who": "r17",
+        "to": [
+         41.5,
+         22
+        ],
+        "type": "lauf",
+        "delay": 0.6
+       },
+       {
+        "who": "n5",
+        "to": [
+         44.5,
+         5.5
+        ],
+        "type": "lauf",
+        "delay": 1.0
+       },
+       {
+        "who": "n4",
+        "to": [
+         45.1,
+         6.1
+        ],
+        "type": "blick",
+        "delay": 3.4
+       },
+       {
+        "who": "b1",
+        "to": [
+         45.1,
+         6.1
+        ],
+        "type": "pass",
+        "after": true
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}
