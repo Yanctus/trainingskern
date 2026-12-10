@@ -90,3 +90,7 @@ Die say-Texte NICHT auflisten.
   Format wie oben, mit dem englischen Ordnernamen als Quelle) und deine runden.js-Zeile(n) an `…/scratchpad/u18/runden.txt`
   (gleicher Ordner). Nur anhängen (`>>`), nichts überschreiben. In der Rückmeldung an mich dann nur noch: Codes, Titel,
   Prüfergebnis in einem Satz, Annahmen, die Norman kennen sollte, und neue Werkzeug-Fehler.
+- **`abnehmen`:** Der Ballverlierer wird in Laufrichtung des Eroberers ein Stück weggedrängt und steht danach leicht im
+  nächsten Passweg. Abhilfe: dem Eroberer ein `to` schräg weg vom Gegner geben.
+- **Zwei Torhüter:** als neutrale Figuren bauen (wie in bau/ue319.py), zwei „TW“ in Team a und b gelten als doppelte Nummer.
+- `passbahn.mjs` meldet „Treffer: 0 in 0 Einheiten“ auch dann, wenn deine Einheit geprüft wurde: das ist in Ordnung.
