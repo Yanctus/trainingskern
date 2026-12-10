@@ -1,0 +1,816 @@
+{
+ "title": "Erst Überzahl, dann Gleichzahl",
+ "code": "UE-448",
+ "kind": "Spielform",
+ "focuses": [
+  "Umschalten",
+  "Zusammenspiel",
+  "Torschuss"
+ ],
+ "age_groups": [
+  "A-Jugend",
+  "Amateure"
+ ],
+ "altersbereiche": [
+  "U18+"
+ ],
+ "duration_minutes": 15,
+ "players_min": 8,
+ "players_max": 14,
+ "field_size": "18 x 25 m",
+ "description": "Ein Wellenspiel auf zwei große Tore. Zuerst greifen zwei von Team Neon gegen einen roten Verteidiger an. Ist der Angriff vorbei, kommt sofort ein Roter mit neuem Ball und greift mit dem Verteidiger zu zweit aufs andere Tor an. Die Angreifer von eben müssen umschalten und selbst verteidigen.",
+ "organisation": [
+  "Aufbauen: Ein Feld von 18 mal 25 Metern mit zwei großen Toren. Ein Hütchen für den Start steht unten rechts im Feld, eins weiter vorn an der rechten Seitenlinie und eins in der Mitte für den Verteidiger.",
+  "Verteilen: In jedem Tor steht ein Torwart. Team Neon wartet unten rechts neben dem Tor, zwei Spieler stehen an den Hütchen. Team Rot wartet mit Bällen oben neben dem Tor, ein Verteidiger steht am Hütchen in der Mitte. Der Trainer steht mit Ersatzbällen an der Seite.",
+  "Ablauf: Der Erste von Neon spielt raus auf seinen Partner an der Seitenlinie, erst dann darf der Verteidiger los. Der Partner zieht mit Ball nach innen, der Passgeber läuft mit nach vorn, zwei gegen eins aufs obere Tor. Nach dem Abschluss dribbelt ein Roter mit neuem Ball ins Feld und greift mit dem Verteidiger zwei gegen zwei aufs untere Tor an.",
+  "Wertung und Wechsel: Jeder Treffer gibt einen Punkt. Erobert der Verteidiger den Ball, darf er sofort aufs andere Tor kontern. Nach dem zwei gegen zwei gehen alle vier raus, und die Nächsten starten. Nach ein paar Minuten tauschen die Teams die Aufgaben."
+ ],
+ "organisation_show": [
+  "lines",
+  "cones",
+  "players",
+  "balls,arrows"
+ ],
+ "coaching_points": [
+  "Erster Kontakt nach innen, mit Tempo",
+  "Erst starten, wenn der Verteidiger mitgeht",
+  "Ball weg? Sofort umdrehen und nachsetzen",
+  "Im zwei gegen zwei mutig aufs Tor ziehen"
+ ],
+ "materials": [
+  "2 große Tore",
+  "3 Hütchen",
+  "Viele Bälle",
+  "Leibchen in zwei Farben"
+ ],
+ "access": "abo",
+ "hidden": true,
+ "wartet_auf_ton": true,
+ "say_intro": "Erst Überzahl, dann Gleichzahl. Zwei von Team Neon greifen gegen einen Verteidiger an. Direkt danach kommt Team Rot mit neuem Ball, und aus den Angreifern werden Verteidiger.",
+ "board": {
+  "lines": [
+   {
+    "type": "rect",
+    "x": 24,
+    "y": 7,
+    "w": 52,
+    "h": 43
+   }
+  ],
+  "goals": [
+   {
+    "x": 50,
+    "y": 7,
+    "side": "top",
+    "size": "gross"
+   },
+   {
+    "x": 50,
+    "y": 50,
+    "side": "bottom",
+    "size": "gross"
+   }
+  ],
+  "cones": [
+   {
+    "x": 65,
+    "y": 47.5,
+    "color": "orange"
+   },
+   {
+    "x": 74.3,
+    "y": 35,
+    "color": "orange"
+   },
+   {
+    "x": 55,
+    "y": 26.5,
+    "color": "orange"
+   }
+  ],
+  "players": [
+   {
+    "id": "n11",
+    "team": "a",
+    "x": 62,
+    "y": 45.5,
+    "label": "11"
+   },
+   {
+    "id": "n9",
+    "team": "a",
+    "x": 71.5,
+    "y": 33,
+    "label": "9"
+   },
+   {
+    "id": "r16",
+    "team": "b",
+    "x": 58.5,
+    "y": 23,
+    "label": "16"
+   },
+   {
+    "id": "r19",
+    "team": "b",
+    "x": 32,
+    "y": 3.5,
+    "label": "19"
+   },
+   {
+    "id": "n8",
+    "team": "a",
+    "x": 73,
+    "y": 54,
+    "label": "8"
+   },
+   {
+    "id": "k1",
+    "team": "t",
+    "x": 50,
+    "y": 9.5,
+    "label": "TW"
+   },
+   {
+    "id": "k2",
+    "team": "t",
+    "x": 50,
+    "y": 47.5,
+    "label": "TW"
+   },
+   {
+    "id": "T",
+    "team": "c",
+    "x": 15,
+    "y": 30,
+    "label": "T"
+   }
+  ],
+  "balls": [
+   {
+    "id": "b1",
+    "x": 62.6,
+    "y": 46.1
+   },
+   {
+    "id": "b2",
+    "x": 32.6,
+    "y": 4.1
+   },
+   {
+    "id": "b3",
+    "x": 73.6,
+    "y": 54.6
+   },
+   {
+    "id": "s1",
+    "x": 18.5,
+    "y": 30.5
+   },
+   {
+    "id": "s2",
+    "x": 11.5,
+    "y": 30.5
+   }
+  ],
+  "dims": [
+   {
+    "x1": 24,
+    "y1": 58.6,
+    "x2": 76,
+    "y2": 58.6,
+    "text": "18 m"
+   },
+   {
+    "x1": 84,
+    "y1": 7,
+    "x2": 84,
+    "y2": 50,
+    "text": "25 m"
+   }
+  ],
+  "steps": [
+   {
+    "label": "Pass raus auf den hinteren Fuß",
+    "say": "Unten rechts geht's los. Der Erste spielt flach raus auf seinen Partner an der Seitenlinie, und zwar auf den hinteren Fuß. Mit diesem Pass darf der rote Verteidiger los.",
+    "moves": [
+     {
+      "who": "b1",
+      "to": [
+       72.1,
+       33.6
+      ],
+      "type": "pass",
+      "delay": 2.0
+     },
+     {
+      "who": "r16",
+      "to": [
+       62,
+       25.5
+      ],
+      "type": "lauf",
+      "delay": 7.6
+     }
+    ]
+   },
+   {
+    "label": "Nach innen ziehen, Partner startet",
+    "say": "Der erste Kontakt geht nach innen, und dann mit Tempo quer durchs Feld. Der Verteidiger muss mit. Rechts startet der Passgeber steil nach vorn. Zwei gegen eins.",
+    "moves": [
+     {
+      "who": "n9",
+      "to": [
+       44,
+       27.5
+      ],
+      "type": "dribbling",
+      "delay": 0.4,
+      "ball": "b1"
+     },
+     {
+      "who": "r16",
+      "to": [
+       45.5,
+       21.5
+      ],
+      "type": "lauf",
+      "delay": 2.2
+     },
+     {
+      "who": "n11",
+      "to": [
+       65.5,
+       19
+      ],
+      "type": "lauf",
+      "delay": 5.0
+     }
+    ]
+   },
+   {
+    "label": "Querpass in den Lauf, Abschluss: Punkt",
+    "say": "Rechts ist jetzt alles frei. Kopf hoch, flacher Pass quer rüber, und der Partner schiebt ein. Das gibt einen Punkt für Team Neon.",
+    "moves": [
+     {
+      "who": "n9",
+      "to": [
+       65.5,
+       19
+      ],
+      "type": "blick",
+      "delay": 1.2
+     },
+     {
+      "who": "b1",
+      "to": [
+       66.1,
+       19.6
+      ],
+      "type": "pass",
+      "delay": 0.3,
+      "after": true
+     },
+     {
+      "who": "b1",
+      "to": [
+       55,
+       6.4
+      ],
+      "type": "pass",
+      "delay": 0.7,
+      "after": true
+     }
+    ]
+   },
+   {
+    "label": "Neuer Ball von Rot: zwei gegen zwei",
+    "say": "Und sofort geht's andersrum. Oben neben dem Tor startet ein Roter mit neuem Ball und dribbelt ins Feld. Der Verteidiger von eben greift jetzt mit an. Die beiden von Neon drehen um und sprinten zurück. Zwei gegen zwei.",
+    "moves": [
+     {
+      "who": "r19",
+      "to": [
+       32,
+       22
+      ],
+      "type": "dribbling",
+      "delay": 1.8,
+      "ball": "b2"
+     },
+     {
+      "who": "r16",
+      "to": [
+       57,
+       32
+      ],
+      "type": "lauf",
+      "delay": 6.4
+     },
+     {
+      "who": "n9",
+      "to": [
+       36,
+       30.5
+      ],
+      "type": "lauf",
+      "delay": 9.4
+     },
+     {
+      "who": "n11",
+      "to": [
+       62,
+       28.5
+      ],
+      "type": "lauf",
+      "delay": 9.8
+     }
+    ]
+   },
+   {
+    "label": "Pass in den Lauf, Abschluss: Punkt",
+    "say": "Der Rote am Ball zieht einen Verteidiger auf sich. Dann kommt der Pass schräg in den Lauf. Sein Partner ist einen Schritt schneller und trifft. Das gibt einen Punkt für Team Rot. Danach gehen alle vier raus, und das nächste Paar von Neon startet.",
+    "moves": [
+     {
+      "who": "r19",
+      "to": [
+       33,
+       26
+      ],
+      "type": "dribbling",
+      "delay": 0.3,
+      "ball": "b2"
+     },
+     {
+      "who": "n9",
+      "to": [
+       34,
+       32.5
+      ],
+      "type": "lauf",
+      "delay": 0.6
+     },
+     {
+      "who": "r16",
+      "to": [
+       55,
+       40
+      ],
+      "type": "lauf",
+      "delay": 3.4
+     },
+     {
+      "who": "n11",
+      "to": [
+       60.5,
+       36.5
+      ],
+      "type": "lauf",
+      "delay": 3.8
+     },
+     {
+      "who": "b2",
+      "to": [
+       55.6,
+       40.6
+      ],
+      "type": "pass",
+      "delay": 4.0
+     },
+     {
+      "who": "b2",
+      "to": [
+       56,
+       50.6
+      ],
+      "type": "pass",
+      "delay": 1.2,
+      "after": true
+     }
+    ]
+   }
+  ]
+ },
+ "versions": [
+  {
+   "label": "Coaching-Punkt",
+   "say": "Jetzt zum Coaching-Punkt: Ball verloren, sofort nachsetzen.",
+   "title": "Ball weg? Sofort nachsetzen",
+   "text": "Gewinnt der Verteidiger im zwei gegen eins den Ball, darf er sofort aufs andere Tor kontern. Für die Angreifer gibt es dann keine Pause. Der Ballverlierer setzt direkt nach, sein Partner sprintet zurück und stellt den Weg zum Tor zu. So holen sie den Ball oft schon nach wenigen Metern zurück.",
+   "board": {
+    "players": [
+     {
+      "id": "n11",
+      "team": "a",
+      "x": 62,
+      "y": 45.5,
+      "label": "11"
+     },
+     {
+      "id": "n9",
+      "team": "a",
+      "x": 71.5,
+      "y": 33,
+      "label": "9"
+     },
+     {
+      "id": "r16",
+      "team": "b",
+      "x": 62,
+      "y": 24.5,
+      "label": "16"
+     },
+     {
+      "id": "r19",
+      "team": "b",
+      "x": 32,
+      "y": 3.5,
+      "label": "19"
+     },
+     {
+      "id": "n8",
+      "team": "a",
+      "x": 73,
+      "y": 54,
+      "label": "8"
+     },
+     {
+      "id": "k1",
+      "team": "t",
+      "x": 50,
+      "y": 9.5,
+      "label": "TW"
+     },
+     {
+      "id": "k2",
+      "team": "t",
+      "x": 50,
+      "y": 47.5,
+      "label": "TW"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 15,
+      "y": 30,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b1",
+      "x": 72.1,
+      "y": 33.6
+     },
+     {
+      "id": "b2",
+      "x": 32.6,
+      "y": 4.1
+     },
+     {
+      "id": "b3",
+      "x": 73.6,
+      "y": 54.6
+     },
+     {
+      "id": "s1",
+      "x": 18.5,
+      "y": 30.5
+     },
+     {
+      "id": "s2",
+      "x": 11.5,
+      "y": 30.5
+     }
+    ],
+    "steps": [
+     {
+      "label": "Zu nah am Verteidiger: Ball weg",
+      "say": "Der Ball ist an der Seitenlinie angekommen. Der Angreifer zieht nach innen, aber er dribbelt zu nah am Verteidiger vorbei. Der geht dazwischen und nimmt ihm den Ball ab.",
+      "moves": [
+       {
+        "who": "n9",
+        "to": [
+         61,
+         30.5
+        ],
+        "type": "dribbling",
+        "delay": 2.6,
+        "ball": "b1"
+       },
+       {
+        "who": "n11",
+        "to": [
+         66.5,
+         31.5
+        ],
+        "type": "lauf",
+        "delay": 3.2
+       },
+       {
+        "who": "r16",
+        "to": [
+         54.5,
+         33.5
+        ],
+        "type": "abnehmen",
+        "delay": 7.0,
+        "ball": "b1"
+       }
+      ]
+     },
+     {
+      "label": "Sofort nachsetzen, Partner zurück",
+      "say": "Jetzt kontert der Rote aufs andere Tor. Der Ballverlierer dreht sofort um und setzt nach. Sein Partner sprintet zurück und stellt sich ihm in den Weg.",
+      "moves": [
+       {
+        "who": "r16",
+        "to": [
+         51.5,
+         38.5
+        ],
+        "type": "dribbling",
+        "delay": 0.4,
+        "ball": "b1"
+       },
+       {
+        "who": "n9",
+        "to": [
+         57.5,
+         37
+        ],
+        "type": "lauf",
+        "delay": 2.6
+       },
+       {
+        "who": "n11",
+        "to": [
+         55.5,
+         43.5
+        ],
+        "type": "lauf",
+        "delay": 5.4
+       }
+      ]
+     },
+     {
+      "label": "Zu zweit den Ball zurückholen",
+      "say": "Vor dem Tor geht's für den Roten nicht weiter. Von der Seite kommt der Ballverlierer und holt sich den Ball zurück. Neon hat ihn wieder und greift gleich noch mal an.",
+      "moves": [
+       {
+        "who": "n9",
+        "to": [
+         46.5,
+         33
+        ],
+        "type": "abnehmen",
+        "delay": 2.6,
+        "ball": "b1"
+       },
+       {
+        "who": "n11",
+        "to": [
+         61,
+         35
+        ],
+        "type": "lauf",
+        "delay": 7.2
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "label": "Steigerung",
+   "say": "Und jetzt die Steigerung: Nach dem zwei gegen zwei kommt eine dritte Welle, drei gegen zwei.",
+   "title": "Dann noch drei gegen zwei",
+   "text": "Nach dem Abschluss der Roten ist noch nicht Schluss. Ein dritter Spieler von Neon dribbelt mit neuem Ball ins Feld, und die zwei von eben greifen wieder mit an. Die beiden Roten, die gerade angegriffen haben, verteidigen jetzt zu zweit. Der Ballführende dribbelt auf die Lücke zwischen ihnen und hat so links und rechts eine Anspielstation.",
+   "board": {
+    "players": [
+     {
+      "id": "r19",
+      "team": "b",
+      "x": 31,
+      "y": 27,
+      "label": "19"
+     },
+     {
+      "id": "n9",
+      "team": "a",
+      "x": 40,
+      "y": 33,
+      "label": "9"
+     },
+     {
+      "id": "r16",
+      "team": "b",
+      "x": 58.5,
+      "y": 40,
+      "label": "16"
+     },
+     {
+      "id": "n11",
+      "team": "a",
+      "x": 67,
+      "y": 35,
+      "label": "11"
+     },
+     {
+      "id": "n8",
+      "team": "a",
+      "x": 73,
+      "y": 54,
+      "label": "8"
+     },
+     {
+      "id": "k1",
+      "team": "t",
+      "x": 50,
+      "y": 9.5,
+      "label": "TW"
+     },
+     {
+      "id": "k2",
+      "team": "t",
+      "x": 50,
+      "y": 47.5,
+      "label": "TW"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 15,
+      "y": 30,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b3",
+      "x": 73.6,
+      "y": 54.6
+     },
+     {
+      "id": "s1",
+      "x": 18.5,
+      "y": 30.5
+     },
+     {
+      "id": "s2",
+      "x": 11.5,
+      "y": 30.5
+     }
+    ],
+    "steps": [
+     {
+      "label": "Der Dritte kommt mit neuem Ball",
+      "say": "Die Roten haben abgeschlossen. Sofort dribbelt unten rechts der Dritte von Neon mit neuem Ball ins Feld. Seine zwei Mitspieler drehen um und greifen mit an. Die beiden Roten müssen zurück, jetzt verteidigen sie.",
+      "moves": [
+       {
+        "who": "n8",
+        "to": [
+         66,
+         43
+        ],
+        "type": "dribbling",
+        "delay": 2.4,
+        "ball": "b3"
+       },
+       {
+        "who": "n9",
+        "to": [
+         36,
+         24
+        ],
+        "type": "lauf",
+        "delay": 6.6
+       },
+       {
+        "who": "n11",
+        "to": [
+         69,
+         24
+        ],
+        "type": "lauf",
+        "delay": 6.9
+       },
+       {
+        "who": "r19",
+        "to": [
+         43,
+         21
+        ],
+        "type": "lauf",
+        "delay": 9.6
+       },
+       {
+        "who": "r16",
+        "to": [
+         58,
+         22.5
+        ],
+        "type": "lauf",
+        "delay": 9.9
+       }
+      ]
+     },
+     {
+      "label": "Mit Ball auf die Lücke zu",
+      "say": "Der Mann am Ball dribbelt genau auf die Lücke zwischen den beiden Roten zu. Die rücken zusammen. Damit ist links einer frei und rechts auch. Kopf hoch. Wer steht besser?",
+      "moves": [
+       {
+        "who": "n8",
+        "to": [
+         51,
+         33.5
+        ],
+        "type": "dribbling",
+        "delay": 0.4,
+        "ball": "b3"
+       },
+       {
+        "who": "r19",
+        "to": [
+         46.5,
+         22
+        ],
+        "type": "lauf",
+        "delay": 3.6
+       },
+       {
+        "who": "r16",
+        "to": [
+         55.5,
+         21.5
+        ],
+        "type": "lauf",
+        "delay": 3.8
+       },
+       {
+        "who": "n8",
+        "to": [
+         36,
+         24
+        ],
+        "type": "option",
+        "delay": 7.2
+       },
+       {
+        "who": "n8",
+        "to": [
+         69,
+         24
+        ],
+        "type": "blick",
+        "delay": 8.6
+       }
+      ]
+     },
+     {
+      "label": "Pass nach außen, Abschluss: Punkt",
+      "say": "Rechts ist mehr Platz. Flacher Pass nach außen in den Lauf, und der Schuss sitzt. Das gibt einen Punkt für Team Neon. Danach gehen alle raus, und die nächste Welle startet wieder mit zwei gegen eins.",
+      "moves": [
+       {
+        "who": "n11",
+        "to": [
+         68,
+         17
+        ],
+        "type": "lauf",
+        "delay": 0.3
+       },
+       {
+        "who": "r16",
+        "to": [
+         61,
+         16.5
+        ],
+        "type": "lauf",
+        "delay": 2.0
+       },
+       {
+        "who": "b3",
+        "to": [
+         68.6,
+         17.6
+        ],
+        "type": "pass",
+        "delay": 1.6
+       },
+       {
+        "who": "b3",
+        "to": [
+         57.5,
+         6.4
+        ],
+        "type": "pass",
+        "delay": 0.6,
+        "after": true
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}
