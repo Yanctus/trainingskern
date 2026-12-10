@@ -144,7 +144,7 @@ def board_regeln(b, name, fassung):
     # Steht im Text "Bogen" oder "herum", muss der Weg wirklich ein Bogen sein: mindestens zwei Teilstücke (Zwischenpunkte) oder eine starke Krümmung
     for si, st in enumerate(b.get("steps") or []):
         text = ((st.get("label") or "") + " " + (st.get("say") or "")).lower()
-        if "bogen" in text or "herum" in text:
+        if "bogen" in text or "herum" in text.replace("andersherum", ""):
             legs = {}
             for m in st.get("moves") or []:
                 if m.get("type") in ("lauf", "dribbling"):
