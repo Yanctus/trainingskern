@@ -1,0 +1,758 @@
+{
+ "title": "Drei in der Mitte fangen ab",
+ "code": "UE-477",
+ "kind": "Übungsform",
+ "focuses": [
+  "Verteidigen",
+  "Passspiel"
+ ],
+ "age_groups": [
+  "A-Jugend",
+  "Amateure"
+ ],
+ "altersbereiche": [
+  "U18+"
+ ],
+ "duration_minutes": 15,
+ "players_min": 9,
+ "players_max": 9,
+ "field_size": "20 x 25 m",
+ "description": "Drei Teams zu dritt in drei Zonen. Die zwei äußeren Teams spielen sich den Ball zu und suchen den flachen Pass durch die Mitte. Team Neon steht als Mittelfeld-Dreier in der Mitte, schiebt eng zum Ball und fängt die Pässe ab. Wer den Ball verliert, geht in die Mitte.",
+ "organisation": [
+  "Aufbauen: Ein Feld von 25 mal 20 Metern, der Länge nach in drei gleich breite Zonen geteilt.",
+  "Verteilen: In jeder Zone ein Team mit drei Spielern. Team Neon in der mittleren Zone, Team Rot und das dritte Team außen. Der Trainer steht mit Bällen an einer äußeren Zone.",
+  "Ablauf: Der Trainer spielt ein äußeres Team an. Das verschiebt den Ball und sucht einen flachen Pass durch die Mitte zum Team auf der anderen Seite. Neon schiebt eng zum Ball und fängt ab. Nach dem Ballgewinn spielt Neon sofort einen Spieler des anderen äußeren Teams an.",
+  "Wertung und Wechsel: Jeder Pass durch die Mitte gibt einen Punkt für das Team am Ball. Fängt Neon ab und spielt den Endspieler an, gibt das einen Punkt für Team Neon. Dann geht das Team mit dem Ballverlust in die Mitte, Neon nimmt seinen Platz außen ein."
+ ],
+ "organisation_show": [
+  "lines",
+  "cones",
+  "players",
+  "balls,arrows"
+ ],
+ "coaching_points": [
+  "Eng bleiben, keine Lücke lassen",
+  "Zusammen zum Ball schieben",
+  "Den Moment zum Abfangen erkennen",
+  "Reden: Zeig links! Zeig rechts!"
+ ],
+ "materials": [
+  "8 Hütchen",
+  "Leibchen in drei Farben",
+  "Viele Bälle"
+ ],
+ "access": "abo",
+ "hidden": true,
+ "wartet_auf_ton": true,
+ "say_intro": "Drei in der Mitte fangen ab. Drei Teams, drei Zonen. Außen spielen Rot und das dritte Team und wollen den Ball durch die Mitte zum anderen Team bringen. In der Mitte steht Neon als Mittelfeld zu dritt und macht die Wege zu.",
+ "board": {
+  "lines": [
+   {
+    "type": "rect",
+    "x": 14,
+    "y": 5,
+    "w": 70,
+    "h": 46
+   },
+   {
+    "type": "line",
+    "x1": 14,
+    "y1": 20.3,
+    "x2": 84,
+    "y2": 20.3,
+    "dashed": true
+   },
+   {
+    "type": "line",
+    "x1": 14,
+    "y1": 35.7,
+    "x2": 84,
+    "y2": 35.7,
+    "dashed": true
+   }
+  ],
+  "goals": [],
+  "cones": [
+   {
+    "x": 14,
+    "y": 5,
+    "color": "orange"
+   },
+   {
+    "x": 84,
+    "y": 5,
+    "color": "orange"
+   },
+   {
+    "x": 14,
+    "y": 51,
+    "color": "orange"
+   },
+   {
+    "x": 84,
+    "y": 51,
+    "color": "orange"
+   },
+   {
+    "x": 14,
+    "y": 20.3,
+    "color": "orange"
+   },
+   {
+    "x": 84,
+    "y": 20.3,
+    "color": "orange"
+   },
+   {
+    "x": 14,
+    "y": 35.7,
+    "color": "orange"
+   },
+   {
+    "x": 84,
+    "y": 35.7,
+    "color": "orange"
+   }
+  ],
+  "players": [
+   {
+    "id": "r11",
+    "team": "b",
+    "x": 22,
+    "y": 9,
+    "label": "11"
+   },
+   {
+    "id": "r12",
+    "team": "b",
+    "x": 49,
+    "y": 15,
+    "label": "12"
+   },
+   {
+    "id": "r13",
+    "team": "b",
+    "x": 76,
+    "y": 9,
+    "label": "13"
+   },
+   {
+    "id": "n8",
+    "team": "a",
+    "x": 37,
+    "y": 27,
+    "label": "8"
+   },
+   {
+    "id": "n6",
+    "team": "a",
+    "x": 49,
+    "y": 31,
+    "label": "6"
+   },
+   {
+    "id": "n10",
+    "team": "a",
+    "x": 61,
+    "y": 27,
+    "label": "10"
+   },
+   {
+    "id": "t14",
+    "team": "t",
+    "x": 24,
+    "y": 46,
+    "label": "14"
+   },
+   {
+    "id": "t15",
+    "team": "t",
+    "x": 49,
+    "y": 47,
+    "label": "15"
+   },
+   {
+    "id": "t16",
+    "team": "t",
+    "x": 74,
+    "y": 44,
+    "label": "16"
+   },
+   {
+    "id": "T",
+    "team": "c",
+    "x": 10,
+    "y": 55.3,
+    "label": "T"
+   }
+  ],
+  "balls": [
+   {
+    "id": "b1",
+    "x": 10.6,
+    "y": 55.9
+   },
+   {
+    "id": "s1",
+    "x": 13.5,
+    "y": 55.8
+   },
+   {
+    "id": "s2",
+    "x": 16,
+    "y": 55.8
+   }
+  ],
+  "steps": [
+   {
+    "label": "Einspielen, Neon schiebt zum Ball",
+    "say": "Der Trainer spielt das dritte Team an. Sofort schiebt Neon zum Ball. Die drei bleiben eng zusammen.",
+    "moves": [
+     {
+      "who": "b1",
+      "to": [
+       24.6,
+       46.6
+      ],
+      "type": "pass",
+      "delay": 0.4
+     },
+     {
+      "who": "n8",
+      "to": [
+       31,
+       27
+      ],
+      "type": "lauf",
+      "delay": 1.6
+     },
+     {
+      "who": "n6",
+      "to": [
+       43,
+       31
+      ],
+      "type": "lauf",
+      "delay": 1.6
+     },
+     {
+      "who": "n10",
+      "to": [
+       55,
+       27
+      ],
+      "type": "lauf",
+      "delay": 1.6
+     }
+    ]
+   },
+   {
+    "label": "Ball verlagern, Neon schiebt mit",
+    "say": "Das dritte Team verlagert. Der Ball läuft rüber auf die andere Seite, und Neon schiebt gemeinsam mit.",
+    "moves": [
+     {
+      "who": "b1",
+      "to": [
+       49.6,
+       47.6
+      ],
+      "type": "pass",
+      "delay": 0.3
+     },
+     {
+      "who": "b1",
+      "to": [
+       74.6,
+       44.6
+      ],
+      "type": "pass",
+      "after": true
+     },
+     {
+      "who": "n8",
+      "to": [
+       43,
+       27
+      ],
+      "type": "lauf",
+      "delay": 1.4
+     },
+     {
+      "who": "n6",
+      "to": [
+       55,
+       31
+      ],
+      "type": "lauf",
+      "delay": 1.4
+     },
+     {
+      "who": "n10",
+      "to": [
+       67,
+       27
+      ],
+      "type": "lauf",
+      "delay": 1.4
+     }
+    ]
+   },
+   {
+    "label": "Steilpass, der Zehner fängt ab",
+    "say": "Jetzt der Pass durch die Mitte. Doch der Zehner hat's geahnt, geht in den Pass und fängt ihn ab.",
+    "moves": [
+     {
+      "who": "n10",
+      "to": [
+       74.5,
+       27
+      ],
+      "type": "lauf",
+      "delay": 0.3
+     },
+     {
+      "who": "b1",
+      "to": [
+       75.1,
+       27.6
+      ],
+      "type": "pass",
+      "delay": 0.6
+     }
+    ]
+   },
+   {
+    "label": "Raus zum Endspieler: Punkt",
+    "say": "Kopf hoch und sofort zum Roten auf der anderen Seite. Das gibt einen Punkt für Team Neon. Das dritte Team hat den Ball verloren und geht jetzt in die Mitte, Neon geht raus.",
+    "moves": [
+     {
+      "who": "n10",
+      "to": [
+       76.6,
+       9.6
+      ],
+      "type": "blick",
+      "delay": 0.3
+     },
+     {
+      "who": "b1",
+      "to": [
+       76.6,
+       9.6
+      ],
+      "type": "pass",
+      "after": true
+     },
+     {
+      "who": "n8",
+      "to": [
+       32,
+       45
+      ],
+      "type": "lauf",
+      "delay": 4.4
+     },
+     {
+      "who": "n6",
+      "to": [
+       52,
+       45
+      ],
+      "type": "lauf",
+      "delay": 4.4
+     },
+     {
+      "who": "n10",
+      "to": [
+       72,
+       46
+      ],
+      "type": "lauf",
+      "delay": 4.4
+     },
+     {
+      "who": "t14",
+      "to": [
+       36,
+       28
+      ],
+      "type": "lauf",
+      "delay": 4.6
+     },
+     {
+      "who": "t15",
+      "to": [
+       46,
+       29
+      ],
+      "type": "lauf",
+      "delay": 4.6
+     },
+     {
+      "who": "t16",
+      "to": [
+       64,
+       29
+      ],
+      "type": "lauf",
+      "delay": 4.6
+     }
+    ]
+   }
+  ],
+  "dims": [
+   {
+    "x1": 14,
+    "y1": 58.6,
+    "x2": 84,
+    "y2": 58.6,
+    "text": "25 m"
+   },
+   {
+    "x1": 91,
+    "y1": 5,
+    "x2": 91,
+    "y2": 51,
+    "text": "20 m"
+   }
+  ]
+ },
+ "versions": [
+  {
+   "label": "Coaching-Punkt",
+   "say": "Jetzt zum Coaching-Punkt: Die drei in der Mitte stehen eng, dann kommt kein Pass durch.",
+   "title": "Eng stehen, Lücken zu",
+   "text": "Stehen die drei in der Mitte zu weit auseinander, geht der Pass einfach durch die Lücke. Also rücken sie eng zusammen und schieben gemeinsam zum Ball. Dann ist die Mitte zu, und der Ball muss außen herum laufen.",
+   "board": {
+    "players": [
+     {
+      "id": "r11",
+      "team": "b",
+      "x": 22,
+      "y": 9,
+      "label": "11"
+     },
+     {
+      "id": "r12",
+      "team": "b",
+      "x": 49,
+      "y": 15,
+      "label": "12"
+     },
+     {
+      "id": "r13",
+      "team": "b",
+      "x": 76,
+      "y": 9,
+      "label": "13"
+     },
+     {
+      "id": "n8",
+      "team": "a",
+      "x": 28,
+      "y": 27,
+      "label": "8"
+     },
+     {
+      "id": "n6",
+      "team": "a",
+      "x": 49,
+      "y": 31,
+      "label": "6"
+     },
+     {
+      "id": "n10",
+      "team": "a",
+      "x": 70,
+      "y": 27,
+      "label": "10"
+     },
+     {
+      "id": "t14",
+      "team": "t",
+      "x": 24,
+      "y": 46,
+      "label": "14"
+     },
+     {
+      "id": "t15",
+      "team": "t",
+      "x": 49,
+      "y": 47,
+      "label": "15"
+     },
+     {
+      "id": "t16",
+      "team": "t",
+      "x": 74,
+      "y": 44,
+      "label": "16"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 10,
+      "y": 55.3,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b1",
+      "x": 49.6,
+      "y": 15.6
+     },
+     {
+      "id": "s1",
+      "x": 13.5,
+      "y": 55.8
+     },
+     {
+      "id": "s2",
+      "x": 16,
+      "y": 55.8
+     }
+    ],
+    "steps": [
+     {
+      "label": "Zu weit auseinander: der Pass geht durch",
+      "say": "So nicht. Die drei stehen zu weit auseinander. Der Rote spielt einfach durch die Lücke.",
+      "moves": [
+       {
+        "who": "b1",
+        "to": [
+         24.6,
+         46.6
+        ],
+        "type": "pass",
+        "delay": 0.6
+       }
+      ]
+     },
+     {
+      "label": "Eng zusammen, die Mitte ist zu",
+      "say": "Jetzt rücken sie eng zusammen und schieben zum Ball. Durch die Mitte geht nichts mehr, also spielt das dritte Team quer.",
+      "moves": [
+       {
+        "who": "n8",
+        "to": [
+         32,
+         28
+        ],
+        "type": "lauf",
+        "delay": 0.3
+       },
+       {
+        "who": "n6",
+        "to": [
+         42,
+         31
+        ],
+        "type": "lauf",
+        "delay": 0.3
+       },
+       {
+        "who": "n10",
+        "to": [
+         52,
+         28
+        ],
+        "type": "lauf",
+        "delay": 0.3
+       },
+       {
+        "who": "b1",
+        "to": [
+         49.6,
+         47.6
+        ],
+        "type": "pass",
+        "delay": 2.4
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "label": "Steigerung",
+   "say": "Und jetzt die Steigerung: Einer aus der Mitte darf in die äußere Zone pressen.",
+   "title": "Einer presst, zwei sichern",
+   "text": "Jetzt darf einer aus der Mitte raus in die äußere Zone und pressen. Das Zeichen ist ein schlechter Pass oder eine schlechte Annahme. Die anderen zwei sichern dahinter und reden: Zeig links! Zeig rechts! So wird der Rote zu einem schnellen Pass gezwungen, und der wird abgefangen.",
+   "board": {
+    "players": [
+     {
+      "id": "r11",
+      "team": "b",
+      "x": 22,
+      "y": 9,
+      "label": "11"
+     },
+     {
+      "id": "r12",
+      "team": "b",
+      "x": 49,
+      "y": 15,
+      "label": "12"
+     },
+     {
+      "id": "r13",
+      "team": "b",
+      "x": 76,
+      "y": 9,
+      "label": "13"
+     },
+     {
+      "id": "n8",
+      "team": "a",
+      "x": 37,
+      "y": 27,
+      "label": "8"
+     },
+     {
+      "id": "n6",
+      "team": "a",
+      "x": 49,
+      "y": 31,
+      "label": "6"
+     },
+     {
+      "id": "n10",
+      "team": "a",
+      "x": 61,
+      "y": 27,
+      "label": "10"
+     },
+     {
+      "id": "t14",
+      "team": "t",
+      "x": 24,
+      "y": 46,
+      "label": "14"
+     },
+     {
+      "id": "t15",
+      "team": "t",
+      "x": 49,
+      "y": 47,
+      "label": "15"
+     },
+     {
+      "id": "t16",
+      "team": "t",
+      "x": 74,
+      "y": 44,
+      "label": "16"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 10,
+      "y": 55.3,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b1",
+      "x": 22.6,
+      "y": 9.6
+     },
+     {
+      "id": "s1",
+      "x": 13.5,
+      "y": 55.8
+     },
+     {
+      "id": "s2",
+      "x": 16,
+      "y": 55.8
+     }
+    ],
+    "steps": [
+     {
+      "label": "Schlechter Pass, der Sechser presst",
+      "say": "Der Pass zum Roten in der Mitte ist zu langsam. Das ist das Zeichen. Der Sechser geht raus und presst, die zwei anderen sichern dahinter.",
+      "moves": [
+       {
+        "who": "b1",
+        "to": [
+         49.6,
+         15.6
+        ],
+        "type": "pass",
+        "delay": 0.3
+       },
+       {
+        "who": "n6",
+        "to": [
+         53,
+         18.5
+        ],
+        "type": "lauf",
+        "delay": 1.4
+       },
+       {
+        "who": "n8",
+        "to": [
+         40,
+         28
+        ],
+        "type": "lauf",
+        "delay": 1.8
+       },
+       {
+        "who": "n10",
+        "to": [
+         60,
+         28
+        ],
+        "type": "lauf",
+        "delay": 1.8
+       }
+      ]
+     },
+     {
+      "label": "Hektischer Pass, der Achter fängt ab",
+      "say": "Unter Druck spielt der Rote schnell zur Seite. Der Achter steht genau richtig und fängt ab.",
+      "moves": [
+       {
+        "who": "b1",
+        "to": [
+         40.6,
+         28.6
+        ],
+        "type": "pass",
+        "delay": 0.4
+       }
+      ]
+     },
+     {
+      "label": "Zum Endspieler: Punkt",
+      "say": "Kopf hoch, und der Ball geht sofort zum dritten Team. Das gibt einen Punkt für Team Neon.",
+      "moves": [
+       {
+        "who": "n8",
+        "to": [
+         24.6,
+         46.6
+        ],
+        "type": "blick",
+        "delay": 0.3
+       },
+       {
+        "who": "b1",
+        "to": [
+         24.6,
+         46.6
+        ],
+        "type": "pass",
+        "after": true
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

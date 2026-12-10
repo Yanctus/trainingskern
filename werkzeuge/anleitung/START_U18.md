@@ -96,3 +96,4 @@ Die say-Texte NICHT auflisten.
 - `passbahn.mjs` meldet „Treffer: 0 in 0 Einheiten“ auch dann, wenn deine Einheit geprüft wurde: das ist in Ordnung.
 - **Dribbeln und blickpruefung:** Nach einem Dribbling liegt der Ball etwa 3,5 Einheiten vor dem Spieler. Steht ein Gegner
   näher an diesem Ball, meldet blickpruefung fälschlich „ohne Ballaktion danach“. Abhilfe: Gegner etwas weiter weg stellen.
+- **Gerechnete delays** (z. B. `0.3 + 0.15 * n`) im Skript mit `round(…, 2)` runden, sonst stehen lange Kommazahlen in der Datei.

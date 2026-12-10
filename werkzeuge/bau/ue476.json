@@ -1,0 +1,865 @@
+{
+ "title": "Vier gegen fünf, eng bleiben",
+ "code": "UE-476",
+ "kind": "Spielform",
+ "focuses": [
+  "Verteidigen",
+  "Umschalten"
+ ],
+ "age_groups": [
+  "A-Jugend",
+  "Amateure"
+ ],
+ "altersbereiche": [
+  "U18+"
+ ],
+ "duration_minutes": 15,
+ "players_min": 12,
+ "players_max": 12,
+ "field_size": "35 x 40 m",
+ "description": "Die Viererkette von Team Neon verteidigt mit Torwart gegen fünf Angreifer von Team Rot. Rot greift mit drei Stürmern an, die zwei Außenverteidiger rücken außen mit auf. Die Kette ist schnell am Ball, schiebt zur Ballseite und bleibt eng. Nach dem Ballgewinn spielt Neon über einen Springer und schließt auf die Minitore ab.",
+ "organisation": [
+  "Aufbauen: Ein Feld von 35 mal 40 Metern mit großem Tor und Strafraum. Außen je ein schmaler Streifen. Am anderen Ende eine schmale Zone für zwei Springer, dahinter zwei Minitore.",
+  "Verteilen: Team Neon mit Torwart und Viererkette. Team Rot mit Neuner, zwei Flügelspielern und zwei Außenverteidigern, die in den Streifen außen starten. Zwei Springer in ihrer Zone, der Trainer steht mit Bällen am anderen Ende.",
+  "Ablauf: Der Trainer spielt einen Springer an, der legt auf Rot ab. Rot spielt fünf gegen vier aufs große Tor und darf die Springer mit zwei Kontakten nutzen. Neon schiebt zur Ballseite und bleibt eng. Nach dem Ballgewinn spielt Neon einen Springer an, der direkt zurücklegt.",
+  "Wertung und Wechsel: Ein Treffer ins große Tor gibt einen Punkt für Team Rot. Trifft Neon nach dem Ballgewinn ins Minitor, gibt das einen Punkt für Team Neon. Danach spielt der Trainer den nächsten Ball ein, nach einigen Minuten wechseln die Angreifer."
+ ],
+ "organisation_show": [
+  "lines",
+  "cones",
+  "players",
+  "balls,arrows"
+ ],
+ "coaching_points": [
+  "Schnell drauf, eng am Mann",
+  "Alle schieben zur Ballseite",
+  "Rückpass? Gemeinsam hochschieben",
+  "Torwart und Innenverteidiger reden"
+ ],
+ "materials": [
+  "1 großes Tor",
+  "2 Minitore",
+  "Hütchen für die Zonen",
+  "Leibchen in drei Farben",
+  "Viele Bälle"
+ ],
+ "access": "abo",
+ "hidden": true,
+ "wartet_auf_ton": true,
+ "say_intro": "Vier gegen fünf, eng bleiben. Unsere Viererkette verteidigt mit Torwart gegen fünf Angreifer. Vorn drei Stürmer, außen rücken zwei Außenverteidiger mit auf. Die Kette ist schnell am Ball und bleibt zusammen.",
+ "board": {
+  "massstab": "gross",
+  "lines": [
+   {
+    "type": "rect",
+    "x": 10.0,
+    "y": 3.0,
+    "w": 80.0,
+    "h": 49.0
+   },
+   {
+    "type": "rect",
+    "x": 10.0,
+    "y": 11.6,
+    "w": 32.6,
+    "h": 31.8
+   },
+   {
+    "type": "rect",
+    "x": 10.0,
+    "y": 16.3,
+    "w": 9.9,
+    "h": 22.4
+   },
+   {
+    "type": "line",
+    "x1": 42.6,
+    "y1": 18.5,
+    "x2": 47.1,
+    "y2": 21.0,
+    "dashed": false
+   },
+   {
+    "type": "line",
+    "x1": 47.1,
+    "y1": 21.0,
+    "x2": 50.0,
+    "y2": 24.1,
+    "dashed": false
+   },
+   {
+    "type": "line",
+    "x1": 50.0,
+    "y1": 24.1,
+    "x2": 51.0,
+    "y2": 27.5,
+    "dashed": false
+   },
+   {
+    "type": "line",
+    "x1": 51.0,
+    "y1": 27.5,
+    "x2": 50.0,
+    "y2": 30.9,
+    "dashed": false
+   },
+   {
+    "type": "line",
+    "x1": 50.0,
+    "y1": 30.9,
+    "x2": 47.1,
+    "y2": 34.0,
+    "dashed": false
+   },
+   {
+    "type": "line",
+    "x1": 47.1,
+    "y1": 34.0,
+    "x2": 42.6,
+    "y2": 36.5,
+    "dashed": false
+   },
+   {
+    "type": "line",
+    "x1": 10.0,
+    "y1": 8.5,
+    "x2": 90.0,
+    "y2": 8.5,
+    "dashed": true
+   },
+   {
+    "type": "line",
+    "x1": 10.0,
+    "y1": 46.5,
+    "x2": 90.0,
+    "y2": 46.5,
+    "dashed": true
+   },
+   {
+    "type": "line",
+    "x1": 65.5,
+    "y1": 8.5,
+    "x2": 65.5,
+    "y2": 46.5,
+    "dashed": true
+   },
+   {
+    "type": "line",
+    "x1": 77.4,
+    "y1": 3.0,
+    "x2": 77.4,
+    "y2": 52.0,
+    "dashed": true
+   }
+  ],
+  "goals": [
+   {
+    "x": 10,
+    "y": 27.5,
+    "side": "left",
+    "size": "gross"
+   },
+   {
+    "x": 90.0,
+    "y": 18.9,
+    "side": "right"
+   },
+   {
+    "x": 90.0,
+    "y": 36.7,
+    "side": "right"
+   }
+  ],
+  "cones": [],
+  "players": [
+   {
+    "id": "n1",
+    "team": "a",
+    "x": 12.6,
+    "y": 27.5,
+    "label": "TW"
+   },
+   {
+    "id": "n3",
+    "team": "a",
+    "x": 41.5,
+    "y": 10.4,
+    "label": "3"
+   },
+   {
+    "id": "n4",
+    "team": "a",
+    "x": 33.9,
+    "y": 18.9,
+    "label": "4"
+   },
+   {
+    "id": "n5",
+    "team": "a",
+    "x": 33.9,
+    "y": 36.1,
+    "label": "5"
+   },
+   {
+    "id": "n2",
+    "team": "a",
+    "x": 41.5,
+    "y": 44.7,
+    "label": "2"
+   },
+   {
+    "id": "r19",
+    "team": "b",
+    "x": 41.5,
+    "y": 27.5,
+    "label": "19"
+   },
+   {
+    "id": "r21",
+    "team": "b",
+    "x": 51.9,
+    "y": 14.0,
+    "label": "21"
+   },
+   {
+    "id": "r17",
+    "team": "b",
+    "x": 48.3,
+    "y": 39.1,
+    "label": "17"
+   },
+   {
+    "id": "r12",
+    "team": "b",
+    "x": 60.4,
+    "y": 4.2,
+    "label": "12"
+   },
+   {
+    "id": "r13",
+    "team": "b",
+    "x": 60.4,
+    "y": 50.2,
+    "label": "13"
+   },
+   {
+    "id": "f1",
+    "team": "t",
+    "x": 70.7,
+    "y": 20.2,
+    "label": "F"
+   },
+   {
+    "id": "f2",
+    "team": "t",
+    "x": 70.7,
+    "y": 36.7,
+    "label": "F"
+   },
+   {
+    "id": "T",
+    "team": "c",
+    "x": 86,
+    "y": 55.3,
+    "label": "T"
+   }
+  ],
+  "balls": [
+   {
+    "id": "b1",
+    "x": 86.6,
+    "y": 55.9
+   },
+   {
+    "id": "s1",
+    "x": 82.5,
+    "y": 55.8
+   },
+   {
+    "id": "s2",
+    "x": 80,
+    "y": 55.8
+   }
+  ],
+  "steps": [
+   {
+    "label": "Einspielen über den Springer",
+    "say": "Der Trainer spielt den Springer an. Der legt ab auf den roten Flügelspieler.",
+    "moves": [
+     {
+      "who": "b1",
+      "to": [
+       71.3,
+       20.8
+      ],
+      "type": "pass",
+      "delay": 0.4
+     },
+     {
+      "who": "b1",
+      "to": [
+       52.5,
+       14.6
+      ],
+      "type": "pass",
+      "after": true
+     }
+    ]
+   },
+   {
+    "label": "Schnell drauf, die Kette schiebt rüber",
+    "say": "Sofort geht unser Außenverteidiger drauf. Er steht innen und lässt ihn nicht in die Mitte. Die anderen drei schieben zur Ballseite. Der Torwart redet mit.",
+    "moves": [
+     {
+      "who": "n3",
+      "to": [
+       46.0,
+       15.9
+      ],
+      "type": "lauf",
+      "delay": 0.3
+     },
+     {
+      "who": "n4",
+      "to": [
+       36.0,
+       18.3
+      ],
+      "type": "lauf",
+      "delay": 1.0
+     },
+     {
+      "who": "n5",
+      "to": [
+       34.9,
+       29.3
+      ],
+      "type": "lauf",
+      "delay": 1.2
+     },
+     {
+      "who": "n2",
+      "to": [
+       38.2,
+       37.9
+      ],
+      "type": "lauf",
+      "delay": 1.4
+     },
+     {
+      "who": "n1",
+      "to": [
+       12.6,
+       23.8
+      ],
+      "type": "lauf",
+      "delay": 1.6
+     }
+    ]
+   },
+   {
+    "label": "Raus auf den Außenverteidiger",
+    "say": "Der rote Außenverteidiger kommt im Streifen nach vorn und kriegt den Ball. Der Flügelspieler zieht in die Mitte. Unser Außenverteidiger geht raus, der Innenverteidiger sichert hinter ihm.",
+    "moves": [
+     {
+      "who": "r12",
+      "to": [
+       48.3,
+       6.1
+      ],
+      "type": "lauf",
+      "delay": 0.3
+     },
+     {
+      "who": "b1",
+      "to": [
+       48.9,
+       6.7
+      ],
+      "type": "pass",
+      "delay": 1.6
+     },
+     {
+      "who": "r21",
+      "to": [
+       42.6,
+       22.6
+      ],
+      "type": "lauf",
+      "delay": 2.4
+     },
+     {
+      "who": "n3",
+      "to": [
+       44.9,
+       9.1
+      ],
+      "type": "lauf",
+      "delay": 2.6
+     },
+     {
+      "who": "n4",
+      "to": [
+       38.2,
+       15.2
+      ],
+      "type": "lauf",
+      "delay": 3.0
+     }
+    ]
+   },
+   {
+    "label": "Ball erobert",
+    "say": "Er ist schnell da, bleibt torseitig und holt sich den Ball.",
+    "moves": [
+     {
+      "who": "n3",
+      "to": [
+       53.1,
+       10.4
+      ],
+      "type": "abnehmen",
+      "delay": 0.4,
+      "ball": "b1"
+     }
+    ]
+   },
+   {
+    "label": "Doppelpass, Minitor: Punkt",
+    "say": "Jetzt der Springer. Der legt direkt zurück in den Lauf, und unser Außenverteidiger schießt ins Minitor. Das gibt einen Punkt für Team Neon. Dann kommt der nächste Ball vom Trainer.",
+    "moves": [
+     {
+      "who": "b1",
+      "to": [
+       71.3,
+       20.8
+      ],
+      "type": "pass",
+      "delay": 0.3
+     },
+     {
+      "who": "n3",
+      "to": [
+       73.4,
+       14.0
+      ],
+      "type": "lauf",
+      "delay": 0.9
+     },
+     {
+      "who": "b1",
+      "to": [
+       74.0,
+       14.6
+      ],
+      "type": "pass",
+      "delay": 2.6
+     },
+     {
+      "who": "b1",
+      "to": [
+       91.1,
+       18.9
+      ],
+      "type": "pass",
+      "after": true
+     }
+    ]
+   }
+  ],
+  "dims": [
+   {
+    "x1": 10,
+    "y1": 58.6,
+    "x2": 90.0,
+    "y2": 58.6,
+    "text": "35 m"
+   }
+  ]
+ },
+ "versions": [
+  {
+   "label": "Coaching-Punkt",
+   "say": "Jetzt zum Coaching-Punkt: Spielt Rot zurück, schiebt die ganze Kette hoch.",
+   "title": "Rückpass, Kette schiebt hoch",
+   "text": "Spielt Rot den Ball zurück zum Springer, ist das das Zeichen. Die ganze Kette schiebt gemeinsam ein paar Meter hoch. Der rote Neuner muss mit zurück, sonst steht er abseits. So steht Rot weiter weg vom Tor.",
+   "board": {
+    "players": [
+     {
+      "id": "n1",
+      "team": "a",
+      "x": 12.6,
+      "y": 27.5,
+      "label": "TW"
+     },
+     {
+      "id": "n3",
+      "team": "a",
+      "x": 41.5,
+      "y": 10.4,
+      "label": "3"
+     },
+     {
+      "id": "n4",
+      "team": "a",
+      "x": 33.9,
+      "y": 18.9,
+      "label": "4"
+     },
+     {
+      "id": "n5",
+      "team": "a",
+      "x": 33.9,
+      "y": 36.1,
+      "label": "5"
+     },
+     {
+      "id": "n2",
+      "team": "a",
+      "x": 41.5,
+      "y": 44.7,
+      "label": "2"
+     },
+     {
+      "id": "r19",
+      "team": "b",
+      "x": 41.5,
+      "y": 27.5,
+      "label": "19"
+     },
+     {
+      "id": "r21",
+      "team": "b",
+      "x": 51.9,
+      "y": 14.0,
+      "label": "21"
+     },
+     {
+      "id": "r17",
+      "team": "b",
+      "x": 48.3,
+      "y": 39.1,
+      "label": "17"
+     },
+     {
+      "id": "r12",
+      "team": "b",
+      "x": 60.4,
+      "y": 4.2,
+      "label": "12"
+     },
+     {
+      "id": "r13",
+      "team": "b",
+      "x": 60.4,
+      "y": 50.2,
+      "label": "13"
+     },
+     {
+      "id": "f1",
+      "team": "t",
+      "x": 70.7,
+      "y": 20.2,
+      "label": "F"
+     },
+     {
+      "id": "f2",
+      "team": "t",
+      "x": 70.7,
+      "y": 36.7,
+      "label": "F"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 86,
+      "y": 55.3,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b1",
+      "x": 52.5,
+      "y": 14.6
+     },
+     {
+      "id": "s1",
+      "x": 82.5,
+      "y": 55.8
+     },
+     {
+      "id": "s2",
+      "x": 80,
+      "y": 55.8
+     }
+    ],
+    "steps": [
+     {
+      "label": "Rückpass zum Springer",
+      "say": "Der Flügelspieler kommt nicht weiter und spielt zurück zum Springer.",
+      "moves": [
+       {
+        "who": "b1",
+        "to": [
+         71.3,
+         20.8
+        ],
+        "type": "pass",
+        "delay": 0.4
+       }
+      ]
+     },
+     {
+      "label": "Die Kette schiebt gemeinsam hoch",
+      "say": "Das ist das Zeichen. Alle vier schieben zusammen hoch. Der Neuner muss mit zurück, sonst steht er abseits.",
+      "moves": [
+       {
+        "who": "n3",
+        "to": [
+         51.9,
+         11.0
+        ],
+        "type": "lauf",
+        "delay": 0.3
+       },
+       {
+        "who": "n4",
+        "to": [
+         43.7,
+         18.9
+        ],
+        "type": "lauf",
+        "delay": 0.45
+       },
+       {
+        "who": "n5",
+        "to": [
+         43.7,
+         32.4
+        ],
+        "type": "lauf",
+        "delay": 0.6
+       },
+       {
+        "who": "n2",
+        "to": [
+         50.7,
+         41.0
+        ],
+        "type": "lauf",
+        "delay": 0.75
+       },
+       {
+        "who": "r19",
+        "to": [
+         50.7,
+         26.3
+        ],
+        "type": "lauf",
+        "delay": 1.6
+       }
+      ]
+     }
+    ],
+    "dims": [
+     {
+      "x1": 10,
+      "y1": 58.6,
+      "x2": 90.0,
+      "y2": 58.6,
+      "text": "35 m"
+     }
+    ]
+   }
+  },
+  {
+   "label": "Steigerung",
+   "say": "Und jetzt die Steigerung: Die Flügelspieler dürfen nach innen ziehen.",
+   "title": "Flügel zieht nach innen",
+   "text": "Jetzt dürfen die Flügelspieler mit dem Ball nach innen ziehen. Dann wird es in der Mitte eng, und Rot hat dort mehr Leute. Der Innenverteidiger geht drauf, die anderen schieben ein und decken die Lücken. Außen darf es auch mal frei sein.",
+   "board": {
+    "players": [
+     {
+      "id": "n1",
+      "team": "a",
+      "x": 12.6,
+      "y": 27.5,
+      "label": "TW"
+     },
+     {
+      "id": "n3",
+      "team": "a",
+      "x": 41.5,
+      "y": 10.4,
+      "label": "3"
+     },
+     {
+      "id": "n4",
+      "team": "a",
+      "x": 33.9,
+      "y": 18.9,
+      "label": "4"
+     },
+     {
+      "id": "n5",
+      "team": "a",
+      "x": 33.9,
+      "y": 36.1,
+      "label": "5"
+     },
+     {
+      "id": "n2",
+      "team": "a",
+      "x": 41.5,
+      "y": 44.7,
+      "label": "2"
+     },
+     {
+      "id": "r19",
+      "team": "b",
+      "x": 41.5,
+      "y": 27.5,
+      "label": "19"
+     },
+     {
+      "id": "r21",
+      "team": "b",
+      "x": 51.9,
+      "y": 14.0,
+      "label": "21"
+     },
+     {
+      "id": "r17",
+      "team": "b",
+      "x": 48.3,
+      "y": 39.1,
+      "label": "17"
+     },
+     {
+      "id": "r12",
+      "team": "b",
+      "x": 60.4,
+      "y": 4.2,
+      "label": "12"
+     },
+     {
+      "id": "r13",
+      "team": "b",
+      "x": 60.4,
+      "y": 50.2,
+      "label": "13"
+     },
+     {
+      "id": "f1",
+      "team": "t",
+      "x": 70.7,
+      "y": 20.2,
+      "label": "F"
+     },
+     {
+      "id": "f2",
+      "team": "t",
+      "x": 70.7,
+      "y": 36.7,
+      "label": "F"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 86,
+      "y": 55.3,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b1",
+      "x": 52.5,
+      "y": 14.6
+     },
+     {
+      "id": "s1",
+      "x": 82.5,
+      "y": 55.8
+     },
+     {
+      "id": "s2",
+      "x": 80,
+      "y": 55.8
+     }
+    ],
+    "steps": [
+     {
+      "label": "Der Flügel zieht nach innen",
+      "say": "Der Flügelspieler dribbelt nach innen. Unser Außenverteidiger schiebt mit ein, die anderen machen die Mitte eng.",
+      "moves": [
+       {
+        "who": "r21",
+        "to": [
+         43.7,
+         22.0
+        ],
+        "type": "dribbling",
+        "delay": 0.3,
+        "ball": "b1"
+       },
+       {
+        "who": "n3",
+        "to": [
+         39.3,
+         14.0
+        ],
+        "type": "lauf",
+        "delay": 0.6
+       },
+       {
+        "who": "n5",
+        "to": [
+         32.8,
+         28.7
+        ],
+        "type": "lauf",
+        "delay": 0.8
+       },
+       {
+        "who": "n2",
+        "to": [
+         36.0,
+         36.7
+        ],
+        "type": "lauf",
+        "delay": 1.0
+       }
+      ]
+     },
+     {
+      "label": "Innenverteidiger geht drauf",
+      "say": "Jetzt geht der Innenverteidiger raus und holt sich den Ball. Hinter ihm ist alles zu.",
+      "moves": [
+       {
+        "who": "n4",
+        "to": [
+         48.3,
+         17.7
+        ],
+        "type": "abnehmen",
+        "delay": 0.4,
+        "ball": "b1"
+       }
+      ]
+     }
+    ],
+    "dims": [
+     {
+      "x1": 10,
+      "y1": 58.6,
+      "x2": 90.0,
+      "y2": 58.6,
+      "text": "35 m"
+     }
+    ]
+   }
+  }
+ ]
+}
