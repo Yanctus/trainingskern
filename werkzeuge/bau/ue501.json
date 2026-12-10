@@ -1,0 +1,772 @@
+{
+ "title": "Ball hin, Ball zurück, weiter",
+ "code": "UE-501",
+ "kind": "Übungsform",
+ "focuses": [
+  "Erwärmung",
+  "Passspiel",
+  "Ballannahme"
+ ],
+ "age_groups": [
+  "F-Jugend",
+  "E-Jugend",
+  "D-Jugend",
+  "C-Jugend",
+  "B-Jugend",
+  "A-Jugend",
+  "Amateure"
+ ],
+ "altersbereiche": [
+  "U9-U11",
+  "U12-U14",
+  "U15-U17",
+  "U18+"
+ ],
+ "duration_minutes": 15,
+ "players_min": 8,
+ "players_max": 20,
+ "field_size": "20 x 20 m",
+ "description": "Ein lockeres Passspiel zum Aufwärmen, bei dem alle gleichzeitig in Bewegung sind. Die Hälfte der Spieler hat einen Ball, die andere Hälfte nicht. Wer einen Ball hat, spielt einen freien Mitspieler an, bekommt den Ball direkt zurück und sucht sich sofort den Nächsten. Nach einer Minute wechseln die Aufgaben.",
+ "organisation": [
+  "Aufbauen: Ein Feld von 20 mal 20 Metern, an den Ecken vier Hütchen.",
+  "Verteilen: Die Hälfte der Spieler hat einen Ball, das ist Team Neon. Die andere Hälfte, Team Rot, hat keinen. Alle verteilen sich im Feld, der Trainer steht mit Ersatzbällen am Rand.",
+  "Ablauf: Alle bewegen sich frei. Ein Neon-Spieler spielt einen freien Roten an, der lässt direkt prallen. Neon nimmt den Ball im Lauf mit und sucht sich den nächsten Roten. Locker beginnen, dann wird es schneller.",
+  "Wechsel: Nach einer Minute passen die Neon-Spieler ihre Bälle zu den Roten, dann sind die Roten die Passgeber. Jüngere: größeres Feld, mehr Zeit. Ältere: Fassung zwei."
+ ],
+ "organisation_show": [
+  "lines",
+  "cones",
+  "players",
+  "balls,arrows"
+ ],
+ "coaching_points": [
+  "Kopf hoch, den freien Mitspieler suchen",
+  "Flach und genau in den Fuß passen",
+  "Prallen lassen mit der Innenseite, Fußgelenk fest",
+  "Den Ball im Lauf mitnehmen, nicht stoppen"
+ ],
+ "materials": [
+  "4 Hütchen",
+  "1 Ball für jeden zweiten Spieler",
+  "Ersatzbälle",
+  "Leibchen in zwei Farben"
+ ],
+ "access": "abo",
+ "hidden": true,
+ "wartet_auf_ton": true,
+ "say_intro": "Ball hin, Ball zurück, weiter. Ein lockeres Passspiel zum Warmwerden. Die Hälfte hat einen Ball, und der Ball geht immer hin und direkt wieder zurück.",
+ "board": {
+  "lines": [
+   {
+    "type": "rect",
+    "x": 26,
+    "y": 5,
+    "w": 48,
+    "h": 48
+   }
+  ],
+  "goals": [],
+  "cones": [
+   {
+    "x": 26,
+    "y": 5,
+    "color": "orange"
+   },
+   {
+    "x": 74,
+    "y": 5,
+    "color": "orange"
+   },
+   {
+    "x": 26,
+    "y": 53,
+    "color": "orange"
+   },
+   {
+    "x": 74,
+    "y": 53,
+    "color": "orange"
+   }
+  ],
+  "players": [
+   {
+    "id": "n2",
+    "team": "a",
+    "x": 31,
+    "y": 11,
+    "label": "2"
+   },
+   {
+    "id": "r6",
+    "team": "b",
+    "x": 49,
+    "y": 11,
+    "label": "6"
+   },
+   {
+    "id": "n3",
+    "team": "a",
+    "x": 67,
+    "y": 11,
+    "label": "3"
+   },
+   {
+    "id": "r7",
+    "team": "b",
+    "x": 40,
+    "y": 27,
+    "label": "7"
+   },
+   {
+    "id": "n4",
+    "team": "a",
+    "x": 58,
+    "y": 27,
+    "label": "4"
+   },
+   {
+    "id": "n5",
+    "team": "a",
+    "x": 31,
+    "y": 43,
+    "label": "5"
+   },
+   {
+    "id": "r8",
+    "team": "b",
+    "x": 49,
+    "y": 43,
+    "label": "8"
+   },
+   {
+    "id": "r9",
+    "team": "b",
+    "x": 67,
+    "y": 43,
+    "label": "9"
+   },
+   {
+    "id": "T",
+    "team": "c",
+    "x": 84,
+    "y": 12,
+    "label": "T"
+   }
+  ],
+  "balls": [
+   {
+    "id": "b2",
+    "x": 31.6,
+    "y": 11.6
+   },
+   {
+    "id": "b3",
+    "x": 67.6,
+    "y": 11.6
+   },
+   {
+    "id": "b4",
+    "x": 58.6,
+    "y": 27.6
+   },
+   {
+    "id": "b5",
+    "x": 31.6,
+    "y": 43.6
+   },
+   {
+    "id": "s1",
+    "x": 87.5,
+    "y": 13
+   },
+   {
+    "id": "s2",
+    "x": 90,
+    "y": 13
+   }
+  ],
+  "steps": [
+   {
+    "label": "Alle in Bewegung, Neon hat den Ball",
+    "say": "Hier siehst du acht Spieler, es dürfen gern mehr sein. Die Hälfte hat einen Ball, das ist Team Neon. Die Roten haben keinen. Alle bewegen sich locker durchs Feld.",
+    "moves": [
+     {
+      "who": "n2",
+      "to": [
+       36,
+       18
+      ],
+      "type": "dribbling",
+      "ball": "b2"
+     },
+     {
+      "who": "n3",
+      "to": [
+       63,
+       17
+      ],
+      "type": "dribbling",
+      "delay": 0.1,
+      "ball": "b3"
+     },
+     {
+      "who": "n4",
+      "to": [
+       55,
+       33
+      ],
+      "type": "dribbling",
+      "delay": 0.2,
+      "ball": "b4"
+     },
+     {
+      "who": "n5",
+      "to": [
+       35,
+       39
+      ],
+      "type": "dribbling",
+      "delay": 0.1,
+      "ball": "b5"
+     },
+     {
+      "who": "r6",
+      "to": [
+       46,
+       13
+      ],
+      "type": "lauf",
+      "delay": 0.2
+     },
+     {
+      "who": "r7",
+      "to": [
+       43,
+       30
+      ],
+      "type": "lauf"
+     },
+     {
+      "who": "r8",
+      "to": [
+       47,
+       47
+      ],
+      "type": "lauf",
+      "delay": 0.1
+     },
+     {
+      "who": "r9",
+      "to": [
+       66,
+       39
+      ],
+      "type": "lauf",
+      "delay": 0.2
+     }
+    ]
+   },
+   {
+    "label": "Pass zum freien Roten, direkt zurück",
+    "say": "Jetzt spielt ein Neon-Spieler einen freien Roten an. Der lässt direkt prallen, genau in den Lauf. Drüben passiert das Gleiche, überall im Feld.",
+    "moves": [
+     {
+      "who": "b2",
+      "to": [
+       46.6,
+       13.6
+      ],
+      "type": "pass"
+     },
+     {
+      "who": "b2",
+      "to": [
+       42.6,
+       23.6
+      ],
+      "type": "pass",
+      "after": true
+     },
+     {
+      "who": "n2",
+      "to": [
+       42,
+       23
+      ],
+      "type": "lauf",
+      "delay": 0.3
+     },
+     {
+      "who": "b4",
+      "to": [
+       66.6,
+       39.6
+      ],
+      "type": "pass",
+      "delay": 0.5
+     },
+     {
+      "who": "b4",
+      "to": [
+       59.6,
+       43.6
+      ],
+      "type": "pass",
+      "after": true
+     },
+     {
+      "who": "n4",
+      "to": [
+       59,
+       43
+      ],
+      "type": "lauf",
+      "delay": 0.8
+     },
+     {
+      "who": "n3",
+      "to": [
+       60,
+       12
+      ],
+      "type": "dribbling",
+      "delay": 0.2,
+      "ball": "b3"
+     },
+     {
+      "who": "n5",
+      "to": [
+       31,
+       45
+      ],
+      "type": "dribbling",
+      "delay": 0.2,
+      "ball": "b5"
+     },
+     {
+      "who": "r7",
+      "to": [
+       37,
+       33
+      ],
+      "type": "lauf",
+      "delay": 0.4
+     }
+    ]
+   },
+   {
+    "label": "Mitnehmen und den Nächsten suchen",
+    "say": "Wer den Ball zurückbekommt, nimmt ihn mit und sucht sich sofort den nächsten freien Roten. Wer gerade abgelegt hat, ist auch gleich wieder frei.",
+    "moves": [
+     {
+      "who": "n2",
+      "to": [
+       48,
+       27
+      ],
+      "type": "dribbling",
+      "ball": "b2"
+     },
+     {
+      "who": "n4",
+      "to": [
+       62,
+       34
+      ],
+      "type": "dribbling",
+      "delay": 0.1,
+      "ball": "b4"
+     },
+     {
+      "who": "b3",
+      "to": [
+       46.6,
+       13.6
+      ],
+      "type": "pass",
+      "delay": 0.2
+     },
+     {
+      "who": "b3",
+      "to": [
+       55.6,
+       7.6
+      ],
+      "type": "pass",
+      "after": true
+     },
+     {
+      "who": "n3",
+      "to": [
+       55,
+       7
+      ],
+      "type": "lauf",
+      "delay": 0.5
+     },
+     {
+      "who": "b5",
+      "to": [
+       37.6,
+       33.6
+      ],
+      "type": "pass",
+      "delay": 0.3
+     },
+     {
+      "who": "b5",
+      "to": [
+       40.6,
+       42.6
+      ],
+      "type": "pass",
+      "after": true
+     },
+     {
+      "who": "n5",
+      "to": [
+       40,
+       42
+      ],
+      "type": "lauf",
+      "delay": 0.6
+     }
+    ]
+   },
+   {
+    "label": "Nach einer Minute tauschen",
+    "say": "Eine Minute lang geht das so, ohne Pause. Ziel ist, dass in der Minute viele saubere Pässe ankommen. Dann passen die Neon-Spieler ihre Bälle zu den Roten, und jetzt sind die Roten dran.",
+    "moves": [
+     {
+      "who": "b2",
+      "to": [
+       37.6,
+       33.6
+      ],
+      "type": "pass"
+     },
+     {
+      "who": "b3",
+      "to": [
+       46.6,
+       13.6
+      ],
+      "type": "pass",
+      "delay": 0.1
+     },
+     {
+      "who": "b4",
+      "to": [
+       66.6,
+       39.6
+      ],
+      "type": "pass",
+      "delay": 0.2
+     },
+     {
+      "who": "b5",
+      "to": [
+       47.6,
+       47.6
+      ],
+      "type": "pass",
+      "delay": 0.15
+     }
+    ]
+   }
+  ],
+  "dims": [
+   {
+    "x1": 26,
+    "y1": 58.6,
+    "x2": 74,
+    "y2": 58.6,
+    "text": "20 m"
+   },
+   {
+    "x1": 20,
+    "y1": 5,
+    "x2": 20,
+    "y2": 53,
+    "text": "20 m"
+   }
+  ]
+ },
+ "versions": [
+  {
+   "label": "Steigerung",
+   "say": "Und jetzt die Steigerung: Der Rote nimmt den Ball an und behält ihn. Wer abgespielt hat, bietet sich sofort neu an.",
+   "title": "Wer annimmt, behält den Ball",
+   "text": "Der Rote lässt nicht mehr prallen. Er nimmt den Ball mit und dribbelt weiter. Der Neon-Spieler ist jetzt ohne Ball und bietet sich neu an. So wechseln die Rollen ständig, und jeder ist mal Passgeber und mal Anspieler.",
+   "board": {
+    "players": [],
+    "balls": [],
+    "steps": [
+     {
+      "label": "Der Rote nimmt an und behält ihn",
+      "say": "Der Neon-Spieler passt, und der Rote nimmt den Ball mit und dribbelt weiter. Der Neon-Spieler hat jetzt keinen Ball mehr und läuft sich frei.",
+      "moves": [
+       {
+        "who": "b2",
+        "to": [
+         49.6,
+         11.6
+        ],
+        "type": "pass"
+       },
+       {
+        "who": "r6",
+        "to": [
+         53,
+         18
+        ],
+        "type": "dribbling",
+        "after": true,
+        "ball": "b2"
+       },
+       {
+        "who": "n2",
+        "to": [
+         37,
+         19
+        ],
+        "type": "lauf",
+        "delay": 0.3
+       },
+       {
+        "who": "b4",
+        "to": [
+         49.6,
+         43.6
+        ],
+        "type": "pass",
+        "delay": 0.2
+       },
+       {
+        "who": "r8",
+        "to": [
+         55,
+         48
+        ],
+        "type": "dribbling",
+        "after": true,
+        "ball": "b4"
+       },
+       {
+        "who": "n4",
+        "to": [
+         63,
+         33
+        ],
+        "type": "lauf",
+        "delay": 0.5
+       }
+      ]
+     },
+     {
+      "label": "Wer abgespielt hat, bietet sich an",
+      "say": "Jetzt spielt der Rote den Neon-Spieler an, der sich gerade frei gelaufen hat. Der nimmt mit, und schon ist der Rote wieder ohne Ball. So geht's immer weiter.",
+      "moves": [
+       {
+        "who": "b2",
+        "to": [
+         37.6,
+         19.6
+        ],
+        "type": "pass"
+       },
+       {
+        "who": "n2",
+        "to": [
+         33,
+         26
+        ],
+        "type": "dribbling",
+        "after": true,
+        "ball": "b2"
+       },
+       {
+        "who": "r6",
+        "to": [
+         50,
+         24
+        ],
+        "type": "lauf",
+        "delay": 0.4
+       },
+       {
+        "who": "b4",
+        "to": [
+         63.6,
+         33.6
+        ],
+        "type": "pass",
+        "delay": 0.2
+       },
+       {
+        "who": "n4",
+        "to": [
+         68,
+         26
+        ],
+        "type": "dribbling",
+        "after": true,
+        "ball": "b4"
+       },
+       {
+        "who": "r8",
+        "to": [
+         50,
+         50
+        ],
+        "type": "lauf",
+        "delay": 0.6
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "label": "Steigerung",
+   "say": "Und jetzt die zweite Steigerung, für die Älteren: Der Rote schaut vor dem Pass über die Schulter. Alles geht direkt, und gepasst wird mit dem schwachen Fuß.",
+   "title": "Schulterblick und direkt",
+   "text": "Bevor der Ball kommt, schaut der Rote kurz über die Schulter und dann zum Ball. Er spielt direkt zurück, ohne Annahme. Alle Pässe kommen mit dem schwachen Fuß. Wer den Ball zurückbekommt, nimmt ihn ebenfalls mit dem schwachen Fuß mit.",
+   "board": {
+    "players": [],
+    "balls": [],
+    "steps": [
+     {
+      "label": "Schulterblick, dann direkt zurück",
+      "say": "Der Rote schaut über die Schulter, dann zum Ball. Der Pass kommt, und er spielt direkt zurück in den Lauf. Unten macht der zweite Rote dasselbe.",
+      "moves": [
+       {
+        "who": "r6",
+        "to": [
+         31,
+         11
+        ],
+        "type": "blick",
+        "von": [
+         63,
+         20
+        ],
+        "dauer": 1.3
+       },
+       {
+        "who": "b2",
+        "to": [
+         49.6,
+         11.6
+        ],
+        "type": "pass",
+        "after": true
+       },
+       {
+        "who": "b2",
+        "to": [
+         36.6,
+         20.6
+        ],
+        "type": "pass",
+        "after": true
+       },
+       {
+        "who": "n2",
+        "to": [
+         36,
+         20
+        ],
+        "type": "lauf",
+        "delay": 1.2
+       },
+       {
+        "who": "r8",
+        "to": [
+         58,
+         27
+        ],
+        "type": "blick",
+        "delay": 0.3,
+        "von": [
+         36,
+         50
+        ],
+        "dauer": 1.3
+       },
+       {
+        "who": "b4",
+        "to": [
+         49.6,
+         43.6
+        ],
+        "type": "pass",
+        "after": true
+       },
+       {
+        "who": "b4",
+        "to": [
+         62.6,
+         33.6
+        ],
+        "type": "pass",
+        "after": true
+       },
+       {
+        "who": "n4",
+        "to": [
+         62,
+         33
+        ],
+        "type": "lauf",
+        "delay": 1.5
+       }
+      ]
+     },
+     {
+      "label": "Mit dem schwachen Fuß weiter",
+      "say": "Der Neon-Spieler nimmt mit dem schwachen Fuß mit und sucht sich den nächsten Roten. Auch der lässt direkt prallen.",
+      "moves": [
+       {
+        "who": "n2",
+        "to": [
+         34,
+         30
+        ],
+        "type": "dribbling",
+        "ball": "b2"
+       },
+       {
+        "who": "b2",
+        "to": [
+         49.6,
+         43.6
+        ],
+        "type": "pass",
+        "after": true
+       },
+       {
+        "who": "b2",
+        "to": [
+         40.6,
+         40.6
+        ],
+        "type": "pass",
+        "after": true
+       },
+       {
+        "who": "n2",
+        "to": [
+         40,
+         40
+        ],
+        "type": "lauf",
+        "delay": 1.4
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,848 @@
+{
+ "title": "Erster Kontakt durchs Tor",
+ "code": "UE-506",
+ "kind": "Übungsform",
+ "focuses": [
+  "Erwärmung",
+  "Ballannahme",
+  "Passspiel"
+ ],
+ "age_groups": [
+  "F-Jugend",
+  "E-Jugend",
+  "D-Jugend",
+  "C-Jugend",
+  "B-Jugend",
+  "A-Jugend",
+  "Amateure"
+ ],
+ "altersbereiche": [
+  "U9-U11",
+  "U12-U14",
+  "U15-U17",
+  "U18+"
+ ],
+ "duration_minutes": 15,
+ "players_min": 6,
+ "players_max": 20,
+ "field_size": "25 x 25 m",
+ "description": "Paare wandern mit einem Ball durchs Feld, in dem viele kleine Hütchentore stehen. Der Partner stellt sich neben ein Tor, und der Pass kommt so, dass er den Ball mit dem ersten Kontakt durch das Tor mitnehmen kann. Gelingt das, gibt es einen Punkt für das Paar. Danach tauschen die Rollen, und es geht zum nächsten Tor.",
+ "organisation": [
+  "Aufbauen: Ein Feld von 25 mal 25 Metern, darin viele kleine Hütchentore, jedes etwa zwei Meter breit.",
+  "Verteilen: Paare mit je einem Ball, hier drei Paare. Der Neon-Spieler passt, sein roter Partner nimmt an. Der Trainer steht mit Ersatzbällen am Rand.",
+  "Ablauf: Der Rote stellt sich neben ein freies Tor. Der Neon-Spieler passt so, dass der erste Kontakt den Ball durch das Tor mitnimmt. Dann tauschen die Rollen, und das Paar sucht sich das nächste Tor.",
+  "Wertung: Jede gelungene Mitnahme durchs Tor gibt einen Punkt für das Paar. Welches Paar hat nach zwei Minuten die meisten? Jüngere: breitere Tore, zwei Kontakte erlaubt. Ältere: Fassung zwei."
+ ],
+ "organisation_show": [
+  "lines",
+  "cones",
+  "players",
+  "balls,arrows"
+ ],
+ "coaching_points": [
+  "Offen stehen, Ball und Tor im Blick",
+  "Kopf hoch vor dem Pass",
+  "Mit dem fernen Fuß annehmen",
+  "Der erste Kontakt geht schon in die neue Richtung"
+ ],
+ "materials": [
+  "12 Hütchen für sechs Tore",
+  "1 Ball pro Paar",
+  "Ersatzbälle",
+  "Leibchen in zwei Farben"
+ ],
+ "access": "abo",
+ "hidden": true,
+ "wartet_auf_ton": true,
+ "say_intro": "Erster Kontakt durchs Tor. Zu zweit, ein Ball, viele kleine Tore. Der Pass kommt, und schon der erste Kontakt nimmt den Ball durchs Tor mit.",
+ "board": {
+  "lines": [
+   {
+    "type": "rect",
+    "x": 26,
+    "y": 5,
+    "w": 48,
+    "h": 48
+   }
+  ],
+  "goals": [],
+  "cones": [
+   {
+    "x": 52,
+    "y": 10,
+    "color": "orange",
+    "id": "k1"
+   },
+   {
+    "x": 52,
+    "y": 14,
+    "color": "orange",
+    "id": "k2"
+   },
+   {
+    "x": 50,
+    "y": 28,
+    "color": "orange",
+    "id": "k3"
+   },
+   {
+    "x": 50,
+    "y": 32,
+    "color": "orange",
+    "id": "k4"
+   },
+   {
+    "x": 46,
+    "y": 44,
+    "color": "orange",
+    "id": "k5"
+   },
+   {
+    "x": 46,
+    "y": 48,
+    "color": "orange",
+    "id": "k6"
+   },
+   {
+    "x": 66,
+    "y": 18,
+    "color": "orange",
+    "id": "k7"
+   },
+   {
+    "x": 66,
+    "y": 22,
+    "color": "orange",
+    "id": "k8"
+   },
+   {
+    "x": 34,
+    "y": 28,
+    "color": "orange",
+    "id": "k9"
+   },
+   {
+    "x": 34,
+    "y": 32,
+    "color": "orange",
+    "id": "k10"
+   },
+   {
+    "x": 66,
+    "y": 44,
+    "color": "orange",
+    "id": "k11"
+   },
+   {
+    "x": 66,
+    "y": 48,
+    "color": "orange",
+    "id": "k12"
+   }
+  ],
+  "players": [
+   {
+    "id": "n2",
+    "team": "a",
+    "x": 30,
+    "y": 26,
+    "label": "2"
+   },
+   {
+    "id": "r3",
+    "team": "b",
+    "x": 40,
+    "y": 10,
+    "label": "3"
+   },
+   {
+    "id": "n4",
+    "team": "a",
+    "x": 70,
+    "y": 44,
+    "label": "4"
+   },
+   {
+    "id": "r5",
+    "team": "b",
+    "x": 60,
+    "y": 24,
+    "label": "5"
+   },
+   {
+    "id": "n6",
+    "team": "a",
+    "x": 28,
+    "y": 48,
+    "label": "6"
+   },
+   {
+    "id": "r7",
+    "team": "b",
+    "x": 40,
+    "y": 51,
+    "label": "7"
+   },
+   {
+    "id": "T",
+    "team": "c",
+    "x": 84,
+    "y": 12,
+    "label": "T"
+   }
+  ],
+  "balls": [
+   {
+    "id": "b2",
+    "x": 30.6,
+    "y": 26.6
+   },
+   {
+    "id": "b4",
+    "x": 70.6,
+    "y": 44.6
+   },
+   {
+    "id": "b6",
+    "x": 28.6,
+    "y": 48.6
+   },
+   {
+    "id": "s1",
+    "x": 87.5,
+    "y": 13
+   },
+   {
+    "id": "s2",
+    "x": 90,
+    "y": 13
+   }
+  ],
+  "steps": [
+   {
+    "label": "Paare wandern, jeder sucht ein Tor",
+    "say": "Hier siehst du drei Paare, es dürfen gern mehr sein. Im Feld stehen viele kleine Hütchentore. Der Rote stellt sich neben ein freies Tor, sein Partner dribbelt in Position.",
+    "moves": [
+     {
+      "who": "n2",
+      "to": [
+       34,
+       22
+      ],
+      "type": "dribbling",
+      "ball": "b2"
+     },
+     {
+      "who": "r3",
+      "to": [
+       46,
+       12
+      ],
+      "type": "lauf",
+      "delay": 0.1
+     },
+     {
+      "who": "n4",
+      "to": [
+       68,
+       38
+      ],
+      "type": "dribbling",
+      "delay": 0.2,
+      "ball": "b4"
+     },
+     {
+      "who": "r5",
+      "to": [
+       56,
+       30
+      ],
+      "type": "lauf",
+      "delay": 0.1
+     },
+     {
+      "who": "n6",
+      "to": [
+       28,
+       40
+      ],
+      "type": "dribbling",
+      "delay": 0.15,
+      "ball": "b6"
+     },
+     {
+      "who": "r7",
+      "to": [
+       40,
+       46
+      ],
+      "type": "lauf",
+      "delay": 0.2
+     }
+    ]
+   },
+   {
+    "label": "Erster Kontakt durchs Tor",
+    "say": "Jetzt kommt der Pass, genau in den Fuß. Mit dem ersten Kontakt nimmt der Rote den Ball durch das Tor neben sich mit.",
+    "moves": [
+     {
+      "who": "b2",
+      "to": [
+       46.6,
+       12.6
+      ],
+      "type": "pass"
+     },
+     {
+      "who": "r3",
+      "to": [
+       58,
+       12
+      ],
+      "type": "dribbling",
+      "after": true,
+      "ball": "b2"
+     },
+     {
+      "who": "b4",
+      "to": [
+       56.6,
+       30.6
+      ],
+      "type": "pass",
+      "delay": 0.2
+     },
+     {
+      "who": "r5",
+      "to": [
+       44,
+       30
+      ],
+      "type": "dribbling",
+      "after": true,
+      "ball": "b4"
+     },
+     {
+      "who": "b6",
+      "to": [
+       40.6,
+       46.6
+      ],
+      "type": "pass",
+      "delay": 0.4
+     },
+     {
+      "who": "r7",
+      "to": [
+       52,
+       46
+      ],
+      "type": "dribbling",
+      "after": true,
+      "ball": "b6"
+     }
+    ]
+   },
+   {
+    "label": "Punkt, dann tauschen die Rollen",
+    "say": "Durchs Tor mitgenommen, das gibt einen Punkt für das Paar. Dann tauschen die Rollen. Der Neon-Spieler sucht sich das nächste freie Tor, und sein Partner passt.",
+    "moves": [
+     {
+      "who": "n2",
+      "to": [
+       60,
+       20
+      ],
+      "type": "lauf"
+     },
+     {
+      "who": "n4",
+      "to": [
+       60,
+       46
+      ],
+      "type": "lauf",
+      "delay": 0.15
+     },
+     {
+      "who": "n6",
+      "to": [
+       28,
+       30
+      ],
+      "type": "lauf",
+      "delay": 0.3
+     }
+    ]
+   }
+  ],
+  "dims": [
+   {
+    "x1": 26,
+    "y1": 58.6,
+    "x2": 74,
+    "y2": 58.6,
+    "text": "25 m"
+   },
+   {
+    "x1": 20,
+    "y1": 5,
+    "x2": 20,
+    "y2": 53,
+    "text": "25 m"
+   }
+  ]
+ },
+ "versions": [
+  {
+   "label": "Coaching-Punkt",
+   "say": "Jetzt zum Coaching-Punkt: Offen stehen, Kopf hoch vor dem Pass, und mit dem fernen Fuß annehmen.",
+   "title": "Offen stehen, ferner Fuß",
+   "text": "Der Annehmer steht seitlich, so sieht er den Ball und das Tor gleichzeitig. Kurz bevor der Pass kommt, geht der Kopf hoch: Ist das Tor frei? Angenommen wird mit dem Fuß, der weiter vom Ball weg ist. So geht der erste Kontakt schon in die neue Richtung.",
+   "board": {
+    "players": [
+     {
+      "id": "n2",
+      "team": "a",
+      "x": 34,
+      "y": 22,
+      "label": "2"
+     },
+     {
+      "id": "r3",
+      "team": "b",
+      "x": 46,
+      "y": 12,
+      "label": "3"
+     },
+     {
+      "id": "n4",
+      "team": "a",
+      "x": 68,
+      "y": 38,
+      "label": "4"
+     },
+     {
+      "id": "r5",
+      "team": "b",
+      "x": 56,
+      "y": 30,
+      "label": "5"
+     },
+     {
+      "id": "n6",
+      "team": "a",
+      "x": 28,
+      "y": 40,
+      "label": "6"
+     },
+     {
+      "id": "r7",
+      "team": "b",
+      "x": 40,
+      "y": 46,
+      "label": "7"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 84,
+      "y": 12,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b2",
+      "x": 34.6,
+      "y": 22.6
+     },
+     {
+      "id": "b4",
+      "x": 68.6,
+      "y": 38.6
+     },
+     {
+      "id": "b6",
+      "x": 28.6,
+      "y": 40.6
+     },
+     {
+      "id": "s1",
+      "x": 87.5,
+      "y": 13
+     },
+     {
+      "id": "s2",
+      "x": 90,
+      "y": 13
+     }
+    ],
+    "steps": [
+     {
+      "label": "Offen stehen, den Ball kommen sehen",
+      "say": "Der Rote steht seitlich, so sieht er Ball und Tor. Kurz schaut er zum Tor, dann zum Passgeber. Jetzt kommt der Pass.",
+      "moves": [
+       {
+        "who": "r3",
+        "to": [
+         34,
+         22
+        ],
+        "type": "blick",
+        "von": [
+         52,
+         12
+        ],
+        "dauer": 1.3
+       },
+       {
+        "who": "b2",
+        "to": [
+         46.6,
+         12.6
+        ],
+        "type": "pass",
+        "after": true
+       },
+       {
+        "who": "r5",
+        "to": [
+         68,
+         38
+        ],
+        "type": "blick",
+        "delay": 0.2,
+        "von": [
+         50,
+         30
+        ],
+        "dauer": 1.3
+       },
+       {
+        "who": "b4",
+        "to": [
+         56.6,
+         30.6
+        ],
+        "type": "pass",
+        "after": true
+       },
+       {
+        "who": "r7",
+        "to": [
+         28,
+         40
+        ],
+        "type": "blick",
+        "delay": 0.4,
+        "von": [
+         46,
+         46
+        ],
+        "dauer": 1.3
+       },
+       {
+        "who": "b6",
+        "to": [
+         40.6,
+         46.6
+        ],
+        "type": "pass",
+        "after": true
+       }
+      ]
+     },
+     {
+      "label": "Mit dem fernen Fuß durchs Tor",
+      "say": "Angenommen wird mit dem Fuß, der weiter vom Ball weg ist. So geht der erste Kontakt gleich durch das Tor hindurch.",
+      "moves": [
+       {
+        "who": "r3",
+        "to": [
+         58,
+         12
+        ],
+        "type": "dribbling",
+        "ball": "b2"
+       },
+       {
+        "who": "r5",
+        "to": [
+         44,
+         30
+        ],
+        "type": "dribbling",
+        "delay": 0.2,
+        "ball": "b4"
+       },
+       {
+        "who": "r7",
+        "to": [
+         52,
+         46
+        ],
+        "type": "dribbling",
+        "delay": 0.4,
+        "ball": "b6"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "label": "Steigerung",
+   "say": "Und jetzt die Steigerung, für die Älteren: Die Richtung der Mitnahme ruft der Partner.",
+   "title": "Richtung auf Zuruf",
+   "text": "Neben dem Annehmer stehen jetzt zwei Tore, eins auf jeder Seite. Kurz vor der Annahme ruft der Passgeber links oder rechts. Nur die Mitnahme durch das gerufene Tor gibt einen Punkt. So muss der Annehmer bis zuletzt offen bleiben.",
+   "board": {
+    "players": [
+     {
+      "id": "n2",
+      "team": "a",
+      "x": 34,
+      "y": 22,
+      "label": "2"
+     },
+     {
+      "id": "r3",
+      "team": "b",
+      "x": 46,
+      "y": 12,
+      "label": "3"
+     },
+     {
+      "id": "n4",
+      "team": "a",
+      "x": 68,
+      "y": 38,
+      "label": "4"
+     },
+     {
+      "id": "r5",
+      "team": "b",
+      "x": 56,
+      "y": 30,
+      "label": "5"
+     },
+     {
+      "id": "n6",
+      "team": "a",
+      "x": 28,
+      "y": 40,
+      "label": "6"
+     },
+     {
+      "id": "r7",
+      "team": "b",
+      "x": 40,
+      "y": 46,
+      "label": "7"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 84,
+      "y": 12,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b2",
+      "x": 34.6,
+      "y": 22.6
+     },
+     {
+      "id": "b4",
+      "x": 68.6,
+      "y": 38.6
+     },
+     {
+      "id": "b6",
+      "x": 28.6,
+      "y": 40.6
+     },
+     {
+      "id": "s1",
+      "x": 87.5,
+      "y": 13
+     },
+     {
+      "id": "s2",
+      "x": 90,
+      "y": 13
+     }
+    ],
+    "steps": [
+     {
+      "label": "Pass, und der Partner ruft",
+      "say": "Der Pass ist unterwegs, und kurz vor der Annahme ruft der Neon-Spieler die Richtung. Links oder rechts.",
+      "moves": [
+       {
+        "who": "b2",
+        "to": [
+         46.6,
+         12.6
+        ],
+        "type": "pass"
+       },
+       {
+        "who": "b4",
+        "to": [
+         56.6,
+         30.6
+        ],
+        "type": "pass",
+        "delay": 0.2
+       },
+       {
+        "who": "b6",
+        "to": [
+         40.6,
+         46.6
+        ],
+        "type": "pass",
+        "delay": 0.4
+       }
+      ]
+     },
+     {
+      "label": "Mitnahme in die gerufene Richtung",
+      "say": "Genau dorthin geht der erste Kontakt, durch das gerufene Tor. Nur dann gibt's den Punkt.",
+      "moves": [
+       {
+        "who": "r3",
+        "to": [
+         34,
+         12
+        ],
+        "type": "dribbling",
+        "ball": "b2"
+       },
+       {
+        "who": "r5",
+        "to": [
+         67,
+         25
+        ],
+        "type": "dribbling",
+        "delay": 0.2,
+        "ball": "b4"
+       },
+       {
+        "who": "r7",
+        "to": [
+         52,
+         46
+        ],
+        "type": "dribbling",
+        "delay": 0.4,
+        "ball": "b6"
+       }
+      ]
+     }
+    ],
+    "cones": [
+     {
+      "x": 52,
+      "y": 10,
+      "color": "orange",
+      "id": "k1"
+     },
+     {
+      "x": 52,
+      "y": 14,
+      "color": "orange",
+      "id": "k2"
+     },
+     {
+      "x": 50,
+      "y": 28,
+      "color": "orange",
+      "id": "k3"
+     },
+     {
+      "x": 50,
+      "y": 32,
+      "color": "orange",
+      "id": "k4"
+     },
+     {
+      "x": 46,
+      "y": 44,
+      "color": "orange",
+      "id": "k5"
+     },
+     {
+      "x": 46,
+      "y": 48,
+      "color": "orange",
+      "id": "k6"
+     },
+     {
+      "x": 66,
+      "y": 18,
+      "color": "orange",
+      "id": "k7"
+     },
+     {
+      "x": 66,
+      "y": 22,
+      "color": "orange",
+      "id": "k8"
+     },
+     {
+      "x": 34,
+      "y": 28,
+      "color": "orange",
+      "id": "k9"
+     },
+     {
+      "x": 34,
+      "y": 32,
+      "color": "orange",
+      "id": "k10"
+     },
+     {
+      "x": 66,
+      "y": 44,
+      "color": "orange",
+      "id": "k11"
+     },
+     {
+      "x": 66,
+      "y": 48,
+      "color": "orange",
+      "id": "k12"
+     },
+     {
+      "x": 40,
+      "y": 10,
+      "color": "orange",
+      "id": "k13"
+     },
+     {
+      "x": 40,
+      "y": 14,
+      "color": "orange",
+      "id": "k14"
+     },
+     {
+      "x": 62,
+      "y": 25,
+      "color": "orange",
+      "id": "k15"
+     },
+     {
+      "x": 62,
+      "y": 29,
+      "color": "orange",
+      "id": "k16"
+     }
+    ]
+   }
+  }
+ ]
+}

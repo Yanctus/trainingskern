@@ -1,0 +1,592 @@
+{
+ "title": "Passen nach Farben",
+ "code": "UE-502",
+ "kind": "Übungsform",
+ "focuses": [
+  "Erwärmung",
+  "Passspiel",
+  "Zusammenspiel"
+ ],
+ "age_groups": [
+  "F-Jugend",
+  "E-Jugend",
+  "D-Jugend",
+  "C-Jugend",
+  "B-Jugend",
+  "A-Jugend",
+  "Amateure"
+ ],
+ "altersbereiche": [
+  "U9-U11",
+  "U12-U14",
+  "U15-U17",
+  "U18+"
+ ],
+ "duration_minutes": 15,
+ "players_min": 9,
+ "players_max": 18,
+ "field_size": "20 x 20 m",
+ "description": "Drei Farben, ein Ball und eine feste Reihenfolge. Der Ball läuft immer von Neon zu Blau, von Blau zu Rot und von Rot wieder zu Neon. Alle bewegen sich ständig und bieten sich nach dem Pass sofort neu an. Jeder muss wissen, wo der Ball gerade ist und wer als Nächstes dran ist.",
+ "organisation": [
+  "Aufbauen: Ein Feld von 20 mal 20 Metern, an den Ecken vier Hütchen.",
+  "Verteilen: Drei Farben, Team Neon, Team Blau und Team Rot, mit je drei Spielern, alle gemischt im Feld. Bei mehr Spielern kommen je Farbe mehr dazu. Ein Neon-Spieler hat den Ball, der Trainer steht mit Ersatzbällen am Rand.",
+  "Ablauf: Alle bewegen sich. Der Ball läuft immer Neon, Blau, Rot und wieder Neon. Wer gepasst hat, läuft sofort in einen freien Raum und bietet sich neu an.",
+  "Wechsel: Nach zwei Minuten eine kurze Pause, dann geht es schneller weiter. Jüngere: größeres Feld, beliebig viele Kontakte. Ältere: Fassung zwei."
+ ],
+ "organisation_show": [
+  "lines",
+  "cones",
+  "players",
+  "balls,arrows"
+ ],
+ "coaching_points": [
+  "Vor dem Pass wissen, wo die nächste Farbe steht",
+  "Nach dem Pass sofort weg in den freien Raum",
+  "Offen anbieten und den Ball kommen sehen",
+  "Flach und in den Fuß passen"
+ ],
+ "materials": [
+  "4 Hütchen",
+  "2 Bälle",
+  "Ersatzbälle",
+  "Leibchen in drei Farben"
+ ],
+ "access": "abo",
+ "hidden": true,
+ "wartet_auf_ton": true,
+ "say_intro": "Passen nach Farben. Drei Farben, ein Ball. Der Ball läuft immer in derselben Reihenfolge, und keiner bleibt stehen.",
+ "board": {
+  "lines": [
+   {
+    "type": "rect",
+    "x": 26,
+    "y": 5,
+    "w": 48,
+    "h": 48
+   }
+  ],
+  "goals": [],
+  "cones": [
+   {
+    "x": 26,
+    "y": 5,
+    "color": "orange"
+   },
+   {
+    "x": 74,
+    "y": 5,
+    "color": "orange"
+   },
+   {
+    "x": 26,
+    "y": 53,
+    "color": "orange"
+   },
+   {
+    "x": 74,
+    "y": 53,
+    "color": "orange"
+   }
+  ],
+  "players": [
+   {
+    "id": "n2",
+    "team": "a",
+    "x": 32,
+    "y": 10,
+    "label": "2"
+   },
+   {
+    "id": "r9",
+    "team": "b",
+    "x": 50,
+    "y": 10,
+    "label": "9"
+   },
+   {
+    "id": "d6",
+    "team": "d",
+    "x": 68,
+    "y": 10,
+    "label": "6"
+   },
+   {
+    "id": "d5",
+    "team": "d",
+    "x": 32,
+    "y": 26,
+    "label": "5"
+   },
+   {
+    "id": "n3",
+    "team": "a",
+    "x": 50,
+    "y": 26,
+    "label": "3"
+   },
+   {
+    "id": "r8",
+    "team": "b",
+    "x": 68,
+    "y": 26,
+    "label": "8"
+   },
+   {
+    "id": "r10",
+    "team": "b",
+    "x": 32,
+    "y": 42,
+    "label": "10"
+   },
+   {
+    "id": "d7",
+    "team": "d",
+    "x": 50,
+    "y": 42,
+    "label": "7"
+   },
+   {
+    "id": "n4",
+    "team": "a",
+    "x": 68,
+    "y": 42,
+    "label": "4"
+   },
+   {
+    "id": "T",
+    "team": "c",
+    "x": 84,
+    "y": 12,
+    "label": "T"
+   }
+  ],
+  "balls": [
+   {
+    "id": "b1",
+    "x": 32.6,
+    "y": 10.6
+   },
+   {
+    "id": "s1",
+    "x": 87.5,
+    "y": 13
+   },
+   {
+    "id": "s2",
+    "x": 90,
+    "y": 13
+   }
+  ],
+  "steps": [
+   {
+    "label": "Neon spielt zu Blau",
+    "say": "Hier siehst du drei Farben mit je drei Spielern, es dürfen gern mehr sein. Alle bewegen sich. Ein Neon-Spieler hat den Ball, ein Blauer bietet sich an, und schon kommt der Pass.",
+    "moves": [
+     {
+      "who": "d5",
+      "to": [
+       37,
+       21
+      ],
+      "type": "lauf"
+     },
+     {
+      "who": "b1",
+      "to": [
+       37.6,
+       21.6
+      ],
+      "type": "pass",
+      "after": true
+     },
+     {
+      "who": "n2",
+      "to": [
+       42,
+       8
+      ],
+      "type": "lauf",
+      "delay": 0.9
+     },
+     {
+      "who": "d7",
+      "to": [
+       46,
+       46
+      ],
+      "type": "lauf",
+      "delay": 0.2
+     },
+     {
+      "who": "n4",
+      "to": [
+       64,
+       46
+      ],
+      "type": "lauf",
+      "delay": 0.3
+     },
+     {
+      "who": "r8",
+      "to": [
+       64,
+       31
+      ],
+      "type": "lauf",
+      "delay": 0.1
+     }
+    ]
+   },
+   {
+    "label": "Blau spielt zu Rot",
+    "say": "Jetzt sucht der Blaue einen Roten. Der kommt ihm entgegen, und der Ball geht weiter. Der Neon-Spieler ist längst unterwegs in einen freien Raum.",
+    "moves": [
+     {
+      "who": "r10",
+      "to": [
+       38,
+       37
+      ],
+      "type": "lauf"
+     },
+     {
+      "who": "b1",
+      "to": [
+       38.6,
+       37.6
+      ],
+      "type": "pass",
+      "after": true
+     },
+     {
+      "who": "d5",
+      "to": [
+       29,
+       14
+      ],
+      "type": "lauf",
+      "delay": 0.9
+     },
+     {
+      "who": "n3",
+      "to": [
+       50,
+       31
+      ],
+      "type": "lauf",
+      "delay": 0.3
+     },
+     {
+      "who": "r9",
+      "to": [
+       56,
+       13
+      ],
+      "type": "lauf",
+      "delay": 0.2
+     }
+    ]
+   },
+   {
+    "label": "Rot spielt wieder zu Neon",
+    "say": "Von Rot geht's wieder zu Neon. Wer gepasst hat, läuft sofort weg und bietet sich neu an. Keiner bleibt stehen.",
+    "moves": [
+     {
+      "who": "b1",
+      "to": [
+       50.6,
+       31.6
+      ],
+      "type": "pass"
+     },
+     {
+      "who": "r10",
+      "to": [
+       33,
+       47
+      ],
+      "type": "lauf",
+      "delay": 0.5
+     },
+     {
+      "who": "d6",
+      "to": [
+       64,
+       16
+      ],
+      "type": "lauf",
+      "delay": 0.2
+     },
+     {
+      "who": "d7",
+      "to": [
+       47,
+       44
+      ],
+      "type": "lauf",
+      "delay": 0.3
+     }
+    ]
+   },
+   {
+    "label": "Immer weiter: Neon, Blau, Rot",
+    "say": "Und so läuft der Ball immer weiter, Neon, Blau, Rot. Ziel ist, dass der Ball ohne Fehler läuft und keiner stehen bleibt. Nach zwei Minuten kurze Pause, dann geht's schneller.",
+    "moves": [
+     {
+      "who": "b1",
+      "to": [
+       47.6,
+       44.6
+      ],
+      "type": "pass"
+     },
+     {
+      "who": "b1",
+      "to": [
+       64.6,
+       31.6
+      ],
+      "type": "pass",
+      "after": true
+     },
+     {
+      "who": "n3",
+      "to": [
+       56,
+       22
+      ],
+      "type": "lauf",
+      "delay": 0.8
+     }
+    ]
+   }
+  ],
+  "dims": [
+   {
+    "x1": 26,
+    "y1": 58.6,
+    "x2": 74,
+    "y2": 58.6,
+    "text": "20 m"
+   },
+   {
+    "x1": 20,
+    "y1": 5,
+    "x2": 20,
+    "y2": 53,
+    "text": "20 m"
+   }
+  ]
+ },
+ "versions": [
+  {
+   "label": "Steigerung",
+   "say": "Und jetzt die Steigerung: Ein zweiter Ball kommt dazu. Jetzt muss jeder noch mehr schauen, wo die Bälle gerade sind.",
+   "title": "Ein zweiter Ball",
+   "text": "Zwei Bälle laufen gleichzeitig, beide in derselben Reihenfolge Neon, Blau, Rot. Wer gerade einen Ball weitergespielt hat, kann gleich den zweiten bekommen. Darum immer schauen, wo beide Bälle sind.",
+   "board": {
+    "players": [],
+    "balls": [
+     {
+      "id": "b1",
+      "x": 32.6,
+      "y": 10.6
+     },
+     {
+      "id": "b2",
+      "x": 68.6,
+      "y": 42.6
+     },
+     {
+      "id": "s1",
+      "x": 87.5,
+      "y": 13
+     },
+     {
+      "id": "s2",
+      "x": 90,
+      "y": 13
+     }
+    ],
+    "steps": [
+     {
+      "label": "Zwei Bälle laufen gleichzeitig",
+      "say": "Jetzt starten zwei Neon-Spieler gleichzeitig, beide spielen zu einem Blauen.",
+      "moves": [
+       {
+        "who": "b1",
+        "to": [
+         32.6,
+         26.6
+        ],
+        "type": "pass"
+       },
+       {
+        "who": "b2",
+        "to": [
+         50.6,
+         42.6
+        ],
+        "type": "pass",
+        "delay": 0.2
+       },
+       {
+        "who": "n2",
+        "to": [
+         42,
+         16
+        ],
+        "type": "lauf",
+        "delay": 0.6
+       },
+       {
+        "who": "n4",
+        "to": [
+         64,
+         50
+        ],
+        "type": "lauf",
+        "delay": 0.8
+       }
+      ]
+     },
+     {
+      "label": "Beide Blauen suchen Rot",
+      "say": "Beide Blauen suchen sofort einen Roten. Jetzt bloß nicht zweimal zur selben Farbe spielen.",
+      "moves": [
+       {
+        "who": "b1",
+        "to": [
+         32.6,
+         42.6
+        ],
+        "type": "pass"
+       },
+       {
+        "who": "b2",
+        "to": [
+         68.6,
+         26.6
+        ],
+        "type": "pass",
+        "delay": 0.2
+       },
+       {
+        "who": "d5",
+        "to": [
+         38,
+         20
+        ],
+        "type": "lauf",
+        "delay": 0.6
+       },
+       {
+        "who": "d7",
+        "to": [
+         56,
+         47
+        ],
+        "type": "lauf",
+        "delay": 0.8
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "label": "Steigerung",
+   "say": "Und jetzt die zweite Steigerung, für die Älteren: Ruft der Trainer andersrum, dreht sich die Reihenfolge. Und jeder hat höchstens zwei Kontakte.",
+   "title": "Andersrum auf Zuruf",
+   "text": "Auf Zuruf läuft der Ball andersherum, also Neon, Rot, Blau. Jeder hat höchstens zwei Kontakte, dann muss der Ball weg. Wer nicht aufpasst, spielt zur falschen Farbe.",
+   "board": {
+    "players": [],
+    "balls": [],
+    "steps": [
+     {
+      "label": "Erst Neon, Blau, Rot",
+      "say": "Erst läuft der Ball wie gewohnt, Neon, Blau, Rot. Zwei Kontakte, dann muss er weg.",
+      "moves": [
+       {
+        "who": "b1",
+        "to": [
+         32.6,
+         26.6
+        ],
+        "type": "pass"
+       },
+       {
+        "who": "b1",
+        "to": [
+         32.6,
+         42.6
+        ],
+        "type": "pass",
+        "after": true
+       },
+       {
+        "who": "n2",
+        "to": [
+         42,
+         16
+        ],
+        "type": "lauf",
+        "delay": 0.6
+       },
+       {
+        "who": "d5",
+        "to": [
+         38,
+         20
+        ],
+        "type": "lauf",
+        "delay": 1.6
+       }
+      ]
+     },
+     {
+      "label": "Andersrum: Rot spielt zu Blau",
+      "say": "Jetzt ruft der Trainer andersrum. Der Rote spielt zu Blau, und Blau sucht wieder Neon. Alles mit höchstens zwei Kontakten.",
+      "moves": [
+       {
+        "who": "b1",
+        "to": [
+         50.6,
+         42.6
+        ],
+        "type": "pass"
+       },
+       {
+        "who": "b1",
+        "to": [
+         68.6,
+         42.6
+        ],
+        "type": "pass",
+        "after": true
+       },
+       {
+        "who": "r10",
+        "to": [
+         36,
+         49
+        ],
+        "type": "lauf",
+        "delay": 0.6
+       },
+       {
+        "who": "d7",
+        "to": [
+         52,
+         49
+        ],
+        "type": "lauf",
+        "delay": 1.6
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

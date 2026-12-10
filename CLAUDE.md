@@ -29,6 +29,8 @@ Der Nutzer ist Norman (Vereinskern). Der App-Code liegt in Base44, nicht in dies
 ## Fachliche Regeln
 
 - Mannschaftstraining: Aufwärmen/Aktivierung → Spielform → Übungsform → Spielform.
+- Im Aufwärm-Block nur echte Aufwärmübungen (Fokus „Erwärmung“, im DFB-Sinn: alle in Bewegung, möglichst jeder mit Ball,
+  keine Schlangen, locker steigernd), nie eine Übungsform mit Wartenden oder vollen Zweikämpfen (Norman, 10.12.2026).
 - Ein Plan-Training pro Woche für alle normalen Tage; Athletik und Thementage laufen getrennt.
 - Keine Übung doppelt innerhalb einer Saison.
 - Einheiten mit Tag „Einzeltraining" oder „Torwart" nie für Mannschaften vorschlagen.
@@ -72,9 +74,12 @@ Der Nutzer ist Norman (Vereinskern). Der App-Code liegt in Base44, nicht in dies
   14 Wochen Tempo und Entscheidungen (C+B), 6 Wochen Einzeltraining, 4 Wochen Torwarttraining.
 - U18+ (10.12.2026): 73 neue Einheiten UE-420…UE-492, ausgeblendet mit `wartet_auf_ton`;
   99 bestehende Übungen zusätzlich als U18+ markiert. GK-10 („DO NOT PUBLISH") nicht gebaut.
-  Nächster freier Code: UE-493. Bericht: werkzeuge/BERICHT.md, Abschnitt U18+.
-- Ton (Stand 9.12. plus U18+): 300 Einheiten sichtbar mit Ton, 196 warten auf Ton
-  (123 + 73 neue U18+), 15 ohne Ton ausgeblendet.
+  Bericht: werkzeuge/BERICHT.md, Abschnitt U18+.
+- Aufwärmen (10.12.2026): 32 neue Aufwärmübungen UE-493…UE-524 (alle Altersbereiche), ausgeblendet mit `wartet_auf_ton`.
+  Nach dem Einsprechen: in den Saisonplänen E/D die 30 unpassenden Aufwärm-Blöcke ersetzen (nur 12 von 42 sind echte
+  Aufwärmübungen). Nächster freier Code: UE-525. Bericht: werkzeuge/BERICHT.md, Abschnitt Aufwärmübungen.
+- Ton (Stand 9.12. plus U18+): 300 Einheiten sichtbar mit Ton, 228 warten auf Ton
+  (123 + 73 neue U18+ + 32 Aufwärmen), 15 ohne Ton ausgeblendet.
   Bei 119 älteren (UE-074…UE-200, UE-205) sagt der Ton noch „Neon/Rot"; neu einsprechen nur mit OK.
 
 ## Offene Code-Arbeit

@@ -1,0 +1,1114 @@
+{
+ "title": "Hochwerfen und mitnehmen",
+ "code": "UE-505",
+ "kind": "Übungsform",
+ "focuses": [
+  "Erwärmung",
+  "Ballannahme",
+  "Koordination"
+ ],
+ "age_groups": [
+  "F-Jugend",
+  "E-Jugend",
+  "D-Jugend",
+  "C-Jugend",
+  "B-Jugend",
+  "A-Jugend",
+  "Amateure"
+ ],
+ "altersbereiche": [
+  "U9-U11",
+  "U12-U14",
+  "U15-U17",
+  "U18+"
+ ],
+ "duration_minutes": 15,
+ "players_min": 6,
+ "players_max": 20,
+ "field_size": "20 x 20 m",
+ "description": "Jeder hat einen Ball und dribbelt von Hütchen zu Hütchen. Dort wirft er den Ball hoch nach vorn, läuft hinterher und nimmt ihn im Laufen mit. Jeder zählt, wie oft das in einer Minute ohne Fehler klappt. Danach eine Minute locker, und dann wird die eigene Bestleistung geknackt.",
+ "organisation": [
+  "Aufbauen: Ein Feld von 20 mal 20 Metern, darin sechs Hütchen verteilt.",
+  "Verteilen: Jeder Spieler hat einen Ball, alle verteilen sich im Feld. Der Trainer steht mit Ersatzbällen am Rand.",
+  "Ablauf: Alle dribbeln gleichzeitig. Am Hütchen nimmt jeder den Ball in die Hand, wirft ihn ein Stück nach vorn hoch, läuft hinterher und nimmt ihn mit dem Fuß oder dem Oberschenkel mit. Dann geht es weiter zum nächsten Hütchen.",
+  "Wertung: Jeder zählt seine sauberen Annahmen in einer Minute. Nach einer lockeren Minute wird die eigene Bestleistung geknackt. Jüngere: niedriger werfen, Annahme auch nach einem Aufsetzer. Ältere: Fassung zwei."
+ ],
+ "organisation_show": [
+  "lines",
+  "cones",
+  "players",
+  "balls,arrows"
+ ],
+ "coaching_points": [
+  "Nicht zu hoch werfen, lieber nach vorn",
+  "Unter den Ball laufen, nicht auf ihn warten",
+  "Beim Annehmen nachgeben, der Ball bleibt nah",
+  "Nach der Annahme Kopf hoch und weiter"
+ ],
+ "materials": [
+  "6 Hütchen",
+  "1 Ball pro Spieler",
+  "Ersatzbälle"
+ ],
+ "access": "abo",
+ "hidden": true,
+ "wartet_auf_ton": true,
+ "say_intro": "Hochwerfen und mitnehmen. Jeder hat einen Ball, wirft ihn sich selbst hoch und nimmt ihn im Laufen mit.",
+ "board": {
+  "lines": [
+   {
+    "type": "rect",
+    "x": 26,
+    "y": 5,
+    "w": 48,
+    "h": 48
+   }
+  ],
+  "goals": [],
+  "cones": [
+   {
+    "x": 69.1,
+    "y": 39.0,
+    "color": "orange"
+   },
+   {
+    "x": 50.0,
+    "y": 49.0,
+    "color": "orange"
+   },
+   {
+    "x": 30.9,
+    "y": 39.0,
+    "color": "orange"
+   },
+   {
+    "x": 30.9,
+    "y": 19.0,
+    "color": "orange"
+   },
+   {
+    "x": 50.0,
+    "y": 9.0,
+    "color": "orange"
+   },
+   {
+    "x": 69.1,
+    "y": 19.0,
+    "color": "orange"
+   }
+  ],
+  "players": [
+   {
+    "id": "n2",
+    "team": "a",
+    "x": 67.0,
+    "y": 29.0,
+    "label": "2"
+   },
+   {
+    "id": "n3",
+    "team": "a",
+    "x": 58.5,
+    "y": 42.0,
+    "label": "3"
+   },
+   {
+    "id": "n4",
+    "team": "a",
+    "x": 41.5,
+    "y": 42.0,
+    "label": "4"
+   },
+   {
+    "id": "n5",
+    "team": "a",
+    "x": 33.0,
+    "y": 29.0,
+    "label": "5"
+   },
+   {
+    "id": "n6",
+    "team": "a",
+    "x": 41.5,
+    "y": 16.0,
+    "label": "6"
+   },
+   {
+    "id": "n7",
+    "team": "a",
+    "x": 58.5,
+    "y": 16.0,
+    "label": "7"
+   },
+   {
+    "id": "T",
+    "team": "c",
+    "x": 84,
+    "y": 12,
+    "label": "T"
+   }
+  ],
+  "balls": [
+   {
+    "id": "b2",
+    "x": 67.6,
+    "y": 29.6
+   },
+   {
+    "id": "b3",
+    "x": 59.1,
+    "y": 42.6
+   },
+   {
+    "id": "b4",
+    "x": 42.1,
+    "y": 42.6
+   },
+   {
+    "id": "b5",
+    "x": 33.6,
+    "y": 29.6
+   },
+   {
+    "id": "b6",
+    "x": 42.1,
+    "y": 16.6
+   },
+   {
+    "id": "b7",
+    "x": 59.1,
+    "y": 16.6
+   },
+   {
+    "id": "s1",
+    "x": 87.5,
+    "y": 13
+   },
+   {
+    "id": "s2",
+    "x": 90,
+    "y": 13
+   }
+  ],
+  "steps": [
+   {
+    "label": "Jeder dribbelt zum Hütchen",
+    "say": "Hier siehst du sechs Spieler, es dürfen gern mehr sein. Jeder hat einen Ball und dribbelt locker zum nächsten Hütchen.",
+    "moves": [
+     {
+      "who": "n2",
+      "to": [
+       66.0,
+       34.1
+      ],
+      "type": "dribbling",
+      "ball": "b2"
+     },
+     {
+      "who": "n3",
+      "to": [
+       53.0,
+       43.8
+      ],
+      "type": "dribbling",
+      "delay": 0.08,
+      "ball": "b3"
+     },
+     {
+      "who": "n4",
+      "to": [
+       37.0,
+       38.6
+      ],
+      "type": "dribbling",
+      "delay": 0.16,
+      "ball": "b4"
+     },
+     {
+      "who": "n5",
+      "to": [
+       34.0,
+       23.9
+      ],
+      "type": "dribbling",
+      "delay": 0.24,
+      "ball": "b5"
+     },
+     {
+      "who": "n6",
+      "to": [
+       47.0,
+       14.2
+      ],
+      "type": "dribbling",
+      "delay": 0.32,
+      "ball": "b6"
+     },
+     {
+      "who": "n7",
+      "to": [
+       63.0,
+       19.4
+      ],
+      "type": "dribbling",
+      "delay": 0.4,
+      "ball": "b7"
+     }
+    ]
+   },
+   {
+    "label": "Hochwerfen und im Laufen mitnehmen",
+    "say": "Am Hütchen nimmt jeder den Ball in die Hand und wirft ihn hoch, ein Stück nach vorn. Hinterherlaufen und im Laufen mitnehmen, mit dem Fuß oder dem Oberschenkel.",
+    "moves": [
+     {
+      "who": "b2",
+      "to": [
+       63.6,
+       39.2
+      ],
+      "type": "pass"
+     },
+     {
+      "who": "n2",
+      "to": [
+       63.0,
+       38.6
+      ],
+      "type": "lauf"
+     },
+     {
+      "who": "b3",
+      "to": [
+       47.6,
+       44.4
+      ],
+      "type": "pass",
+      "delay": 0.08
+     },
+     {
+      "who": "n3",
+      "to": [
+       47.0,
+       43.8
+      ],
+      "type": "lauf",
+      "delay": 0.08
+     },
+     {
+      "who": "b4",
+      "to": [
+       34.6,
+       34.7
+      ],
+      "type": "pass",
+      "delay": 0.16
+     },
+     {
+      "who": "n4",
+      "to": [
+       34.0,
+       34.1
+      ],
+      "type": "lauf",
+      "delay": 0.16
+     },
+     {
+      "who": "b5",
+      "to": [
+       37.6,
+       20.0
+      ],
+      "type": "pass",
+      "delay": 0.24
+     },
+     {
+      "who": "n5",
+      "to": [
+       37.0,
+       19.4
+      ],
+      "type": "lauf",
+      "delay": 0.24
+     },
+     {
+      "who": "b6",
+      "to": [
+       53.6,
+       14.8
+      ],
+      "type": "pass",
+      "delay": 0.32
+     },
+     {
+      "who": "n6",
+      "to": [
+       53.0,
+       14.2
+      ],
+      "type": "lauf",
+      "delay": 0.32
+     },
+     {
+      "who": "b7",
+      "to": [
+       66.6,
+       24.5
+      ],
+      "type": "pass",
+      "delay": 0.4
+     },
+     {
+      "who": "n7",
+      "to": [
+       66.0,
+       23.9
+      ],
+      "type": "lauf",
+      "delay": 0.4
+     }
+    ]
+   },
+   {
+    "label": "Weiter zum nächsten Hütchen",
+    "say": "Dann dribbelt er weiter zum nächsten Hütchen, und dort geht's von vorn los.",
+    "moves": [
+     {
+      "who": "n2",
+      "to": [
+       53.0,
+       43.8
+      ],
+      "type": "dribbling",
+      "ball": "b2"
+     },
+     {
+      "who": "n3",
+      "to": [
+       37.0,
+       38.6
+      ],
+      "type": "dribbling",
+      "delay": 0.08,
+      "ball": "b3"
+     },
+     {
+      "who": "n4",
+      "to": [
+       34.0,
+       23.9
+      ],
+      "type": "dribbling",
+      "delay": 0.16,
+      "ball": "b4"
+     },
+     {
+      "who": "n5",
+      "to": [
+       47.0,
+       14.2
+      ],
+      "type": "dribbling",
+      "delay": 0.24,
+      "ball": "b5"
+     },
+     {
+      "who": "n6",
+      "to": [
+       63.0,
+       19.4
+      ],
+      "type": "dribbling",
+      "delay": 0.32,
+      "ball": "b6"
+     },
+     {
+      "who": "n7",
+      "to": [
+       66.0,
+       34.1
+      ],
+      "type": "dribbling",
+      "delay": 0.4,
+      "ball": "b7"
+     }
+    ]
+   },
+   {
+    "label": "Mitzählen und Bestleistung knacken",
+    "say": "Wieder hoch und mitnehmen. Jeder zählt mit: Wie oft klappt es in einer Minute ohne Fehler? Dann eine Minute locker, und danach wird die eigene Bestleistung geknackt.",
+    "moves": [
+     {
+      "who": "b2",
+      "to": [
+       47.6,
+       44.4
+      ],
+      "type": "pass"
+     },
+     {
+      "who": "n2",
+      "to": [
+       47.0,
+       43.8
+      ],
+      "type": "lauf"
+     },
+     {
+      "who": "b3",
+      "to": [
+       34.6,
+       34.7
+      ],
+      "type": "pass",
+      "delay": 0.08
+     },
+     {
+      "who": "n3",
+      "to": [
+       34.0,
+       34.1
+      ],
+      "type": "lauf",
+      "delay": 0.08
+     },
+     {
+      "who": "b4",
+      "to": [
+       37.6,
+       20.0
+      ],
+      "type": "pass",
+      "delay": 0.16
+     },
+     {
+      "who": "n4",
+      "to": [
+       37.0,
+       19.4
+      ],
+      "type": "lauf",
+      "delay": 0.16
+     },
+     {
+      "who": "b5",
+      "to": [
+       53.6,
+       14.8
+      ],
+      "type": "pass",
+      "delay": 0.24
+     },
+     {
+      "who": "n5",
+      "to": [
+       53.0,
+       14.2
+      ],
+      "type": "lauf",
+      "delay": 0.24
+     },
+     {
+      "who": "b6",
+      "to": [
+       66.6,
+       24.5
+      ],
+      "type": "pass",
+      "delay": 0.32
+     },
+     {
+      "who": "n6",
+      "to": [
+       66.0,
+       23.9
+      ],
+      "type": "lauf",
+      "delay": 0.32
+     },
+     {
+      "who": "b7",
+      "to": [
+       63.6,
+       39.2
+      ],
+      "type": "pass",
+      "delay": 0.4
+     },
+     {
+      "who": "n7",
+      "to": [
+       63.0,
+       38.6
+      ],
+      "type": "lauf",
+      "delay": 0.4
+     }
+    ]
+   }
+  ],
+  "dims": [
+   {
+    "x1": 26,
+    "y1": 58.6,
+    "x2": 74,
+    "y2": 58.6,
+    "text": "20 m"
+   },
+   {
+    "x1": 20,
+    "y1": 5,
+    "x2": 20,
+    "y2": 53,
+    "text": "20 m"
+   }
+  ]
+ },
+ "versions": [
+  {
+   "label": "Steigerung",
+   "say": "Und jetzt die Steigerung: Zwei Kontakte in der Luft, erst dann wird der Ball mitgenommen.",
+   "title": "Zwei Kontakte in der Luft",
+   "text": "Der Ball wird hochgeworfen und zweimal in der Luft gespielt, mit dem Fuß, dem Oberschenkel oder dem Kopf. Erst danach nimmt der Spieler ihn mit und dribbelt weiter. Fällt der Ball vorher auf den Boden, zählt die Annahme nicht.",
+   "board": {
+    "players": [],
+    "balls": [],
+    "steps": [
+     {
+      "label": "Hochwerfen, zweimal in der Luft",
+      "say": "Jetzt bleibt der Ball länger oben. Hochwerfen, einmal in der Luft spielen, und noch einmal.",
+      "moves": [
+       {
+        "who": "b2",
+        "to": [
+         66.6,
+         34.7
+        ],
+        "type": "pass"
+       },
+       {
+        "who": "n2",
+        "to": [
+         66.0,
+         34.1
+        ],
+        "type": "lauf"
+       },
+       {
+        "who": "b2",
+        "to": [
+         64.5,
+         38.2
+        ],
+        "type": "pass",
+        "after": true
+       },
+       {
+        "who": "n2",
+        "to": [
+         63.9,
+         37.6
+        ],
+        "type": "lauf",
+        "after": true
+       },
+       {
+        "who": "b3",
+        "to": [
+         53.6,
+         44.4
+        ],
+        "type": "pass",
+        "delay": 0.08
+       },
+       {
+        "who": "n3",
+        "to": [
+         53.0,
+         43.8
+        ],
+        "type": "lauf",
+        "delay": 0.08
+       },
+       {
+        "who": "b3",
+        "to": [
+         49.1,
+         44.5
+        ],
+        "type": "pass",
+        "after": true
+       },
+       {
+        "who": "n3",
+        "to": [
+         48.5,
+         43.9
+        ],
+        "type": "lauf",
+        "after": true
+       },
+       {
+        "who": "b4",
+        "to": [
+         37.6,
+         39.2
+        ],
+        "type": "pass",
+        "delay": 0.16
+       },
+       {
+        "who": "n4",
+        "to": [
+         37.0,
+         38.6
+        ],
+        "type": "lauf",
+        "delay": 0.16
+       },
+       {
+        "who": "b4",
+        "to": [
+         35.2,
+         35.9
+        ],
+        "type": "pass",
+        "after": true
+       },
+       {
+        "who": "n4",
+        "to": [
+         34.6,
+         35.3
+        ],
+        "type": "lauf",
+        "after": true
+       },
+       {
+        "who": "b5",
+        "to": [
+         34.6,
+         24.5
+        ],
+        "type": "pass",
+        "delay": 0.24
+       },
+       {
+        "who": "n5",
+        "to": [
+         34.0,
+         23.9
+        ],
+        "type": "lauf",
+        "delay": 0.24
+       },
+       {
+        "who": "b5",
+        "to": [
+         36.7,
+         21.0
+        ],
+        "type": "pass",
+        "after": true
+       },
+       {
+        "who": "n5",
+        "to": [
+         36.1,
+         20.4
+        ],
+        "type": "lauf",
+        "after": true
+       },
+       {
+        "who": "b6",
+        "to": [
+         47.6,
+         14.8
+        ],
+        "type": "pass",
+        "delay": 0.32
+       },
+       {
+        "who": "n6",
+        "to": [
+         47.0,
+         14.2
+        ],
+        "type": "lauf",
+        "delay": 0.32
+       },
+       {
+        "who": "b6",
+        "to": [
+         52.1,
+         14.7
+        ],
+        "type": "pass",
+        "after": true
+       },
+       {
+        "who": "n6",
+        "to": [
+         51.5,
+         14.1
+        ],
+        "type": "lauf",
+        "after": true
+       },
+       {
+        "who": "b7",
+        "to": [
+         63.6,
+         20.0
+        ],
+        "type": "pass",
+        "delay": 0.4
+       },
+       {
+        "who": "n7",
+        "to": [
+         63.0,
+         19.4
+        ],
+        "type": "lauf",
+        "delay": 0.4
+       },
+       {
+        "who": "b7",
+        "to": [
+         66.0,
+         23.3
+        ],
+        "type": "pass",
+        "after": true
+       },
+       {
+        "who": "n7",
+        "to": [
+         65.4,
+         22.7
+        ],
+        "type": "lauf",
+        "after": true
+       }
+      ]
+     },
+     {
+      "label": "Dann mitnehmen und weiter",
+      "say": "Erst nach dem zweiten Kontakt nimmt er den Ball mit und dribbelt weiter zum nächsten Hütchen.",
+      "moves": [
+       {
+        "who": "n2",
+        "to": [
+         55.8,
+         43.1
+        ],
+        "type": "dribbling",
+        "ball": "b2"
+       },
+       {
+        "who": "n3",
+        "to": [
+         39.1,
+         40.5
+        ],
+        "type": "dribbling",
+        "delay": 0.08,
+        "ball": "b3"
+       },
+       {
+        "who": "n4",
+        "to": [
+         33.3,
+         26.4
+        ],
+        "type": "dribbling",
+        "delay": 0.16,
+        "ball": "b4"
+       },
+       {
+        "who": "n5",
+        "to": [
+         44.2,
+         14.9
+        ],
+        "type": "dribbling",
+        "delay": 0.24,
+        "ball": "b5"
+       },
+       {
+        "who": "n6",
+        "to": [
+         60.9,
+         17.5
+        ],
+        "type": "dribbling",
+        "delay": 0.32,
+        "ball": "b6"
+       },
+       {
+        "who": "n7",
+        "to": [
+         66.7,
+         31.6
+        ],
+        "type": "dribbling",
+        "delay": 0.4,
+        "ball": "b7"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "label": "Steigerung",
+   "say": "Und jetzt die zweite Steigerung, für die Älteren: Nach der Annahme wechselt jeder sofort die Richtung.",
+   "title": "Annahme mit Richtungswechsel",
+   "text": "Der Ball wird hochgeworfen und im Laufen mitgenommen. Schon mit dem ersten Kontakt oder direkt danach dreht der Spieler ab und dribbelt in eine neue Richtung. Danach geht es mit Tempo weiter zum nächsten Hütchen.",
+   "board": {
+    "players": [],
+    "balls": [],
+    "steps": [
+     {
+      "label": "Mitnehmen und sofort abdrehen",
+      "say": "Hochwerfen, mitnehmen, und sofort ab in eine neue Richtung, hier nach innen.",
+      "moves": [
+       {
+        "who": "b2",
+        "to": [
+         66.6,
+         34.7
+        ],
+        "type": "pass"
+       },
+       {
+        "who": "n2",
+        "to": [
+         66.0,
+         34.1
+        ],
+        "type": "lauf"
+       },
+       {
+        "who": "n2",
+        "to": [
+         56.9,
+         32.5
+        ],
+        "type": "dribbling",
+        "after": true,
+        "ball": "b2"
+       },
+       {
+        "who": "b3",
+        "to": [
+         53.6,
+         44.4
+        ],
+        "type": "pass",
+        "delay": 0.08
+       },
+       {
+        "who": "n3",
+        "to": [
+         53.0,
+         43.8
+        ],
+        "type": "lauf",
+        "delay": 0.08
+       },
+       {
+        "who": "n3",
+        "to": [
+         50.0,
+         36.0
+        ],
+        "type": "dribbling",
+        "after": true,
+        "ball": "b3"
+       },
+       {
+        "who": "b4",
+        "to": [
+         37.6,
+         39.2
+        ],
+        "type": "pass",
+        "delay": 0.16
+       },
+       {
+        "who": "n4",
+        "to": [
+         37.0,
+         38.6
+        ],
+        "type": "lauf",
+        "delay": 0.16
+       },
+       {
+        "who": "n4",
+        "to": [
+         43.1,
+         32.5
+        ],
+        "type": "dribbling",
+        "after": true,
+        "ball": "b4"
+       },
+       {
+        "who": "b5",
+        "to": [
+         34.6,
+         24.5
+        ],
+        "type": "pass",
+        "delay": 0.24
+       },
+       {
+        "who": "n5",
+        "to": [
+         34.0,
+         23.9
+        ],
+        "type": "lauf",
+        "delay": 0.24
+       },
+       {
+        "who": "n5",
+        "to": [
+         43.1,
+         25.5
+        ],
+        "type": "dribbling",
+        "after": true,
+        "ball": "b5"
+       },
+       {
+        "who": "b6",
+        "to": [
+         47.6,
+         14.8
+        ],
+        "type": "pass",
+        "delay": 0.32
+       },
+       {
+        "who": "n6",
+        "to": [
+         47.0,
+         14.2
+        ],
+        "type": "lauf",
+        "delay": 0.32
+       },
+       {
+        "who": "n6",
+        "to": [
+         50.0,
+         22.0
+        ],
+        "type": "dribbling",
+        "after": true,
+        "ball": "b6"
+       },
+       {
+        "who": "b7",
+        "to": [
+         63.6,
+         20.0
+        ],
+        "type": "pass",
+        "delay": 0.4
+       },
+       {
+        "who": "n7",
+        "to": [
+         63.0,
+         19.4
+        ],
+        "type": "lauf",
+        "delay": 0.4
+       },
+       {
+        "who": "n7",
+        "to": [
+         56.9,
+         25.5
+        ],
+        "type": "dribbling",
+        "after": true,
+        "ball": "b7"
+       }
+      ]
+     },
+     {
+      "label": "Mit Tempo wieder raus",
+      "say": "Dann mit Tempo wieder raus und weiter zum nächsten Hütchen. Dort geht's von vorn los.",
+      "moves": [
+       {
+        "who": "n2",
+        "to": [
+         55.8,
+         43.1
+        ],
+        "type": "dribbling",
+        "ball": "b2"
+       },
+       {
+        "who": "n3",
+        "to": [
+         39.1,
+         40.5
+        ],
+        "type": "dribbling",
+        "delay": 0.08,
+        "ball": "b3"
+       },
+       {
+        "who": "n4",
+        "to": [
+         33.3,
+         26.4
+        ],
+        "type": "dribbling",
+        "delay": 0.16,
+        "ball": "b4"
+       },
+       {
+        "who": "n5",
+        "to": [
+         44.2,
+         14.9
+        ],
+        "type": "dribbling",
+        "delay": 0.24,
+        "ball": "b5"
+       },
+       {
+        "who": "n6",
+        "to": [
+         60.9,
+         17.5
+        ],
+        "type": "dribbling",
+        "delay": 0.32,
+        "ball": "b6"
+       },
+       {
+        "who": "n7",
+        "to": [
+         66.7,
+         31.6
+        ],
+        "type": "dribbling",
+        "delay": 0.4,
+        "ball": "b7"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

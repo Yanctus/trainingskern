@@ -1,0 +1,685 @@
+{
+ "title": "Annehmen im Kreis",
+ "code": "UE-507",
+ "kind": "Übungsform",
+ "focuses": [
+  "Erwärmung",
+  "Ballannahme",
+  "Passspiel"
+ ],
+ "age_groups": [
+  "F-Jugend",
+  "E-Jugend",
+  "D-Jugend",
+  "C-Jugend",
+  "B-Jugend",
+  "A-Jugend",
+  "Amateure"
+ ],
+ "altersbereiche": [
+  "U9-U11",
+  "U12-U14",
+  "U15-U17",
+  "U18+"
+ ],
+ "duration_minutes": 15,
+ "players_min": 9,
+ "players_max": 15,
+ "field_size": "Kreis 15 m",
+ "description": "Sechs Spieler stehen außen im Kreis, drei davon haben einen Ball. Drei Spieler innen holen sich einen Pass von außen, nehmen an, drehen auf und spielen zu einem Außenspieler ohne Ball. Danach holt sich jeder sofort den nächsten Ball. Nach einer Minute tauschen innen und außen.",
+ "organisation": [
+  "Aufbauen: Ein Kreis mit 15 Metern Durchmesser, mit sechs Hütchen markiert.",
+  "Verteilen: Sechs Neon-Spieler außen am Kreis, drei davon mit Ball. Drei Rote innen ohne Ball. Bei mehr Spielern kommen außen und innen welche dazu. Der Trainer steht mit Ersatzbällen am Rand.",
+  "Ablauf: Ein Roter kommt einem Außenspieler mit Ball entgegen und bekommt den Pass. Er nimmt an, dreht auf und spielt zu einem Außenspieler ohne Ball. Dann holt er sich gleich den nächsten Ball.",
+  "Wechsel: Nach einer Minute tauschen innen und außen. Jüngere: größerer Kreis, zwei Kontakte zum Aufdrehen. Ältere: Fassung zwei."
+ ],
+ "organisation_show": [
+  "lines",
+  "cones",
+  "players",
+  "balls,arrows"
+ ],
+ "coaching_points": [
+  "Dem Ball entgegengehen",
+  "Seitlich stehen, beide Seiten im Blick",
+  "Mit dem ersten Kontakt aufdrehen",
+  "Flach und genau zum freien Mann"
+ ],
+ "materials": [
+  "6 Hütchen",
+  "3 Bälle",
+  "Ersatzbälle",
+  "Leibchen in zwei Farben"
+ ],
+ "access": "abo",
+ "hidden": true,
+ "wartet_auf_ton": true,
+ "say_intro": "Annehmen im Kreis. Außen stehen die Passgeber, innen holen sich drei Spieler den Ball, drehen auf und spielen weiter.",
+ "board": {
+  "lines": [
+   {
+    "type": "circle",
+    "x": 50,
+    "y": 29,
+    "r": 24
+   }
+  ],
+  "goals": [],
+  "cones": [
+   {
+    "x": 70.8,
+    "y": 41,
+    "color": "orange"
+   },
+   {
+    "x": 50,
+    "y": 53,
+    "color": "orange"
+   },
+   {
+    "x": 29.2,
+    "y": 41,
+    "color": "orange"
+   },
+   {
+    "x": 29.2,
+    "y": 17,
+    "color": "orange"
+   },
+   {
+    "x": 50,
+    "y": 5,
+    "color": "orange"
+   },
+   {
+    "x": 70.8,
+    "y": 17,
+    "color": "orange"
+   }
+  ],
+  "players": [
+   {
+    "id": "n2",
+    "team": "a",
+    "x": 74,
+    "y": 29,
+    "label": "2"
+   },
+   {
+    "id": "n3",
+    "team": "a",
+    "x": 62,
+    "y": 49.8,
+    "label": "3"
+   },
+   {
+    "id": "n4",
+    "team": "a",
+    "x": 38,
+    "y": 49.8,
+    "label": "4"
+   },
+   {
+    "id": "n5",
+    "team": "a",
+    "x": 26,
+    "y": 29,
+    "label": "5"
+   },
+   {
+    "id": "n6",
+    "team": "a",
+    "x": 38,
+    "y": 8.2,
+    "label": "6"
+   },
+   {
+    "id": "n7",
+    "team": "a",
+    "x": 62,
+    "y": 8.2,
+    "label": "7"
+   },
+   {
+    "id": "r8",
+    "team": "b",
+    "x": 50,
+    "y": 18,
+    "label": "8"
+   },
+   {
+    "id": "r9",
+    "team": "b",
+    "x": 37,
+    "y": 31,
+    "label": "9"
+   },
+   {
+    "id": "r10",
+    "team": "b",
+    "x": 63,
+    "y": 31,
+    "label": "10"
+   },
+   {
+    "id": "T",
+    "team": "c",
+    "x": 86,
+    "y": 12,
+    "label": "T"
+   }
+  ],
+  "balls": [
+   {
+    "id": "b2",
+    "x": 74.6,
+    "y": 29.6
+   },
+   {
+    "id": "b4",
+    "x": 38.6,
+    "y": 50.4
+   },
+   {
+    "id": "b6",
+    "x": 38.6,
+    "y": 8.8
+   },
+   {
+    "id": "s1",
+    "x": 89.5,
+    "y": 13
+   },
+   {
+    "id": "s2",
+    "x": 92,
+    "y": 13
+   }
+  ],
+  "steps": [
+   {
+    "label": "Innen holen sich einen Pass",
+    "say": "Hier siehst du neun Spieler, es dürfen gern mehr sein. Sechs stehen außen im Kreis, drei davon mit Ball. Die drei Roten innen kommen einem Ballführenden entgegen und holen sich den Pass.",
+    "moves": [
+     {
+      "who": "r8",
+      "to": [
+       46,
+       14
+      ],
+      "type": "lauf"
+     },
+     {
+      "who": "b6",
+      "to": [
+       46.6,
+       14.6
+      ],
+      "type": "pass",
+      "after": true
+     },
+     {
+      "who": "r10",
+      "to": [
+       64,
+       27
+      ],
+      "type": "lauf",
+      "delay": 0.2
+     },
+     {
+      "who": "b2",
+      "to": [
+       64.6,
+       27.6
+      ],
+      "type": "pass",
+      "after": true
+     },
+     {
+      "who": "r9",
+      "to": [
+       39,
+       36
+      ],
+      "type": "lauf",
+      "delay": 0.4
+     },
+     {
+      "who": "b4",
+      "to": [
+       39.6,
+       36.6
+      ],
+      "type": "pass",
+      "after": true
+     }
+    ]
+   },
+   {
+    "label": "Annehmen, aufdrehen, weiterspielen",
+    "say": "Annehmen, aufdrehen, und weiter zu einem Außenspieler ohne Ball. Dann geht's sofort zum nächsten Ball.",
+    "moves": [
+     {
+      "who": "r8",
+      "to": [
+       62,
+       8.2
+      ],
+      "type": "dreh"
+     },
+     {
+      "who": "b6",
+      "to": [
+       62.6,
+       8.8
+      ],
+      "type": "pass",
+      "after": true
+     },
+     {
+      "who": "r10",
+      "to": [
+       62,
+       49.8
+      ],
+      "type": "dreh",
+      "delay": 0.2
+     },
+     {
+      "who": "b2",
+      "to": [
+       62.6,
+       50.4
+      ],
+      "type": "pass",
+      "after": true
+     },
+     {
+      "who": "r9",
+      "to": [
+       26,
+       29
+      ],
+      "type": "dreh",
+      "delay": 0.4
+     },
+     {
+      "who": "b4",
+      "to": [
+       26.6,
+       29.6
+      ],
+      "type": "pass",
+      "after": true
+     }
+    ]
+   },
+   {
+    "label": "Nach einer Minute tauschen",
+    "say": "So geht's eine Minute lang. Ziel sind viele saubere Annahmen, ohne dass der Ball verspringt. Dann tauschen innen und außen, und die Neon-Spieler gehen in den Kreis.",
+    "moves": [
+     {
+      "who": "r8",
+      "to": [
+       38,
+       8.2
+      ],
+      "type": "lauf",
+      "bend": 3
+     },
+     {
+      "who": "n6",
+      "to": [
+       50,
+       18
+      ],
+      "type": "lauf",
+      "bend": 3
+     },
+     {
+      "who": "r10",
+      "to": [
+       74,
+       29
+      ],
+      "type": "lauf",
+      "bend": 3,
+      "delay": 0.15
+     },
+     {
+      "who": "n2",
+      "to": [
+       63,
+       31
+      ],
+      "type": "lauf",
+      "bend": 3,
+      "delay": 0.15
+     },
+     {
+      "who": "r9",
+      "to": [
+       38,
+       49.8
+      ],
+      "type": "lauf",
+      "bend": 3,
+      "delay": 0.3
+     },
+     {
+      "who": "n4",
+      "to": [
+       37,
+       31
+      ],
+      "type": "lauf",
+      "bend": 3,
+      "delay": 0.3
+     }
+    ]
+   }
+  ],
+  "dims": [
+   {
+    "x1": 26,
+    "y1": 58.6,
+    "x2": 74,
+    "y2": 58.6,
+    "text": "15 m"
+   }
+  ]
+ },
+ "versions": [
+  {
+   "label": "Steigerung",
+   "say": "Und jetzt die Steigerung: Angenommen wird nur mit dem Fuß, der weiter vom Passgeber weg ist.",
+   "title": "Annahme mit dem fernen Fuß",
+   "text": "Der Innenspieler kommt dem Ball entgegen und dreht den Körper schon leicht auf. Er nimmt mit dem Fuß an, der weiter vom Passgeber weg ist. So öffnet der erste Kontakt den Weg zum nächsten Außenspieler.",
+   "board": {
+    "players": [],
+    "balls": [],
+    "steps": [
+     {
+      "label": "Entgegenkommen, Körper leicht offen",
+      "say": "Der Rote kommt dem Ball entgegen und steht schon leicht seitlich. Der Pass kommt auf den fernen Fuß.",
+      "moves": [
+       {
+        "who": "r8",
+        "to": [
+         46,
+         14
+        ],
+        "type": "lauf"
+       },
+       {
+        "who": "b6",
+        "to": [
+         46.6,
+         14.6
+        ],
+        "type": "pass",
+        "after": true
+       },
+       {
+        "who": "r10",
+        "to": [
+         64,
+         27
+        ],
+        "type": "lauf",
+        "delay": 0.2
+       },
+       {
+        "who": "b2",
+        "to": [
+         64.6,
+         27.6
+        ],
+        "type": "pass",
+        "after": true
+       },
+       {
+        "who": "r9",
+        "to": [
+         39,
+         36
+        ],
+        "type": "lauf",
+        "delay": 0.4
+       },
+       {
+        "who": "b4",
+        "to": [
+         39.6,
+         36.6
+        ],
+        "type": "pass",
+        "after": true
+       }
+      ]
+     },
+     {
+      "label": "Ferner Fuß, aufdrehen, weiter",
+      "say": "Mit dem fernen Fuß nimmt er an und dreht dabei auf. Der zweite Kontakt ist schon der Pass nach außen.",
+      "moves": [
+       {
+        "who": "r8",
+        "to": [
+         62,
+         8.2
+        ],
+        "type": "dreh"
+       },
+       {
+        "who": "b6",
+        "to": [
+         62.6,
+         8.8
+        ],
+        "type": "pass",
+        "after": true
+       },
+       {
+        "who": "r10",
+        "to": [
+         62,
+         49.8
+        ],
+        "type": "dreh",
+        "delay": 0.2
+       },
+       {
+        "who": "b2",
+        "to": [
+         62.6,
+         50.4
+        ],
+        "type": "pass",
+        "after": true
+       },
+       {
+        "who": "r9",
+        "to": [
+         26,
+         29
+        ],
+        "type": "dreh",
+        "delay": 0.4
+       },
+       {
+        "who": "b4",
+        "to": [
+         26.6,
+         29.6
+        ],
+        "type": "pass",
+        "after": true
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "label": "Steigerung",
+   "say": "Und jetzt die zweite Steigerung, für die Älteren: Vor der Annahme kommt der Schulterblick, und direkt weiterspielen ist erlaubt.",
+   "title": "Schulterblick, auch direkt",
+   "text": "Bevor der Pass kommt, schaut der Innenspieler über die Schulter: Wo steht ein freier Außenspieler? Dann schaut er zum Ball. Wer schon weiß, wohin, spielt direkt weiter, ohne Annahme.",
+   "board": {
+    "players": [],
+    "balls": [],
+    "steps": [
+     {
+      "label": "Schulterblick, dann kommt der Pass",
+      "say": "Der Rote schaut über die Schulter zum freien Außenspieler, dann zum Ball. Jetzt kommt der Pass.",
+      "moves": [
+       {
+        "who": "r8",
+        "to": [
+         38,
+         8.2
+        ],
+        "type": "blick",
+        "von": [
+         62,
+         8.2
+        ],
+        "dauer": 1.3
+       },
+       {
+        "who": "b6",
+        "to": [
+         50.6,
+         18.6
+        ],
+        "type": "pass",
+        "after": true
+       },
+       {
+        "who": "r10",
+        "to": [
+         74,
+         29
+        ],
+        "type": "blick",
+        "delay": 0.2,
+        "von": [
+         62,
+         49.8
+        ],
+        "dauer": 1.3
+       },
+       {
+        "who": "b2",
+        "to": [
+         63.6,
+         31.6
+        ],
+        "type": "pass",
+        "after": true
+       },
+       {
+        "who": "r9",
+        "to": [
+         38,
+         49.8
+        ],
+        "type": "blick",
+        "delay": 0.4,
+        "von": [
+         26,
+         29
+        ],
+        "dauer": 1.3
+       },
+       {
+        "who": "b4",
+        "to": [
+         37.6,
+         31.6
+        ],
+        "type": "pass",
+        "after": true
+       }
+      ]
+     },
+     {
+      "label": "Direkt zum freien Mann",
+      "say": "Er weiß schon, wohin, und spielt direkt zum freien Außenspieler. Kein Kontakt zu viel.",
+      "moves": [
+       {
+        "who": "r8",
+        "to": [
+         62,
+         8.2
+        ],
+        "type": "blick",
+        "von": [
+         38,
+         8.2
+        ],
+        "dauer": 1.0
+       },
+       {
+        "who": "b6",
+        "to": [
+         62.6,
+         8.8
+        ],
+        "type": "pass",
+        "after": true
+       },
+       {
+        "who": "r10",
+        "to": [
+         62,
+         49.8
+        ],
+        "type": "blick",
+        "delay": 0.2,
+        "von": [
+         74,
+         29
+        ],
+        "dauer": 1.0
+       },
+       {
+        "who": "b2",
+        "to": [
+         62.6,
+         50.4
+        ],
+        "type": "pass",
+        "after": true
+       },
+       {
+        "who": "r9",
+        "to": [
+         26,
+         29
+        ],
+        "type": "blick",
+        "delay": 0.4,
+        "von": [
+         38,
+         49.8
+        ],
+        "dauer": 1.0
+       },
+       {
+        "who": "b4",
+        "to": [
+         26.6,
+         29.6
+        ],
+        "type": "pass",
+        "after": true
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,1050 @@
+{
+ "title": "Die Raute wandert mit",
+ "code": "UE-503",
+ "kind": "Übungsform",
+ "focuses": [
+  "Erwärmung",
+  "Passspiel",
+  "Zusammenspiel"
+ ],
+ "age_groups": [
+  "F-Jugend",
+  "E-Jugend",
+  "D-Jugend",
+  "C-Jugend",
+  "B-Jugend",
+  "A-Jugend",
+  "Amateure"
+ ],
+ "altersbereiche": [
+  "U9-U11",
+  "U12-U14",
+  "U15-U17",
+  "U18+"
+ ],
+ "duration_minutes": 15,
+ "players_min": 8,
+ "players_max": 20,
+ "field_size": "40 x 20 m",
+ "description": "Vierergruppen bilden eine Raute und ziehen gemeinsam über die ganze Länge des Feldes. Unterwegs läuft der Ball über alle vier, einer hinten, zwei außen, einer vorn. Am Ende dreht die Gruppe um, und es geht zurück. Die Raute bleibt dabei immer in Form.",
+ "organisation": [
+  "Aufbauen: Ein Feld von 40 mal 20 Metern, an den Ecken vier Hütchen.",
+  "Verteilen: Vierergruppen, jede mit einem Ball, hier eine Gruppe in Neon und eine in Rot. Jede Gruppe stellt sich als Raute auf: einer hinten, zwei außen, einer vorn. Der Trainer steht mit Ersatzbällen an der Seitenlinie.",
+  "Ablauf: Die Raute zieht im lockeren Tempo über die Länge. Der Ball geht vom Hinteren nach außen, nach vorn, zur anderen Seite und wieder nach hinten. Am Ende dreht die Gruppe um, der Vordere ist jetzt hinten.",
+  "Wechsel: Nach jeder Länge tauschen die Positionen, damit jeder mal hinten, außen und vorn spielt. Jüngere: Raute größer, mehr Kontakte. Ältere: Fassung zwei."
+ ],
+ "organisation_show": [
+  "lines",
+  "cones",
+  "players",
+  "balls,arrows"
+ ],
+ "coaching_points": [
+  "Abstand halten, die Raute bleibt in Form",
+  "Flach in den Lauf passen, nicht hinter den Mann",
+  "Offen anbieten, den Ball im Laufen mitnehmen",
+  "Kopf hoch, wo steht der Nächste?"
+ ],
+ "materials": [
+  "4 Hütchen",
+  "1 Ball pro Vierergruppe",
+  "Ersatzbälle",
+  "Leibchen in zwei Farben"
+ ],
+ "access": "abo",
+ "hidden": true,
+ "wartet_auf_ton": true,
+ "say_intro": "Die Raute wandert mit. Vier Spieler bilden eine Raute, ziehen gemeinsam über das Feld und lassen den Ball dabei über alle vier laufen.",
+ "board": {
+  "lines": [
+   {
+    "type": "rect",
+    "x": 9,
+    "y": 8,
+    "w": 80,
+    "h": 40
+   }
+  ],
+  "goals": [],
+  "cones": [
+   {
+    "x": 9,
+    "y": 8,
+    "color": "orange"
+   },
+   {
+    "x": 89,
+    "y": 8,
+    "color": "orange"
+   },
+   {
+    "x": 9,
+    "y": 48,
+    "color": "orange"
+   },
+   {
+    "x": 89,
+    "y": 48,
+    "color": "orange"
+   }
+  ],
+  "players": [
+   {
+    "id": "n2",
+    "team": "a",
+    "x": 32,
+    "y": 18,
+    "label": "2"
+   },
+   {
+    "id": "n3",
+    "team": "a",
+    "x": 42,
+    "y": 10,
+    "label": "3"
+   },
+   {
+    "id": "n5",
+    "team": "a",
+    "x": 42,
+    "y": 26,
+    "label": "5"
+   },
+   {
+    "id": "n4",
+    "team": "a",
+    "x": 52,
+    "y": 18,
+    "label": "4"
+   },
+   {
+    "id": "r6",
+    "team": "b",
+    "x": 11,
+    "y": 38,
+    "label": "6"
+   },
+   {
+    "id": "r7",
+    "team": "b",
+    "x": 21,
+    "y": 30,
+    "label": "7"
+   },
+   {
+    "id": "r9",
+    "team": "b",
+    "x": 21,
+    "y": 46,
+    "label": "9"
+   },
+   {
+    "id": "r8",
+    "team": "b",
+    "x": 31,
+    "y": 38,
+    "label": "8"
+   },
+   {
+    "id": "T",
+    "team": "c",
+    "x": 60,
+    "y": 53.5,
+    "label": "T"
+   }
+  ],
+  "balls": [
+   {
+    "id": "b1",
+    "x": 32.6,
+    "y": 18.6
+   },
+   {
+    "id": "b6",
+    "x": 11.6,
+    "y": 38.6
+   },
+   {
+    "id": "s1",
+    "x": 63.5,
+    "y": 54
+   },
+   {
+    "id": "s2",
+    "x": 66,
+    "y": 54
+   }
+  ],
+  "steps": [
+   {
+    "label": "Zwei Rauten, der Hintere startet",
+    "say": "Hier siehst du zwei Vierergruppen, es dürfen gern mehr sein. Jede steht als Raute, einer hinten, zwei außen, einer vorn. Alle ziehen los, und der Hintere spielt nach außen.",
+    "moves": [
+     {
+      "who": "n2",
+      "to": [
+       42,
+       18
+      ],
+      "type": "dribbling",
+      "ball": "b1"
+     },
+     {
+      "who": "n3",
+      "to": [
+       52,
+       10
+      ],
+      "type": "lauf"
+     },
+     {
+      "who": "n5",
+      "to": [
+       52,
+       26
+      ],
+      "type": "lauf"
+     },
+     {
+      "who": "n4",
+      "to": [
+       62,
+       18
+      ],
+      "type": "lauf"
+     },
+     {
+      "who": "b1",
+      "to": [
+       52.6,
+       10.6
+      ],
+      "type": "pass",
+      "after": true
+     },
+     {
+      "who": "r6",
+      "to": [
+       19,
+       38
+      ],
+      "type": "dribbling",
+      "ball": "b6"
+     },
+     {
+      "who": "r7",
+      "to": [
+       29,
+       30
+      ],
+      "type": "lauf"
+     },
+     {
+      "who": "r9",
+      "to": [
+       29,
+       46
+      ],
+      "type": "lauf"
+     },
+     {
+      "who": "r8",
+      "to": [
+       39,
+       38
+      ],
+      "type": "lauf"
+     },
+     {
+      "who": "b6",
+      "to": [
+       29.6,
+       30.6
+      ],
+      "type": "pass",
+      "after": true
+     }
+    ]
+   },
+   {
+    "label": "Von außen nach vorn",
+    "say": "Die Raute bleibt in Form. Der Außenspieler nimmt den Ball im Laufen mit und spielt nach vorn auf die Spitze.",
+    "moves": [
+     {
+      "who": "n3",
+      "to": [
+       62,
+       10
+      ],
+      "type": "dribbling",
+      "ball": "b1"
+     },
+     {
+      "who": "n2",
+      "to": [
+       52,
+       18
+      ],
+      "type": "lauf"
+     },
+     {
+      "who": "n5",
+      "to": [
+       62,
+       26
+      ],
+      "type": "lauf"
+     },
+     {
+      "who": "n4",
+      "to": [
+       72,
+       18
+      ],
+      "type": "lauf"
+     },
+     {
+      "who": "b1",
+      "to": [
+       72.6,
+       18.6
+      ],
+      "type": "pass",
+      "after": true
+     },
+     {
+      "who": "r7",
+      "to": [
+       37,
+       30
+      ],
+      "type": "dribbling",
+      "ball": "b6"
+     },
+     {
+      "who": "r6",
+      "to": [
+       27,
+       38
+      ],
+      "type": "lauf"
+     },
+     {
+      "who": "r9",
+      "to": [
+       37,
+       46
+      ],
+      "type": "lauf"
+     },
+     {
+      "who": "r8",
+      "to": [
+       47,
+       38
+      ],
+      "type": "lauf"
+     },
+     {
+      "who": "b6",
+      "to": [
+       47.6,
+       38.6
+      ],
+      "type": "pass",
+      "after": true
+     }
+    ]
+   },
+   {
+    "label": "Über die andere Seite",
+    "say": "Jetzt geht's über die andere Seite. Die Spitze legt schräg zurück auf den zweiten Außenspieler.",
+    "moves": [
+     {
+      "who": "n4",
+      "to": [
+       82,
+       18
+      ],
+      "type": "dribbling",
+      "ball": "b1"
+     },
+     {
+      "who": "n2",
+      "to": [
+       62,
+       18
+      ],
+      "type": "lauf"
+     },
+     {
+      "who": "n3",
+      "to": [
+       72,
+       10
+      ],
+      "type": "lauf"
+     },
+     {
+      "who": "n5",
+      "to": [
+       72,
+       26
+      ],
+      "type": "lauf"
+     },
+     {
+      "who": "b1",
+      "to": [
+       72.6,
+       26.6
+      ],
+      "type": "pass",
+      "after": true
+     },
+     {
+      "who": "r8",
+      "to": [
+       55,
+       38
+      ],
+      "type": "dribbling",
+      "ball": "b6"
+     },
+     {
+      "who": "r6",
+      "to": [
+       35,
+       38
+      ],
+      "type": "lauf"
+     },
+     {
+      "who": "r7",
+      "to": [
+       45,
+       30
+      ],
+      "type": "lauf"
+     },
+     {
+      "who": "r9",
+      "to": [
+       45,
+       46
+      ],
+      "type": "lauf"
+     },
+     {
+      "who": "b6",
+      "to": [
+       45.6,
+       46.6
+      ],
+      "type": "pass",
+      "after": true
+     }
+    ]
+   },
+   {
+    "label": "Am Ende drehen sie um",
+    "say": "Die Neon-Raute ist am Ende. Sie dreht um, der Vordere ist jetzt hinten, und es geht zurück. Bei den Roten läuft der Ball weiter zum Hinteren. Ziel: Der Ball war bei allen vier, und die Raute ist nie auseinandergefallen.",
+    "moves": [
+     {
+      "who": "n5",
+      "to": [
+       62,
+       26
+      ],
+      "type": "dribbling",
+      "ball": "b1"
+     },
+     {
+      "who": "n2",
+      "to": [
+       52,
+       18
+      ],
+      "type": "lauf"
+     },
+     {
+      "who": "n3",
+      "to": [
+       62,
+       10
+      ],
+      "type": "lauf"
+     },
+     {
+      "who": "n4",
+      "to": [
+       72,
+       18
+      ],
+      "type": "lauf"
+     },
+     {
+      "who": "b1",
+      "to": [
+       52.6,
+       18.6
+      ],
+      "type": "pass",
+      "after": true
+     },
+     {
+      "who": "r9",
+      "to": [
+       53,
+       46
+      ],
+      "type": "dribbling",
+      "ball": "b6"
+     },
+     {
+      "who": "r6",
+      "to": [
+       43,
+       38
+      ],
+      "type": "lauf"
+     },
+     {
+      "who": "r7",
+      "to": [
+       53,
+       30
+      ],
+      "type": "lauf"
+     },
+     {
+      "who": "r8",
+      "to": [
+       63,
+       38
+      ],
+      "type": "lauf"
+     },
+     {
+      "who": "b6",
+      "to": [
+       43.6,
+       38.6
+      ],
+      "type": "pass",
+      "after": true
+     }
+    ]
+   }
+  ],
+  "dims": [
+   {
+    "x1": 9,
+    "y1": 58.6,
+    "x2": 89,
+    "y2": 58.6,
+    "text": "40 m"
+   },
+   {
+    "x1": 95,
+    "y1": 8,
+    "x2": 95,
+    "y2": 48,
+    "text": "20 m"
+   }
+  ]
+ },
+ "versions": [
+  {
+   "label": "Steigerung",
+   "say": "Und jetzt die Steigerung: Jede Raute spielt mit zwei Bällen.",
+   "title": "Zwei Bälle pro Raute",
+   "text": "Der Hintere und der Vordere haben je einen Ball. Beide spielen gleichzeitig nach außen, dann geht es weiter über Kreuz. Keiner darf zwei Bälle auf einmal bekommen, darum immer schauen, wo beide Bälle sind.",
+   "board": {
+    "players": [],
+    "balls": [
+     {
+      "id": "b1",
+      "x": 32.6,
+      "y": 18.6
+     },
+     {
+      "id": "b2",
+      "x": 52.6,
+      "y": 18.6
+     },
+     {
+      "id": "b6",
+      "x": 11.6,
+      "y": 38.6
+     },
+     {
+      "id": "b8",
+      "x": 31.6,
+      "y": 38.6
+     },
+     {
+      "id": "s1",
+      "x": 63.5,
+      "y": 54
+     },
+     {
+      "id": "s2",
+      "x": 66,
+      "y": 54
+     }
+    ],
+    "steps": [
+     {
+      "label": "Hinten und vorn spielen nach außen",
+      "say": "Jetzt hat jede Raute zwei Bälle. Der Hintere und der Vordere führen den Ball und spielen fast gleichzeitig nach außen.",
+      "moves": [
+       {
+        "who": "n2",
+        "to": [
+         42,
+         18
+        ],
+        "type": "dribbling",
+        "ball": "b1"
+       },
+       {
+        "who": "n4",
+        "to": [
+         62,
+         18
+        ],
+        "type": "dribbling",
+        "ball": "b2"
+       },
+       {
+        "who": "n3",
+        "to": [
+         52,
+         10
+        ],
+        "type": "lauf"
+       },
+       {
+        "who": "n5",
+        "to": [
+         52,
+         26
+        ],
+        "type": "lauf"
+       },
+       {
+        "who": "b1",
+        "to": [
+         52.6,
+         10.6
+        ],
+        "type": "pass",
+        "after": true
+       },
+       {
+        "who": "b2",
+        "to": [
+         52.6,
+         26.6
+        ],
+        "type": "pass",
+        "after": true
+       },
+       {
+        "who": "r6",
+        "to": [
+         19,
+         38
+        ],
+        "type": "dribbling",
+        "ball": "b6"
+       },
+       {
+        "who": "r8",
+        "to": [
+         39,
+         38
+        ],
+        "type": "dribbling",
+        "ball": "b8"
+       },
+       {
+        "who": "r7",
+        "to": [
+         29,
+         30
+        ],
+        "type": "lauf"
+       },
+       {
+        "who": "r9",
+        "to": [
+         29,
+         46
+        ],
+        "type": "lauf"
+       },
+       {
+        "who": "b6",
+        "to": [
+         29.6,
+         30.6
+        ],
+        "type": "pass",
+        "after": true
+       },
+       {
+        "who": "b8",
+        "to": [
+         29.6,
+         46.6
+        ],
+        "type": "pass",
+        "after": true
+       }
+      ]
+     },
+     {
+      "label": "Außen spielen nach vorn und hinten",
+      "say": "Die Außenspieler nehmen mit. Der eine spielt nach vorn, der andere nach hinten, und die Raute zieht weiter.",
+      "moves": [
+       {
+        "who": "n3",
+        "to": [
+         62,
+         10
+        ],
+        "type": "dribbling",
+        "ball": "b1"
+       },
+       {
+        "who": "n5",
+        "to": [
+         62,
+         26
+        ],
+        "type": "dribbling",
+        "ball": "b2"
+       },
+       {
+        "who": "n2",
+        "to": [
+         52,
+         18
+        ],
+        "type": "lauf"
+       },
+       {
+        "who": "n4",
+        "to": [
+         72,
+         18
+        ],
+        "type": "lauf"
+       },
+       {
+        "who": "b1",
+        "to": [
+         72.6,
+         18.6
+        ],
+        "type": "pass",
+        "after": true
+       },
+       {
+        "who": "b2",
+        "to": [
+         52.6,
+         18.6
+        ],
+        "type": "pass",
+        "after": true
+       },
+       {
+        "who": "r7",
+        "to": [
+         37,
+         30
+        ],
+        "type": "dribbling",
+        "ball": "b6"
+       },
+       {
+        "who": "r9",
+        "to": [
+         37,
+         46
+        ],
+        "type": "dribbling",
+        "ball": "b8"
+       },
+       {
+        "who": "r6",
+        "to": [
+         27,
+         38
+        ],
+        "type": "lauf"
+       },
+       {
+        "who": "r8",
+        "to": [
+         47,
+         38
+        ],
+        "type": "lauf"
+       },
+       {
+        "who": "b6",
+        "to": [
+         47.6,
+         38.6
+        ],
+        "type": "pass",
+        "after": true
+       },
+       {
+        "who": "b8",
+        "to": [
+         27.6,
+         38.6
+        ],
+        "type": "pass",
+        "after": true
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "label": "Steigerung",
+   "say": "Und jetzt die zweite Steigerung, für die Älteren: Alles wird direkt gespielt. Und auf Zuruf wird aus der Raute ein Quadrat.",
+   "title": "Direkt, auf Zuruf Quadrat",
+   "text": "Der Ball läuft direkt über alle vier, ohne Annahme. Ruft der Trainer Quadrat, verschieben sich alle, bis zwei hinten und zwei vorn stehen. Aus der Raute wird ein Quadrat. Der Ball läuft sofort weiter, jetzt an den Seiten des Quadrats entlang.",
+   "board": {
+    "players": [],
+    "balls": [],
+    "steps": [
+     {
+      "label": "Direkt über alle vier",
+      "say": "Die Raute zieht los, und der Ball läuft direkt über alle vier. Außen, vorn, andere Seite, ohne Annahme.",
+      "moves": [
+       {
+        "who": "n2",
+        "to": [
+         42,
+         18
+        ],
+        "type": "dribbling",
+        "ball": "b1"
+       },
+       {
+        "who": "n3",
+        "to": [
+         52,
+         10
+        ],
+        "type": "lauf"
+       },
+       {
+        "who": "n5",
+        "to": [
+         52,
+         26
+        ],
+        "type": "lauf"
+       },
+       {
+        "who": "n4",
+        "to": [
+         62,
+         18
+        ],
+        "type": "lauf"
+       },
+       {
+        "who": "b1",
+        "to": [
+         52.6,
+         10.6
+        ],
+        "type": "pass",
+        "after": true
+       },
+       {
+        "who": "b1",
+        "to": [
+         62.6,
+         18.6
+        ],
+        "type": "pass",
+        "after": true
+       },
+       {
+        "who": "b1",
+        "to": [
+         52.6,
+         26.6
+        ],
+        "type": "pass",
+        "after": true
+       },
+       {
+        "who": "r6",
+        "to": [
+         19,
+         38
+        ],
+        "type": "dribbling",
+        "ball": "b6"
+       },
+       {
+        "who": "r7",
+        "to": [
+         29,
+         30
+        ],
+        "type": "lauf"
+       },
+       {
+        "who": "r9",
+        "to": [
+         29,
+         46
+        ],
+        "type": "lauf"
+       },
+       {
+        "who": "r8",
+        "to": [
+         39,
+         38
+        ],
+        "type": "lauf"
+       },
+       {
+        "who": "b6",
+        "to": [
+         29.6,
+         30.6
+        ],
+        "type": "pass",
+        "after": true
+       },
+       {
+        "who": "b6",
+        "to": [
+         39.6,
+         38.6
+        ],
+        "type": "pass",
+        "after": true
+       },
+       {
+        "who": "b6",
+        "to": [
+         29.6,
+         46.6
+        ],
+        "type": "pass",
+        "after": true
+       }
+      ]
+     },
+     {
+      "label": "Zuruf: aus der Raute wird ein Quadrat",
+      "say": "Der Trainer ruft Quadrat. Alle verschieben sich, bis zwei hinten und zwei vorn stehen. Der Ball läuft direkt weiter, an den Seiten entlang.",
+      "moves": [
+       {
+        "who": "n2",
+        "to": [
+         50,
+         10
+        ],
+        "type": "lauf"
+       },
+       {
+        "who": "n3",
+        "to": [
+         64,
+         10
+        ],
+        "type": "lauf"
+       },
+       {
+        "who": "n4",
+        "to": [
+         64,
+         26
+        ],
+        "type": "lauf"
+       },
+       {
+        "who": "b1",
+        "to": [
+         50.6,
+         10.6
+        ],
+        "type": "pass",
+        "after": true
+       },
+       {
+        "who": "b1",
+        "to": [
+         64.6,
+         10.6
+        ],
+        "type": "pass",
+        "after": true
+       },
+       {
+        "who": "r6",
+        "to": [
+         27,
+         30
+        ],
+        "type": "lauf"
+       },
+       {
+        "who": "r7",
+        "to": [
+         41,
+         30
+        ],
+        "type": "lauf"
+       },
+       {
+        "who": "r8",
+        "to": [
+         41,
+         46
+        ],
+        "type": "lauf"
+       },
+       {
+        "who": "b6",
+        "to": [
+         27.6,
+         30.6
+        ],
+        "type": "pass",
+        "after": true
+       },
+       {
+        "who": "b6",
+        "to": [
+         41.6,
+         30.6
+        ],
+        "type": "pass",
+        "after": true
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

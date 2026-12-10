@@ -1,0 +1,824 @@
+{
+ "title": "Zuwerfen und sauber annehmen",
+ "code": "UE-504",
+ "kind": "Übungsform",
+ "focuses": [
+  "Erwärmung",
+  "Ballannahme"
+ ],
+ "age_groups": [
+  "F-Jugend",
+  "E-Jugend",
+  "D-Jugend",
+  "C-Jugend",
+  "B-Jugend",
+  "A-Jugend",
+  "Amateure"
+ ],
+ "altersbereiche": [
+  "U9-U11",
+  "U12-U14",
+  "U15-U17",
+  "U18+"
+ ],
+ "duration_minutes": 15,
+ "players_min": 4,
+ "players_max": 20,
+ "field_size": "Paare, 8 m Abstand",
+ "description": "Ein ruhiger Einstieg ins Training mit dem Ball in der Hand. Einer wirft, sein Partner nimmt an und spielt flach zurück. Angenommen wird zuerst mit der Innenseite, dann mit dem Oberschenkel und dann mit der Brust. Nach zehn Würfen wechseln die Rollen.",
+ "organisation": [
+  "Aufbauen: Für jedes Paar zwei Hütchen, acht Meter auseinander. Die Paare stehen nebeneinander mit etwas Platz dazwischen.",
+  "Verteilen: Paare mit je einem Ball, hier drei Paare. Der Neon-Spieler wirft, der Rote nimmt an. Der Trainer steht mit Ersatzbällen am Rand.",
+  "Ablauf: Der Neon-Spieler wirft den Ball mit beiden Händen zu. Der Rote nimmt an und spielt flach in den Fuß zurück. Erst Innenseite, dann Oberschenkel, dann Brust, die Würfe werden dabei höher.",
+  "Wechsel: Nach zehn Würfen tauschen die Rollen. Jüngere: kürzerer Abstand, nur Innenseite und Oberschenkel. Ältere: Fassung zwei."
+ ],
+ "organisation_show": [
+  "lines",
+  "cones",
+  "players",
+  "balls,arrows"
+ ],
+ "coaching_points": [
+  "Dem Ball entgegengehen, nicht warten",
+  "Beim Annehmen nachgeben, der Ball bleibt nah",
+  "Brust raus, der Ball fällt vor den Fuß",
+  "Flach und genau in den Fuß zurück"
+ ],
+ "materials": [
+  "2 Hütchen pro Paar",
+  "1 Ball pro Paar",
+  "Ersatzbälle",
+  "Leibchen in zwei Farben"
+ ],
+ "access": "abo",
+ "hidden": true,
+ "wartet_auf_ton": true,
+ "say_intro": "Zuwerfen und sauber annehmen. Zu zweit, einer wirft, der andere nimmt an. Erst mit dem Fuß, dann immer höher.",
+ "board": {
+  "lines": [],
+  "goals": [],
+  "cones": [
+   {
+    "x": 30,
+    "y": 14,
+    "color": "orange",
+    "id": "k1"
+   },
+   {
+    "x": 50,
+    "y": 14,
+    "color": "orange",
+    "id": "k3"
+   },
+   {
+    "x": 70,
+    "y": 14,
+    "color": "orange",
+    "id": "k5"
+   },
+   {
+    "x": 30,
+    "y": 41,
+    "color": "orange",
+    "id": "k2"
+   },
+   {
+    "x": 50,
+    "y": 41,
+    "color": "orange",
+    "id": "k4"
+   },
+   {
+    "x": 70,
+    "y": 41,
+    "color": "orange",
+    "id": "k6"
+   }
+  ],
+  "players": [
+   {
+    "id": "n2",
+    "team": "a",
+    "x": 30,
+    "y": 18,
+    "label": "2"
+   },
+   {
+    "id": "n3",
+    "team": "a",
+    "x": 50,
+    "y": 18,
+    "label": "3"
+   },
+   {
+    "id": "n4",
+    "team": "a",
+    "x": 70,
+    "y": 18,
+    "label": "4"
+   },
+   {
+    "id": "r5",
+    "team": "b",
+    "x": 30,
+    "y": 37,
+    "label": "5"
+   },
+   {
+    "id": "r6",
+    "team": "b",
+    "x": 50,
+    "y": 37,
+    "label": "6"
+   },
+   {
+    "id": "r7",
+    "team": "b",
+    "x": 70,
+    "y": 37,
+    "label": "7"
+   },
+   {
+    "id": "T",
+    "team": "c",
+    "x": 84,
+    "y": 28,
+    "label": "T"
+   }
+  ],
+  "balls": [
+   {
+    "id": "b2",
+    "x": 30.6,
+    "y": 18.6
+   },
+   {
+    "id": "b3",
+    "x": 50.6,
+    "y": 18.6
+   },
+   {
+    "id": "b4",
+    "x": 70.6,
+    "y": 18.6
+   },
+   {
+    "id": "s1",
+    "x": 87.5,
+    "y": 29
+   },
+   {
+    "id": "s2",
+    "x": 90,
+    "y": 29
+   }
+  ],
+  "steps": [
+   {
+    "label": "Werfen, mit der Innenseite annehmen",
+    "say": "Hier siehst du drei Paare, es dürfen gern mehr sein. Acht Meter Abstand. Der Neon-Spieler wirft, der Rote nimmt mit der Innenseite an und spielt flach zurück.",
+    "moves": [
+     {
+      "who": "b2",
+      "to": [
+       30.6,
+       37.6
+      ],
+      "type": "pass"
+     },
+     {
+      "who": "b2",
+      "to": [
+       30.6,
+       18.6
+      ],
+      "type": "pass",
+      "after": true
+     },
+     {
+      "who": "b3",
+      "to": [
+       50.6,
+       37.6
+      ],
+      "type": "pass",
+      "delay": 0.15
+     },
+     {
+      "who": "b3",
+      "to": [
+       50.6,
+       18.6
+      ],
+      "type": "pass",
+      "after": true
+     },
+     {
+      "who": "b4",
+      "to": [
+       70.6,
+       37.6
+      ],
+      "type": "pass",
+      "delay": 0.3
+     },
+     {
+      "who": "b4",
+      "to": [
+       70.6,
+       18.6
+      ],
+      "type": "pass",
+      "after": true
+     }
+    ]
+   },
+   {
+    "label": "Jetzt mit dem Oberschenkel",
+    "say": "Nach ein paar Würfen kommt der Ball höher. Jetzt nimmt der Rote ihn mit dem Oberschenkel an, lässt ihn fallen und spielt flach zurück.",
+    "moves": [
+     {
+      "who": "b2",
+      "to": [
+       30.6,
+       37.6
+      ],
+      "type": "pass"
+     },
+     {
+      "who": "b2",
+      "to": [
+       30.6,
+       18.6
+      ],
+      "type": "pass",
+      "after": true
+     },
+     {
+      "who": "b3",
+      "to": [
+       50.6,
+       37.6
+      ],
+      "type": "pass",
+      "delay": 0.15
+     },
+     {
+      "who": "b3",
+      "to": [
+       50.6,
+       18.6
+      ],
+      "type": "pass",
+      "after": true
+     },
+     {
+      "who": "b4",
+      "to": [
+       70.6,
+       37.6
+      ],
+      "type": "pass",
+      "delay": 0.3
+     },
+     {
+      "who": "b4",
+      "to": [
+       70.6,
+       18.6
+      ],
+      "type": "pass",
+      "after": true
+     }
+    ]
+   },
+   {
+    "label": "Dann mit der Brust",
+    "say": "Dann noch höher, auf die Brust. Brust raus, kurz nachgeben, der Ball fällt vor den Fuß, und flach zurück.",
+    "moves": [
+     {
+      "who": "b2",
+      "to": [
+       30.6,
+       37.6
+      ],
+      "type": "pass"
+     },
+     {
+      "who": "b2",
+      "to": [
+       30.6,
+       18.6
+      ],
+      "type": "pass",
+      "after": true
+     },
+     {
+      "who": "b3",
+      "to": [
+       50.6,
+       37.6
+      ],
+      "type": "pass",
+      "delay": 0.15
+     },
+     {
+      "who": "b3",
+      "to": [
+       50.6,
+       18.6
+      ],
+      "type": "pass",
+      "after": true
+     },
+     {
+      "who": "b4",
+      "to": [
+       70.6,
+       37.6
+      ],
+      "type": "pass",
+      "delay": 0.3
+     },
+     {
+      "who": "b4",
+      "to": [
+       70.6,
+       18.6
+      ],
+      "type": "pass",
+      "after": true
+     }
+    ]
+   },
+   {
+    "label": "Nach zehn Würfen tauschen",
+    "say": "Nach zehn Würfen wird getauscht. Jetzt wirft der Rote, und der Neon-Spieler nimmt an. Ziel: zehn saubere Annahmen hintereinander, ohne dass der Ball wegspringt.",
+    "moves": [
+     {
+      "who": "b2",
+      "to": [
+       30.6,
+       37.6
+      ],
+      "type": "pass"
+     },
+     {
+      "who": "b2",
+      "to": [
+       30.6,
+       18.6
+      ],
+      "type": "pass",
+      "after": true
+     },
+     {
+      "who": "b2",
+      "to": [
+       30.6,
+       37.6
+      ],
+      "type": "pass",
+      "after": true
+     },
+     {
+      "who": "b3",
+      "to": [
+       50.6,
+       37.6
+      ],
+      "type": "pass",
+      "delay": 0.15
+     },
+     {
+      "who": "b3",
+      "to": [
+       50.6,
+       18.6
+      ],
+      "type": "pass",
+      "after": true
+     },
+     {
+      "who": "b3",
+      "to": [
+       50.6,
+       37.6
+      ],
+      "type": "pass",
+      "after": true
+     },
+     {
+      "who": "b4",
+      "to": [
+       70.6,
+       37.6
+      ],
+      "type": "pass",
+      "delay": 0.3
+     },
+     {
+      "who": "b4",
+      "to": [
+       70.6,
+       18.6
+      ],
+      "type": "pass",
+      "after": true
+     },
+     {
+      "who": "b4",
+      "to": [
+       70.6,
+       37.6
+      ],
+      "type": "pass",
+      "after": true
+     }
+    ]
+   }
+  ],
+  "dims": [
+   {
+    "x1": 20,
+    "y1": 18,
+    "x2": 20,
+    "y2": 37,
+    "text": "8 m"
+   }
+  ]
+ },
+ "versions": [
+  {
+   "label": "Steigerung",
+   "say": "Und jetzt die Steigerung: Der Rote nimmt den Ball an einem Hütchen vorbei mit, in eine Richtung.",
+   "title": "Annahme am Hütchen vorbei",
+   "text": "Neben jedem Annehmer steht ein zweites Hütchen, etwas vor ihm und zur Seite. Der erste Kontakt nimmt den Ball schräg an diesem Hütchen vorbei mit. Dann spielt er flach zurück und geht wieder auf seinen Platz.",
+   "board": {
+    "players": [],
+    "balls": [],
+    "steps": [
+     {
+      "label": "Mitnahme am Hütchen vorbei",
+      "say": "Der Wurf kommt, und der Rote nimmt den Ball mit dem ersten Kontakt schräg am Hütchen vorbei mit.",
+      "moves": [
+       {
+        "who": "b2",
+        "to": [
+         30.6,
+         37.6
+        ],
+        "type": "pass"
+       },
+       {
+        "who": "r5",
+        "to": [
+         39,
+         42
+        ],
+        "type": "dribbling",
+        "after": true,
+        "ball": "b2"
+       },
+       {
+        "who": "b3",
+        "to": [
+         50.6,
+         37.6
+        ],
+        "type": "pass",
+        "delay": 0.15
+       },
+       {
+        "who": "r6",
+        "to": [
+         59,
+         42
+        ],
+        "type": "dribbling",
+        "after": true,
+        "ball": "b3"
+       },
+       {
+        "who": "b4",
+        "to": [
+         70.6,
+         37.6
+        ],
+        "type": "pass",
+        "delay": 0.3
+       },
+       {
+        "who": "r7",
+        "to": [
+         79,
+         42
+        ],
+        "type": "dribbling",
+        "after": true,
+        "ball": "b4"
+       }
+      ]
+     },
+     {
+      "label": "Flach zurück und auf den Platz",
+      "say": "Dann spielt er flach zurück zum Werfer und geht wieder auf seinen Platz. Beim nächsten Wurf geht's in die andere Richtung.",
+      "moves": [
+       {
+        "who": "b2",
+        "to": [
+         30.6,
+         18.6
+        ],
+        "type": "pass"
+       },
+       {
+        "who": "r5",
+        "to": [
+         30,
+         37
+        ],
+        "type": "lauf",
+        "delay": 0.4
+       },
+       {
+        "who": "b3",
+        "to": [
+         50.6,
+         18.6
+        ],
+        "type": "pass",
+        "delay": 0.15
+       },
+       {
+        "who": "r6",
+        "to": [
+         50,
+         37
+        ],
+        "type": "lauf",
+        "delay": 0.55
+       },
+       {
+        "who": "b4",
+        "to": [
+         70.6,
+         18.6
+        ],
+        "type": "pass",
+        "delay": 0.3
+       },
+       {
+        "who": "r7",
+        "to": [
+         70,
+         37
+        ],
+        "type": "lauf",
+        "delay": 0.7
+       }
+      ]
+     }
+    ],
+    "cones": [
+     {
+      "x": 30,
+      "y": 14,
+      "color": "orange",
+      "id": "k1"
+     },
+     {
+      "x": 50,
+      "y": 14,
+      "color": "orange",
+      "id": "k3"
+     },
+     {
+      "x": 70,
+      "y": 14,
+      "color": "orange",
+      "id": "k5"
+     },
+     {
+      "x": 30,
+      "y": 41,
+      "color": "orange",
+      "id": "k2"
+     },
+     {
+      "x": 50,
+      "y": 41,
+      "color": "orange",
+      "id": "k4"
+     },
+     {
+      "x": 70,
+      "y": 41,
+      "color": "orange",
+      "id": "k6"
+     },
+     {
+      "x": 35,
+      "y": 36,
+      "color": "orange",
+      "id": "k7"
+     },
+     {
+      "x": 55,
+      "y": 36,
+      "color": "orange",
+      "id": "k8"
+     },
+     {
+      "x": 75,
+      "y": 36,
+      "color": "orange",
+      "id": "k9"
+     }
+    ]
+   }
+  },
+  {
+   "label": "Steigerung",
+   "say": "Und jetzt die zweite Steigerung, für die Älteren: Der Ball kommt seitlich und höher. Der Rote spielt ihn direkt volley zurück in die Hände.",
+   "title": "Seitlich, volley zurück",
+   "text": "Der Werfer wirft nicht mehr genau auf den Mann, sondern ein Stück zur Seite und höher. Der Rote geht seitlich hin und spielt den Ball direkt aus der Luft zurück, genau in die Hände des Werfers. Abwechselnd links und rechts.",
+   "board": {
+    "players": [],
+    "balls": [],
+    "steps": [
+     {
+      "label": "Wurf zur Seite, volley zurück",
+      "say": "Der Wurf geht zur Seite. Der Rote macht zwei schnelle Schritte und spielt direkt volley zurück in die Hände.",
+      "moves": [
+       {
+        "who": "r5",
+        "to": [
+         35,
+         37
+        ],
+        "type": "lauf"
+       },
+       {
+        "who": "b2",
+        "to": [
+         35.6,
+         37.6
+        ],
+        "type": "pass"
+       },
+       {
+        "who": "b2",
+        "to": [
+         30.6,
+         18.6
+        ],
+        "type": "pass",
+        "after": true
+       },
+       {
+        "who": "r6",
+        "to": [
+         55,
+         37
+        ],
+        "type": "lauf",
+        "delay": 0.15
+       },
+       {
+        "who": "b3",
+        "to": [
+         55.6,
+         37.6
+        ],
+        "type": "pass",
+        "delay": 0.15
+       },
+       {
+        "who": "b3",
+        "to": [
+         50.6,
+         18.6
+        ],
+        "type": "pass",
+        "after": true
+       },
+       {
+        "who": "r7",
+        "to": [
+         75,
+         37
+        ],
+        "type": "lauf",
+        "delay": 0.3
+       },
+       {
+        "who": "b4",
+        "to": [
+         75.6,
+         37.6
+        ],
+        "type": "pass",
+        "delay": 0.3
+       },
+       {
+        "who": "b4",
+        "to": [
+         70.6,
+         18.6
+        ],
+        "type": "pass",
+        "after": true
+       }
+      ]
+     },
+     {
+      "label": "Jetzt zur anderen Seite",
+      "say": "Jetzt zur anderen Seite. Wieder seitlich hin, Fuß sauber treffen und volley zurück.",
+      "moves": [
+       {
+        "who": "r5",
+        "to": [
+         25,
+         37
+        ],
+        "type": "lauf"
+       },
+       {
+        "who": "b2",
+        "to": [
+         25.6,
+         37.6
+        ],
+        "type": "pass"
+       },
+       {
+        "who": "b2",
+        "to": [
+         30.6,
+         18.6
+        ],
+        "type": "pass",
+        "after": true
+       },
+       {
+        "who": "r6",
+        "to": [
+         45,
+         37
+        ],
+        "type": "lauf",
+        "delay": 0.15
+       },
+       {
+        "who": "b3",
+        "to": [
+         45.6,
+         37.6
+        ],
+        "type": "pass",
+        "delay": 0.15
+       },
+       {
+        "who": "b3",
+        "to": [
+         50.6,
+         18.6
+        ],
+        "type": "pass",
+        "after": true
+       },
+       {
+        "who": "r7",
+        "to": [
+         65,
+         37
+        ],
+        "type": "lauf",
+        "delay": 0.3
+       },
+       {
+        "who": "b4",
+        "to": [
+         65.6,
+         37.6
+        ],
+        "type": "pass",
+        "delay": 0.3
+       },
+       {
+        "who": "b4",
+        "to": [
+         70.6,
+         18.6
+        ],
+        "type": "pass",
+        "after": true
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}
