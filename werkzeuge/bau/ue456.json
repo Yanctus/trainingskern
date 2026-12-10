@@ -1,0 +1,903 @@
+{
+ "title": "Lücken finden, steil spielen",
+ "code": "UE-456",
+ "kind": "Spielform",
+ "focuses": [
+  "Zusammenspiel",
+  "Passspiel",
+  "Torschuss"
+ ],
+ "age_groups": [
+  "A-Jugend",
+  "Amateure"
+ ],
+ "altersbereiche": [
+  "U18+"
+ ],
+ "duration_minutes": 15,
+ "players_min": 16,
+ "players_max": 16,
+ "field_size": "35 x 55 m",
+ "description": "Acht gegen acht mit Torhütern auf zwei große Tore. Team Neon greift im Eins-eins-drei-drei an, Team Rot verteidigt kompakt im Eins-zwei-vier-eins. An beiden Seiten liegt in der Mitte eine Zone, in die der Ball nicht darf, die Spieler aber schon. Neon sucht die Lücken in der roten Reihe und spielt den Pass, der die Abwehr aufreißt.",
+ "organisation": [
+  "Aufbauen: Ein Feld von 55 mal 35 Metern mit zwei großen Toren. An beiden Seitenlinien liegt in der Mitte eine Zone von 9 mal 18 Metern, in die der Ball nicht darf. Gestrichelte Linien teilen das Feld der Länge nach.",
+  "Verteilen: Team Neon mit Torwart, einem Innenverteidiger, drei Mittelfeldspielern und drei Angreifern, die beiden äußeren Mittelfeldspieler starten in den Zonen. Team Rot mit Torwart, zwei Innenverteidigern, einer Viererreihe im Mittelfeld und einem Neuner. Der Trainer steht mit Bällen an der Seitenlinie.",
+  "Ablauf: Neon baut vom Torwart aus auf und sucht den Pass durch die Reihen von Rot. Die Spieler dürfen in die Zonen laufen und ziehen so Gegner auseinander, der Ball darf dort nicht hin. Rot verteidigt und kontert nach Ballgewinn.",
+  "Wertung: Jeder Treffer gibt einen Punkt für das Team, das trifft. Zusatzaufgabe für Neon: Wie oft gelingt der direkte Pass um die Ecke, und wie viele Vorlagen kommen aus der Tiefe? Nach jedem Angriff beginnt wieder der Torwart von Neon."
+ ],
+ "organisation_show": [
+  "lines",
+  "cones",
+  "players",
+  "balls,arrows"
+ ],
+ "coaching_points": [
+  "Kopf hoch, wo ist die Lücke?",
+  "Zwischen den Linien anbieten",
+  "Außen breit bleiben, Gegner auseinanderziehen",
+  "Springt einer drauf? Direkt um die Ecke"
+ ],
+ "materials": [
+  "2 große Tore",
+  "Hütchen für Feld und Zonen",
+  "Leibchen in zwei Farben",
+  "Viele Bälle"
+ ],
+ "access": "abo",
+ "hidden": true,
+ "wartet_auf_ton": true,
+ "say_intro": "Lücken finden, steil spielen. Acht gegen acht auf zwei große Tore. Team Neon greift an, Team Rot steht kompakt. In die Zonen an der Seite darf der Ball nicht, die Spieler schon. Neon sucht den Pass, der durch die Reihen von Rot geht.",
+ "board": {
+  "lines": [
+   {
+    "type": "rect",
+    "x": 9,
+    "y": 4,
+    "w": 80,
+    "h": 47
+   },
+   {
+    "type": "zone",
+    "x": 35.9,
+    "y": 4,
+    "w": 26.2,
+    "h": 12.1
+   },
+   {
+    "type": "zone",
+    "x": 35.9,
+    "y": 38.9,
+    "w": 26.2,
+    "h": 12.1
+   },
+   {
+    "type": "line",
+    "x1": 9,
+    "y1": 16.1,
+    "x2": 89,
+    "y2": 16.1,
+    "dashed": true
+   },
+   {
+    "type": "line",
+    "x1": 9,
+    "y1": 27.5,
+    "x2": 89,
+    "y2": 27.5,
+    "dashed": true
+   },
+   {
+    "type": "line",
+    "x1": 9,
+    "y1": 38.9,
+    "x2": 89,
+    "y2": 38.9,
+    "dashed": true
+   }
+  ],
+  "goals": [
+   {
+    "x": 9,
+    "y": 27.5,
+    "side": "left",
+    "size": "gross"
+   },
+   {
+    "x": 89,
+    "y": 27.5,
+    "side": "right",
+    "size": "gross"
+   }
+  ],
+  "cones": [],
+  "players": [
+   {
+    "id": "k1",
+    "team": "t",
+    "x": 12.7,
+    "y": 27.5,
+    "label": "TW"
+   },
+   {
+    "id": "n4",
+    "team": "a",
+    "x": 24,
+    "y": 26.5,
+    "label": "4"
+   },
+   {
+    "id": "n6",
+    "team": "a",
+    "x": 41.5,
+    "y": 28.7,
+    "label": "6"
+   },
+   {
+    "id": "n3",
+    "team": "a",
+    "x": 39,
+    "y": 8,
+    "label": "3"
+   },
+   {
+    "id": "n2",
+    "team": "a",
+    "x": 40.5,
+    "y": 47,
+    "label": "2"
+   },
+   {
+    "id": "n11",
+    "team": "a",
+    "x": 64.5,
+    "y": 8.5,
+    "label": "11"
+   },
+   {
+    "id": "n10",
+    "team": "a",
+    "x": 64.5,
+    "y": 27.5,
+    "label": "10"
+   },
+   {
+    "id": "n7",
+    "team": "a",
+    "x": 64.5,
+    "y": 47.5,
+    "label": "7"
+   },
+   {
+    "id": "r19",
+    "team": "b",
+    "x": 32.8,
+    "y": 29.9,
+    "label": "19"
+   },
+   {
+    "id": "r17",
+    "team": "b",
+    "x": 47.5,
+    "y": 6,
+    "label": "17"
+   },
+   {
+    "id": "r16",
+    "team": "b",
+    "x": 56,
+    "y": 18,
+    "label": "16"
+   },
+   {
+    "id": "r18",
+    "team": "b",
+    "x": 52.5,
+    "y": 34,
+    "label": "18"
+   },
+   {
+    "id": "r21",
+    "team": "b",
+    "x": 49,
+    "y": 50,
+    "label": "21"
+   },
+   {
+    "id": "r14",
+    "team": "b",
+    "x": 73,
+    "y": 15,
+    "label": "14"
+   },
+   {
+    "id": "r15",
+    "team": "b",
+    "x": 73,
+    "y": 40,
+    "label": "15"
+   },
+   {
+    "id": "k2",
+    "team": "t",
+    "x": 86.7,
+    "y": 27.5,
+    "label": "TW"
+   },
+   {
+    "id": "T",
+    "team": "c",
+    "x": 24,
+    "y": 55.3,
+    "label": "T"
+   }
+  ],
+  "balls": [
+   {
+    "id": "b1",
+    "x": 13.3,
+    "y": 28.1
+   },
+   {
+    "id": "s1",
+    "x": 27.5,
+    "y": 55.8
+   },
+   {
+    "id": "s2",
+    "x": 30,
+    "y": 55.8
+   }
+  ],
+  "steps": [
+   {
+    "label": "Der Linke kommt aus der Zone",
+    "say": "Unser Torwart hat den Ball. Der linke Mittelfeldspieler kommt aus der Zone heraus und holt ihn sich ab. Hinter ihm bleibt die Zone leer, da darf der Ball eh nicht hin.",
+    "moves": [
+     {
+      "who": "n3",
+      "to": [
+       27,
+       13.5
+      ],
+      "type": "lauf",
+      "delay": 1.6
+     },
+     {
+      "who": "b1",
+      "to": [
+       27.6,
+       14.1
+      ],
+      "type": "pass",
+      "delay": 4.4
+     }
+    ]
+   },
+   {
+    "label": "Kopf hoch, Pass durch die Reihe",
+    "say": "Vorn lässt sich der Zehner zwischen die Linien fallen. Der Linke nimmt den Kopf hoch und sieht die Lücke. Flach und scharf geht der Ball durch die rote Mittelfeldreihe.",
+    "moves": [
+     {
+      "who": "n10",
+      "to": [
+       58,
+       27
+      ],
+      "type": "lauf",
+      "delay": 0.4
+     },
+     {
+      "who": "n3",
+      "to": [
+       45.3,
+       21.7
+      ],
+      "type": "blick",
+      "delay": 3.0
+     },
+     {
+      "who": "b1",
+      "to": [
+       58.6,
+       27.6
+      ],
+      "type": "pass",
+      "after": true
+     }
+    ]
+   },
+   {
+    "label": "Innenverteidiger rückt ein, steil außen",
+    "say": "Der rote Innenverteidiger rückt ein und macht die Mitte zu. Genau darauf hat unser Rechtsaußen gewartet. Er startet hinter die Kette, und der Zehner spielt ihn direkt an.",
+    "moves": [
+     {
+      "who": "r15",
+      "to": [
+       70,
+       30
+      ],
+      "type": "lauf",
+      "delay": 0.6
+     },
+     {
+      "who": "n7",
+      "to": [
+       80,
+       48
+      ],
+      "type": "lauf",
+      "delay": 3.0
+     },
+     {
+      "who": "b1",
+      "to": [
+       80.6,
+       48.6
+      ],
+      "type": "pass",
+      "delay": 5.6
+     }
+    ]
+   },
+   {
+    "label": "Der Zehner geht mit, Ablage",
+    "say": "Der Zehner bleibt nicht stehen und läuft vors Tor nach. Der Torwart schiebt zum kurzen Pfosten. Der Rechtsaußen legt flach zurück.",
+    "moves": [
+     {
+      "who": "n10",
+      "to": [
+       64,
+       36
+      ],
+      "type": "lauf",
+      "delay": 0.4
+     },
+     {
+      "who": "n10",
+      "to": [
+       77,
+       37
+      ],
+      "type": "lauf",
+      "after": true
+     },
+     {
+      "who": "k2",
+      "to": [
+       87.5,
+       33
+      ],
+      "type": "lauf",
+      "delay": 3.0
+     },
+     {
+      "who": "b1",
+      "to": [
+       77.6,
+       37.6
+      ],
+      "type": "pass",
+      "delay": 5.2
+     }
+    ]
+   },
+   {
+    "label": "Direkt ins lange Eck: Punkt",
+    "say": "Der Zehner schiebt direkt ins lange Eck. Das gibt einen Punkt für Team Neon. Danach beginnt wieder unser Torwart mit dem nächsten Ball.",
+    "moves": [
+     {
+      "who": "b1",
+      "to": [
+       89.5,
+       23.5
+      ],
+      "type": "pass",
+      "delay": 0.4
+     }
+    ]
+   }
+  ],
+  "dims": [
+   {
+    "x1": 9,
+    "y1": 58.6,
+    "x2": 89,
+    "y2": 58.6,
+    "text": "55 m"
+   }
+  ]
+ },
+ "versions": [
+  {
+   "label": "Coaching-Punkt",
+   "say": "Jetzt zum Coaching-Punkt: Der Zehner bietet sich zwischen den Linien an, die Außen halten die Breite.",
+   "title": "Zwischen den Linien",
+   "text": "Die Angreifer stellen sich zwischen die Mittelfeldreihe und die Abwehr von Rot, genau in die Lücken. Die Flügelspieler bleiben breit, so stehen die roten Innenverteidiger weit auseinander. Kommt der Ball zum Zehner, muss einer von ihnen raus. Hinter ihm ist dann Platz für den nächsten Pass.",
+   "board": {
+    "players": [
+     {
+      "id": "k1",
+      "team": "t",
+      "x": 12.7,
+      "y": 27.5,
+      "label": "TW"
+     },
+     {
+      "id": "n4",
+      "team": "a",
+      "x": 24,
+      "y": 26.5,
+      "label": "4"
+     },
+     {
+      "id": "n6",
+      "team": "a",
+      "x": 41.5,
+      "y": 28.7,
+      "label": "6"
+     },
+     {
+      "id": "n3",
+      "team": "a",
+      "x": 39,
+      "y": 8,
+      "label": "3"
+     },
+     {
+      "id": "n2",
+      "team": "a",
+      "x": 40.5,
+      "y": 47,
+      "label": "2"
+     },
+     {
+      "id": "n11",
+      "team": "a",
+      "x": 64.5,
+      "y": 8.5,
+      "label": "11"
+     },
+     {
+      "id": "n10",
+      "team": "a",
+      "x": 64.5,
+      "y": 27.5,
+      "label": "10"
+     },
+     {
+      "id": "n7",
+      "team": "a",
+      "x": 64.5,
+      "y": 47.5,
+      "label": "7"
+     },
+     {
+      "id": "r19",
+      "team": "b",
+      "x": 32.8,
+      "y": 29.9,
+      "label": "19"
+     },
+     {
+      "id": "r17",
+      "team": "b",
+      "x": 47.5,
+      "y": 6,
+      "label": "17"
+     },
+     {
+      "id": "r16",
+      "team": "b",
+      "x": 56,
+      "y": 18,
+      "label": "16"
+     },
+     {
+      "id": "r18",
+      "team": "b",
+      "x": 52.5,
+      "y": 34,
+      "label": "18"
+     },
+     {
+      "id": "r21",
+      "team": "b",
+      "x": 49,
+      "y": 50,
+      "label": "21"
+     },
+     {
+      "id": "r14",
+      "team": "b",
+      "x": 73,
+      "y": 15,
+      "label": "14"
+     },
+     {
+      "id": "r15",
+      "team": "b",
+      "x": 73,
+      "y": 40,
+      "label": "15"
+     },
+     {
+      "id": "k2",
+      "team": "t",
+      "x": 86.7,
+      "y": 27.5,
+      "label": "TW"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 24,
+      "y": 55.3,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b1",
+      "x": 42.1,
+      "y": 29.3
+     },
+     {
+      "id": "s1",
+      "x": 27.5,
+      "y": 55.8
+     },
+     {
+      "id": "s2",
+      "x": 30,
+      "y": 55.8
+     }
+    ],
+    "steps": [
+     {
+      "label": "Der Zehner in der Lücke",
+      "say": "Der Sechser hat den Ball. Der Zehner lässt sich in die Lücke zwischen den Reihen fallen. Der Sechser sieht ihn und spielt flach hinein.",
+      "moves": [
+       {
+        "who": "n10",
+        "to": [
+         60,
+         26
+        ],
+        "type": "lauf",
+        "delay": 1.2
+       },
+       {
+        "who": "n6",
+        "to": [
+         60.6,
+         26.6
+        ],
+        "type": "blick",
+        "delay": 3.4
+       },
+       {
+        "who": "b1",
+        "to": [
+         60.6,
+         26.6
+        ],
+        "type": "pass",
+        "after": true
+       }
+      ]
+     },
+     {
+      "label": "Der Innenverteidiger muss raus",
+      "say": "Jetzt muss ein roter Innenverteidiger raus auf den Zehner. Hinter ihm ist plötzlich Platz. Unser Linksaußen startet genau dort hinein.",
+      "moves": [
+       {
+        "who": "r14",
+        "to": [
+         62,
+         19
+        ],
+        "type": "lauf",
+        "delay": 0.8
+       },
+       {
+        "who": "n11",
+        "to": [
+         80,
+         12
+        ],
+        "type": "lauf",
+        "delay": 3.6
+       }
+      ]
+     },
+     {
+      "label": "Steil in den Lauf: Punkt",
+      "say": "Der Zehner spielt den Ball steil in seinen Lauf. Der Linksaußen nimmt ihn mit und trifft ins kurze Eck. Das gibt einen Punkt für Team Neon.",
+      "moves": [
+       {
+        "who": "b1",
+        "to": [
+         80.6,
+         12.6
+        ],
+        "type": "pass",
+        "delay": 0.6
+       },
+       {
+        "who": "b1",
+        "to": [
+         89.5,
+         23
+        ],
+        "type": "pass",
+        "delay": 4.2
+       }
+      ]
+     }
+    ],
+    "dims": [
+     {
+      "x1": 9,
+      "y1": 58.6,
+      "x2": 89,
+      "y2": 58.6,
+      "text": "55 m"
+     }
+    ]
+   }
+  },
+  {
+   "label": "Coaching-Punkt",
+   "say": "Der zweite Coaching-Punkt: Springt ein Gegner drauf, geht der Ball direkt um die Ecke.",
+   "title": "Direkt um die Ecke",
+   "text": "Ein roter Mittelfeldspieler springt auf unseren Sechser, sobald der Pass zu ihm kommt. Der Sechser hat vorher schon geschaut, wo seine Leute stehen. Er nimmt den Ball nicht erst an, sondern spielt ihn mit dem ersten Kontakt schräg am Gegner vorbei zum Zehner. So ist das Pressing überspielt, und Neon bleibt im Tempo.",
+   "board": {
+    "players": [
+     {
+      "id": "k1",
+      "team": "t",
+      "x": 12.7,
+      "y": 27.5,
+      "label": "TW"
+     },
+     {
+      "id": "n4",
+      "team": "a",
+      "x": 24,
+      "y": 26.5,
+      "label": "4"
+     },
+     {
+      "id": "n6",
+      "team": "a",
+      "x": 41.5,
+      "y": 28.7,
+      "label": "6"
+     },
+     {
+      "id": "n3",
+      "team": "a",
+      "x": 39,
+      "y": 8,
+      "label": "3"
+     },
+     {
+      "id": "n2",
+      "team": "a",
+      "x": 33,
+      "y": 46.5,
+      "label": "2"
+     },
+     {
+      "id": "n11",
+      "team": "a",
+      "x": 64.5,
+      "y": 8.5,
+      "label": "11"
+     },
+     {
+      "id": "n10",
+      "team": "a",
+      "x": 64.5,
+      "y": 27.5,
+      "label": "10"
+     },
+     {
+      "id": "n7",
+      "team": "a",
+      "x": 64.5,
+      "y": 47.5,
+      "label": "7"
+     },
+     {
+      "id": "r19",
+      "team": "b",
+      "x": 32.8,
+      "y": 29.9,
+      "label": "19"
+     },
+     {
+      "id": "r17",
+      "team": "b",
+      "x": 47.5,
+      "y": 6,
+      "label": "17"
+     },
+     {
+      "id": "r16",
+      "team": "b",
+      "x": 56,
+      "y": 18,
+      "label": "16"
+     },
+     {
+      "id": "r18",
+      "team": "b",
+      "x": 52.5,
+      "y": 34,
+      "label": "18"
+     },
+     {
+      "id": "r21",
+      "team": "b",
+      "x": 49,
+      "y": 50,
+      "label": "21"
+     },
+     {
+      "id": "r14",
+      "team": "b",
+      "x": 73,
+      "y": 15,
+      "label": "14"
+     },
+     {
+      "id": "r15",
+      "team": "b",
+      "x": 73,
+      "y": 40,
+      "label": "15"
+     },
+     {
+      "id": "k2",
+      "team": "t",
+      "x": 86.7,
+      "y": 27.5,
+      "label": "TW"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 24,
+      "y": 55.3,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b1",
+      "x": 33.6,
+      "y": 47.1
+     },
+     {
+      "id": "s1",
+      "x": 27.5,
+      "y": 55.8
+     },
+     {
+      "id": "s2",
+      "x": 30,
+      "y": 55.8
+     }
+    ],
+    "steps": [
+     {
+      "label": "Pass rein, der Rote springt drauf",
+      "say": "Vorn bietet sich der Zehner an. Der rechte Mittelfeldspieler spielt in die Mitte zum Sechser, und sofort springt der rote Achter auf ihn drauf.",
+      "moves": [
+       {
+        "who": "n10",
+        "to": [
+         61,
+         24
+        ],
+        "type": "lauf",
+        "delay": 0.4
+       },
+       {
+        "who": "n6",
+        "to": [
+         33.6,
+         47.1
+        ],
+        "type": "blick",
+        "delay": 2.0
+       },
+       {
+        "who": "b1",
+        "to": [
+         42.1,
+         29.3
+        ],
+        "type": "pass",
+        "after": true
+       },
+       {
+        "who": "r18",
+        "to": [
+         44,
+         33
+        ],
+        "type": "lauf",
+        "delay": 5.6
+       }
+      ]
+     },
+     {
+      "label": "Erster Kontakt um die Ecke",
+      "say": "Der Sechser hat vorher geschaut, wo der Zehner steht. Darum geht der Ball direkt weiter, schräg am Achter vorbei. Pressing überspielt.",
+      "moves": [
+       {
+        "who": "n6",
+        "to": [
+         61.6,
+         24.6
+        ],
+        "type": "blick",
+        "delay": 0.3,
+        "von": [
+         33.6,
+         47.1
+        ],
+        "dauer": 1.3
+       },
+       {
+        "who": "b1",
+        "to": [
+         61.6,
+         24.6
+        ],
+        "type": "pass",
+        "delay": 4.4
+       }
+      ]
+     },
+     {
+      "label": "Der Zehner dreht auf",
+      "say": "Der Zehner nimmt den Ball mit dem Blick nach vorn an und dreht auf. Jetzt läuft Neon mit Tempo auf die rote Abwehr zu.",
+      "moves": [
+       {
+        "who": "n10",
+        "to": [
+         72,
+         26
+        ],
+        "type": "dreh",
+        "delay": 1.0
+       },
+       {
+        "who": "n10",
+        "to": [
+         66.5,
+         25.5
+        ],
+        "type": "dribbling",
+        "delay": 2.6,
+        "ball": "b1"
+       }
+      ]
+     }
+    ],
+    "dims": [
+     {
+      "x1": 9,
+      "y1": 58.6,
+      "x2": 89,
+      "y2": 58.6,
+      "text": "55 m"
+     }
+    ]
+   }
+  }
+ ]
+}
