@@ -1,0 +1,748 @@
+{
+ "title": "Auf Pfiff ins andere Feld",
+ "code": "UE-522",
+ "kind": "Spielform",
+ "focuses": [
+  "Erwärmung",
+  "Umschalten",
+  "Zusammenspiel"
+ ],
+ "age_groups": [
+  "F-Jugend",
+  "E-Jugend",
+  "D-Jugend",
+  "C-Jugend",
+  "B-Jugend",
+  "A-Jugend",
+  "Amateure"
+ ],
+ "altersbereiche": [
+  "U9-U11",
+  "U12-U14",
+  "U15-U17",
+  "U18+"
+ ],
+ "duration_minutes": 15,
+ "players_min": 8,
+ "players_max": 12,
+ "field_size": "2 Felder je 15 x 15 m",
+ "description": "Zwei Felder liegen nebeneinander. Im ersten Feld halten vier von Team Neon den Ball gegen zwei Rote. Auf Pfiff spielt der Trainer einen neuen Ball ins andere Feld, alle sprinten hinüber, und dort geht es sofort weiter. Acht Pässe hintereinander geben einen Punkt.",
+ "organisation": [
+  "Aufbauen: Zwei Felder von je 15 mal 15 Metern direkt nebeneinander, die Ecken mit Hütchen markiert.",
+  "Verteilen: Vier von Team Neon und zwei Rote im ersten Feld, ein Ball. Der Trainer steht an der Grenze der beiden Felder mit vielen Bällen. Bei mehr Spielern wird es fünf gegen drei bis acht gegen vier.",
+  "Ablauf: Neon passt, die Roten jagen den Ball. Auf Pfiff spielt der Trainer einen neuen Ball ins andere Feld. Alle sprinten hinüber, und es geht ohne Pause weiter. Der alte Ball bleibt liegen.",
+  "Wertung/Wechsel: Acht Pässe hintereinander geben einen Punkt für Team Neon. Nach zwei Minuten verteidigen zwei andere. Jüngere: sechs Pässe reichen, fünf gegen zwei. Ältere: Fassung zwei."
+ ],
+ "organisation_show": [
+  "lines",
+  "cones",
+  "players",
+  "balls,arrows"
+ ],
+ "coaching_points": [
+  "Auf Pfiff sofort los, nicht zuschauen",
+  "Drüben schnell breit machen",
+  "Der erste Pass im neuen Feld sitzt",
+  "Rote: sofort auf den neuen Ball"
+ ],
+ "materials": [
+  "6 Hütchen",
+  "Viele Bälle",
+  "Leibchen in zwei Farben"
+ ],
+ "access": "abo",
+ "hidden": true,
+ "wartet_auf_ton": true,
+ "say_intro": "Auf Pfiff ins andere Feld. Vier gegen zwei auf Ballhalten, und auf Pfiff geht es mit einem neuen Ball sofort im Feld daneben weiter.",
+ "board": {
+  "lines": [
+   {
+    "type": "rect",
+    "x": 10,
+    "y": 8,
+    "w": 40,
+    "h": 40
+   },
+   {
+    "type": "rect",
+    "x": 50,
+    "y": 8,
+    "w": 40,
+    "h": 40
+   }
+  ],
+  "cones": [
+   {
+    "x": 10,
+    "y": 8,
+    "color": "orange"
+   },
+   {
+    "x": 50,
+    "y": 8,
+    "color": "orange"
+   },
+   {
+    "x": 90,
+    "y": 8,
+    "color": "orange"
+   },
+   {
+    "x": 10,
+    "y": 48,
+    "color": "orange"
+   },
+   {
+    "x": 50,
+    "y": 48,
+    "color": "orange"
+   },
+   {
+    "x": 90,
+    "y": 48,
+    "color": "orange"
+   }
+  ],
+  "goals": [],
+  "players": [
+   {
+    "id": "n1",
+    "team": "a",
+    "x": 16,
+    "y": 14,
+    "label": "1"
+   },
+   {
+    "id": "n2",
+    "team": "a",
+    "x": 43,
+    "y": 11,
+    "label": "2"
+   },
+   {
+    "id": "n3",
+    "team": "a",
+    "x": 44,
+    "y": 42,
+    "label": "3"
+   },
+   {
+    "id": "n4",
+    "team": "a",
+    "x": 16,
+    "y": 45,
+    "label": "4"
+   },
+   {
+    "id": "r11",
+    "team": "b",
+    "x": 25,
+    "y": 30,
+    "label": "11"
+   },
+   {
+    "id": "r12",
+    "team": "b",
+    "x": 34,
+    "y": 26,
+    "label": "12"
+   },
+   {
+    "id": "T",
+    "team": "c",
+    "x": 54,
+    "y": 55,
+    "label": "T"
+   }
+  ],
+  "balls": [
+   {
+    "id": "b1",
+    "x": 16.6,
+    "y": 14.6
+   },
+   {
+    "id": "b2",
+    "x": 57.5,
+    "y": 55.6
+   },
+   {
+    "id": "s1",
+    "x": 60.5,
+    "y": 55.6
+   },
+   {
+    "id": "s2",
+    "x": 63.5,
+    "y": 55.6
+   }
+  ],
+  "steps": [
+   {
+    "label": "Erstes Feld: vier gegen zwei",
+    "say": "Im ersten Feld hält Team Neon den Ball, vier gegen zwei Rote. Jeder Pass wird laut gezählt.",
+    "moves": [
+     {
+      "who": "b1",
+      "to": [
+       43.6,
+       11.6
+      ],
+      "type": "pass",
+      "delay": 0.6
+     },
+     {
+      "who": "r12",
+      "to": [
+       38,
+       18
+      ],
+      "type": "lauf",
+      "after": true
+     },
+     {
+      "who": "b1",
+      "to": [
+       44.6,
+       42.6
+      ],
+      "type": "pass",
+      "after": true
+     }
+    ]
+   },
+   {
+    "label": "Pfiff: neuer Ball, alle rüber",
+    "say": "Pfiff! Der Trainer spielt einen neuen Ball ins andere Feld. Alle lassen den alten Ball liegen und sprinten rüber.",
+    "moves": [
+     {
+      "who": "n1",
+      "to": [
+       58,
+       14
+      ],
+      "type": "lauf",
+      "delay": 1.8
+     },
+     {
+      "who": "n2",
+      "to": [
+       84,
+       12
+      ],
+      "type": "lauf",
+      "delay": 1.8
+     },
+     {
+      "who": "n3",
+      "to": [
+       84,
+       42
+      ],
+      "type": "lauf",
+      "delay": 1.8
+     },
+     {
+      "who": "n4",
+      "to": [
+       58,
+       44
+      ],
+      "type": "lauf",
+      "delay": 1.8
+     },
+     {
+      "who": "r11",
+      "to": [
+       66,
+       26
+      ],
+      "type": "lauf",
+      "delay": 1.8
+     },
+     {
+      "who": "r12",
+      "to": [
+       75,
+       32
+      ],
+      "type": "lauf",
+      "delay": 1.8
+     },
+     {
+      "who": "b2",
+      "to": [
+       58.6,
+       44.6
+      ],
+      "type": "pass",
+      "delay": 2.6
+     }
+    ]
+   },
+   {
+    "label": "Sofort weiter: acht Pässe, Punkt",
+    "say": "Drüben geht's ohne Pause weiter. Schafft Neon acht Pässe hintereinander, gibt das einen Punkt. Beim nächsten Pfiff geht's zurück ins erste Feld.",
+    "moves": [
+     {
+      "who": "b2",
+      "to": [
+       58.6,
+       14.6
+      ],
+      "type": "pass",
+      "delay": 0.4
+     },
+     {
+      "who": "r11",
+      "to": [
+       63,
+       20
+      ],
+      "type": "lauf",
+      "delay": 1.4
+     },
+     {
+      "who": "b2",
+      "to": [
+       84.6,
+       12.6
+      ],
+      "type": "pass",
+      "after": true
+     }
+    ]
+   }
+  ],
+  "dims": [
+   {
+    "x1": 10,
+    "y1": 58.6,
+    "x2": 90,
+    "y2": 58.6,
+    "text": "30 m"
+   },
+   {
+    "x1": 96,
+    "y1": 8,
+    "x2": 96,
+    "y2": 48,
+    "text": "15 m"
+   }
+  ]
+ },
+ "versions": [
+  {
+   "label": "Steigerung",
+   "say": "Und jetzt die Steigerung: Auf Pfiff wechseln auch die Rollen.",
+   "title": "Pfiff: auch Rollen tauschen",
+   "text": "Beim Pfiff ändert sich mehr als das Feld. Die beiden Roten spielen drüben mit, zwei von Neon gehen in die Mitte und verteidigen. Jeder muss auf dem Weg hinüber schon wissen, welche Aufgabe er gleich hat.",
+   "board": {
+    "players": [
+     {
+      "id": "n1",
+      "team": "a",
+      "x": 16,
+      "y": 14,
+      "label": "1"
+     },
+     {
+      "id": "n2",
+      "team": "a",
+      "x": 43,
+      "y": 11,
+      "label": "2"
+     },
+     {
+      "id": "n3",
+      "team": "a",
+      "x": 44,
+      "y": 42,
+      "label": "3"
+     },
+     {
+      "id": "n4",
+      "team": "a",
+      "x": 16,
+      "y": 45,
+      "label": "4"
+     },
+     {
+      "id": "r11",
+      "team": "b",
+      "x": 25,
+      "y": 30,
+      "label": "11"
+     },
+     {
+      "id": "r12",
+      "team": "b",
+      "x": 34,
+      "y": 26,
+      "label": "12"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 54,
+      "y": 55,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b1",
+      "x": 16.6,
+      "y": 14.6
+     },
+     {
+      "id": "b2",
+      "x": 57.5,
+      "y": 55.6
+     },
+     {
+      "id": "s1",
+      "x": 60.5,
+      "y": 55.6
+     },
+     {
+      "id": "s2",
+      "x": 63.5,
+      "y": 55.6
+     }
+    ],
+    "steps": [
+     {
+      "label": "Pfiff: rüber und Rollen tauschen",
+      "say": "Pfiff! Der neue Ball kommt ins andere Feld. Die Roten laufen nach außen und spielen jetzt mit. Zwei von Neon gehen in die Mitte.",
+      "moves": [
+       {
+        "who": "r11",
+        "to": [
+         58,
+         14
+        ],
+        "type": "lauf",
+        "delay": 1.8
+       },
+       {
+        "who": "r12",
+        "to": [
+         84,
+         42
+        ],
+        "type": "lauf",
+        "delay": 1.8
+       },
+       {
+        "who": "n2",
+        "to": [
+         84,
+         12
+        ],
+        "type": "lauf",
+        "delay": 1.8
+       },
+       {
+        "who": "n3",
+        "to": [
+         58,
+         44
+        ],
+        "type": "lauf",
+        "delay": 1.8
+       },
+       {
+        "who": "n1",
+        "to": [
+         68,
+         28
+        ],
+        "type": "lauf",
+        "delay": 4.4
+       },
+       {
+        "who": "n4",
+        "to": [
+         76,
+         24
+        ],
+        "type": "lauf",
+        "delay": 4.4
+       },
+       {
+        "who": "b2",
+        "to": [
+         58.6,
+         44.6
+        ],
+        "type": "pass",
+        "delay": 3.0
+       }
+      ]
+     },
+     {
+      "label": "Die neuen Verteidiger jagen",
+      "say": "Jetzt jagen die zwei von Neon den Ball. Die anderen spielen sich frei. Acht Pässe in Folge, und das gibt wieder einen Punkt.",
+      "moves": [
+       {
+        "who": "b2",
+        "to": [
+         58.6,
+         14.6
+        ],
+        "type": "pass",
+        "delay": 0.4
+       },
+       {
+        "who": "n1",
+        "to": [
+         63,
+         20
+        ],
+        "type": "lauf",
+        "delay": 1.0
+       },
+       {
+        "who": "b2",
+        "to": [
+         84.6,
+         12.6
+        ],
+        "type": "pass",
+        "after": true
+       }
+      ]
+     }
+    ],
+    "dims": [
+     {
+      "x1": 10,
+      "y1": 58.6,
+      "x2": 90,
+      "y2": 58.6,
+      "text": "30 m"
+     },
+     {
+      "x1": 96,
+      "y1": 8,
+      "x2": 96,
+      "y2": 48,
+      "text": "15 m"
+     }
+    ]
+   }
+  },
+  {
+   "label": "Steigerung",
+   "say": "Und jetzt die zweite Steigerung, für die Älteren: Höchstens zwei Kontakte.",
+   "title": "Höchstens zwei Kontakte",
+   "text": "Jeder darf den Ball nur noch zweimal berühren: annehmen und abspielen. Auch nach dem Wechsel ins andere Feld gilt das ab dem ersten Ball. Neon muss sich früher anbieten, damit der Pass sofort kommen kann.",
+   "board": {
+    "players": [
+     {
+      "id": "n1",
+      "team": "a",
+      "x": 16,
+      "y": 14,
+      "label": "1"
+     },
+     {
+      "id": "n2",
+      "team": "a",
+      "x": 43,
+      "y": 11,
+      "label": "2"
+     },
+     {
+      "id": "n3",
+      "team": "a",
+      "x": 44,
+      "y": 42,
+      "label": "3"
+     },
+     {
+      "id": "n4",
+      "team": "a",
+      "x": 16,
+      "y": 45,
+      "label": "4"
+     },
+     {
+      "id": "r11",
+      "team": "b",
+      "x": 25,
+      "y": 30,
+      "label": "11"
+     },
+     {
+      "id": "r12",
+      "team": "b",
+      "x": 34,
+      "y": 26,
+      "label": "12"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 54,
+      "y": 55,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b1",
+      "x": 16.6,
+      "y": 14.6
+     },
+     {
+      "id": "b2",
+      "x": 57.5,
+      "y": 55.6
+     },
+     {
+      "id": "s1",
+      "x": 60.5,
+      "y": 55.6
+     },
+     {
+      "id": "s2",
+      "x": 63.5,
+      "y": 55.6
+     }
+    ],
+    "steps": [
+     {
+      "label": "Annehmen, abspielen, fertig",
+      "say": "Ein Kontakt zum Annehmen, einer zum Abspielen. Mehr ist nicht erlaubt.",
+      "moves": [
+       {
+        "who": "b1",
+        "to": [
+         43.6,
+         11.6
+        ],
+        "type": "pass",
+        "delay": 0.4
+       },
+       {
+        "who": "n2",
+        "to": [
+         43,
+         16
+        ],
+        "type": "dribbling",
+        "after": true,
+        "ball": "b1"
+       },
+       {
+        "who": "b1",
+        "to": [
+         44.6,
+         42.6
+        ],
+        "type": "pass",
+        "after": true
+       }
+      ]
+     },
+     {
+      "label": "Pfiff: drüben auch zwei Kontakte",
+      "say": "Pfiff, alle rüber. Der neue Ball kommt, und auch hier geht's mit zwei Kontakten weiter.",
+      "moves": [
+       {
+        "who": "n1",
+        "to": [
+         58,
+         14
+        ],
+        "type": "lauf",
+        "delay": 0.8
+       },
+       {
+        "who": "n2",
+        "to": [
+         84,
+         12
+        ],
+        "type": "lauf",
+        "delay": 0.8
+       },
+       {
+        "who": "n3",
+        "to": [
+         84,
+         42
+        ],
+        "type": "lauf",
+        "delay": 0.8
+       },
+       {
+        "who": "n4",
+        "to": [
+         58,
+         44
+        ],
+        "type": "lauf",
+        "delay": 0.8
+       },
+       {
+        "who": "r11",
+        "to": [
+         66,
+         26
+        ],
+        "type": "lauf",
+        "delay": 0.8
+       },
+       {
+        "who": "r12",
+        "to": [
+         75,
+         32
+        ],
+        "type": "lauf",
+        "delay": 0.8
+       },
+       {
+        "who": "b2",
+        "to": [
+         58.6,
+         44.6
+        ],
+        "type": "pass",
+        "delay": 1.6
+       },
+       {
+        "who": "b2",
+        "to": [
+         58.6,
+         14.6
+        ],
+        "type": "pass",
+        "after": true
+       }
+      ]
+     }
+    ],
+    "dims": [
+     {
+      "x1": 10,
+      "y1": 58.6,
+      "x2": 90,
+      "y2": 58.6,
+      "text": "30 m"
+     },
+     {
+      "x1": 96,
+      "y1": 8,
+      "x2": 96,
+      "y2": 48,
+      "text": "15 m"
+     }
+    ]
+   }
+  }
+ ]
+}

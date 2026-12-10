@@ -1,0 +1,635 @@
+{
+ "title": "Auf einem Bein passen",
+ "code": "UE-524",
+ "kind": "Übungsform",
+ "focuses": [
+  "Erwärmung",
+  "Koordination",
+  "Ballannahme"
+ ],
+ "age_groups": [
+  "F-Jugend",
+  "E-Jugend",
+  "D-Jugend",
+  "C-Jugend",
+  "B-Jugend",
+  "A-Jugend",
+  "Amateure"
+ ],
+ "altersbereiche": [
+  "U9-U11",
+  "U12-U14",
+  "U15-U17",
+  "U18+"
+ ],
+ "duration_minutes": 15,
+ "players_min": 4,
+ "players_max": 20,
+ "field_size": "Paare, 6 m Abstand",
+ "description": "Zwei Partner stehen sich in sechs Metern Abstand gegenüber, beide auf einem Bein. Einer wirft, der andere spielt mit der Innenseite zurück in die Hände, ohne den zweiten Fuß abzusetzen. Nach zehn Würfen wird das Bein gewechselt, dann die Rollen. Das schult Gleichgewicht und Stabilität in Knie und Sprunggelenk.",
+ "organisation": [
+  "Aufbauen: Kein Feld nötig. Die Paare verteilen sich mit genug Platz zueinander, Abstand zum Partner sechs Meter.",
+  "Verteilen: Immer zwei Spieler mit einem Ball, einer von Team Neon, einer von Team Rot. Der Trainer steht mit Ersatzbällen am Rand.",
+  "Ablauf: Beide stehen auf einem Bein. Rot wirft von unten, Neon spielt mit der Innenseite zurück in die Hände. Der zweite Fuß bleibt in der Luft.",
+  "Wertung/Wechsel: Zehn Würfe, dann Bein wechseln, dann Rollen tauschen. Jüngere: kürzerer Abstand, kurz absetzen erlaubt. Ältere: Fassung zwei."
+ ],
+ "organisation_show": [
+  "lines",
+  "cones",
+  "players",
+  "balls,arrows"
+ ],
+ "coaching_points": [
+  "Standbein leicht gebeugt",
+  "Knie über dem Fuß, nicht nach innen",
+  "Oberkörper ruhig, Bauch fest",
+  "Genau in die Hände spielen"
+ ],
+ "materials": [
+  "1 Ball pro Paar",
+  "Leibchen in zwei Farben",
+  "Ersatzbälle"
+ ],
+ "access": "abo",
+ "hidden": true,
+ "wartet_auf_ton": true,
+ "say_intro": "Auf einem Bein passen. Ein Aufwärmen für Gleichgewicht und stabile Gelenke, immer zu zweit. Hier siehst du drei Paare, es dürfen gern mehr sein.",
+ "board": {
+  "lines": [],
+  "cones": [],
+  "goals": [],
+  "players": [
+   {
+    "id": "n1",
+    "team": "a",
+    "x": 40,
+    "y": 12,
+    "label": "1"
+   },
+   {
+    "id": "n2",
+    "team": "a",
+    "x": 40,
+    "y": 30,
+    "label": "2"
+   },
+   {
+    "id": "n3",
+    "team": "a",
+    "x": 40,
+    "y": 48,
+    "label": "3"
+   },
+   {
+    "id": "r11",
+    "team": "b",
+    "x": 60,
+    "y": 12,
+    "label": "11"
+   },
+   {
+    "id": "r12",
+    "team": "b",
+    "x": 60,
+    "y": 30,
+    "label": "12"
+   },
+   {
+    "id": "r13",
+    "team": "b",
+    "x": 60,
+    "y": 48,
+    "label": "13"
+   },
+   {
+    "id": "T",
+    "team": "c",
+    "x": 84,
+    "y": 12,
+    "label": "T"
+   }
+  ],
+  "balls": [
+   {
+    "id": "b1",
+    "x": 60.6,
+    "y": 12.6
+   },
+   {
+    "id": "b2",
+    "x": 60.6,
+    "y": 30.6
+   },
+   {
+    "id": "b3",
+    "x": 60.6,
+    "y": 48.6
+   },
+   {
+    "id": "s1",
+    "x": 88,
+    "y": 12.6
+   },
+   {
+    "id": "s2",
+    "x": 88,
+    "y": 15.2
+   }
+  ],
+  "steps": [
+   {
+    "label": "Beide auf einem Bein, Rot wirft",
+    "say": "Die Paare stehen sich in sechs Metern Abstand gegenüber, beide auf einem Bein. Der Rote wirft den Ball von unten zu.",
+    "moves": [
+     {
+      "who": "b1",
+      "to": [
+       40.6,
+       12.6
+      ],
+      "type": "pass",
+      "delay": 5.4
+     },
+     {
+      "who": "b2",
+      "to": [
+       40.6,
+       30.6
+      ],
+      "type": "pass",
+      "delay": 5.4
+     },
+     {
+      "who": "b3",
+      "to": [
+       40.6,
+       48.6
+      ],
+      "type": "pass",
+      "delay": 5.4
+     }
+    ]
+   },
+   {
+    "label": "Innenseite zurück in die Hände",
+    "say": "Sein Partner spielt mit der Innenseite zurück, genau in die Hände. Der zweite Fuß bleibt in der Luft.",
+    "moves": [
+     {
+      "who": "b1",
+      "to": [
+       60.6,
+       12.6
+      ],
+      "type": "pass",
+      "delay": 0.4
+     },
+     {
+      "who": "b2",
+      "to": [
+       60.6,
+       30.6
+      ],
+      "type": "pass",
+      "delay": 0.4
+     },
+     {
+      "who": "b3",
+      "to": [
+       60.6,
+       48.6
+      ],
+      "type": "pass",
+      "delay": 0.4
+     }
+    ]
+   },
+   {
+    "label": "Zehn Würfe, dann wechseln",
+    "say": "So geht's zehnmal hin und her. Dann wird das Bein gewechselt, und danach tauschen die beiden die Rollen.",
+    "moves": [
+     {
+      "who": "b1",
+      "to": [
+       40.6,
+       12.6
+      ],
+      "type": "pass",
+      "delay": 0.4
+     },
+     {
+      "who": "b2",
+      "to": [
+       40.6,
+       30.6
+      ],
+      "type": "pass",
+      "delay": 0.4
+     },
+     {
+      "who": "b3",
+      "to": [
+       40.6,
+       48.6
+      ],
+      "type": "pass",
+      "delay": 0.4
+     },
+     {
+      "who": "b1",
+      "to": [
+       60.6,
+       12.6
+      ],
+      "type": "pass",
+      "delay": 2.2
+     },
+     {
+      "who": "b2",
+      "to": [
+       60.6,
+       30.6
+      ],
+      "type": "pass",
+      "delay": 2.2
+     },
+     {
+      "who": "b3",
+      "to": [
+       60.6,
+       48.6
+      ],
+      "type": "pass",
+      "delay": 2.2
+     }
+    ]
+   }
+  ],
+  "dims": [
+   {
+    "x1": 40,
+    "y1": 58.6,
+    "x2": 60,
+    "y2": 58.6,
+    "text": "6 m"
+   }
+  ]
+ },
+ "versions": [
+  {
+   "label": "Steigerung",
+   "say": "Und jetzt die Steigerung: Flacher Pass statt Wurf.",
+   "title": "Flacher Pass statt Wurf",
+   "text": "Jetzt wird nicht mehr geworfen. Der Partner spielt flach in den Fuß, und auch er bleibt dabei auf einem Bein. Der andere nimmt auf einem Bein an und spielt zurück. Erst wenn der Ball ruhig liegt, kommt der Rückpass.",
+   "board": {
+    "players": [
+     {
+      "id": "n1",
+      "team": "a",
+      "x": 40,
+      "y": 12,
+      "label": "1"
+     },
+     {
+      "id": "n2",
+      "team": "a",
+      "x": 40,
+      "y": 30,
+      "label": "2"
+     },
+     {
+      "id": "n3",
+      "team": "a",
+      "x": 40,
+      "y": 48,
+      "label": "3"
+     },
+     {
+      "id": "r11",
+      "team": "b",
+      "x": 60,
+      "y": 12,
+      "label": "11"
+     },
+     {
+      "id": "r12",
+      "team": "b",
+      "x": 60,
+      "y": 30,
+      "label": "12"
+     },
+     {
+      "id": "r13",
+      "team": "b",
+      "x": 60,
+      "y": 48,
+      "label": "13"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 84,
+      "y": 12,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b1",
+      "x": 60.6,
+      "y": 12.6
+     },
+     {
+      "id": "b2",
+      "x": 60.6,
+      "y": 30.6
+     },
+     {
+      "id": "b3",
+      "x": 60.6,
+      "y": 48.6
+     },
+     {
+      "id": "s1",
+      "x": 88,
+      "y": 12.6
+     },
+     {
+      "id": "s2",
+      "x": 88,
+      "y": 15.2
+     }
+    ],
+    "steps": [
+     {
+      "label": "Flach in den Fuß, annehmen",
+      "say": "Jetzt kommt der Ball flach in den Fuß. Er nimmt auf einem Bein an und legt ihn sich kurz vor.",
+      "moves": [
+       {
+        "who": "b1",
+        "to": [
+         40.6,
+         12.6
+        ],
+        "type": "pass",
+        "delay": 0.4
+       },
+       {
+        "who": "b2",
+        "to": [
+         40.6,
+         30.6
+        ],
+        "type": "pass",
+        "delay": 0.4
+       },
+       {
+        "who": "b3",
+        "to": [
+         40.6,
+         48.6
+        ],
+        "type": "pass",
+        "delay": 0.4
+       },
+       {
+        "who": "n1",
+        "to": [
+         42,
+         12
+        ],
+        "type": "dribbling",
+        "delay": 2.4,
+        "ball": "b1"
+       },
+       {
+        "who": "n2",
+        "to": [
+         42,
+         30
+        ],
+        "type": "dribbling",
+        "delay": 2.4,
+        "ball": "b2"
+       },
+       {
+        "who": "n3",
+        "to": [
+         42,
+         48
+        ],
+        "type": "dribbling",
+        "delay": 2.4,
+        "ball": "b3"
+       }
+      ]
+     },
+     {
+      "label": "Rückpass, immer noch auf einem Bein",
+      "say": "Dann der Rückpass, immer noch auf einem Bein. Erst nach zehn Pässen wird gewechselt.",
+      "moves": [
+       {
+        "who": "b1",
+        "to": [
+         60.6,
+         12.6
+        ],
+        "type": "pass",
+        "delay": 0.4
+       },
+       {
+        "who": "b2",
+        "to": [
+         60.6,
+         30.6
+        ],
+        "type": "pass",
+        "delay": 0.4
+       },
+       {
+        "who": "b3",
+        "to": [
+         60.6,
+         48.6
+        ],
+        "type": "pass",
+        "delay": 0.4
+       }
+      ]
+     }
+    ],
+    "dims": [
+     {
+      "x1": 40,
+      "y1": 58.6,
+      "x2": 60,
+      "y2": 58.6,
+      "text": "6 m"
+     }
+    ]
+   }
+  },
+  {
+   "label": "Steigerung",
+   "say": "Und jetzt die zweite Steigerung, für die Älteren: Vor jedem Pass eine kleine Kniebeuge auf einem Bein.",
+   "title": "Kniebeuge vor jedem Pass",
+   "text": "Vor jedem Rückpass geht der Spieler auf dem Standbein in eine kleine Kniebeuge und kommt wieder hoch. Das Knie zeigt dabei nach vorn, nicht nach innen. Dann kommt der Wurf, und er spielt sauber zurück.",
+   "board": {
+    "players": [
+     {
+      "id": "n1",
+      "team": "a",
+      "x": 40,
+      "y": 12,
+      "label": "1"
+     },
+     {
+      "id": "n2",
+      "team": "a",
+      "x": 40,
+      "y": 30,
+      "label": "2"
+     },
+     {
+      "id": "n3",
+      "team": "a",
+      "x": 40,
+      "y": 48,
+      "label": "3"
+     },
+     {
+      "id": "r11",
+      "team": "b",
+      "x": 60,
+      "y": 12,
+      "label": "11"
+     },
+     {
+      "id": "r12",
+      "team": "b",
+      "x": 60,
+      "y": 30,
+      "label": "12"
+     },
+     {
+      "id": "r13",
+      "team": "b",
+      "x": 60,
+      "y": 48,
+      "label": "13"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 84,
+      "y": 12,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b1",
+      "x": 60.6,
+      "y": 12.6
+     },
+     {
+      "id": "b2",
+      "x": 60.6,
+      "y": 30.6
+     },
+     {
+      "id": "b3",
+      "x": 60.6,
+      "y": 48.6
+     },
+     {
+      "id": "s1",
+      "x": 88,
+      "y": 12.6
+     },
+     {
+      "id": "s2",
+      "x": 88,
+      "y": 15.2
+     }
+    ],
+    "steps": [
+     {
+      "label": "Kleine Kniebeuge, dann der Wurf",
+      "say": "Erst eine kleine Kniebeuge auf dem Standbein, das Knie zeigt nach vorn. Dann kommt der Wurf.",
+      "moves": [
+       {
+        "who": "b1",
+        "to": [
+         40.6,
+         12.6
+        ],
+        "type": "pass",
+        "delay": 4.6
+       },
+       {
+        "who": "b2",
+        "to": [
+         40.6,
+         30.6
+        ],
+        "type": "pass",
+        "delay": 4.6
+       },
+       {
+        "who": "b3",
+        "to": [
+         40.6,
+         48.6
+        ],
+        "type": "pass",
+        "delay": 4.6
+       }
+      ]
+     },
+     {
+      "label": "Sauber zurück in die Hände",
+      "say": "Er spielt sauber zurück in die Hände und geht gleich in die nächste Kniebeuge.",
+      "moves": [
+       {
+        "who": "b1",
+        "to": [
+         60.6,
+         12.6
+        ],
+        "type": "pass",
+        "delay": 0.4
+       },
+       {
+        "who": "b2",
+        "to": [
+         60.6,
+         30.6
+        ],
+        "type": "pass",
+        "delay": 0.4
+       },
+       {
+        "who": "b3",
+        "to": [
+         60.6,
+         48.6
+        ],
+        "type": "pass",
+        "delay": 0.4
+       }
+      ]
+     }
+    ],
+    "dims": [
+     {
+      "x1": 40,
+      "y1": 58.6,
+      "x2": 60,
+      "y2": 58.6,
+      "text": "6 m"
+     }
+    ]
+   }
+  }
+ ]
+}

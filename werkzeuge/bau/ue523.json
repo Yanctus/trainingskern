@@ -1,0 +1,840 @@
+{
+ "title": "Sprungparcours mit Ball",
+ "code": "UE-523",
+ "kind": "Übungsform",
+ "focuses": [
+  "Erwärmung",
+  "Koordination",
+  "Passspiel"
+ ],
+ "age_groups": [
+  "F-Jugend",
+  "E-Jugend",
+  "D-Jugend",
+  "C-Jugend",
+  "B-Jugend",
+  "A-Jugend",
+  "Amateure"
+ ],
+ "altersbereiche": [
+  "U9-U11",
+  "U12-U14",
+  "U15-U17",
+  "U18+"
+ ],
+ "duration_minutes": 15,
+ "players_min": 6,
+ "players_max": 18,
+ "field_size": "3 Gassen je 15 m",
+ "description": "Drei Gassen nebeneinander, in jeder vier Minihürden und am Ende ein Partner mit Ball. Die Spieler springen beidbeinig über die Hürden und landen weich, das Knie bleibt über dem Fuß. Dann kommt der Pass vom Partner, sie spielen zurück und laufen locker zum Start. Das schützt Knie und Sprunggelenke und macht warm.",
+ "organisation": [
+  "Aufbauen: Drei Gassen von 15 Metern nebeneinander, in jeder vier Minihürden im Abstand von knapp zwei Metern.",
+  "Verteilen: Pro Gasse zwei bis drei Spieler. Einer steht am Ende der Gasse mit Ball, die anderen starten am Anfang. Der Trainer steht mit Ersatzbällen am Rand.",
+  "Ablauf: Beidbeinig über die vier Hürden, weich landen, Knie über dem Fuß. Dann den Pass vom Partner annehmen, zurückspielen und außen locker zurück zum Start. Der Nächste startet sofort.",
+  "Wertung/Wechsel: Nach drei Durchgängen tauscht der Partner mit einem Springer. Jüngere: niedrigere Hürden oder Hütchen, erst langsam. Ältere: Fassung zwei."
+ ],
+ "organisation_show": [
+  "lines",
+  "cones",
+  "players",
+  "balls,arrows"
+ ],
+ "coaching_points": [
+  "Weich landen, leise Füße",
+  "Knie über dem Fuß, nicht nach innen",
+  "Arme schwingen mit",
+  "Saubere Technik vor Tempo"
+ ],
+ "materials": [
+  "12 Minihürden",
+  "1 Ball pro Gasse",
+  "Ersatzbälle"
+ ],
+ "access": "abo",
+ "hidden": true,
+ "wartet_auf_ton": true,
+ "say_intro": "Sprungparcours mit Ball. Ein Aufwärmen, das die Beine stabil macht. Über vier Minihürden, dann ein Pass mit dem Partner. Hier siehst du sechs Spieler, pro Gasse dürfen es auch drei sein.",
+ "board": {
+  "lines": [
+   {
+    "type": "rect",
+    "x": 26,
+    "y": 8,
+    "w": 48,
+    "h": 42
+   },
+   {
+    "type": "line",
+    "x1": 42,
+    "y1": 8,
+    "x2": 42,
+    "y2": 50,
+    "dashed": true
+   },
+   {
+    "type": "line",
+    "x1": 58,
+    "y1": 8,
+    "x2": 58,
+    "y2": 50,
+    "dashed": true
+   }
+  ],
+  "cones": [
+   {
+    "x": 34,
+    "y": 44,
+    "color": "orange",
+    "shape": "huerde_ou"
+   },
+   {
+    "x": 34,
+    "y": 39,
+    "color": "orange",
+    "shape": "huerde_ou"
+   },
+   {
+    "x": 34,
+    "y": 34,
+    "color": "orange",
+    "shape": "huerde_ou"
+   },
+   {
+    "x": 34,
+    "y": 29,
+    "color": "orange",
+    "shape": "huerde_ou"
+   },
+   {
+    "x": 50,
+    "y": 44,
+    "color": "orange",
+    "shape": "huerde_ou"
+   },
+   {
+    "x": 50,
+    "y": 39,
+    "color": "orange",
+    "shape": "huerde_ou"
+   },
+   {
+    "x": 50,
+    "y": 34,
+    "color": "orange",
+    "shape": "huerde_ou"
+   },
+   {
+    "x": 50,
+    "y": 29,
+    "color": "orange",
+    "shape": "huerde_ou"
+   },
+   {
+    "x": 66,
+    "y": 44,
+    "color": "orange",
+    "shape": "huerde_ou"
+   },
+   {
+    "x": 66,
+    "y": 39,
+    "color": "orange",
+    "shape": "huerde_ou"
+   },
+   {
+    "x": 66,
+    "y": 34,
+    "color": "orange",
+    "shape": "huerde_ou"
+   },
+   {
+    "x": 66,
+    "y": 29,
+    "color": "orange",
+    "shape": "huerde_ou"
+   }
+  ],
+  "goals": [],
+  "players": [
+   {
+    "id": "n1",
+    "team": "a",
+    "x": 34,
+    "y": 54,
+    "label": "1"
+   },
+   {
+    "id": "n3",
+    "team": "a",
+    "x": 50,
+    "y": 54,
+    "label": "3"
+   },
+   {
+    "id": "n5",
+    "team": "a",
+    "x": 66,
+    "y": 54,
+    "label": "5"
+   },
+   {
+    "id": "n2",
+    "team": "a",
+    "x": 34,
+    "y": 10,
+    "label": "2"
+   },
+   {
+    "id": "n4",
+    "team": "a",
+    "x": 50,
+    "y": 10,
+    "label": "4"
+   },
+   {
+    "id": "n6",
+    "team": "a",
+    "x": 66,
+    "y": 10,
+    "label": "6"
+   },
+   {
+    "id": "T",
+    "team": "c",
+    "x": 88,
+    "y": 12,
+    "label": "T"
+   }
+  ],
+  "balls": [
+   {
+    "id": "b2",
+    "x": 34.6,
+    "y": 10.6
+   },
+   {
+    "id": "b4",
+    "x": 50.6,
+    "y": 10.6
+   },
+   {
+    "id": "b6",
+    "x": 66.6,
+    "y": 10.6
+   },
+   {
+    "id": "s1",
+    "x": 92,
+    "y": 12.6
+   },
+   {
+    "id": "s2",
+    "x": 92,
+    "y": 15.2
+   }
+  ],
+  "steps": [
+   {
+    "label": "Beidbeinig über die Hürden",
+    "say": "In allen drei Gassen geht's gleichzeitig los. Beidbeinig über die Hürden, weich landen, das Knie bleibt über dem Fuß.",
+    "moves": [
+     {
+      "who": "n1",
+      "to": [
+       34,
+       25
+      ],
+      "type": "lauf",
+      "delay": 1.2
+     },
+     {
+      "who": "n3",
+      "to": [
+       50,
+       25
+      ],
+      "type": "lauf",
+      "delay": 1.2
+     },
+     {
+      "who": "n5",
+      "to": [
+       66,
+       25
+      ],
+      "type": "lauf",
+      "delay": 1.2
+     }
+    ]
+   },
+   {
+    "label": "Pass annehmen und zurück",
+    "say": "Oben wartet der Partner. Er spielt flach in den Fuß, der Springer nimmt an und spielt zurück.",
+    "moves": [
+     {
+      "who": "b2",
+      "to": [
+       34.6,
+       25.6
+      ],
+      "type": "pass",
+      "delay": 1.6
+     },
+     {
+      "who": "b4",
+      "to": [
+       50.6,
+       25.6
+      ],
+      "type": "pass",
+      "delay": 1.6
+     },
+     {
+      "who": "b6",
+      "to": [
+       66.6,
+       25.6
+      ],
+      "type": "pass",
+      "delay": 1.6
+     },
+     {
+      "who": "b2",
+      "to": [
+       34.6,
+       10.6
+      ],
+      "type": "pass",
+      "delay": 4.0
+     },
+     {
+      "who": "b4",
+      "to": [
+       50.6,
+       10.6
+      ],
+      "type": "pass",
+      "delay": 4.0
+     },
+     {
+      "who": "b6",
+      "to": [
+       66.6,
+       10.6
+      ],
+      "type": "pass",
+      "delay": 4.0
+     }
+    ]
+   },
+   {
+    "label": "Locker außen zurück zum Start",
+    "say": "Dann locker außen zurück zum Start, und gleich geht's wieder los. Nach drei Durchgängen tauscht der Partner mit einem Springer.",
+    "moves": [
+     {
+      "who": "n1",
+      "to": [
+       40,
+       25
+      ],
+      "type": "lauf",
+      "delay": 0.3
+     },
+     {
+      "who": "n3",
+      "to": [
+       56,
+       25
+      ],
+      "type": "lauf",
+      "delay": 0.3
+     },
+     {
+      "who": "n5",
+      "to": [
+       72,
+       25
+      ],
+      "type": "lauf",
+      "delay": 0.3
+     },
+     {
+      "who": "n1",
+      "to": [
+       40,
+       54
+      ],
+      "type": "lauf",
+      "delay": 2.4
+     },
+     {
+      "who": "n3",
+      "to": [
+       56,
+       54
+      ],
+      "type": "lauf",
+      "delay": 2.4
+     },
+     {
+      "who": "n5",
+      "to": [
+       72,
+       54
+      ],
+      "type": "lauf",
+      "delay": 2.4
+     }
+    ]
+   }
+  ],
+  "dims": [
+   {
+    "x1": 80,
+    "y1": 8,
+    "x2": 80,
+    "y2": 50,
+    "text": "15 m"
+   }
+  ]
+ },
+ "versions": [
+  {
+   "label": "Steigerung",
+   "say": "Und jetzt die Steigerung: Seitlich über die Hürden.",
+   "title": "Seitlich über die Hürden",
+   "text": "Die Spieler stehen jetzt seitlich zur Gasse und springen seitwärts über die Hürden, beidbeinig. Auch hier gilt: weich landen, Knie über dem Fuß. Danach drehen sie sich zum Partner und spielen den Pass zurück.",
+   "board": {
+    "players": [
+     {
+      "id": "n1",
+      "team": "a",
+      "x": 34,
+      "y": 54,
+      "label": "1"
+     },
+     {
+      "id": "n3",
+      "team": "a",
+      "x": 50,
+      "y": 54,
+      "label": "3"
+     },
+     {
+      "id": "n5",
+      "team": "a",
+      "x": 66,
+      "y": 54,
+      "label": "5"
+     },
+     {
+      "id": "n2",
+      "team": "a",
+      "x": 34,
+      "y": 10,
+      "label": "2"
+     },
+     {
+      "id": "n4",
+      "team": "a",
+      "x": 50,
+      "y": 10,
+      "label": "4"
+     },
+     {
+      "id": "n6",
+      "team": "a",
+      "x": 66,
+      "y": 10,
+      "label": "6"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 88,
+      "y": 12,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b2",
+      "x": 34.6,
+      "y": 10.6
+     },
+     {
+      "id": "b4",
+      "x": 50.6,
+      "y": 10.6
+     },
+     {
+      "id": "b6",
+      "x": 66.6,
+      "y": 10.6
+     },
+     {
+      "id": "s1",
+      "x": 92,
+      "y": 12.6
+     },
+     {
+      "id": "s2",
+      "x": 92,
+      "y": 15.2
+     }
+    ],
+    "steps": [
+     {
+      "label": "Seitwärts springen",
+      "say": "Jetzt seitlich zur Gasse. Seitwärts über jede Hürde, beidbeinig und leise landen.",
+      "moves": [
+       {
+        "who": "n1",
+        "to": [
+         34,
+         25
+        ],
+        "type": "lauf",
+        "delay": 0.8
+       },
+       {
+        "who": "n3",
+        "to": [
+         50,
+         25
+        ],
+        "type": "lauf",
+        "delay": 0.8
+       },
+       {
+        "who": "n5",
+        "to": [
+         66,
+         25
+        ],
+        "type": "lauf",
+        "delay": 0.8
+       }
+      ]
+     },
+     {
+      "label": "Zum Partner drehen, Pass zurück",
+      "say": "Am Ende dreht er sich zum Partner, nimmt den Pass an und spielt zurück.",
+      "moves": [
+       {
+        "who": "n1",
+        "to": [
+         34,
+         10
+        ],
+        "type": "dreh",
+        "delay": 0.3
+       },
+       {
+        "who": "n3",
+        "to": [
+         50,
+         10
+        ],
+        "type": "dreh",
+        "delay": 0.3
+       },
+       {
+        "who": "n5",
+        "to": [
+         66,
+         10
+        ],
+        "type": "dreh",
+        "delay": 0.3
+       },
+       {
+        "who": "b2",
+        "to": [
+         34.6,
+         25.6
+        ],
+        "type": "pass",
+        "delay": 1.4
+       },
+       {
+        "who": "b4",
+        "to": [
+         50.6,
+         25.6
+        ],
+        "type": "pass",
+        "delay": 1.4
+       },
+       {
+        "who": "b6",
+        "to": [
+         66.6,
+         25.6
+        ],
+        "type": "pass",
+        "delay": 1.4
+       },
+       {
+        "who": "b2",
+        "to": [
+         34.6,
+         10.6
+        ],
+        "type": "pass",
+        "delay": 3.6
+       },
+       {
+        "who": "b4",
+        "to": [
+         50.6,
+         10.6
+        ],
+        "type": "pass",
+        "delay": 3.6
+       },
+       {
+        "who": "b6",
+        "to": [
+         66.6,
+         10.6
+        ],
+        "type": "pass",
+        "delay": 3.6
+       }
+      ]
+     }
+    ],
+    "dims": [
+     {
+      "x1": 80,
+      "y1": 8,
+      "x2": 80,
+      "y2": 50,
+      "text": "15 m"
+     }
+    ]
+   }
+  },
+  {
+   "label": "Steigerung",
+   "say": "Und jetzt die zweite Steigerung, für die Älteren: Einbeinig springen, und nach der Annahme ein Antritt.",
+   "title": "Einbeinig, dann Antritt",
+   "text": "Über die Hürden geht es jetzt einbeinig, bei jedem Durchgang das andere Bein. Die Landung bleibt weich, das Knie stabil. Nach der Annahme folgt ein Antritt von fünf Metern mit Ball, dann der Pass zurück.",
+   "board": {
+    "players": [
+     {
+      "id": "n1",
+      "team": "a",
+      "x": 34,
+      "y": 54,
+      "label": "1"
+     },
+     {
+      "id": "n3",
+      "team": "a",
+      "x": 50,
+      "y": 54,
+      "label": "3"
+     },
+     {
+      "id": "n5",
+      "team": "a",
+      "x": 66,
+      "y": 54,
+      "label": "5"
+     },
+     {
+      "id": "n2",
+      "team": "a",
+      "x": 34,
+      "y": 7,
+      "label": "2"
+     },
+     {
+      "id": "n4",
+      "team": "a",
+      "x": 50,
+      "y": 7,
+      "label": "4"
+     },
+     {
+      "id": "n6",
+      "team": "a",
+      "x": 66,
+      "y": 7,
+      "label": "6"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 88,
+      "y": 12,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b2",
+      "x": 34.6,
+      "y": 7.6
+     },
+     {
+      "id": "b4",
+      "x": 50.6,
+      "y": 7.6
+     },
+     {
+      "id": "b6",
+      "x": 66.6,
+      "y": 7.6
+     },
+     {
+      "id": "s1",
+      "x": 92,
+      "y": 12.6
+     },
+     {
+      "id": "s2",
+      "x": 92,
+      "y": 15.2
+     }
+    ],
+    "steps": [
+     {
+      "label": "Einbeinig über die Hürden",
+      "say": "Jetzt einbeinig über die Hürden. Das Knie bleibt stabil, auch bei der Landung.",
+      "moves": [
+       {
+        "who": "n1",
+        "to": [
+         34,
+         27
+        ],
+        "type": "lauf",
+        "delay": 0.6
+       },
+       {
+        "who": "n3",
+        "to": [
+         50,
+         27
+        ],
+        "type": "lauf",
+        "delay": 0.6
+       },
+       {
+        "who": "n5",
+        "to": [
+         66,
+         27
+        ],
+        "type": "lauf",
+        "delay": 0.6
+       }
+      ]
+     },
+     {
+      "label": "Annahme, fünf Meter Antritt, zurück",
+      "say": "Der Pass kommt, und nach der Annahme geht's fünf Meter mit Tempo nach vorn. Dann spielt er zurück.",
+      "moves": [
+       {
+        "who": "b2",
+        "to": [
+         34.6,
+         27.6
+        ],
+        "type": "pass",
+        "delay": 0.3
+       },
+       {
+        "who": "b4",
+        "to": [
+         50.6,
+         27.6
+        ],
+        "type": "pass",
+        "delay": 0.3
+       },
+       {
+        "who": "b6",
+        "to": [
+         66.6,
+         27.6
+        ],
+        "type": "pass",
+        "delay": 0.3
+       },
+       {
+        "who": "n1",
+        "to": [
+         34,
+         14
+        ],
+        "type": "dribbling",
+        "delay": 2.0,
+        "ball": "b2"
+       },
+       {
+        "who": "n3",
+        "to": [
+         50,
+         14
+        ],
+        "type": "dribbling",
+        "delay": 2.0,
+        "ball": "b4"
+       },
+       {
+        "who": "n5",
+        "to": [
+         66,
+         14
+        ],
+        "type": "dribbling",
+        "delay": 2.0,
+        "ball": "b6"
+       },
+       {
+        "who": "b2",
+        "to": [
+         34.6,
+         7.6
+        ],
+        "type": "pass",
+        "delay": 3.6
+       },
+       {
+        "who": "b4",
+        "to": [
+         50.6,
+         7.6
+        ],
+        "type": "pass",
+        "delay": 3.6
+       },
+       {
+        "who": "b6",
+        "to": [
+         66.6,
+         7.6
+        ],
+        "type": "pass",
+        "delay": 3.6
+       }
+      ]
+     }
+    ],
+    "dims": [
+     {
+      "x1": 80,
+      "y1": 8,
+      "x2": 80,
+      "y2": 50,
+      "text": "15 m"
+     }
+    ]
+   }
+  }
+ ]
+}

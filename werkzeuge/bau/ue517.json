@@ -1,0 +1,859 @@
+{
+ "title": "Die Tore bewachen",
+ "code": "UE-517",
+ "kind": "Spielform",
+ "focuses": [
+  "Erwärmung",
+  "Verteidigen",
+  "Dribbling"
+ ],
+ "age_groups": [
+  "F-Jugend",
+  "E-Jugend",
+  "D-Jugend",
+  "C-Jugend",
+  "B-Jugend",
+  "A-Jugend",
+  "Amateure"
+ ],
+ "altersbereiche": [
+  "U9-U11",
+  "U12-U14",
+  "U15-U17",
+  "U18+"
+ ],
+ "duration_minutes": 15,
+ "players_min": 8,
+ "players_max": 20,
+ "field_size": "25 x 25 m",
+ "description": "Im Feld stehen sechs kleine Hütchentore. Drei Wächter ohne Ball stellen sich in die Tore und dürfen jederzeit in ein anderes springen. Alle anderen dribbeln und suchen freie Tore, jedes Tor gibt einen Punkt. Nach einer Minute sind drei andere die Wächter.",
+ "organisation": [
+  "Aufbauen: Ein Feld von 25 mal 25 Metern mit sechs Hütchentoren, jedes zwei Meter breit, kreuz und quer verteilt.",
+  "Verteilen: Drei Wächter ohne Ball in Rot, alle anderen mit Ball in Neon. Der Trainer steht mit Ersatzbällen am Rand.",
+  "Ablauf: Alle dribbeln gleichzeitig. Die Wächter stellen sich in Tore und dürfen jederzeit umspringen. Wer ein freies Tor findet, dribbelt hindurch, nie zweimal hintereinander durch dasselbe.",
+  "Wertung/Wechsel: Jedes Tor gibt einen Punkt, jeder zählt selbst. Nach einer Minute holen sich die Wächter einen Ball, drei andere bewachen. Jüngere: mehr Tore, ein Wächter weniger. Ältere: Fassung zwei."
+ ],
+ "organisation_show": [
+  "lines",
+  "cones",
+  "players",
+  "balls,arrows"
+ ],
+ "coaching_points": [
+  "Das freie Tor früh suchen",
+  "Ist das Tor zu? Sofort abdrehen",
+  "Nah am Ball bleiben, kleine Schritte",
+  "Wächter: früh ins nächste Tor springen"
+ ],
+ "materials": [
+  "16 Hütchen",
+  "1 Ball pro Spieler",
+  "Leibchen für die Wächter",
+  "Ersatzbälle"
+ ],
+ "access": "abo",
+ "hidden": true,
+ "wartet_auf_ton": true,
+ "say_intro": "Die Tore bewachen. Ein lockeres Aufwärmen mit Ball. Drei Wächter stellen sich in die Tore, alle anderen dribbeln und suchen die freien. Hier siehst du sieben Spieler mit Ball, es dürfen gern mehr sein.",
+ "board": {
+  "lines": [
+   {
+    "type": "rect",
+    "x": 26,
+    "y": 6,
+    "w": 48,
+    "h": 48
+   }
+  ],
+  "cones": [
+   {
+    "x": 26,
+    "y": 6,
+    "color": "orange"
+   },
+   {
+    "x": 74,
+    "y": 6,
+    "color": "orange"
+   },
+   {
+    "x": 26,
+    "y": 54,
+    "color": "orange"
+   },
+   {
+    "x": 74,
+    "y": 54,
+    "color": "orange"
+   },
+   {
+    "x": 37,
+    "y": 12.1,
+    "color": "orange"
+   },
+   {
+    "x": 37,
+    "y": 15.9,
+    "color": "orange"
+   },
+   {
+    "x": 63,
+    "y": 10.1,
+    "color": "orange"
+   },
+   {
+    "x": 63,
+    "y": 13.9,
+    "color": "orange"
+   },
+   {
+    "x": 50,
+    "y": 26.1,
+    "color": "orange"
+   },
+   {
+    "x": 50,
+    "y": 29.9,
+    "color": "orange"
+   },
+   {
+    "x": 33,
+    "y": 34.1,
+    "color": "orange"
+   },
+   {
+    "x": 33,
+    "y": 37.9,
+    "color": "orange"
+   },
+   {
+    "x": 67,
+    "y": 38.1,
+    "color": "orange"
+   },
+   {
+    "x": 67,
+    "y": 41.9,
+    "color": "orange"
+   },
+   {
+    "x": 50,
+    "y": 46.1,
+    "color": "orange"
+   },
+   {
+    "x": 50,
+    "y": 49.9,
+    "color": "orange"
+   }
+  ],
+  "goals": [],
+  "players": [
+   {
+    "id": "n1",
+    "team": "a",
+    "x": 28,
+    "y": 24,
+    "label": "1"
+   },
+   {
+    "id": "n2",
+    "team": "a",
+    "x": 46,
+    "y": 10,
+    "label": "2"
+   },
+   {
+    "id": "n3",
+    "team": "a",
+    "x": 55,
+    "y": 18,
+    "label": "3"
+   },
+   {
+    "id": "n4",
+    "team": "a",
+    "x": 71,
+    "y": 20,
+    "label": "4"
+   },
+   {
+    "id": "n5",
+    "team": "a",
+    "x": 28,
+    "y": 46,
+    "label": "5"
+   },
+   {
+    "id": "n6",
+    "team": "a",
+    "x": 56,
+    "y": 50,
+    "label": "6"
+   },
+   {
+    "id": "n7",
+    "team": "a",
+    "x": 58,
+    "y": 34,
+    "label": "7"
+   },
+   {
+    "id": "r1",
+    "team": "b",
+    "x": 37,
+    "y": 14,
+    "label": "11"
+   },
+   {
+    "id": "r2",
+    "team": "b",
+    "x": 67,
+    "y": 40,
+    "label": "12"
+   },
+   {
+    "id": "r3",
+    "team": "b",
+    "x": 42,
+    "y": 40,
+    "label": "13"
+   },
+   {
+    "id": "T",
+    "team": "c",
+    "x": 16,
+    "y": 10,
+    "label": "T"
+   }
+  ],
+  "balls": [
+   {
+    "id": "b1",
+    "x": 28.6,
+    "y": 24.6
+   },
+   {
+    "id": "b2",
+    "x": 46.6,
+    "y": 10.6
+   },
+   {
+    "id": "b3",
+    "x": 55.6,
+    "y": 18.6
+   },
+   {
+    "id": "b4",
+    "x": 71.6,
+    "y": 20.6
+   },
+   {
+    "id": "b5",
+    "x": 28.6,
+    "y": 46.6
+   },
+   {
+    "id": "b6",
+    "x": 56.6,
+    "y": 50.6
+   },
+   {
+    "id": "b7",
+    "x": 58.6,
+    "y": 34.6
+   },
+   {
+    "id": "s1",
+    "x": 12,
+    "y": 10.6
+   },
+   {
+    "id": "s2",
+    "x": 12,
+    "y": 13.2
+   }
+  ],
+  "steps": [
+   {
+    "label": "Alle dribbeln, die Wächter gehen ins Tor",
+    "say": "Alle mit Ball dribbeln locker durchs Feld. Die drei Roten haben keinen Ball, sie sind die Wächter. Jeder stellt sich in eines der Tore.",
+    "moves": [
+     {
+      "who": "n1",
+      "to": [
+       30,
+       29
+      ],
+      "type": "dribbling",
+      "delay": 0.3,
+      "ball": "b1"
+     },
+     {
+      "who": "n4",
+      "to": [
+       70,
+       28
+      ],
+      "type": "dribbling",
+      "delay": 0.3,
+      "ball": "b4"
+     },
+     {
+      "who": "n5",
+      "to": [
+       34,
+       50
+      ],
+      "type": "dribbling",
+      "delay": 0.3,
+      "ball": "b5"
+     },
+     {
+      "who": "n6",
+      "to": [
+       62,
+       52
+      ],
+      "type": "dribbling",
+      "delay": 0.3,
+      "ball": "b6"
+     },
+     {
+      "who": "r3",
+      "to": [
+       33,
+       36
+      ],
+      "type": "lauf",
+      "delay": 4.6
+     }
+    ]
+   },
+   {
+    "label": "Freies Tor: durch und Punkt",
+    "say": "Wer ein freies Tor sieht, dribbelt hindurch. Hier gleich zwei auf einmal. Jedes Tor gibt einen Punkt.",
+    "moves": [
+     {
+      "who": "n2",
+      "to": [
+       69,
+       13
+      ],
+      "type": "dribbling",
+      "delay": 0.3,
+      "ball": "b2"
+     },
+     {
+      "who": "n3",
+      "to": [
+       54,
+       27
+      ],
+      "type": "dribbling",
+      "delay": 0.3,
+      "ball": "b3"
+     },
+     {
+      "who": "n3",
+      "to": [
+       44,
+       29
+      ],
+      "type": "dribbling",
+      "after": true,
+      "ball": "b3"
+     }
+    ]
+   },
+   {
+    "label": "Wächter springt um, also abdrehen",
+    "say": "Der Nächste will unten durch. Doch der Wächter springt rüber und macht das Tor zu. Also dreht er ab und nimmt das Tor, das gerade frei geworden ist.",
+    "moves": [
+     {
+      "who": "n7",
+      "to": [
+       55,
+       42
+      ],
+      "type": "dribbling",
+      "delay": 0.3,
+      "ball": "b7"
+     },
+     {
+      "who": "r2",
+      "to": [
+       50,
+       48
+      ],
+      "type": "lauf",
+      "delay": 2.6
+     },
+     {
+      "who": "n7",
+      "to": [
+       72,
+       40
+      ],
+      "type": "dribbling",
+      "after": true,
+      "ball": "b7"
+     }
+    ]
+   },
+   {
+    "label": "Nach einer Minute: neue Wächter",
+    "say": "Wer die meisten Punkte hat, gewinnt die Runde. Dann holen sich die Wächter beim Trainer einen Ball, und drei andere sind die neuen Wächter.",
+    "moves": [
+     {
+      "who": "r1",
+      "to": [
+       20,
+       15
+      ],
+      "type": "lauf",
+      "delay": 0.3
+     },
+     {
+      "who": "r3",
+      "to": [
+       21,
+       31
+      ],
+      "type": "lauf",
+      "delay": 0.5
+     },
+     {
+      "who": "r2",
+      "to": [
+       21,
+       46
+      ],
+      "type": "lauf",
+      "delay": 0.7
+     }
+    ]
+   }
+  ],
+  "dims": [
+   {
+    "x1": 26,
+    "y1": 58.6,
+    "x2": 74,
+    "y2": 58.6,
+    "text": "25 m"
+   },
+   {
+    "x1": 82,
+    "y1": 6,
+    "x2": 82,
+    "y2": 54,
+    "text": "25 m"
+   }
+  ]
+ },
+ "versions": [
+  {
+   "label": "Steigerung",
+   "say": "Und jetzt die Steigerung: Die Wächter dürfen den Ball wegspitzeln.",
+   "title": "Wächter dürfen spitzeln",
+   "text": "Die Wächter warten nicht mehr nur im Tor. Kommt einer zu nah, tritt der Wächter heraus und spitzelt den Ball weg. Wer den Ball verliert, holt ihn sich und sucht das nächste freie Tor. Niemand scheidet aus.",
+   "board": {
+    "players": [
+     {
+      "id": "n1",
+      "team": "a",
+      "x": 28,
+      "y": 24,
+      "label": "1"
+     },
+     {
+      "id": "n2",
+      "team": "a",
+      "x": 46,
+      "y": 10,
+      "label": "2"
+     },
+     {
+      "id": "n3",
+      "team": "a",
+      "x": 55,
+      "y": 18,
+      "label": "3"
+     },
+     {
+      "id": "n4",
+      "team": "a",
+      "x": 71,
+      "y": 20,
+      "label": "4"
+     },
+     {
+      "id": "n5",
+      "team": "a",
+      "x": 28,
+      "y": 46,
+      "label": "5"
+     },
+     {
+      "id": "n6",
+      "team": "a",
+      "x": 56,
+      "y": 50,
+      "label": "6"
+     },
+     {
+      "id": "n7",
+      "team": "a",
+      "x": 58,
+      "y": 34,
+      "label": "7"
+     },
+     {
+      "id": "r1",
+      "team": "b",
+      "x": 37,
+      "y": 14,
+      "label": "11"
+     },
+     {
+      "id": "r2",
+      "team": "b",
+      "x": 67,
+      "y": 40,
+      "label": "12"
+     },
+     {
+      "id": "r3",
+      "team": "b",
+      "x": 42,
+      "y": 40,
+      "label": "13"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 16,
+      "y": 10,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b1",
+      "x": 28.6,
+      "y": 24.6
+     },
+     {
+      "id": "b2",
+      "x": 46.6,
+      "y": 10.6
+     },
+     {
+      "id": "b3",
+      "x": 55.6,
+      "y": 18.6
+     },
+     {
+      "id": "b4",
+      "x": 71.6,
+      "y": 20.6
+     },
+     {
+      "id": "b5",
+      "x": 28.6,
+      "y": 46.6
+     },
+     {
+      "id": "b6",
+      "x": 56.6,
+      "y": 50.6
+     },
+     {
+      "id": "b7",
+      "x": 58.6,
+      "y": 34.6
+     },
+     {
+      "id": "s1",
+      "x": 12,
+      "y": 10.6
+     },
+     {
+      "id": "s2",
+      "x": 12,
+      "y": 13.2
+     }
+    ],
+    "steps": [
+     {
+      "label": "Zu nah am Tor, der Wächter spitzelt",
+      "say": "Der Ballführende kommt ans Tor. Der Wächter tritt heraus und spitzelt ihm den Ball weg.",
+      "moves": [
+       {
+        "who": "n7",
+        "to": [
+         62,
+         38
+        ],
+        "type": "dribbling",
+        "delay": 0.3,
+        "ball": "b7"
+       },
+       {
+        "who": "r2",
+        "to": [
+         60,
+         46.5
+        ],
+        "type": "spitzeln",
+        "delay": 2.0,
+        "ball": "b7"
+       }
+      ]
+     },
+     {
+      "label": "Ball holen, nächstes Tor suchen",
+      "say": "Kein Problem. Er holt sich den Ball und sucht sich gleich das nächste freie Tor aus.",
+      "moves": [
+       {
+        "who": "n7",
+        "to": [
+         59.4,
+         45.9
+        ],
+        "type": "lauf",
+        "delay": 0.8
+       },
+       {
+        "who": "n7",
+        "to": [
+         44,
+         48.5
+        ],
+        "type": "dribbling",
+        "after": true,
+        "ball": "b7"
+       }
+      ]
+     }
+    ],
+    "dims": [
+     {
+      "x1": 26,
+      "y1": 58.6,
+      "x2": 74,
+      "y2": 58.6,
+      "text": "25 m"
+     },
+     {
+      "x1": 82,
+      "y1": 6,
+      "x2": 82,
+      "y2": 54,
+      "text": "25 m"
+     }
+    ]
+   }
+  },
+  {
+   "label": "Steigerung",
+   "say": "Und jetzt die zweite Steigerung, für die Älteren: Ein vierter Wächter kommt dazu, und es zählt nur noch der schwache Fuß.",
+   "title": "Vier Wächter, schwacher Fuß",
+   "text": "Jetzt bewachen vier Spieler die Tore. Durchs Tor geht es nur noch mit dem schwachen Fuß, sonst gibt es keinen Punkt. Die Wächter springen schneller um. Wer gut ist, sucht sich das Tor schon, bevor er ankommt.",
+   "board": {
+    "players": [
+     {
+      "id": "n1",
+      "team": "a",
+      "x": 27,
+      "y": 20,
+      "label": "1"
+     },
+     {
+      "id": "n2",
+      "team": "a",
+      "x": 46,
+      "y": 10,
+      "label": "2"
+     },
+     {
+      "id": "n3",
+      "team": "a",
+      "x": 59,
+      "y": 16,
+      "label": "3"
+     },
+     {
+      "id": "n4",
+      "team": "a",
+      "x": 71,
+      "y": 20,
+      "label": "4"
+     },
+     {
+      "id": "n5",
+      "team": "a",
+      "x": 42,
+      "y": 50,
+      "label": "5"
+     },
+     {
+      "id": "n6",
+      "team": "a",
+      "x": 56,
+      "y": 50,
+      "label": "6"
+     },
+     {
+      "id": "r1",
+      "team": "b",
+      "x": 37,
+      "y": 14,
+      "label": "11"
+     },
+     {
+      "id": "r2",
+      "team": "b",
+      "x": 67,
+      "y": 40,
+      "label": "12"
+     },
+     {
+      "id": "r3",
+      "team": "b",
+      "x": 33,
+      "y": 36,
+      "label": "13"
+     },
+     {
+      "id": "r4",
+      "team": "b",
+      "x": 50,
+      "y": 28,
+      "label": "14"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 16,
+      "y": 10,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b1",
+      "x": 27.6,
+      "y": 20.6
+     },
+     {
+      "id": "b2",
+      "x": 46.6,
+      "y": 10.6
+     },
+     {
+      "id": "b3",
+      "x": 59.6,
+      "y": 16.6
+     },
+     {
+      "id": "b4",
+      "x": 71.6,
+      "y": 20.6
+     },
+     {
+      "id": "b5",
+      "x": 42.6,
+      "y": 50.6
+     },
+     {
+      "id": "b6",
+      "x": 56.6,
+      "y": 50.6
+     },
+     {
+      "id": "s1",
+      "x": 12,
+      "y": 10.6
+     },
+     {
+      "id": "s2",
+      "x": 12,
+      "y": 13.2
+     }
+    ],
+    "steps": [
+     {
+      "label": "Vier Wächter, alle dribbeln weiter",
+      "say": "Jetzt stehen vier Wächter in den Toren. Alle anderen dribbeln weiter und suchen die Lücke.",
+      "moves": [
+       {
+        "who": "n2",
+        "to": [
+         52,
+         8
+        ],
+        "type": "dribbling",
+        "delay": 0.3,
+        "ball": "b2"
+       },
+       {
+        "who": "n4",
+        "to": [
+         70,
+         28
+        ],
+        "type": "dribbling",
+        "delay": 0.3,
+        "ball": "b4"
+       },
+       {
+        "who": "n1",
+        "to": [
+         27,
+         28
+        ],
+        "type": "dribbling",
+        "delay": 0.3,
+        "ball": "b1"
+       }
+      ]
+     },
+     {
+      "label": "Schwacher Fuß durchs freie Tor: Punkt",
+      "say": "Unten ist ein Tor frei. Er dribbelt mit dem schwachen Fuß hindurch, und das gibt einen Punkt. Nach einer Minute sind vier andere die Wächter.",
+      "moves": [
+       {
+        "who": "n6",
+        "to": [
+         44,
+         47
+        ],
+        "type": "dribbling",
+        "delay": 0.3,
+        "ball": "b6"
+       }
+      ]
+     }
+    ],
+    "dims": [
+     {
+      "x1": 26,
+      "y1": 58.6,
+      "x2": 74,
+      "y2": 58.6,
+      "text": "25 m"
+     },
+     {
+      "x1": 82,
+      "y1": 6,
+      "x2": 82,
+      "y2": 54,
+      "text": "25 m"
+     }
+    ]
+   }
+  }
+ ]
+}

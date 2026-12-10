@@ -1,0 +1,906 @@
+{
+ "title": "Kettenfangen",
+ "code": "UE-518",
+ "kind": "Spielform",
+ "focuses": [
+  "Erwärmung",
+  "Verteidigen",
+  "Bewegung"
+ ],
+ "age_groups": [
+  "F-Jugend",
+  "E-Jugend",
+  "D-Jugend",
+  "C-Jugend",
+  "B-Jugend",
+  "A-Jugend",
+  "Amateure"
+ ],
+ "altersbereiche": [
+  "U9-U11",
+  "U12-U14",
+  "U15-U17",
+  "U18+"
+ ],
+ "duration_minutes": 15,
+ "players_min": 8,
+ "players_max": 20,
+ "field_size": "20 x 20 m",
+ "description": "Ein Fänger jagt alle anderen. Wen er fängt, der fasst ihn an der Hand, und die Kette fängt gemeinsam weiter. Sind es vier, teilt sich die Kette in zwei Paare. Wer zuletzt übrig ist, ist der neue Fänger.",
+ "organisation": [
+  "Aufbauen: Ein Feld von 20 mal 20 Metern, die Ecken mit Hütchen markiert.",
+  "Verteilen: Ein Fänger mit Leibchen, alle anderen verteilen sich im Feld. Der Trainer steht mit Bällen am Rand.",
+  "Ablauf: Der Fänger fängt durch Berühren. Der Gefangene fasst ihn an der Hand, beide fangen zusammen. Bei vier teilt sich die Kette in zwei Paare. Die Kette lässt nicht los und stellt den Läufern die Wege zu.",
+  "Wertung/Wechsel: Wer zuletzt übrig ist, gewinnt und ist in der nächsten Runde der Fänger. Jüngere: größeres Feld, die Kette darf schon bei drei teilen. Ältere: Fassung zwei."
+ ],
+ "organisation_show": [
+  "lines",
+  "cones",
+  "players",
+  "balls,arrows"
+ ],
+ "coaching_points": [
+  "Kette: zusammen laufen, nicht ziehen",
+  "Läufer in die Ecke drängen",
+  "Läufer: in die Lücken laufen",
+  "Kurze Haken statt langer Sprints"
+ ],
+ "materials": [
+  "4 Hütchen",
+  "1 Leibchen",
+  "1 Ball pro Spieler für die Fassungen"
+ ],
+ "access": "abo",
+ "hidden": true,
+ "wartet_auf_ton": true,
+ "say_intro": "Kettenfangen. Ein Fänger fängt den Ersten, dann laufen beide Hand in Hand und fangen gemeinsam weiter. Hier siehst du acht Läufer, es dürfen gern mehr sein.",
+ "board": {
+  "lines": [
+   {
+    "type": "rect",
+    "x": 26,
+    "y": 6,
+    "w": 48,
+    "h": 48
+   }
+  ],
+  "cones": [
+   {
+    "x": 26,
+    "y": 6,
+    "color": "orange"
+   },
+   {
+    "x": 74,
+    "y": 6,
+    "color": "orange"
+   },
+   {
+    "x": 26,
+    "y": 54,
+    "color": "orange"
+   },
+   {
+    "x": 74,
+    "y": 54,
+    "color": "orange"
+   }
+  ],
+  "goals": [],
+  "players": [
+   {
+    "id": "n1",
+    "team": "a",
+    "x": 30,
+    "y": 10,
+    "label": "1"
+   },
+   {
+    "id": "n2",
+    "team": "a",
+    "x": 44,
+    "y": 12,
+    "label": "2"
+   },
+   {
+    "id": "n3",
+    "team": "a",
+    "x": 60,
+    "y": 16,
+    "label": "3"
+   },
+   {
+    "id": "n4",
+    "team": "a",
+    "x": 40,
+    "y": 30,
+    "label": "4"
+   },
+   {
+    "id": "n5",
+    "team": "a",
+    "x": 30,
+    "y": 40,
+    "label": "5"
+   },
+   {
+    "id": "n6",
+    "team": "a",
+    "x": 40,
+    "y": 48,
+    "label": "6"
+   },
+   {
+    "id": "n7",
+    "team": "a",
+    "x": 64,
+    "y": 46,
+    "label": "7"
+   },
+   {
+    "id": "n8",
+    "team": "a",
+    "x": 73,
+    "y": 30,
+    "label": "8"
+   },
+   {
+    "id": "r11",
+    "team": "b",
+    "x": 50,
+    "y": 30,
+    "label": "11"
+   },
+   {
+    "id": "T",
+    "team": "c",
+    "x": 16,
+    "y": 10,
+    "label": "T"
+   }
+  ],
+  "balls": [
+   {
+    "id": "s1",
+    "x": 12,
+    "y": 10.6
+   },
+   {
+    "id": "s2",
+    "x": 12,
+    "y": 13.2
+   }
+  ],
+  "steps": [
+   {
+    "label": "Ein Fänger, alle laufen los",
+    "say": "Alle laufen locker durchs Feld. Der Rote ist der Fänger. Er läuft los und sucht sich einen aus.",
+    "moves": [
+     {
+      "who": "n1",
+      "to": [
+       32,
+       18
+      ],
+      "type": "lauf",
+      "delay": 0.3
+     },
+     {
+      "who": "n4",
+      "to": [
+       44,
+       24
+      ],
+      "type": "lauf",
+      "delay": 0.3
+     },
+     {
+      "who": "n5",
+      "to": [
+       36,
+       34
+      ],
+      "type": "lauf",
+      "delay": 0.3
+     },
+     {
+      "who": "n6",
+      "to": [
+       46,
+       42
+      ],
+      "type": "lauf",
+      "delay": 0.3
+     },
+     {
+      "who": "n7",
+      "to": [
+       58,
+       52
+      ],
+      "type": "lauf",
+      "delay": 0.3
+     },
+     {
+      "who": "n8",
+      "to": [
+       70,
+       40
+      ],
+      "type": "lauf",
+      "delay": 0.3
+     },
+     {
+      "who": "r11",
+      "to": [
+       57,
+       24
+      ],
+      "type": "lauf",
+      "delay": 2.4
+     },
+     {
+      "who": "n3",
+      "to": [
+       66,
+       12
+      ],
+      "type": "lauf",
+      "delay": 2.6
+     }
+    ]
+   },
+   {
+    "label": "Gefangen, er fasst die Hand",
+    "say": "Eine Berührung reicht, gefangen. Jetzt fasst er den Fänger an der Hand.",
+    "moves": [
+     {
+      "who": "n3",
+      "to": [
+       69,
+       9
+      ],
+      "type": "lauf",
+      "delay": 0.2
+     },
+     {
+      "who": "r11",
+      "to": [
+       66.5,
+       11.5
+      ],
+      "type": "lauf",
+      "delay": 0.4
+     }
+    ]
+   },
+   {
+    "label": "Zu zweit den Weg zustellen",
+    "say": "Zu zweit geht's weiter. Die Kette drängt den Nächsten an den Rand, stellt ihm den Weg zu und fängt ihn. Jetzt sind es drei.",
+    "moves": [
+     {
+      "who": "n8",
+      "to": [
+       71,
+       46
+      ],
+      "type": "lauf",
+      "delay": 1.6
+     },
+     {
+      "who": "r11",
+      "to": [
+       64,
+       44
+      ],
+      "type": "lauf",
+      "delay": 1.2
+     },
+     {
+      "who": "n3",
+      "to": [
+       67.5,
+       41.5
+      ],
+      "type": "lauf",
+      "delay": 1.2
+     }
+    ]
+   },
+   {
+    "label": "Die Kette fängt den Vierten",
+    "say": "Zu dritt wird der Platz eng. Die Kette läuft quer und fängt den Vierten.",
+    "moves": [
+     {
+      "who": "n7",
+      "to": [
+       52,
+       51
+      ],
+      "type": "lauf",
+      "delay": 0.3
+     },
+     {
+      "who": "r11",
+      "to": [
+       53,
+       46
+      ],
+      "type": "lauf",
+      "delay": 0.6
+     },
+     {
+      "who": "n3",
+      "to": [
+       56,
+       42
+      ],
+      "type": "lauf",
+      "delay": 0.6
+     },
+     {
+      "who": "n8",
+      "to": [
+       55,
+       50.5
+      ],
+      "type": "lauf",
+      "delay": 0.6
+     }
+    ]
+   },
+   {
+    "label": "Zwei Paare, der Letzte wird Fänger",
+    "say": "Jetzt sind es vier, also teilt sich die Kette in zwei Paare. So geht es weiter, bis nur noch einer übrig ist. Der ist in der nächsten Runde der Fänger.",
+    "moves": [
+     {
+      "who": "r11",
+      "to": [
+       44,
+       32
+      ],
+      "type": "lauf",
+      "delay": 0.3
+     },
+     {
+      "who": "n7",
+      "to": [
+       47.5,
+       33.5
+      ],
+      "type": "lauf",
+      "delay": 0.3
+     },
+     {
+      "who": "n3",
+      "to": [
+       58,
+       32
+      ],
+      "type": "lauf",
+      "delay": 0.3
+     },
+     {
+      "who": "n8",
+      "to": [
+       61.5,
+       33.5
+      ],
+      "type": "lauf",
+      "delay": 0.3
+     }
+    ]
+   }
+  ],
+  "dims": [
+   {
+    "x1": 26,
+    "y1": 58.6,
+    "x2": 74,
+    "y2": 58.6,
+    "text": "20 m"
+   },
+   {
+    "x1": 82,
+    "y1": 6,
+    "x2": 82,
+    "y2": 54,
+    "text": "20 m"
+   }
+  ]
+ },
+ "versions": [
+  {
+   "label": "Steigerung",
+   "say": "Und jetzt die Steigerung: Alle Läufer dribbeln mit Ball.",
+   "title": "Läufer mit Ball",
+   "text": "Jetzt hat jeder Läufer einen Ball und dribbelt. Wer gefangen wird, lässt seinen Ball liegen und geht mit in die Kette. Die Läufer müssen den Ball eng führen und trotzdem schnell die Richtung wechseln.",
+   "board": {
+    "players": [
+     {
+      "id": "n1",
+      "team": "a",
+      "x": 30,
+      "y": 10,
+      "label": "1"
+     },
+     {
+      "id": "n2",
+      "team": "a",
+      "x": 44,
+      "y": 12,
+      "label": "2"
+     },
+     {
+      "id": "n3",
+      "team": "a",
+      "x": 60,
+      "y": 16,
+      "label": "3"
+     },
+     {
+      "id": "n4",
+      "team": "a",
+      "x": 40,
+      "y": 30,
+      "label": "4"
+     },
+     {
+      "id": "n5",
+      "team": "a",
+      "x": 30,
+      "y": 40,
+      "label": "5"
+     },
+     {
+      "id": "n6",
+      "team": "a",
+      "x": 40,
+      "y": 48,
+      "label": "6"
+     },
+     {
+      "id": "n7",
+      "team": "a",
+      "x": 64,
+      "y": 46,
+      "label": "7"
+     },
+     {
+      "id": "n8",
+      "team": "a",
+      "x": 73,
+      "y": 30,
+      "label": "8"
+     },
+     {
+      "id": "r11",
+      "team": "b",
+      "x": 50,
+      "y": 30,
+      "label": "11"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 16,
+      "y": 10,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b1",
+      "x": 30.6,
+      "y": 10.6
+     },
+     {
+      "id": "b2",
+      "x": 44.6,
+      "y": 12.6
+     },
+     {
+      "id": "b3",
+      "x": 60.6,
+      "y": 16.6
+     },
+     {
+      "id": "b4",
+      "x": 40.6,
+      "y": 30.6
+     },
+     {
+      "id": "b5",
+      "x": 30.6,
+      "y": 40.6
+     },
+     {
+      "id": "b6",
+      "x": 40.6,
+      "y": 48.6
+     },
+     {
+      "id": "b7",
+      "x": 64.6,
+      "y": 46.6
+     },
+     {
+      "id": "b8",
+      "x": 73.6,
+      "y": 30.6
+     },
+     {
+      "id": "s1",
+      "x": 12,
+      "y": 10.6
+     },
+     {
+      "id": "s2",
+      "x": 12,
+      "y": 13.2
+     }
+    ],
+    "steps": [
+     {
+      "label": "Alle dribbeln, der Fänger kommt",
+      "say": "Jeder Läufer hat jetzt einen Ball. Alle dribbeln, und der Fänger kommt.",
+      "moves": [
+       {
+        "who": "n1",
+        "to": [
+         34,
+         18
+        ],
+        "type": "dribbling",
+        "delay": 0.3,
+        "ball": "b1"
+       },
+       {
+        "who": "n4",
+        "to": [
+         36,
+         24
+        ],
+        "type": "dribbling",
+        "delay": 0.3,
+        "ball": "b4"
+       },
+       {
+        "who": "n6",
+        "to": [
+         46,
+         44
+        ],
+        "type": "dribbling",
+        "delay": 0.3,
+        "ball": "b6"
+       },
+       {
+        "who": "n7",
+        "to": [
+         60,
+         52
+        ],
+        "type": "dribbling",
+        "delay": 0.3,
+        "ball": "b7"
+       },
+       {
+        "who": "n3",
+        "to": [
+         66,
+         10
+        ],
+        "type": "dribbling",
+        "delay": 0.3,
+        "ball": "b3"
+       },
+       {
+        "who": "r11",
+        "to": [
+         48,
+         18
+        ],
+        "type": "lauf",
+        "delay": 1.4
+       }
+      ]
+     },
+     {
+      "label": "Gefangen: Ball liegen lassen",
+      "say": "Gefangen. Er lässt den Ball liegen und fasst den Fänger an der Hand. Jetzt jagen sie zu zweit die anderen.",
+      "moves": [
+       {
+        "who": "n2",
+        "to": [
+         50,
+         8
+        ],
+        "type": "dribbling",
+        "delay": 0.2,
+        "ball": "b2"
+       },
+       {
+        "who": "r11",
+        "to": [
+         50.5,
+         10.5
+        ],
+        "type": "lauf",
+        "delay": 0.4
+       },
+       {
+        "who": "r11",
+        "to": [
+         58,
+         26
+        ],
+        "type": "lauf",
+        "delay": 3.0
+       },
+       {
+        "who": "n2",
+        "to": [
+         61,
+         23
+        ],
+        "type": "lauf",
+        "delay": 3.0
+       }
+      ]
+     }
+    ],
+    "dims": [
+     {
+      "x1": 26,
+      "y1": 58.6,
+      "x2": 74,
+      "y2": 58.6,
+      "text": "20 m"
+     },
+     {
+      "x1": 82,
+      "y1": 6,
+      "x2": 82,
+      "y2": 54,
+      "text": "20 m"
+     }
+    ]
+   }
+  },
+  {
+   "label": "Steigerung",
+   "say": "Und jetzt die zweite Steigerung, für die Älteren: Das Feld wird kleiner, und wer den Ball verliert, ist auch gefangen.",
+   "title": "Kleines Feld, Ball verloren",
+   "text": "Das Feld schrumpft auf 15 mal 15 Meter, alle Läufer dribbeln. Gefangen ist, wer berührt wird oder den Ball aus dem Feld verliert. Dann geht er ohne Ball mit in die Kette. Die Kette wird so schneller lang, die Läufer brauchen saubere Haken.",
+   "board": {
+    "players": [
+     {
+      "id": "n1",
+      "team": "a",
+      "x": 35,
+      "y": 15,
+      "label": "1"
+     },
+     {
+      "id": "n2",
+      "team": "a",
+      "x": 49,
+      "y": 14,
+      "label": "2"
+     },
+     {
+      "id": "n3",
+      "team": "a",
+      "x": 65,
+      "y": 19,
+      "label": "3"
+     },
+     {
+      "id": "n4",
+      "team": "a",
+      "x": 42,
+      "y": 31,
+      "label": "4"
+     },
+     {
+      "id": "n5",
+      "team": "a",
+      "x": 35,
+      "y": 47,
+      "label": "5"
+     },
+     {
+      "id": "n6",
+      "team": "a",
+      "x": 50,
+      "y": 47,
+      "label": "6"
+     },
+     {
+      "id": "n7",
+      "team": "a",
+      "x": 65,
+      "y": 40,
+      "label": "7"
+     },
+     {
+      "id": "r11",
+      "team": "b",
+      "x": 56,
+      "y": 30,
+      "label": "11"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 16,
+      "y": 10,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b1",
+      "x": 35.6,
+      "y": 15.6
+     },
+     {
+      "id": "b2",
+      "x": 49.6,
+      "y": 14.6
+     },
+     {
+      "id": "b3",
+      "x": 65.6,
+      "y": 19.6
+     },
+     {
+      "id": "b4",
+      "x": 42.6,
+      "y": 31.6
+     },
+     {
+      "id": "b5",
+      "x": 35.6,
+      "y": 47.6
+     },
+     {
+      "id": "b6",
+      "x": 50.6,
+      "y": 47.6
+     },
+     {
+      "id": "b7",
+      "x": 65.6,
+      "y": 40.6
+     },
+     {
+      "id": "s1",
+      "x": 12,
+      "y": 10.6
+     },
+     {
+      "id": "s2",
+      "x": 12,
+      "y": 13.2
+     }
+    ],
+    "steps": [
+     {
+      "label": "Enges Feld, alle mit Ball",
+      "say": "Das Feld ist jetzt kleiner, alle dribbeln. Der Fänger macht Druck, ein Läufer weicht mit Tempo aus.",
+      "moves": [
+       {
+        "who": "n1",
+        "to": [
+         41,
+         18
+        ],
+        "type": "dribbling",
+        "delay": 0.3,
+        "ball": "b1"
+       },
+       {
+        "who": "n6",
+        "to": [
+         46,
+         36
+        ],
+        "type": "dribbling",
+        "delay": 0.3,
+        "ball": "b6"
+       },
+       {
+        "who": "n3",
+        "to": [
+         62,
+         28
+        ],
+        "type": "dribbling",
+        "delay": 0.3,
+        "ball": "b3"
+       },
+       {
+        "who": "r11",
+        "to": [
+         52,
+         41
+        ],
+        "type": "lauf",
+        "delay": 1.0
+       },
+       {
+        "who": "n5",
+        "to": [
+         35,
+         41
+        ],
+        "type": "dribbling",
+        "delay": 1.4,
+        "ball": "b5"
+       }
+      ]
+     },
+     {
+      "label": "Ball verloren, auch gefangen",
+      "say": "Dabei rollt ihm der Ball über die Linie. Das zählt auch als gefangen. Er geht ohne Ball zum Fänger und fasst ihn an der Hand.",
+      "moves": [
+       {
+        "who": "b5",
+        "to": [
+         28,
+         44
+        ],
+        "type": "pass",
+        "delay": 0.3
+       },
+       {
+        "who": "n5",
+        "to": [
+         49.5,
+         43.5
+        ],
+        "type": "lauf",
+        "delay": 2.6
+       }
+      ]
+     }
+    ],
+    "lines": [
+     {
+      "type": "rect",
+      "x": 26,
+      "y": 6,
+      "w": 48,
+      "h": 48
+     },
+     {
+      "type": "rect",
+      "x": 32,
+      "y": 12,
+      "w": 36,
+      "h": 36,
+      "dashed": true
+     }
+    ],
+    "dims": [
+     {
+      "x1": 32,
+      "y1": 58.6,
+      "x2": 68,
+      "y2": 58.6,
+      "text": "15 m"
+     },
+     {
+      "x1": 76,
+      "y1": 12,
+      "x2": 76,
+      "y2": 48,
+      "text": "15 m"
+     }
+    ]
+   }
+  }
+ ]
+}

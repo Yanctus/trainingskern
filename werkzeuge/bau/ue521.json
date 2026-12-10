@@ -1,0 +1,926 @@
+{
+ "title": "Tag und Nacht mit Ball",
+ "code": "UE-521",
+ "kind": "Spielform",
+ "focuses": [
+  "Erwärmung",
+  "Umschalten",
+  "Schnelligkeit"
+ ],
+ "age_groups": [
+  "F-Jugend",
+  "E-Jugend",
+  "D-Jugend",
+  "C-Jugend",
+  "B-Jugend",
+  "A-Jugend",
+  "Amateure"
+ ],
+ "altersbereiche": [
+  "U9-U11",
+  "U12-U14",
+  "U15-U17",
+  "U18+"
+ ],
+ "duration_minutes": 15,
+ "players_min": 6,
+ "players_max": 20,
+ "field_size": "20 x 15 m",
+ "description": "Paare stehen sich an der Mittellinie gegenüber, jeder mit Ball. Der Trainer ruft Neon oder Rot. Das gerufene Team dribbelt hinter seine Linie, das andere lässt den Ball liegen und will fangen. Jeder Fang gibt einen Punkt.",
+ "organisation": [
+  "Aufbauen: Ein Feld von 20 mal 15 Metern mit Mittellinie. Die Linie von Team Neon ist auf der einen Seite, die von Team Rot auf der anderen.",
+  "Verteilen: Paare aus Neon und Rot stehen sich an der Mittellinie gegenüber, zwei, drei Meter Abstand, jeder mit Ball. Der Trainer steht mit Ersatzbällen am Rand.",
+  "Ablauf: Der Trainer ruft Neon oder Rot. Das gerufene Team dribbelt so schnell wie möglich hinter die eigene Linie. Der Partner lässt seinen Ball liegen und will ihn vorher fangen, also berühren.",
+  "Wertung/Wechsel: Jeder Fang gibt einen Punkt. Danach zurück zur Mittellinie, neuer Ruf. Nach ein paar Rufen neue Paare. Jüngere: mehr Abstand zum Partner. Ältere: Fassung zwei."
+ ],
+ "organisation_show": [
+  "lines",
+  "cones",
+  "players",
+  "balls,arrows"
+ ],
+ "coaching_points": [
+  "Beim Ruf sofort reagieren",
+  "Erster Kontakt weg vom Partner",
+  "Fänger: Ball liegen lassen, sofort Tempo",
+  "Mit Tempo hinter die Linie, nicht abbremsen"
+ ],
+ "materials": [
+  "6 Hütchen",
+  "1 Ball pro Spieler",
+  "Leibchen in zwei Farben",
+  "Ersatzbälle"
+ ],
+ "access": "abo",
+ "hidden": true,
+ "wartet_auf_ton": true,
+ "say_intro": "Tag und Nacht mit Ball. Ein Reaktionsspiel zu zweit. Auf den Ruf flieht einer mit Ball, und sein Partner will ihn fangen. Hier siehst du drei Paare, es dürfen gern mehr sein.",
+ "board": {
+  "lines": [
+   {
+    "type": "rect",
+    "x": 20,
+    "y": 8,
+    "w": 60,
+    "h": 45
+   },
+   {
+    "type": "line",
+    "x1": 50,
+    "y1": 8,
+    "x2": 50,
+    "y2": 53,
+    "dashed": true
+   }
+  ],
+  "cones": [
+   {
+    "x": 20,
+    "y": 8,
+    "color": "orange"
+   },
+   {
+    "x": 80,
+    "y": 8,
+    "color": "orange"
+   },
+   {
+    "x": 20,
+    "y": 53,
+    "color": "orange"
+   },
+   {
+    "x": 80,
+    "y": 53,
+    "color": "orange"
+   },
+   {
+    "x": 50,
+    "y": 8,
+    "color": "orange"
+   },
+   {
+    "x": 50,
+    "y": 53,
+    "color": "orange"
+   }
+  ],
+  "goals": [],
+  "players": [
+   {
+    "id": "n1",
+    "team": "a",
+    "x": 45.8,
+    "y": 14,
+    "label": "1"
+   },
+   {
+    "id": "n2",
+    "team": "a",
+    "x": 45.8,
+    "y": 30.5,
+    "label": "2"
+   },
+   {
+    "id": "n3",
+    "team": "a",
+    "x": 45.8,
+    "y": 47,
+    "label": "3"
+   },
+   {
+    "id": "r11",
+    "team": "b",
+    "x": 54.2,
+    "y": 14,
+    "label": "11"
+   },
+   {
+    "id": "r12",
+    "team": "b",
+    "x": 54.2,
+    "y": 30.5,
+    "label": "12"
+   },
+   {
+    "id": "r13",
+    "team": "b",
+    "x": 54.2,
+    "y": 47,
+    "label": "13"
+   },
+   {
+    "id": "T",
+    "team": "c",
+    "x": 8,
+    "y": 4,
+    "label": "T"
+   }
+  ],
+  "balls": [
+   {
+    "id": "b1",
+    "x": 46.4,
+    "y": 14.6
+   },
+   {
+    "id": "b2",
+    "x": 46.4,
+    "y": 31.1
+   },
+   {
+    "id": "b3",
+    "x": 46.4,
+    "y": 47.6
+   },
+   {
+    "id": "b11",
+    "x": 54.8,
+    "y": 14.6
+   },
+   {
+    "id": "b12",
+    "x": 54.8,
+    "y": 31.1
+   },
+   {
+    "id": "b13",
+    "x": 54.8,
+    "y": 47.6
+   },
+   {
+    "id": "s1",
+    "x": 3.5,
+    "y": 4.6
+   },
+   {
+    "id": "s2",
+    "x": 3.5,
+    "y": 7.2
+   }
+  ],
+  "steps": [
+   {
+    "label": "Paare an der Mittellinie",
+    "say": "Die Paare stehen sich an der Mittellinie gegenüber, jeder mit Ball. Links ist die Linie von Team Neon, rechts die von Team Rot. Alle tippen den Ball locker mit der Sohle an.",
+    "moves": [
+     {
+      "who": "n1",
+      "to": [
+       44.2,
+       14
+      ],
+      "type": "dribbling",
+      "delay": 7.4,
+      "ball": "b1"
+     },
+     {
+      "who": "n2",
+      "to": [
+       44.2,
+       30.5
+      ],
+      "type": "dribbling",
+      "delay": 7.4,
+      "ball": "b2"
+     },
+     {
+      "who": "n3",
+      "to": [
+       44.2,
+       47
+      ],
+      "type": "dribbling",
+      "delay": 7.4,
+      "ball": "b3"
+     },
+     {
+      "who": "r11",
+      "to": [
+       55.8,
+       14
+      ],
+      "type": "dribbling",
+      "delay": 7.4,
+      "ball": "b11"
+     },
+     {
+      "who": "r12",
+      "to": [
+       55.8,
+       30.5
+      ],
+      "type": "dribbling",
+      "delay": 7.4,
+      "ball": "b12"
+     },
+     {
+      "who": "r13",
+      "to": [
+       55.8,
+       47
+      ],
+      "type": "dribbling",
+      "delay": 7.4,
+      "ball": "b13"
+     },
+     {
+      "who": "n1",
+      "to": [
+       45.8,
+       14
+      ],
+      "type": "dribbling",
+      "delay": 8.6,
+      "ball": "b1"
+     },
+     {
+      "who": "n2",
+      "to": [
+       45.8,
+       30.5
+      ],
+      "type": "dribbling",
+      "delay": 8.6,
+      "ball": "b2"
+     },
+     {
+      "who": "n3",
+      "to": [
+       45.8,
+       47
+      ],
+      "type": "dribbling",
+      "delay": 8.6,
+      "ball": "b3"
+     },
+     {
+      "who": "r11",
+      "to": [
+       54.2,
+       14
+      ],
+      "type": "dribbling",
+      "delay": 8.6,
+      "ball": "b11"
+     },
+     {
+      "who": "r12",
+      "to": [
+       54.2,
+       30.5
+      ],
+      "type": "dribbling",
+      "delay": 8.6,
+      "ball": "b12"
+     },
+     {
+      "who": "r13",
+      "to": [
+       54.2,
+       47
+      ],
+      "type": "dribbling",
+      "delay": 8.6,
+      "ball": "b13"
+     }
+    ]
+   },
+   {
+    "label": "Ruf Neon: weg zur Linie, Rot jagt",
+    "say": "Der Trainer ruft Neon. Team Neon dribbelt mit Tempo zur eigenen Linie. Die Roten lassen den Ball liegen und jagen hinterher.",
+    "moves": [
+     {
+      "who": "n1",
+      "to": [
+       15,
+       14
+      ],
+      "type": "dribbling",
+      "delay": 1.6,
+      "ball": "b1"
+     },
+     {
+      "who": "n2",
+      "to": [
+       28,
+       30.5
+      ],
+      "type": "dribbling",
+      "delay": 1.6,
+      "ball": "b2"
+     },
+     {
+      "who": "n3",
+      "to": [
+       15,
+       47
+      ],
+      "type": "dribbling",
+      "delay": 1.6,
+      "ball": "b3"
+     },
+     {
+      "who": "r11",
+      "to": [
+       24,
+       14
+      ],
+      "type": "lauf",
+      "delay": 2.6
+     },
+     {
+      "who": "r12",
+      "to": [
+       32,
+       31.5
+      ],
+      "type": "lauf",
+      "delay": 2.6
+     },
+     {
+      "who": "r13",
+      "to": [
+       25,
+       47
+      ],
+      "type": "lauf",
+      "delay": 2.6
+     }
+    ]
+   },
+   {
+    "label": "Gefangen vor der Linie: Punkt",
+    "say": "Zwei sind sicher hinter der Linie. Den in der Mitte erwischt sein Partner kurz davor. Gefangen, das gibt einen Punkt für Team Rot.",
+    "moves": [
+     {
+      "who": "n2",
+      "to": [
+       23,
+       30
+      ],
+      "type": "dribbling",
+      "delay": 1.6,
+      "ball": "b2"
+     },
+     {
+      "who": "r12",
+      "to": [
+       26,
+       31.5
+      ],
+      "type": "lauf",
+      "delay": 1.7
+     }
+    ]
+   },
+   {
+    "label": "Zurück zur Mitte, nächster Ruf",
+    "say": "Alle gehen locker zurück an die Mittellinie und holen sich ihren Ball. Dann kommt der nächste Ruf.",
+    "moves": [
+     {
+      "who": "n1",
+      "to": [
+       45.8,
+       14
+      ],
+      "type": "dribbling",
+      "delay": 0.3,
+      "ball": "b1"
+     },
+     {
+      "who": "n2",
+      "to": [
+       45.8,
+       30.5
+      ],
+      "type": "dribbling",
+      "delay": 0.3,
+      "ball": "b2"
+     },
+     {
+      "who": "n3",
+      "to": [
+       45.8,
+       47
+      ],
+      "type": "dribbling",
+      "delay": 0.3,
+      "ball": "b3"
+     },
+     {
+      "who": "r11",
+      "to": [
+       54.2,
+       14
+      ],
+      "type": "lauf",
+      "delay": 0.6
+     },
+     {
+      "who": "r12",
+      "to": [
+       54.2,
+       30.5
+      ],
+      "type": "lauf",
+      "delay": 0.6
+     },
+     {
+      "who": "r13",
+      "to": [
+       54.2,
+       47
+      ],
+      "type": "lauf",
+      "delay": 0.6
+     }
+    ]
+   }
+  ],
+  "dims": [
+   {
+    "x1": 20,
+    "y1": 58.6,
+    "x2": 80,
+    "y2": 58.6,
+    "text": "20 m"
+   },
+   {
+    "x1": 88,
+    "y1": 8,
+    "x2": 88,
+    "y2": 53,
+    "text": "15 m"
+   }
+  ]
+ },
+ "versions": [
+  {
+   "label": "Steigerung",
+   "say": "Und jetzt die Steigerung: Der Start kommt aus einer anderen Haltung, zum Beispiel mit dem Rücken zum Partner.",
+   "title": "Start mit Rücken zum Partner",
+   "text": "Die Paare starten jetzt aus anderen Haltungen: im Sitzen, im Liegen oder mit dem Rücken zum Partner. Auf den Ruf geht es blitzschnell los, die Fänger müssen sich erst umdrehen. Wer flieht, nimmt den Ball sofort mit.",
+   "board": {
+    "players": [
+     {
+      "id": "n1",
+      "team": "a",
+      "x": 45.8,
+      "y": 14,
+      "label": "1"
+     },
+     {
+      "id": "n2",
+      "team": "a",
+      "x": 45.8,
+      "y": 30.5,
+      "label": "2"
+     },
+     {
+      "id": "n3",
+      "team": "a",
+      "x": 45.8,
+      "y": 47,
+      "label": "3"
+     },
+     {
+      "id": "r11",
+      "team": "b",
+      "x": 54.2,
+      "y": 14,
+      "label": "11"
+     },
+     {
+      "id": "r12",
+      "team": "b",
+      "x": 54.2,
+      "y": 30.5,
+      "label": "12"
+     },
+     {
+      "id": "r13",
+      "team": "b",
+      "x": 54.2,
+      "y": 47,
+      "label": "13"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 8,
+      "y": 4,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b1",
+      "x": 46.4,
+      "y": 14.6
+     },
+     {
+      "id": "b2",
+      "x": 46.4,
+      "y": 31.1
+     },
+     {
+      "id": "b3",
+      "x": 46.4,
+      "y": 47.6
+     },
+     {
+      "id": "b11",
+      "x": 54.8,
+      "y": 14.6
+     },
+     {
+      "id": "b12",
+      "x": 54.8,
+      "y": 31.1
+     },
+     {
+      "id": "b13",
+      "x": 54.8,
+      "y": 47.6
+     },
+     {
+      "id": "s1",
+      "x": 3.5,
+      "y": 4.6
+     },
+     {
+      "id": "s2",
+      "x": 3.5,
+      "y": 7.2
+     }
+    ],
+    "steps": [
+     {
+      "label": "Rücken zum Partner, Neon dreht um",
+      "say": "Alle stehen mit dem Rücken zum Partner. Der Trainer ruft Rot. Die Fänger von Team Neon drehen sich blitzschnell um.",
+      "moves": [
+       {
+        "who": "n1",
+        "to": [
+         60,
+         14
+        ],
+        "type": "dreh",
+        "delay": 3.4
+       },
+       {
+        "who": "n2",
+        "to": [
+         60,
+         30.5
+        ],
+        "type": "dreh",
+        "delay": 3.4
+       },
+       {
+        "who": "n3",
+        "to": [
+         60,
+         47
+        ],
+        "type": "dreh",
+        "delay": 3.4
+       }
+      ]
+     },
+     {
+      "label": "Rot flieht, ein Fang: Punkt",
+      "say": "Rot dribbelt zur eigenen Linie, Neon lässt den Ball liegen und jagt. Einer wird vorher gefangen. Das gibt einen Punkt für Team Neon.",
+      "moves": [
+       {
+        "who": "r11",
+        "to": [
+         85,
+         14
+        ],
+        "type": "dribbling",
+        "delay": 0.3,
+        "ball": "b11"
+       },
+       {
+        "who": "r12",
+        "to": [
+         70,
+         30.5
+        ],
+        "type": "dribbling",
+        "delay": 0.3,
+        "ball": "b12"
+       },
+       {
+        "who": "r13",
+        "to": [
+         85,
+         47
+        ],
+        "type": "dribbling",
+        "delay": 0.3,
+        "ball": "b13"
+       },
+       {
+        "who": "n1",
+        "to": [
+         76,
+         14
+        ],
+        "type": "lauf",
+        "delay": 1.2
+       },
+       {
+        "who": "n2",
+        "to": [
+         67.5,
+         31.5
+        ],
+        "type": "lauf",
+        "delay": 1.2
+       },
+       {
+        "who": "n3",
+        "to": [
+         75,
+         47
+        ],
+        "type": "lauf",
+        "delay": 1.2
+       }
+      ]
+     }
+    ],
+    "dims": [
+     {
+      "x1": 20,
+      "y1": 58.6,
+      "x2": 80,
+      "y2": 58.6,
+      "text": "20 m"
+     },
+     {
+      "x1": 88,
+      "y1": 8,
+      "x2": 88,
+      "y2": 53,
+      "text": "15 m"
+     }
+    ]
+   }
+  },
+  {
+   "label": "Steigerung",
+   "say": "Und jetzt die zweite Steigerung, für die Älteren: Die Fänger dribbeln auch mit Ball.",
+   "title": "Fänger auch mit Ball",
+   "text": "Jetzt behalten auch die Fänger ihren Ball. Sie dribbeln hinterher und müssen fangen, ohne den Ball zu verlieren. Ein Fang zählt nur mit Ball am Fuß. So wird die Ballführung bei hohem Tempo geschult.",
+   "board": {
+    "players": [
+     {
+      "id": "n1",
+      "team": "a",
+      "x": 45.8,
+      "y": 14,
+      "label": "1"
+     },
+     {
+      "id": "n2",
+      "team": "a",
+      "x": 45.8,
+      "y": 30.5,
+      "label": "2"
+     },
+     {
+      "id": "n3",
+      "team": "a",
+      "x": 45.8,
+      "y": 47,
+      "label": "3"
+     },
+     {
+      "id": "r11",
+      "team": "b",
+      "x": 54.2,
+      "y": 14,
+      "label": "11"
+     },
+     {
+      "id": "r12",
+      "team": "b",
+      "x": 54.2,
+      "y": 30.5,
+      "label": "12"
+     },
+     {
+      "id": "r13",
+      "team": "b",
+      "x": 54.2,
+      "y": 47,
+      "label": "13"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 8,
+      "y": 4,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b1",
+      "x": 46.4,
+      "y": 14.6
+     },
+     {
+      "id": "b2",
+      "x": 46.4,
+      "y": 31.1
+     },
+     {
+      "id": "b3",
+      "x": 46.4,
+      "y": 47.6
+     },
+     {
+      "id": "b11",
+      "x": 54.8,
+      "y": 14.6
+     },
+     {
+      "id": "b12",
+      "x": 54.8,
+      "y": 31.1
+     },
+     {
+      "id": "b13",
+      "x": 54.8,
+      "y": 47.6
+     },
+     {
+      "id": "s1",
+      "x": 3.5,
+      "y": 4.6
+     },
+     {
+      "id": "s2",
+      "x": 3.5,
+      "y": 7.2
+     }
+    ],
+    "steps": [
+     {
+      "label": "Ruf Rot: beide mit Ball",
+      "say": "Der Trainer ruft Rot. Rot dribbelt zur Linie, und die Fänger von Neon dribbeln mit Ball hinterher.",
+      "moves": [
+       {
+        "who": "r11",
+        "to": [
+         85,
+         14
+        ],
+        "type": "dribbling",
+        "delay": 1.6,
+        "ball": "b11"
+       },
+       {
+        "who": "r12",
+        "to": [
+         70,
+         30.5
+        ],
+        "type": "dribbling",
+        "delay": 1.6,
+        "ball": "b12"
+       },
+       {
+        "who": "r13",
+        "to": [
+         85,
+         47
+        ],
+        "type": "dribbling",
+        "delay": 1.6,
+        "ball": "b13"
+       },
+       {
+        "who": "n1",
+        "to": [
+         74,
+         14
+        ],
+        "type": "dribbling",
+        "delay": 2.2,
+        "ball": "b1"
+       },
+       {
+        "who": "n2",
+        "to": [
+         64,
+         30.5
+        ],
+        "type": "dribbling",
+        "delay": 2.2,
+        "ball": "b2"
+       },
+       {
+        "who": "n3",
+        "to": [
+         73,
+         47
+        ],
+        "type": "dribbling",
+        "delay": 2.2,
+        "ball": "b3"
+       }
+      ]
+     },
+     {
+      "label": "Fang mit Ball am Fuß: Punkt",
+      "say": "In der Mitte reicht es. Der Fänger berührt ihn und hat den Ball noch am Fuß. Das gibt einen Punkt für Team Neon.",
+      "moves": [
+       {
+        "who": "r12",
+        "to": [
+         76,
+         30.5
+        ],
+        "type": "dribbling",
+        "delay": 0.3,
+        "ball": "b12"
+       },
+       {
+        "who": "n2",
+        "to": [
+         72.5,
+         32
+        ],
+        "type": "dribbling",
+        "delay": 0.5,
+        "ball": "b2"
+       }
+      ]
+     }
+    ],
+    "dims": [
+     {
+      "x1": 20,
+      "y1": 58.6,
+      "x2": 80,
+      "y2": 58.6,
+      "text": "20 m"
+     },
+     {
+      "x1": 88,
+      "y1": 8,
+      "x2": 88,
+      "y2": 53,
+      "text": "15 m"
+     }
+    ]
+   }
+  }
+ ]
+}
