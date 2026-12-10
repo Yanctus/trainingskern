@@ -62,7 +62,7 @@ Der Nutzer ist Norman (Vereinskern). Der App-Code liegt in Base44, nicht in dies
   sonst werden Aufrufe mitgezählt.
 - Ausgeblendete Einheiten geben auch für Admins 404 (bekannter Fehler, noch offen).
 
-## Stand (9.12.2026 – kann veraltet sein, im Zweifel in der Datenbank nachsehen)
+## Stand (10.12.2026 – kann veraltet sein, im Zweifel in der Datenbank nachsehen)
 
 - Live: „Saisonplan E-Jugend – 1 Training pro Woche" `6b181031e00aeacf4624d3af` und
   „Saisonplan D-Jugend – 1 Training pro Woche" `6b181031e00aeacf4624d3b0` (je 42 Wochen).
@@ -70,7 +70,11 @@ Der Nutzer ist Norman (Vereinskern). Der App-Code liegt in Base44, nicht in dies
   Drei Abos hängen noch am alten E-Plan; neu erzeugen erst nach dem Code-Umbau und mit OK.
 - Weitere Pläne: 6 Wochen Ballspaß (F), 6 Wochen Spielverständnis (D), 8 Wochen Grundlagen (E),
   14 Wochen Tempo und Entscheidungen (C+B), 6 Wochen Einzeltraining, 4 Wochen Torwarttraining.
-- Ton: 300 Einheiten sichtbar mit Ton, 123 warten auf Ton, 15 ohne Ton ausgeblendet.
+- U18+ (10.12.2026): 73 neue Einheiten UE-420…UE-492, ausgeblendet mit `wartet_auf_ton`;
+  99 bestehende Übungen zusätzlich als U18+ markiert. GK-10 („DO NOT PUBLISH") nicht gebaut.
+  Nächster freier Code: UE-493. Bericht: werkzeuge/BERICHT.md, Abschnitt U18+.
+- Ton (Stand 9.12. plus U18+): 300 Einheiten sichtbar mit Ton, 196 warten auf Ton
+  (123 + 73 neue U18+), 15 ohne Ton ausgeblendet.
   Bei 119 älteren (UE-074…UE-200, UE-205) sagt der Ton noch „Neon/Rot"; neu einsprechen nur mit OK.
 
 ## Offene Code-Arbeit
