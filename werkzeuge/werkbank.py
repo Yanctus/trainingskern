@@ -166,6 +166,12 @@ def svg(board, titel):
                         pos[m["who"]] = t or ran
                         pos[m["ball"]] = [pos[m["who"]][0] + 0.6, pos[m["who"]][1] + 0.6]
                 continue
+            if m.get("type") == "ruf" and f:
+                # Zuruf: Sprechblase über dem Kopf (in der App), hier als Schild über der Figur
+                fc = {"gruen": "#2fd36a", "gelb": "#ffd400", "rot": "#ff2d2d", "orange": "#ff5500", "neon": "#d4ff00", "blau": "#3fb4ff", "pink": "#ff5fd2"}.get(m.get("farbe"), "#fff")
+                o.append(f'<rect x="{f[0]*10-45}" y="{f[1]*10-78}" width="90" height="30" rx="15" fill="{fc}" stroke="#111" stroke-width="3"/>'
+                         f'<text x="{f[0]*10}" y="{f[1]*10-56}" text-anchor="middle" fill="#111" font-size="20" font-weight="700" font-family="sans-serif">{m.get("text","")}</text>')
+                continue
             if not f or not t:
                 continue
             if m.get("type") == "dreh":

@@ -499,3 +499,24 @@ UE-521 | Tag und Nacht mit Ball | https://trainingskern.de/einheiten/6b1af8397c4
 UE-522 | Auf Pfiff ins andere Feld | https://trainingskern.de/einheiten/6b1af8397c4fc61060a879c3 | pruefen 0/0, passbahn 0, blickpruefung 0, vergleichen 0, Blatt angesehen | Langes Feld quer (30 x 15 m); bei mehr Spielern fünf gegen drei bis acht gegen vier; F1 Rollentausch über Laufwege gezeigt, Farben bleiben |
 UE-523 | Sprungparcours mit Ball | https://trainingskern.de/einheiten/6b1af8397c4fc61060a879c4 | pruefen 0/0, passbahn 0, blickpruefung 0, vergleichen 0, Blatt angesehen | Zwei Spieler je Gasse gezeigt, im Text bis drei; nur Längen-Maßlinie; in F2 stehen die Partner am Gassenende knapp außerhalb (Platz für fünf Meter Antritt) |
 UE-524 | Auf einem Bein passen | https://trainingskern.de/einheiten/6b1af8397c4fc61060a879c5 | pruefen 0/0, passbahn 0, blickpruefung 0, vergleichen 0, Blatt angesehen | Kein Feld, keine Hütchen; Wurf als Pass gezeichnet; Einbeinstand und Kniebeuge nur im Text; „ohne das Standbein abzusetzen“ als „ohne den zweiten Fuß abzusetzen“ formuliert |
+
+## Zuruf über dem Trainer (10.12.2026)
+
+Neu in der App: Bewegungstyp `ruf`. Ruft der Trainer etwas (Farbe, Zahl, Richtung, Kommando, Pfiff),
+erscheint über seinem Kopf eine Sprechblase, bei Farben in der passenden Farbe
+(`farbe`: gruen, gelb, rot, orange = Team Rot, neon, blau, pink; ohne Farbe = weiß).
+Gilt in der Erklär-Animation (Stage) und im Platz-Modus/Plan-Spieler (LivePitch).
+Ohne `dauer` bleibt die Blase bis zum Ende des Schritts. Texte über 7 Zeichen werden etwas kleiner gezeichnet.
+Im Bau: `ruf("T", "Grün", "gruen", delay=1.0)` aus `bau/hilfe.py`; `regeln.py` prüft Text (höchstens 14 Zeichen) und Farbe.
+Der Ton bleibt gültig, weil nur Bewegungen dazukommen, kein Satz geändert wird.
+
+Eingetragen: 122 Zurufe in 63 Einheiten (alle Sätze mit „ruft“, „Zuruf“, „Pfiff“, „pfeift“, „Kommando“ geprüft):
+- Farben: UE-493 (Grün, Gelb, Rot, Blau), UE-117, 206, 207, 262, 264, 321, 459, 520, 521.
+- Zahlen und Ansagen: UE-288, 294, 335, 368, 397, 514; Richtungen/Kommandos: UE-106, 111, 205, 251, 259, 262, 280, 283,
+  302, 321, 364, 427, 496, 498, 502, 503, UE-009 („Pressing!“).
+- „Los!“ bei Startsignal ohne genanntes Wort: UE-004, 007, 013, 043, 105, 112, 144, 148, 221, 251, 260, 261, 302, 414.
+- „Pfiff!“: UE-049, 127, 128, 129, 131, 133, 136, 142, 207, 323, 329, 332, 366, 379, 417, 422, 427, 460, 494, 495, 516, 522.
+- Bewusst nicht: Rufe von Spielern („Meiner!“, „Ich gehe!“ u. a.), unbestimmte Sätze („ruft die nächste Farbe“),
+  UE-250/UE-469 (Trainer ruft einen Springer bzw. ein Muster ohne Wort), UE-491 (unklar, wer ruft).
+- Prüfung: alle 63 aus der Datenbank zurückgelesen, 0 Abweichungen; Regelprüfung unverändert; 117 Rufe mit dem
+  echten App-Code gebaut; UE-493 und UE-264 lokal angesehen. Sichtbar/ausgeblendet und Ton-Status unverändert.

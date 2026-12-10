@@ -78,6 +78,8 @@ Der Nutzer ist Norman (Vereinskern). Der App-Code liegt in Base44, nicht in dies
 - Aufwärmen (10.12.2026): 32 neue Aufwärmübungen UE-493…UE-524 (alle Altersbereiche), ausgeblendet mit `wartet_auf_ton`.
   Nach dem Einsprechen: in den Saisonplänen E/D die 30 unpassenden Aufwärm-Blöcke ersetzen (nur 12 von 42 sind echte
   Aufwärmübungen). Nächster freier Code: UE-525. Bericht: werkzeuge/BERICHT.md, Abschnitt Aufwärmübungen.
+- Zuruf (10.12.2026): Bewegung `ruf` zeigt eine Sprechblase über dem Trainer (Farbe, Zahl, Kommando, Pfiff);
+  in 63 Einheiten eingetragen. Neue Einheiten mit Zurufen bekommen sie gleich mit (`ruf()` in bau/hilfe.py).
 - Ton (Stand 9.12. plus U18+): 300 Einheiten sichtbar mit Ton, 228 warten auf Ton
   (123 + 73 neue U18+ + 32 Aufwärmen), 15 ohne Ton ausgeblendet.
   Bei 119 älteren (UE-074…UE-200, UE-205) sagt der Ton noch „Neon/Rot"; neu einsprechen nur mit OK.

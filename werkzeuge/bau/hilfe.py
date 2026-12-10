@@ -62,3 +62,11 @@ def ecken(x, y, w, h): return [C(x, y), C(x + w, y), C(x, y + h), C(x + w, y + h
 def dims(x1, x2, y1, y2, tb, tr, rx=None):
     return [{"x1": x1, "y1": 58.6, "x2": x2, "y2": 58.6, "text": tb}, {"x1": rx or x2 + 8, "y1": y1, "x2": rx or x2 + 8, "y2": y2, "text": tr}]
 ORG = ["lines", "cones", "players", "balls,arrows"]
+# Zuruf (App ab 10.12.2026): Sprechblase über dem Kopf von who, z. B. ruf("T", "Grün", "gruen"). farbe: gruen, gelb, rot (Ampel),
+# orange (= Team Rot), neon, blau, pink; ohne farbe weiß (Zahlen, „Pfiff“, „Wechsel“). Ohne dauer steht sie bis zum Schrittende.
+# delay so wählen, dass die Blase kommt, wenn der Satz den Ruf nennt. Was danach mit after kommt, startet 0,4 s nach dem Ruf.
+def ruf(who, text, farbe=None, **k):
+    m = {"who": who, "type": "ruf", "text": text}
+    if farbe: m["farbe"] = farbe
+    m.update({a: b for a, b in k.items() if b is not None})
+    return m

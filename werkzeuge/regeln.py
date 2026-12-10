@@ -8,7 +8,8 @@ KINDS = {"Übungsform", "Spielform", "Taktik"}  # Taktik = Erklärung eines Spie
 FOCUSES = {"Dribbling", "Passspiel", "Ballannahme", "Torschuss", "1 gegen 1", "Zusammenspiel", "Umschalten", "Verteidigen",
            "Koordination", "Bewegung", "Schnelligkeit", "Kondition", "Erwärmung"}
 AGES = {"Bambini", "F-Jugend", "E-Jugend", "D-Jugend", "C-Jugend", "B-Jugend", "A-Jugend", "Amateure"}
-MOVES = {"pass", "lauf", "dribbling", "blick", "dreh", "option", "spitzeln", "abnehmen"}  # option = Anspielstation (dünner Pfeil, bewegt niemanden)  # blick = Schulterblick (Kegel, bewegt niemanden)
+MOVES = {"pass", "lauf", "dribbling", "blick", "dreh", "option", "spitzeln", "abnehmen", "ruf"}  # ruf = Zuruf: Sprechblase über who (text, farbe)
+# option = Anspielstation (dünner Pfeil, bewegt niemanden)  # blick = Schulterblick (Kegel, bewegt niemanden)
 SAY_START = re.compile(r"^(Kapitel (zwei|drei|vier):|Jetzt zum Coaching-Punkt|Der zweite Coaching-Punkt|Der dritte Coaching-Punkt|Und jetzt die (zweite |dritte )?Steigerung|Und jetzt das Umschalten)")
 
 
@@ -28,7 +29,8 @@ ERLAUBT = {
     "cones": {"x", "y", "color", "shape", "id"}, "goals": {"x", "y", "side", "size"}, "balls": {"id", "x", "y"}, "arrows": {"from", "to", "type", "bend"},
     "labels": {"x", "y", "text"}, "steps": {"label", "say", "moves"}, "dims": {"x1", "y1", "x2", "y2", "text"},
 }
-ERLAUBT_MOVE = {"who", "ball", "to", "from", "type", "bend", "delay", "after", "weite", "dauer", "von"}
+ERLAUBT_MOVE = {"who", "ball", "to", "from", "type", "bend", "delay", "after", "weite", "dauer", "von", "text", "farbe"}
+RUF_FARBEN = {"gruen", "gelb", "rot", "orange", "neon", "blau", "pink"}
 ERLAUBT_BOARD = set(ERLAUBT) | {"sketch_steps", "massstab"}  # massstab "gross": Großfeld quer, Figuren 0,72-mal so groß
 ERLAUBT_UNIT = {"title", "code", "kind", "focuses", "age_groups", "altersbereiche", "tags", "wartet_auf_ton", "zeit", "aufrufe", "duration_minutes", "players_min", "players_max", "field_size", "description",
                 "organisation", "organisation_show", "coaching_points", "progression", "materials", "access", "hidden", "board", "say_intro",
@@ -73,6 +75,8 @@ def board_regeln(b, name, fassung):
                     out.append(f"{name}: Schritt {si + 1}: {key} '{m[key]}' gibt es nicht")
             if m.get("type") in ("spitzeln", "abnehmen") and not m.get("ball"):
                 out.append(f"{name}: Schritt {si + 1}: {m['type']} braucht ball (der Ball, um den es geht)")
+            if m.get("type") == "ruf" and (not (m.get("text") or "").strip() or len(m.get("text") or "") > 14 or (m.get("farbe") and m["farbe"] not in RUF_FARBEN)):
+                out.append(f"{name}: Schritt {si + 1}: ruf braucht text (höchstens 14 Zeichen) und farbe aus {sorted(RUF_FARBEN)} oder keine")
             if m.get("type") == "spitzeln" and not m.get("to"):
                 out.append(f"{name}: Schritt {si + 1}: spitzeln braucht to (wohin der Ball rollt)")
             if m.get("type") not in MOVES:
