@@ -26,10 +26,10 @@ ZL = round(FX1 - 11 * 1.4, 1)          # Torzone: 11 m vor dem Tor von Rot
 LINES = [rect(FX0, FY0, FX1 - FX0, FY1 - FY0), rect(round(FX1 - 7.7, 1), 14.7, 7.7, 25.6), line(ZL, FY0, ZL, FY1)]
 TORE = [{"x": FX0, "y": 27.5, "side": "left", "size": "gross"}, {"x": FX1, "y": 27.5, "side": "right", "size": "gross"}]
 DIMS = [{"x1": FX0, "y1": 58.6, "x2": FX1, "y2": 58.6, "text": "35 m"}]
-T = P("T", "c", 42, 55.3, "T")
-ERSATZ = [B("s1", 45.5, 55.8), B("s2", 48, 55.8)]
-POS = {"k1": (28.3, 27.6), "n8": (31.5, 12), "n10": (33, 43.5), "n11": (51.5, 5), "n9": (50, 27.5), "n7": (50.7, 50),
-       "r16": (40.3, 19.9), "r18": (41.3, 37.2), "r14": (58.3, 21), "r15": (58.5, 34), "k2": (72.1, 27.4)}
+T = P("T", "c", 41.5, 55.3, "T")
+ERSATZ = [B("s1", 45, 55.8), B("s2", 47.5, 55.8)]
+POS = {"k1": (28.3, 27.6), "n8": (31.5, 12), "n10": (33, 43.5), "n11": (50, 5), "n9": (50, 27.5), "n7": (50, 50.5),
+       "r16": (40.3, 19.9), "r18": (41.3, 37.2), "r14": (58.3, 19), "r15": (58.5, 35), "k2": (72.1, 27.4)}
 def tm(i): return "t" if i[0] == "k" else ("a" if i[0] == "n" else "b")
 def sp(**k):
     d = dict(POS); d.update(k)
@@ -49,7 +49,7 @@ N10L = (47, 38)
 N9Z2 = (65, 24)
 
 u = {"title": "Nur per Pass in die Torzone", "code": "UE-468", "kind": "Spielform",
- "focuses": ["Zusammenspiel", "Torschuss", "Passen"], "age_groups": ["A-Jugend", "Amateure"],
+ "focuses": ["Zusammenspiel", "Torschuss", "Passspiel"], "age_groups": ["A-Jugend", "Amateure"],
  "altersbereiche": ["U18+"], "duration_minutes": 15, "players_min": 11, "players_max": 11,
  "field_size": "35 x 35 m",
  "description": "Team Neon greift mit fünf Feldspielern und dem Torwart als tiefem Mann gegen vier Feldspieler von Team Rot an. Vor dem Tor von Rot liegt eine Torzone, in die der Ball nur per Pass hinein darf. Neon kombiniert schnell mit wenigen Kontakten und spielt den Steckpass in die Zone, wenn ein Mitspieler hinter die Kette startet. Erobert Rot den Ball, kontert es auf das Tor von Neon.",
@@ -67,7 +67,7 @@ u = {"title": "Nur per Pass in die Torzone", "code": "UE-468", "kind": "Spielfor
    S("Torwart eröffnet über den Zehner", "Der Torwart von Neon eröffnet und spielt flach auf den Zehner. Der Achter von Rot schiebt rüber.",
      zu("b1", POS["n10"], delay=0.6), mv("r18", (39, 40.5), delay=2.2)),
    S("Raus auf den Flügel, rein zum Neuner", "Der Zehner legt raus auf den Rechtsaußen. Der Neuner kommt entgegen, und der Ball geht sofort rein zu ihm. Sein Innenverteidiger geht mit raus.",
-     zu("b1", POS["n7"], delay=0.4), mv("n9", N9A, delay=2.0), zu("b1", N9A, delay=3.0), mv("r15", (56, 33.5), delay=3.4)),
+     zu("b1", POS["n7"], delay=0.4), mv("r18", (42, 46), delay=1.8), mv("n9", N9A, delay=2.0), zu("b1", N9A, delay=3.0), mv("r15", (56, 33.5), delay=3.4)),
    S("Ablage, Kopf hoch, Steckpass in die Zone", "Der Neuner legt mit dem ersten Kontakt ab auf den Zehner, der nachgerückt ist. Kopf hoch! Der Rechtsaußen startet, und der Zehner spielt ihn direkt in die Zone an.",
      mv("n10", N10A, delay=0.2), bl("n10", fu(N9A), after=True), zu("b1", N10A, after=True),
      bl("n10", [62, 41.4], von=fu(N9A), dauer=1.3, after=True), mv("n7", N7Z, after=True), zu("b1", N7Z, delay=7.0),
@@ -76,9 +76,9 @@ u = {"title": "Nur per Pass in die Torzone", "code": "UE-468", "kind": "Spielfor
      dr("n7", "b1", [66, 40], delay=0.4), ps("b1", [75.1, 31.5], after=True))],
   "dims": DIMS},
  "versions": [
-  V("Coaching-Punkt", "Jetzt zum Coaching-Punkt: Steht Rot auf einer Seite, schnell auf die andere Seite zum freien Mann.", "Seitenwechsel zum freien Mann",
+  V("Coaching-Punkt", "Jetzt zum Coaching-Punkt: Steht Rot auf einer Seite, schnell auf die andere Seite zum freien Mann.", "Seitenwechsel, freier Mann",
     "Neon spielt auf einer Seite, und Rot schiebt mit allen dorthin. Auf der anderen Seite ist dann der Flügelspieler frei. Mit zwei schnellen Pässen über Zehner und Achter kommt der Ball zu ihm. Er spielt sofort in die Zone, bevor Rot wieder rüberschiebt.",
-    sp(n7=(50.7, 50)), [B("b1", *fu(POS["n7"]))] + ERSATZ,
+    sp(), [B("b1", *fu(POS["n7"]))] + ERSATZ,
     [S("Rot schiebt zur Ballseite", "Der Ball ist beim Rechtsaußen. Rot schiebt mit allen vier zur Ballseite. Auf der anderen Seite steht unser Linksaußen jetzt ganz allein.",
        *[mv(i, p, delay=0.6 + 0.3 * n) for n, (i, p) in enumerate(V1R.items())]),
      S("Schneller Seitenwechsel", "Jetzt schnell. Zurück auf den Zehner, quer zum Achter, und der spielt den Linksaußen an. Zwei Kontakte, und der Ball ist auf der anderen Seite.",
