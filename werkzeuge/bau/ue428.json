@@ -1,5 +1,5 @@
 {
- "title": "Treffer zählt erst mit Hütchen",
+ "title": "Treffer zählt nur mit Tennisball",
  "code": "UE-428",
  "kind": "Spielform",
  "focuses": [
@@ -21,12 +21,12 @@
  "players_min": 12,
  "players_max": 15,
  "field_size": "18 x 25 m",
- "description": "Drei Teams auf einem geteilten Feld. In der einen Hälfte spielen Team Neon und Team Rot vier gegen vier auf zwei Minitore, in der anderen läuft das dritte Team durch einen Parcours mit Leiter, Hürden und Ringen. Wer trifft, sprintet sofort in den Parcours und holt ein Hütchen aus dem Stangenviereck in der Mitte. Fängt ihn ein Spieler aus dem Parcours vorher, zählt der Treffer nicht.",
+ "description": "Drei Teams auf einem geteilten Feld. In der einen Hälfte spielen Team Neon und Team Rot vier gegen vier auf zwei Minitore, in der anderen läuft das dritte Team durch einen Parcours mit Leiter, Hürden und Ringen. Wer trifft, sprintet sofort in den Parcours und holt einen Tennisball aus dem Stangenviereck in der Mitte. Fängt ihn ein Spieler aus dem Parcours vorher, zählt der Treffer nicht.",
  "organisation": [
-  "Aufbauen: Ein Feld von 18 mal 25 Metern mit einer Mittellinie. Die eine Hälfte ist das Spielfeld mit zwei Minitoren. In der anderen liegen eine Leiter, sechs Minihürden und vier Ringe. In ihrer Mitte bilden vier Stangen ein Viereck, darin liegen acht Hütchen.",
+  "Aufbauen: Ein Feld von 18 mal 25 Metern mit einer Mittellinie. Die eine Hälfte ist das Spielfeld mit zwei Minitoren. In der anderen liegen eine Leiter, sechs Minihürden und vier Ringe. In ihrer Mitte bilden vier Stangen ein Viereck, darin liegen acht Tennisbälle.",
   "Verteilen: Drei Teams mit je vier Spielern. Team Neon und Team Rot spielen vier gegen vier, das dritte Team läuft durch den Parcours. Der Trainer steht mit Bällen an der Mittellinie.",
-  "Ablauf: Das dritte Team läuft im Kreis durch Leiter, Hürden und Ringe. Wer im Spiel trifft, sprintet in den Parcours und holt ein Hütchen aus dem Viereck. Die Spieler im Parcours versuchen, ihn vorher zu fangen. Im Viereck und auf dem Rückweg ist er sicher. Der Trainer spielt sofort den nächsten Ball ein.",
-  "Wertung und Wechsel: Jedes Hütchen am eigenen Tor gibt einen Punkt. Wird der Torschütze gefangen, zählt sein Treffer nicht. Nach zwei Minuten geht das Team mit weniger Hütchen in den Parcours, das dritte Team spielt."
+  "Ablauf: Das dritte Team läuft im Kreis durch Leiter, Hürden und Ringe. Wer im Spiel trifft, sprintet in den Parcours und holt einen Tennisball aus dem Viereck. Die Spieler im Parcours versuchen, ihn vorher zu fangen. Im Viereck und auf dem Rückweg ist er sicher. Der Trainer spielt sofort den nächsten Ball ein.",
+  "Wertung und Wechsel: Jeder Tennisball am eigenen Tor gibt einen Punkt. Wird der Torschütze gefangen, zählt sein Treffer nicht. Nach zwei Minuten geht das Team mit weniger Tennisbällen in den Parcours, das dritte Team spielt."
  ],
  "organisation_show": [
   "lines",
@@ -46,14 +46,14 @@
   "1 Koordinationsleiter",
   "6 Minihürden",
   "4 Ringe",
-  "8 Hütchen",
+  "8 Tennisbälle",
   "Leibchen in drei Farben",
   "Viele Bälle"
  ],
  "access": "abo",
  "hidden": true,
  "wartet_auf_ton": true,
- "say_intro": "Treffer zählt erst mit Hütchen. Vier gegen vier auf zwei Minitore, und nebenan läuft das dritte Team durch den Parcours. Wer trifft, sprintet rüber und holt ein Hütchen aus der Mitte. Wird er vorher gefangen, zählt der Treffer nicht.",
+ "say_intro": "Treffer zählt nur mit Tennisball. Vier gegen vier auf zwei Minitore, und nebenan läuft das dritte Team durch den Parcours. Wer trifft, sprintet rüber und holt einen Tennisball aus der Mitte. Wird er vorher gefangen, zählt der Treffer nicht.",
  "board": {
   "lines": [
    {
@@ -179,49 +179,57 @@
     "x": 33.5,
     "y": 29.5,
     "color": "neon",
-    "id": "k1"
+    "id": "k1",
+    "shape": "tennisball"
    },
    {
     "x": 26,
     "y": 22.5,
     "color": "neon",
-    "id": "k2"
+    "id": "k2",
+    "shape": "tennisball"
    },
    {
     "x": 31,
     "y": 22,
     "color": "neon",
-    "id": "k3"
+    "id": "k3",
+    "shape": "tennisball"
    },
    {
     "x": 28.5,
     "y": 26.5,
     "color": "neon",
-    "id": "k4"
+    "id": "k4",
+    "shape": "tennisball"
    },
    {
     "x": 25,
     "y": 30,
     "color": "neon",
-    "id": "k5"
+    "id": "k5",
+    "shape": "tennisball"
    },
    {
     "x": 30,
     "y": 31.5,
     "color": "neon",
-    "id": "k6"
+    "id": "k6",
+    "shape": "tennisball"
    },
    {
     "x": 34,
     "y": 25,
     "color": "neon",
-    "id": "k7"
+    "id": "k7",
+    "shape": "tennisball"
    },
    {
     "x": 27.5,
     "y": 34,
     "color": "neon",
-    "id": "k8"
+    "id": "k8",
+    "shape": "tennisball"
    }
   ],
   "players": [
@@ -597,8 +605,8 @@
     ]
    },
    {
-    "label": "Hütchen ans eigene Tor: Punkt",
-    "say": "Er schnappt sich ein Hütchen und läuft zurück. Fangen darf ihn jetzt keiner mehr. Das Hütchen legt er neben das eigene Tor, und das gibt einen Punkt für Team Neon. Rot greift mit dem neuen Ball schon an.",
+    "label": "Tennisball ans eigene Tor: Punkt",
+    "say": "Er schnappt sich einen Tennisball und läuft zurück. Fangen darf ihn jetzt keiner mehr. Den Tennisball legt er neben das eigene Tor, und das gibt einen Punkt für Team Neon. Rot greift mit dem neuen Ball schon an.",
     "moves": [
      {
       "who": "n9",
@@ -871,7 +879,7 @@
      },
      {
       "label": "Frei zurück: Punkt",
-      "say": "Hütchen nehmen und zurück. Auf dem Rückweg darf ihn keiner mehr fangen. Er legt das Hütchen ans eigene Tor, und das gibt einen Punkt für Team Neon.",
+      "say": "Tennisball nehmen und zurück. Auf dem Rückweg darf ihn keiner mehr fangen. Er legt den Tennisball ans eigene Tor, und das gibt einen Punkt für Team Neon.",
       "moves": [
        {
         "who": "n9",
@@ -900,9 +908,9 @@
   },
   {
    "label": "Steigerung",
-   "say": "Und jetzt die Steigerung: Statt Hütchen gibt's ein Eins gegen eins im Parcours.",
+   "say": "Und jetzt die Steigerung: Statt Tennisbällen gibt's ein Eins gegen eins im Parcours.",
    "title": "Eins gegen eins im Parcours",
-   "text": "Die Hütchen und die Ringe kommen raus, an die Grundlinie hinter dem Parcours kommt ein drittes Minitor. Wer im Spiel trifft, bekommt vom Trainer einen neuen Ball und geht ins Eins gegen eins gegen den nächsten Spieler aus dem Parcours. Trifft er auch dort, zählt sein Treffer. Verliert er den Ball oder schießt er vorbei, ist der Treffer weg.",
+   "text": "Die Tennisbälle und die Ringe kommen raus, an die Grundlinie hinter dem Parcours kommt ein drittes Minitor. Wer im Spiel trifft, bekommt vom Trainer einen neuen Ball und geht ins Eins gegen eins gegen den nächsten Spieler aus dem Parcours. Trifft er auch dort, zählt sein Treffer. Verliert er den Ball oder schießt er vorbei, ist der Treffer weg.",
    "board": {
     "players": [
      {

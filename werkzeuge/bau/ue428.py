@@ -6,8 +6,8 @@ import json, sys; sys.path.insert(0, __file__.rsplit("/", 1)[0]); from hilfe imp
 # DREI TEAMS: PDF pink -> Team Neon (3, 6, 7, 9), PDF navy -> Team Rot (neu nummeriert 2, 4, 5, 8, weil die Nummern doppelt
 # sind), PDF gelb (Parcours) -> das dritte Team als neutrale Figuren (10, 11, 12, 14).
 # Der Torschütze trägt die 9 (im PDF die 3), damit er im Text „der Neuner“ heißen kann.
-# TENNISBÄLLE -> HÜTCHEN: Die Tafel kennt keine Tennisbälle. In der Mitte liegen darum acht neonfarbene Hütchen (mit id,
-# sie werden getragen: Lauf mit ball="k1"). Alle Texte sagen „Hütchen“.
+# TENNISBÄLLE wie im Original: acht Tennisbälle (shape "tennisball", mit id, sie werden getragen: Lauf mit ball="k1").
+# Seit 10.12.2026 kennt die Tafel Tennisbälle (vorher standen hier Hütchen).
 # Ablauf nach PDF, Ton und Video (0:25-0:50): Treffer -> Sprint in den Parcours -> der nächste Parcours-Spieler will fangen ->
 # im Stangenviereck sicher -> Hütchen ans eigene Tor. Das Spiel läuft mit einem neuen Ball vom Trainer weiter (Video 0:33).
 # Laufrichtung im Parcours im Original offen: hier Leiter, an der Mittellinie hoch, Hürden, Ringe, immer im Kreis.
@@ -45,8 +45,8 @@ RINGE = [(13.5, 18), (16.5, 23.5), (13.5, 29), (16.5, 34.5)]
 BEUTE = {"k1": (33.5, 29.5), "k2": (26, 22.5), "k3": (31, 22), "k4": (28.5, 26.5), "k5": (25, 30), "k6": (30, 31.5),
          "k7": (34, 25), "k8": (27.5, 34)}
 CONES = [C(x, y, shape="stange") for x, y in STANGEN] + [leiter(29, 46.5)] + [C(x, y, shape="huerde") for x, y in HUERDEN] \
-    + [ring(x, y) for x, y in RINGE] + [C(x, y, "neon", id=i) for i, (x, y) in BEUTE.items()]
-# Steigerung: eigene Geräte (alle mit id), ohne Ringe und ohne Hütchen
+    + [ring(x, y) for x, y in RINGE] + [C(x, y, "neon", id=i, shape="tennisball") for i, (x, y) in BEUTE.items()]
+# Steigerung: eigene Geräte (alle mit id), ohne Ringe und ohne Tennisbälle
 CONES2 = [C(x, y, shape="stange", id=f"st{i}") for i, (x, y) in enumerate(STANGEN, 1)] + [dict(leiter(29, 46.5), id="le1")] \
     + [C(x, y, shape="huerde", id=f"hu{i}") for i, (x, y) in enumerate(HUERDEN, 1)]
 DIMS = dims(FX0, FX1, FY0, FY1, "25 m", "18 m", rx=94)
@@ -55,23 +55,23 @@ W_LEITER = [(21, 46.5), (37, 46.5), ENDE_L]
 W_HOCH = [START_H]
 W_HUERDEN = [(40.5, 8.5), (20, 8.5), ENDE_H]
 W_RINGE = RINGE + [START_L]
-REIN = [[66, 36], [50, 31], [35.5, 30.5]]  # vom Minitor quer durchs Feld bis ans erste Hütchen im Viereck
+REIN = [[66, 36], [50, 31], [35.5, 30.5]]  # vom Minitor quer durchs Feld bis an den ersten Tennisball im Viereck
 HEIM = [[41, 19.5], [63.5, 7]]  # zurück ans eigene Tor (oben)
 
-u = {"title": "Treffer zählt erst mit Hütchen", "code": "UE-428", "kind": "Spielform",
+u = {"title": "Treffer zählt nur mit Tennisball", "code": "UE-428", "kind": "Spielform",
  "focuses": ["Umschalten", "Schnelligkeit", "Koordination"], "age_groups": ["A-Jugend", "Amateure"],
  "altersbereiche": ["U18+"], "tags": ["Vorbereitung"], "duration_minutes": 15, "players_min": 12, "players_max": 15,
  "field_size": "18 x 25 m",
- "description": "Drei Teams auf einem geteilten Feld. In der einen Hälfte spielen Team Neon und Team Rot vier gegen vier auf zwei Minitore, in der anderen läuft das dritte Team durch einen Parcours mit Leiter, Hürden und Ringen. Wer trifft, sprintet sofort in den Parcours und holt ein Hütchen aus dem Stangenviereck in der Mitte. Fängt ihn ein Spieler aus dem Parcours vorher, zählt der Treffer nicht.",
- "organisation": ["Aufbauen: Ein Feld von 18 mal 25 Metern mit einer Mittellinie. Die eine Hälfte ist das Spielfeld mit zwei Minitoren. In der anderen liegen eine Leiter, sechs Minihürden und vier Ringe. In ihrer Mitte bilden vier Stangen ein Viereck, darin liegen acht Hütchen.",
+ "description": "Drei Teams auf einem geteilten Feld. In der einen Hälfte spielen Team Neon und Team Rot vier gegen vier auf zwei Minitore, in der anderen läuft das dritte Team durch einen Parcours mit Leiter, Hürden und Ringen. Wer trifft, sprintet sofort in den Parcours und holt einen Tennisball aus dem Stangenviereck in der Mitte. Fängt ihn ein Spieler aus dem Parcours vorher, zählt der Treffer nicht.",
+ "organisation": ["Aufbauen: Ein Feld von 18 mal 25 Metern mit einer Mittellinie. Die eine Hälfte ist das Spielfeld mit zwei Minitoren. In der anderen liegen eine Leiter, sechs Minihürden und vier Ringe. In ihrer Mitte bilden vier Stangen ein Viereck, darin liegen acht Tennisbälle.",
   "Verteilen: Drei Teams mit je vier Spielern. Team Neon und Team Rot spielen vier gegen vier, das dritte Team läuft durch den Parcours. Der Trainer steht mit Bällen an der Mittellinie.",
-  "Ablauf: Das dritte Team läuft im Kreis durch Leiter, Hürden und Ringe. Wer im Spiel trifft, sprintet in den Parcours und holt ein Hütchen aus dem Viereck. Die Spieler im Parcours versuchen, ihn vorher zu fangen. Im Viereck und auf dem Rückweg ist er sicher. Der Trainer spielt sofort den nächsten Ball ein.",
-  "Wertung und Wechsel: Jedes Hütchen am eigenen Tor gibt einen Punkt. Wird der Torschütze gefangen, zählt sein Treffer nicht. Nach zwei Minuten geht das Team mit weniger Hütchen in den Parcours, das dritte Team spielt."],
+  "Ablauf: Das dritte Team läuft im Kreis durch Leiter, Hürden und Ringe. Wer im Spiel trifft, sprintet in den Parcours und holt einen Tennisball aus dem Viereck. Die Spieler im Parcours versuchen, ihn vorher zu fangen. Im Viereck und auf dem Rückweg ist er sicher. Der Trainer spielt sofort den nächsten Ball ein.",
+  "Wertung und Wechsel: Jeder Tennisball am eigenen Tor gibt einen Punkt. Wird der Torschütze gefangen, zählt sein Treffer nicht. Nach zwei Minuten geht das Team mit weniger Tennisbällen in den Parcours, das dritte Team spielt."],
  "organisation_show": ORG,
  "coaching_points": ["Nach dem Treffer sofort umschalten und lossprinten", "Kopf hoch: Wo ist die Lücke zwischen den Fängern?", "Im Parcours wach bleiben, der Nächste am Mann fängt", "Ball weg? Sofort nachsetzen und zurücklaufen"],
- "materials": ["2 Minitore", "4 Stangen", "1 Koordinationsleiter", "6 Minihürden", "4 Ringe", "8 Hütchen", "Leibchen in drei Farben", "Viele Bälle"],
+ "materials": ["2 Minitore", "4 Stangen", "1 Koordinationsleiter", "6 Minihürden", "4 Ringe", "8 Tennisbälle", "Leibchen in drei Farben", "Viele Bälle"],
  "access": "abo", "hidden": True, "wartet_auf_ton": True,
- "say_intro": "Treffer zählt erst mit Hütchen. Vier gegen vier auf zwei Minitore, und nebenan läuft das dritte Team durch den Parcours. Wer trifft, sprintet rüber und holt ein Hütchen aus der Mitte. Wird er vorher gefangen, zählt der Treffer nicht.",
+ "say_intro": "Treffer zählt nur mit Tennisball. Vier gegen vier auf zwei Minitore, und nebenan läuft das dritte Team durch den Parcours. Wer trifft, sprintet rüber und holt einen Tennisball aus der Mitte. Wird er vorher gefangen, zählt der Treffer nicht.",
  "board": {"lines": LINES, "goals": TORE, "cones": CONES, "players": sp(), "balls": [B("b1", *fu("n6"))] + ERSATZ,
   "steps": [
    # Die delay-Werte folgen dem Sprechtext (etwa 17 Zeichen je Sekunde)
@@ -84,7 +84,7 @@ u = {"title": "Treffer zählt erst mit Hütchen", "code": "UE-428", "kind": "Spi
    S("Sofort rüber in den Parcours", "Der Neuner schaltet sofort um und sprintet rüber in den Parcours. Der Nächste vom dritten Team will ihn fangen, kommt aber zu spät. Im Stangenviereck ist der Neuner sicher. Und der Trainer spielt schon den nächsten Ball zu Team Rot.",
      *kette("n9", REIN, delay=1.0), *kette("t10", [[46.5, 34.5], [41.5, 33.5]], delay=2.7),
      ps("s1", fu("r2"), delay=11.0)),
-   S("Hütchen ans eigene Tor: Punkt", "Er schnappt sich ein Hütchen und läuft zurück. Fangen darf ihn jetzt keiner mehr. Das Hütchen legt er neben das eigene Tor, und das gibt einen Punkt für Team Neon. Rot greift mit dem neuen Ball schon an.",
+   S("Tennisball ans eigene Tor: Punkt", "Er schnappt sich einen Tennisball und läuft zurück. Fangen darf ihn jetzt keiner mehr. Den Tennisball legt er neben das eigene Tor, und das gibt einen Punkt für Team Neon. Rot greift mit dem neuen Ball schon an.",
      *kette("n9", HEIM, delay=1.2, ball="k1"), ps("s1", fu("r4"), delay=9.5), mv("r8", [63, 34], delay=9.8), mv("n6", [68, 18], delay=10.0))],
   "dims": DIMS},
  "versions": [
@@ -95,10 +95,10 @@ u = {"title": "Treffer zählt erst mit Hütchen", "code": "UE-428", "kind": "Spi
        *kette("n9", [[66, 36], [57.5, 32]], delay=1.6), mv("t11", [45.5, 38], delay=6.2), mv("t12", [45, 21.5], delay=6.5)),
      S("Antritt mitten durch", "Jetzt der Antritt, mit Vollgas mitten durch. Beide greifen ins Leere. Zwischen den Stangen ist er sicher.",
        *kette("n9", [[50, 30.5], [35.5, 30.5]], delay=0.8), mv("t11", [43.5, 34], delay=1.6), mv("t12", [43.5, 26], delay=1.6)),
-     S("Frei zurück: Punkt", "Hütchen nehmen und zurück. Auf dem Rückweg darf ihn keiner mehr fangen. Er legt das Hütchen ans eigene Tor, und das gibt einen Punkt für Team Neon.",
+     S("Frei zurück: Punkt", "Tennisball nehmen und zurück. Auf dem Rückweg darf ihn keiner mehr fangen. Er legt den Tennisball ans eigene Tor, und das gibt einen Punkt für Team Neon.",
        *kette("n9", HEIM, delay=1.0, ball="k1"))]),
-  V("Steigerung", "Und jetzt die Steigerung: Statt Hütchen gibt's ein Eins gegen eins im Parcours.", "Eins gegen eins im Parcours",
-    "Die Hütchen und die Ringe kommen raus, an die Grundlinie hinter dem Parcours kommt ein drittes Minitor. Wer im Spiel trifft, bekommt vom Trainer einen neuen Ball und geht ins Eins gegen eins gegen den nächsten Spieler aus dem Parcours. Trifft er auch dort, zählt sein Treffer. Verliert er den Ball oder schießt er vorbei, ist der Treffer weg.",
+  V("Steigerung", "Und jetzt die Steigerung: Statt Tennisbällen gibt's ein Eins gegen eins im Parcours.", "Eins gegen eins im Parcours",
+    "Die Tennisbälle und die Ringe kommen raus, an die Grundlinie hinter dem Parcours kommt ein drittes Minitor. Wer im Spiel trifft, bekommt vom Trainer einen neuen Ball und geht ins Eins gegen eins gegen den nächsten Spieler aus dem Parcours. Trifft er auch dort, zählt sein Treffer. Verliert er den Ball oder schießt er vorbei, ist der Treffer weg.",
     sp(n9=(78, 43), t11=(38.5, 46.5), t14=(16, 20)), [B("b1", *fu(78, 43))] + ERSATZ,
     [S("Treffer, aber noch nicht sicher", "Der Neuner trifft ins Minitor. Sicher ist der Treffer damit noch nicht. Er sprintet rüber an die Mittellinie.",
        ps("b1", [69.8, 52.4], delay=0.5), *kette("n9", [[66, 36], [46, 31]], delay=3.0)),

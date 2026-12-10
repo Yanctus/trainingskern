@@ -80,7 +80,7 @@ def board_regeln(b, name, fassung):
         if len(st.get("label", "")) > 48:
             out.append(f"{name}: Schritt {si + 1}: label ist zu lang für den Bildschirm ({len(st['label'])} Zeichen)")
     # Rückennummern: keine doppelten auf dem Feld (Neon und Rot), ein Trainer
-    nums = [p.get("label") for p in pl if p.get("team") in ("a", "b")]
+    nums = [p.get("label") for p in pl if p.get("team") in ("a", "b", "d", "e")]
     if len(nums) != len(set(nums)):
         out.append(f"{name}: doppelte Rückennummern {sorted({n for n in nums if nums.count(n) > 1})}")
     if sum(1 for p in pl if p.get("team") == "c") != 1:
@@ -255,7 +255,7 @@ def regeln(u):
             out.append(f"{where}: nicht 'abschlagen', sondern 'fangen' (berühren)")
         # Inhaber 22.11.2026: Einzelne Spieler heißen immer „Spieler sieben“, nie „Neon sieben“ oder „Rot vier“
         # (die Nummern sind über beide Teams eindeutig). „Team Neon“/„Team Rot“ bleibt für das Team.
-        m = re.search(r"(?<!Team )\b(Neon|Rot|Orange) (eins|zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn|elf|zwölf|"
+        m = re.search(r"(?<!Team )\b(Neon|Rot|Orange|Blau|Pink) (eins|zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn|elf|zwölf|"
                       r"dreizehn|vierzehn|fünfzehn|sechzehn|siebzehn)\b(?! (Pässe|Pass|Punkte?|Minuten?|Sekunden?|Tore?|Meter|Kontakte?|mal|gegen|plus)\b)", t)
         if m:
             neu = "U18+" in (u.get("altersbereiche") or [])

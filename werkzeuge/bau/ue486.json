@@ -21,7 +21,7 @@
  "description": "Ein schmales Feld mit drei Zonen: zwei Rondo-Felder an den Enden, dazwischen ein Sprintstreifen. Vier Paare spielen, im ersten Feld halten zwei Paare den Ball gegen ein Verteidigerpaar. Nach fünf Pässen geht der Ball rüber zum wartenden Paar, und alle sprinten hinterher. Wer den Ball verliert, verteidigt.",
  "organisation": [
   "Aufbauen: Ein Feld von etwa 9 mal 25 Metern, mit Hütchen in drei Zonen geteilt. An beiden Enden ein Rondo-Feld von etwa 9 mal 9 Metern, in der Mitte der Sprintstreifen.",
-  "Verteilen: Vier Paare in vier Farben. Zwei Paare spielen im linken Feld vier gegen zwei gegen das Verteidigerpaar, das vierte Paar wartet im rechten Feld. Der Trainer steht mit Bällen unten in der Mitte.",
+  "Verteilen: Vier Paare in vier Farben. Team Neon und Team Blau spielen im linken Feld vier gegen zwei gegen Team Rot, Team Pink wartet im rechten Feld. Der Trainer steht mit Bällen unten in der Mitte.",
   "Ablauf: Nach fünf Pässen geht der Ball rüber zum wartenden Paar. Beide Verteidiger sprinten hinterher, ein Angreiferpaar sprintet mit, drüben gibt es wieder vier gegen zwei. Erobern die Verteidiger den Ball, tauschen sie mit dem Paar, das ihn verloren hat.",
   "Wertung: Jede Verlagerung nach fünf Pässen gibt einen Punkt für die zwei Angreiferpaare, jeder Ballgewinn gibt einen Punkt für das Verteidigerpaar. Jedes Paar zählt für sich, geht der Ball ins Aus, bringt der Trainer einen neuen."
  ],
@@ -130,28 +130,28 @@
    },
    {
     "id": "n9",
-    "team": "a",
+    "team": "d",
     "x": 27,
     "y": 44,
     "label": "9"
    },
    {
     "id": "n10",
-    "team": "a",
+    "team": "d",
     "x": 35.5,
     "y": 30,
     "label": "10"
    },
    {
     "id": "n3",
-    "team": "a",
+    "team": "e",
     "x": 79.5,
     "y": 12,
     "label": "3"
    },
    {
     "id": "n2",
-    "team": "a",
+    "team": "e",
     "x": 88,
     "y": 28,
     "label": "2"
@@ -184,7 +184,7 @@
   "steps": [
    {
     "label": "Vier gegen zwei im linken Feld",
-    "say": "Im linken Feld halten zwei Paare den Ball gegen zwei Verteidiger. Kurz und scharf, und alle zählen laut mit: eins, zwei, drei.",
+    "say": "Im linken Feld halten Team Neon und Team Blau den Ball gegen Team Rot. Kurz und scharf, und alle zählen laut mit: eins, zwei, drei.",
     "moves": [
      {
       "who": "b1",
@@ -217,7 +217,7 @@
    },
    {
     "label": "Fünf Pässe, dann rüber",
-    "say": "Vier, fünf. Nach fünf Pässen geht der Ball rüber zu den zwei Wartenden im anderen Feld.",
+    "say": "Vier, fünf. Nach fünf Pässen geht der Ball rüber zu Team Pink im anderen Feld.",
     "moves": [
      {
       "who": "b1",
@@ -250,7 +250,7 @@
    },
    {
     "label": "Alle sprinten rüber",
-    "say": "Die zwei Verteidiger sprinten sofort hinterher. Zwei Angreifer sprinten mit und helfen. Das andere Paar wartet im linken Feld.",
+    "say": "Die zwei Verteidiger sprinten sofort hinterher. Team Blau sprintet mit und hilft. Team Neon wartet im linken Feld.",
     "moves": [
      {
       "who": "r14",
@@ -394,28 +394,28 @@
      },
      {
       "id": "n9",
-      "team": "a",
+      "team": "d",
       "x": 27,
       "y": 44,
       "label": "9"
      },
      {
       "id": "n10",
-      "team": "a",
+      "team": "d",
       "x": 35.5,
       "y": 30,
       "label": "10"
      },
      {
       "id": "n3",
-      "team": "a",
+      "team": "e",
       "x": 79.5,
       "y": 12,
       "label": "3"
      },
      {
       "id": "n2",
-      "team": "a",
+      "team": "e",
       "x": 88,
       "y": 28,
       "label": "2"
@@ -565,28 +565,28 @@
      },
      {
       "id": "n9",
-      "team": "a",
+      "team": "d",
       "x": 18.5,
       "y": 44,
       "label": "9"
      },
      {
       "id": "n10",
-      "team": "a",
+      "team": "d",
       "x": 27,
       "y": 37,
       "label": "10"
      },
      {
       "id": "n3",
-      "team": "a",
+      "team": "e",
       "x": 79.5,
       "y": 12,
       "label": "3"
      },
      {
       "id": "n2",
-      "team": "a",
+      "team": "e",
       "x": 88,
       "y": 28,
       "label": "2"
@@ -652,7 +652,7 @@
      },
      {
       "label": "Vier, fünf, langer Sprint",
-      "say": "Vier, fünf, und rüber zum wartenden Paar. Jetzt ist der Weg viel weiter, und alle sprinten hinterher, so schnell sie können.",
+      "say": "Vier, fünf, und rüber zu Team Pink. Jetzt ist der Weg viel weiter, und alle sprinten hinterher, so schnell sie können.",
       "moves": [
        {
         "who": "b1",

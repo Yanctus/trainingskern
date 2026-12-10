@@ -3,8 +3,8 @@ import json, sys; sys.path.insert(0, __file__.rsplit("/", 1)[0]); from hilfe imp
 # (sechs außen an den Seiten des Sechsecks, einer in der Mitte). Fläche 40 x 40 Yards (= 37 m, gerundet 35 x 35 m).
 # Ausrichtung wie im PDF (flache Seiten oben und unten). Das Feld ist in der Breite gestreckt (etwa 1,3-fach), sonst
 # reicht der 3D-Abstand für so viele Figuren nicht.
-# AUF DER TAFEL nur ein Teil der Spieler: vier gegen vier innen plus alle sieben Springer (Regel „sehr viele Spieler“);
-# im Text steht sieben gegen sieben. Team Neon = PDF gelb, Team Rot = PDF hellblau, Springer = PDF dunkelblau (team "t").
+# Seit 10.12.2026 ALLE 21 Spieler auf der Tafel (sieben gegen sieben plus sieben Springer) mit massstab "gross"
+# (Figuren 0,72-mal so groß, 3D-Abstand |dx| >= 5,9 oder |dy| >= 11,2). Vorher stand nur vier gegen vier auf der Tafel. Team Neon = PDF gelb, Team Rot = PDF hellblau, Springer = PDF dunkelblau (team "t").
 # Die Nummern sind keine Positionen (Ballbesitzspiel): im Text nach Rolle und Ort („der Springer oben“, „der Freie“).
 # Ein Trainer statt zwei, unten links neben der Fläche (wie im PDF).
 # Ablauf nach PDF, Ton und Übersicht: fünf Pässe am Stück = ein Punkt, Springer außen spielen direkt, nach fünf Minuten
@@ -24,7 +24,8 @@ HEX = [(20, 27.5), (37, 6), (63, 6), (80, 27.5), (63, 49), (37, 49)]
 OUT = {"k1": (50, 3.5), "k6": (79, 11), "k5": (79, 44), "k4": (50, 50.5), "k3": (21, 44), "k2": (21, 11)}
 POS = {**OUT, "k7": (50, 27.5),
        "n2": (31, 20), "r12": (40, 20), "n3": (60, 20), "r13": (69, 20),
-       "r14": (31, 35.5), "n4": (40, 35.5), "r15": (60, 35.5), "n5": (69, 35.5)}
+       "r14": (31, 35.5), "n4": (40, 35.5), "r15": (60, 35.5), "n5": (69, 35.5),
+       **(INNEN3 := {"n9": (25, 27.5), "n10": (36.5, 8), "n11": (42, 47), "r19": (62, 8.5), "r20": (75, 27.5), "r21": (50, 39)})}
 def team(i): return {"n": "a", "r": "b", "k": "t"}[i[0]]
 def sp(pos=None, **k):
     d = dict(pos or POS); d.update(k)
@@ -40,12 +41,13 @@ N2 = (30, 15.5)        # dorthin läuft sich der Freie links oben frei
 # Fassung 1: jeder Springer außen gehört zu einem Team
 POS1 = {"n6": (50, 3.5), "r16": (79, 11), "n7": (79, 44), "r17": (50, 50.5), "n8": (21, 44), "r18": (21, 11), "k7": (50, 27.5),
         "n2": (31, 20), "r12": (40, 20), "n3": (60, 20), "r13": (69, 20),
-        "r14": (31, 35.5), "n4": (40, 35.5), "r15": (60, 35.5), "n5": (69, 35.5)}
+        "r14": (31, 35.5), "n4": (40, 35.5), "r15": (60, 35.5), "n5": (69, 35.5), **INNEN3}
 REIN = (71, 29)        # dorthin dribbelt der Außenspieler nach dem Tausch
 # Fassung 2: zwei Paare von Rot, Minitore in den Ecken
 POS2 = {**OUT, "k7": (31, 44),
         "n4": (30, 27.5), "r12": (40, 19.5), "r14": (40, 35.5), "n3": (50, 27.5),
-        "r13": (60, 19.5), "r15": (60, 35.5), "n5": (70, 27.5), "n2": (69, 44)}
+        "r13": (60, 19.5), "r15": (60, 35.5), "n5": (70, 27.5), "n2": (69, 44),
+        "n9": (40, 8), "n10": (60, 8), "n11": (60, 47), "r19": (50, 15.5), "r20": (50, 39), "r21": (40, 47)}
 MINI = [{"x": 26, "y": FY0 + 3, "side": "top"}, {"x": 74, "y": FY0 + 3, "side": "top"},
         {"x": 26, "y": FY1 - 3, "side": "bottom"}, {"x": 74, "y": FY1 - 3, "side": "bottom"}]
 ABSCHLUSS = (71, 14)
@@ -63,8 +65,8 @@ u = {"title": "Fünf Pässe im Sechseck", "code": "UE-455", "kind": "Spielform",
  "coaching_points": ["Kopf hoch, bevor der Ball kommt", "Raus aus dem Schatten, frei laufen", "Die Springer nutzen, wenn es eng wird", "Ball weg? Sofort draufgehen"],
  "materials": ["6 Hütchen", "Leibchen in drei Farben", "Viele Bälle"],
  "access": "abo", "hidden": True, "wartet_auf_ton": True,
- "say_intro": "Fünf Pässe im Sechseck. Innen spielen sieben gegen sieben, außen und in der Mitte stehen sieben Springer. Hier siehst du nur vier von jedem Team, damit es übersichtlich bleibt. Wer den Ball hat, spielt mit allen Springern. Für fünf Pässe am Stück gibt's einen Punkt.",
- "board": {"lines": LINES, "goals": [], "cones": CONES, "players": sp(), "balls": [B("b1", *fu("n4"))] + ERSATZ,
+ "say_intro": "Fünf Pässe im Sechseck. Innen spielen sieben gegen sieben, außen und in der Mitte stehen sieben Springer. Wer den Ball hat, spielt mit allen Springern. Für fünf Pässe am Stück gibt's einen Punkt.",
+ "board": {"massstab": "gross", "lines": LINES, "goals": [], "cones": CONES, "players": sp(), "balls": [B("b1", *fu("n4"))] + ERSATZ,
   "steps": [
    # Die delay-Werte folgen dem Sprechtext (etwa 17 Zeichen je Sekunde)
    S("Eins: in die Mitte zum Springer", "Team Neon hat den Ball. Der erste Pass geht flach in die Mitte zum Springer. Eins. Ein Roter läuft ihn sofort an.",

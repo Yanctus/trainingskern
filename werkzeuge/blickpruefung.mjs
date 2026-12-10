@@ -16,7 +16,7 @@ for (const e of alle) {
   let story; try { story = pb.buildStory(e); } catch { continue; }
   story.chapters.forEach((ch) => {
     const play = ch.play, board = ch.board, ids = pb.tokenIds(board);
-    const team = {}; (board.players || []).forEach((p, i) => { team[ids.players[i]] = p.team; });
+    const team = {}; (board.players || []).forEach((p, i) => { team[ids.players[i]] = p.team === "d" || p.team === "e" ? "a" : p.team; }); // Blau und Pink spielen mit Neon gegen Rot
     const spieler = Object.keys(team);
     const posAt = (id, t) => pb.positionAt(play.tracks[id], t);
     const near = (p, t) => spieler.map((id) => [dist(posAt(id, t), p), id]).sort((a, b) => a[0] - b[0])[0] || [99, null];

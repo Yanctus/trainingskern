@@ -97,3 +97,5 @@ Die say-Texte NICHT auflisten.
 - **Dribbeln und blickpruefung:** Nach einem Dribbling liegt der Ball etwa 3,5 Einheiten vor dem Spieler. Steht ein Gegner
   näher an diesem Ball, meldet blickpruefung fälschlich „ohne Ballaktion danach“. Abhilfe: Gegner etwas weiter weg stellen.
 - **Gerechnete delays** (z. B. `0.3 + 0.15 * n`) im Skript mit `round(…, 2)` runden, sonst stehen lange Kommazahlen in der Datei.
+
+- **Seit 10.12.2026:** Teamfarben Blau (`"d"`) und Pink (`"e"`) für drei oder vier Teams, Tennisball mit `tennis(x, y)`. Viele Spieler: `"massstab": "gross"` statt Spieler wegzulassen.

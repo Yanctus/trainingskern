@@ -208,6 +208,9 @@ def svg(board, titel):
         if c.get("shape") == "ring":
             o.append(f'<circle cx="{x}" cy="{y}" r="19" fill="none" stroke="{col}" stroke-width="8"/>')
             continue
+        if c.get("shape") == "tennisball":
+            o.append(f'<circle cx="{x}" cy="{y}" r="9" fill="#d4ff00" stroke="#000" stroke-width="2"/>')
+            continue
         if str(c.get("shape", "")).startswith("huerde"):
             rot = ' transform="rotate(90 %s %s)"' % (x, y) if c.get("shape") == "huerde" else ""
             o.append(f'<g{rot}><rect x="{x-24}" y="{y-9}" width="9" height="18" fill="{col}"/><rect x="{x+15}" y="{y-9}" width="9" height="18" fill="{col}"/>'
@@ -220,7 +223,7 @@ def svg(board, titel):
         o.append(f'<rect x="{x-5}" y="{y-26}" width="10" height="34" fill="{col}"/>' if c.get("shape") == "stange"
                  else f'<path d="M{x-12},{y+10} L{x},{y-14} L{x+12},{y+10}Z" fill="{col}"/>')
     for p in board.get("players") or []:
-        col = {"a": "#c6ff3d", "b": "#ff5a3a", "t": "#eee", "c": "#fff"}.get(p.get("team"), "#999")
+        col = {"a": "#c6ff3d", "b": "#ff5a3a", "d": "#3fb4ff", "e": "#ff5fd2", "t": "#eee", "c": "#fff"}.get(p.get("team"), "#999")
         o.append(f'<circle cx="{p["x"]*10}" cy="{p["y"]*10}" r="23" fill="{col}" stroke="#000" stroke-width="2"/>'
                  f'<text x="{p["x"]*10}" y="{p["y"]*10+8}" text-anchor="middle" font-size="22" font-family="sans-serif">{html.escape(str(p.get("label","")))}</text>')
     for b in board.get("balls") or []:
@@ -270,7 +273,7 @@ body{margin:0;background:#11140d}
 .plane-turf .dt{fill:#d4ff00;font:800 34px sans-serif;text-anchor:middle}
 .plane-turf .lb{font:800 19px sans-serif;letter-spacing:.14em;fill:#ece5d3;opacity:.75;text-anchor:middle}
 .tok{position:absolute;left:0;top:0;width:0;height:0;transform-style:preserve-3d;--up:1;--bib:var(--paper)}
-.tok.t-a{--bib:var(--neon)}.tok.t-b{--bib:var(--cone)}.tok.t-c{--bib:var(--ink)}
+.tok.t-a{--bib:var(--neon)}.tok.t-b{--bib:var(--cone)}.tok.t-c{--bib:var(--ink)}.tok.t-d{--bib:#3fb4ff}.tok.t-e{--bib:#ff5fd2}
 .tok .up{position:absolute;transform-origin:50% 100%;transform:rotateX(calc(var(--up) * -90deg))}
 .tok .up svg{display:block;width:100%;height:100%;overflow:visible}
 .tok.fig .up{left:-43px;top:-143px;width:86px;height:143px}.tok.fig.t-c .up{left:-49px;top:-163px;width:98px;height:163px}
@@ -337,6 +340,9 @@ def html3d(board, titel):
                      + f'<rect x="2" y="2" width="156" height="8" fill="{col}" stroke="#000" stroke-width="2"/><rect x="2" y="44" width="156" height="8" fill="{col}" stroke="#000" stroke-width="2"/>'
                      if sh != "ring" else f'<circle cx="24" cy="24" r="19" fill="none" stroke="{col}" stroke-width="8"/>')
             o.append(f'<div style="position:absolute;left:0;top:0;transform:translate3d({c["x"]*K}px,{c["y"]*K}px,1px)"><svg style="position:absolute;left:{-w/2}px;top:{-h/2}px;transform:{rot}" width="{w}" height="{h}" viewBox="0 0 {w} {h}">{inner}</svg></div>')
+            continue
+        if sh == "tennisball":
+            o.append(f'<div style="position:absolute;left:0;top:0;transform:translate3d({c["x"]*K}px,{c["y"]*K}px,1px)"><svg style="position:absolute;left:-10px;top:-10px" width="20" height="20" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5" fill="#d4ff00" stroke="#0d0d0b" stroke-width="1.8"/></svg></div>')
             continue
         cls = "tok cone" + (" neon" if c.get("color") == "neon" else "") + (" hurdle" if hu else "")
         o.append(f'<div class="{cls}" style="transform:translate3d({c["x"]*K}px,{c["y"]*K}px,0)"><div class="up">{HURDLE if hu else CONE}</div></div>')

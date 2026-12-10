@@ -56,6 +56,8 @@ def C(x, y, c="orange", **k): return {"x": x, "y": y, "color": c, **k}
 # "dummy" Dummy/Mannequin (steht für einen Gegner; nie als Stange oder Hütchen zeichnen).
 def leiter(x, y, senkrecht=False, c="orange"): return C(x, y, c, shape="leiter_ou" if senkrecht else "leiter")
 def ring(x, y, c="orange"): return C(x, y, c, shape="ring")
+def tennis(x, y, **k): return C(x, y, "neon", shape="tennisball", **k)  # Tennisball (seit 10.12.2026)
+# Teams: "a" Neon, "b" Rot, "d" Blau, "e" Pink (seit 10.12.2026, z. B. Paare in vier Farben), "t" neutral, "c" Trainer (genau einer)
 def ecken(x, y, w, h): return [C(x, y), C(x + w, y), C(x, y + h), C(x + w, y + h)]
 def dims(x1, x2, y1, y2, tb, tr, rx=None):
     return [{"x1": x1, "y1": 58.6, "x2": x2, "y2": 58.6, "text": tb}, {"x1": rx or x2 + 8, "y1": y1, "x2": rx or x2 + 8, "y2": y2, "text": tr}]
