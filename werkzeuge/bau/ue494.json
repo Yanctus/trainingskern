@@ -1,0 +1,1126 @@
+{
+ "title": "Auf Pfiff den Ball tauschen",
+ "code": "UE-494",
+ "kind": "Übungsform",
+ "focuses": [
+  "Erwärmung",
+  "Dribbling"
+ ],
+ "age_groups": [
+  "F-Jugend",
+  "E-Jugend",
+  "D-Jugend",
+  "C-Jugend",
+  "B-Jugend",
+  "A-Jugend",
+  "Amateure"
+ ],
+ "altersbereiche": [
+  "U9-U11",
+  "U12-U14",
+  "U15-U17",
+  "U18+"
+ ],
+ "duration_minutes": 15,
+ "players_min": 6,
+ "players_max": 20,
+ "field_size": "20 x 20 m",
+ "description": "Jeder dribbelt mit seinem Ball frei im Feld. Auf Pfiff stoppt jeder seinen Ball mit der Sohle, lässt ihn liegen und läuft zu einem anderen freien Ball. Mit dem dribbelt er sofort weiter, und zum selben Ball darf er nie zurück.",
+ "organisation": [
+  "Aufbauen: Ein Feld von 20 mal 20 Metern, an jeder Ecke ein Hütchen.",
+  "Verteilen: Jeder Spieler hat einen Ball und steht irgendwo im Feld. Hier siehst du sechs Spieler, es dürfen gern mehr sein. Der Trainer steht mit Ersatzbällen am Rand.",
+  "Ablauf: Alle dribbeln frei. Auf Pfiff Sohle drauf, Ball liegen lassen und zu einem anderen freien Ball laufen. Mit dem neuen Ball sofort weiter dribbeln.",
+  "Wertung/Wechsel: Ziel ist, nie zum selben Ball zurückzugehen und schnell wieder in Bewegung zu sein. Erst locker, dann kommen die Pfiffe schneller. Jüngere: größeres Feld, mehr Zeit zwischen den Pfiffen. Ältere: Fassung zwei."
+ ],
+ "organisation_show": [
+  "lines",
+  "cones",
+  "players",
+  "balls,arrows"
+ ],
+ "coaching_points": [
+  "Sohle drauf, der Ball muss liegen bleiben",
+  "Kopf hoch, wo ist ein freier Ball?",
+  "Mit dem ersten Kontakt schon wieder in Bewegung",
+  "Nie zurück zum eigenen Ball"
+ ],
+ "materials": [
+  "4 Hütchen",
+  "1 Ball pro Spieler"
+ ],
+ "access": "abo",
+ "hidden": true,
+ "wartet_auf_ton": true,
+ "say_intro": "Auf Pfiff den Ball tauschen. Jeder dribbelt mit seinem Ball, und beim Pfiff sucht sich jeder schnell einen neuen. Hier siehst du sechs Spieler, es dürfen gern mehr sein.",
+ "board": {
+  "lines": [
+   {
+    "type": "rect",
+    "x": 26,
+    "y": 4,
+    "w": 48,
+    "h": 48
+   }
+  ],
+  "cones": [
+   {
+    "x": 26,
+    "y": 4,
+    "color": "orange"
+   },
+   {
+    "x": 74,
+    "y": 4,
+    "color": "orange"
+   },
+   {
+    "x": 26,
+    "y": 52,
+    "color": "orange"
+   },
+   {
+    "x": 74,
+    "y": 52,
+    "color": "orange"
+   }
+  ],
+  "players": [
+   {
+    "id": "n2",
+    "team": "a",
+    "x": 32,
+    "y": 12,
+    "label": "2"
+   },
+   {
+    "id": "n3",
+    "team": "a",
+    "x": 68,
+    "y": 12,
+    "label": "3"
+   },
+   {
+    "id": "n4",
+    "team": "a",
+    "x": 41,
+    "y": 28,
+    "label": "4"
+   },
+   {
+    "id": "n5",
+    "team": "a",
+    "x": 59,
+    "y": 28,
+    "label": "5"
+   },
+   {
+    "id": "n6",
+    "team": "a",
+    "x": 32,
+    "y": 44,
+    "label": "6"
+   },
+   {
+    "id": "n7",
+    "team": "a",
+    "x": 68,
+    "y": 44,
+    "label": "7"
+   },
+   {
+    "id": "T",
+    "team": "c",
+    "x": 14,
+    "y": 40,
+    "label": "T"
+   }
+  ],
+  "balls": [
+   {
+    "id": "b2",
+    "x": 32.6,
+    "y": 12.6
+   },
+   {
+    "id": "b3",
+    "x": 68.6,
+    "y": 12.6
+   },
+   {
+    "id": "b4",
+    "x": 41.6,
+    "y": 28.6
+   },
+   {
+    "id": "b5",
+    "x": 59.6,
+    "y": 28.6
+   },
+   {
+    "id": "b6",
+    "x": 32.6,
+    "y": 44.6
+   },
+   {
+    "id": "b7",
+    "x": 68.6,
+    "y": 44.6
+   },
+   {
+    "id": "s1",
+    "x": 17.5,
+    "y": 40.5
+   },
+   {
+    "id": "s2",
+    "x": 10.5,
+    "y": 40.5
+   }
+  ],
+  "dims": [
+   {
+    "x1": 26,
+    "y1": 58.6,
+    "x2": 74,
+    "y2": 58.6,
+    "text": "20 m"
+   },
+   {
+    "x1": 82,
+    "y1": 4,
+    "x2": 82,
+    "y2": 52,
+    "text": "20 m"
+   }
+  ],
+  "steps": [
+   {
+    "label": "Alle dribbeln frei im Feld",
+    "say": "Jeder dribbelt mit seinem Ball frei durchs Feld. Locker, mit vielen Kontakten und dem Kopf oben.",
+    "moves": [
+     {
+      "who": "n2",
+      "to": [
+       42,
+       10
+      ],
+      "type": "dribbling",
+      "delay": 0.6,
+      "ball": "b2"
+     },
+     {
+      "who": "n3",
+      "to": [
+       62,
+       19
+      ],
+      "type": "dribbling",
+      "delay": 0.6,
+      "ball": "b3"
+     },
+     {
+      "who": "n4",
+      "to": [
+       34,
+       34
+      ],
+      "type": "dribbling",
+      "delay": 0.6,
+      "ball": "b4"
+     },
+     {
+      "who": "n5",
+      "to": [
+       52,
+       22
+      ],
+      "type": "dribbling",
+      "delay": 0.6,
+      "ball": "b5"
+     },
+     {
+      "who": "n6",
+      "to": [
+       42,
+       46
+      ],
+      "type": "dribbling",
+      "delay": 0.6,
+      "ball": "b6"
+     },
+     {
+      "who": "n7",
+      "to": [
+       62,
+       37
+      ],
+      "type": "dribbling",
+      "delay": 0.6,
+      "ball": "b7"
+     }
+    ]
+   },
+   {
+    "label": "Pfiff: Sohle drauf, Ball liegt",
+    "say": "Jetzt pfeift der Trainer. Jeder stellt die Sohle auf den Ball und lässt ihn liegen.",
+    "moves": [
+     {
+      "who": "n2",
+      "to": [
+       45,
+       10
+      ],
+      "type": "dribbling",
+      "delay": 1.4,
+      "ball": "b2"
+     },
+     {
+      "who": "n3",
+      "to": [
+       60,
+       21
+      ],
+      "type": "dribbling",
+      "delay": 1.4,
+      "ball": "b3"
+     },
+     {
+      "who": "n4",
+      "to": [
+       32,
+       36
+      ],
+      "type": "dribbling",
+      "delay": 1.4,
+      "ball": "b4"
+     },
+     {
+      "who": "n5",
+      "to": [
+       50,
+       20
+      ],
+      "type": "dribbling",
+      "delay": 1.4,
+      "ball": "b5"
+     },
+     {
+      "who": "n6",
+      "to": [
+       45,
+       46
+      ],
+      "type": "dribbling",
+      "delay": 1.4,
+      "ball": "b6"
+     },
+     {
+      "who": "n7",
+      "to": [
+       60,
+       35
+      ],
+      "type": "dribbling",
+      "delay": 1.4,
+      "ball": "b7"
+     }
+    ]
+   },
+   {
+    "label": "Zu einem anderen freien Ball",
+    "say": "Sofort läuft jeder zu einem anderen freien Ball. Nicht zum eigenen, und auch nicht zu dem, den er vorhin hatte.",
+    "moves": [
+     {
+      "who": "n2",
+      "to": [
+       48.4,
+       19.9
+      ],
+      "type": "lauf",
+      "delay": 0.8
+     },
+     {
+      "who": "n5",
+      "to": [
+       58.4,
+       22.8
+      ],
+      "type": "lauf",
+      "delay": 0.8
+     },
+     {
+      "who": "n3",
+      "to": [
+       58.4,
+       34.9
+      ],
+      "type": "lauf",
+      "delay": 0.8
+     },
+     {
+      "who": "n7",
+      "to": [
+       46.6,
+       46.5
+      ],
+      "type": "lauf",
+      "delay": 0.8
+     },
+     {
+      "who": "n6",
+      "to": [
+       30.4,
+       37.8
+      ],
+      "type": "lauf",
+      "delay": 0.8
+     },
+     {
+      "who": "n4",
+      "to": [
+       46.6,
+       10.4
+      ],
+      "type": "lauf",
+      "delay": 0.8
+     }
+    ]
+   },
+   {
+    "label": "Mit dem neuen Ball weiter",
+    "say": "Mit dem neuen Ball geht's gleich weiter. Wer schnell wieder in Bewegung ist, hat's richtig gemacht. Beim nächsten Pfiff wird wieder getauscht, und die Pfiffe kommen immer schneller.",
+    "moves": [
+     {
+      "who": "n2",
+      "to": [
+       54,
+       28
+      ],
+      "type": "dribbling",
+      "delay": 0.6,
+      "ball": "b5"
+     },
+     {
+      "who": "n5",
+      "to": [
+       66,
+       30
+      ],
+      "type": "dribbling",
+      "delay": 0.6,
+      "ball": "b3"
+     },
+     {
+      "who": "n3",
+      "to": [
+       54,
+       41
+      ],
+      "type": "dribbling",
+      "delay": 0.6,
+      "ball": "b7"
+     },
+     {
+      "who": "n7",
+      "to": [
+       38,
+       50
+      ],
+      "type": "dribbling",
+      "delay": 0.6,
+      "ball": "b6"
+     },
+     {
+      "who": "n6",
+      "to": [
+       30,
+       28
+      ],
+      "type": "dribbling",
+      "delay": 0.6,
+      "ball": "b4"
+     },
+     {
+      "who": "n4",
+      "to": [
+       40,
+       21
+      ],
+      "type": "dribbling",
+      "delay": 0.6,
+      "ball": "b2"
+     }
+    ]
+   }
+  ]
+ },
+ "versions": [
+  {
+   "label": "Steigerung",
+   "say": "Und jetzt die Steigerung: Bei jedem Pfiff nimmt der Trainer einen Ball weg. Wer keinen erwischt, holt sich einen beim Trainer.",
+   "title": "Ein Ball weniger",
+   "text": "Bei jedem Pfiff nimmt sich der Trainer einen der liegenden Bälle. Jetzt gibt es einen Ball zu wenig, und alle müssen schneller schauen. Wer keinen Ball erwischt, läuft zum Trainer, bekommt dort einen und spielt gleich weiter. Niemand scheidet aus.",
+   "board": {
+    "players": [
+     {
+      "id": "n2",
+      "team": "a",
+      "x": 32,
+      "y": 12,
+      "label": "2"
+     },
+     {
+      "id": "n3",
+      "team": "a",
+      "x": 68,
+      "y": 12,
+      "label": "3"
+     },
+     {
+      "id": "n4",
+      "team": "a",
+      "x": 41,
+      "y": 28,
+      "label": "4"
+     },
+     {
+      "id": "n5",
+      "team": "a",
+      "x": 59,
+      "y": 28,
+      "label": "5"
+     },
+     {
+      "id": "n6",
+      "team": "a",
+      "x": 32,
+      "y": 44,
+      "label": "6"
+     },
+     {
+      "id": "n7",
+      "team": "a",
+      "x": 68,
+      "y": 44,
+      "label": "7"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 14,
+      "y": 40,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b2",
+      "x": 32.6,
+      "y": 12.6
+     },
+     {
+      "id": "b3",
+      "x": 68.6,
+      "y": 12.6
+     },
+     {
+      "id": "b4",
+      "x": 41.6,
+      "y": 28.6
+     },
+     {
+      "id": "b5",
+      "x": 59.6,
+      "y": 28.6
+     },
+     {
+      "id": "b6",
+      "x": 32.6,
+      "y": 44.6
+     },
+     {
+      "id": "b7",
+      "x": 68.6,
+      "y": 44.6
+     },
+     {
+      "id": "s1",
+      "x": 17.5,
+      "y": 40.5
+     },
+     {
+      "id": "s2",
+      "x": 10.5,
+      "y": 40.5
+     }
+    ],
+    "steps": [
+     {
+      "label": "Pfiff: Ball liegt, Trainer nimmt einen",
+      "say": "Alle dribbeln, dann der Pfiff, und die Bälle liegen. Der Trainer holt sich einen davon.",
+      "moves": [
+       {
+        "who": "n2",
+        "to": [
+         42,
+         10
+        ],
+        "type": "dribbling",
+        "delay": 0.4,
+        "ball": "b2"
+       },
+       {
+        "who": "n3",
+        "to": [
+         62,
+         19
+        ],
+        "type": "dribbling",
+        "delay": 0.4,
+        "ball": "b3"
+       },
+       {
+        "who": "n4",
+        "to": [
+         34,
+         34
+        ],
+        "type": "dribbling",
+        "delay": 0.4,
+        "ball": "b4"
+       },
+       {
+        "who": "n5",
+        "to": [
+         52,
+         22
+        ],
+        "type": "dribbling",
+        "delay": 0.4,
+        "ball": "b5"
+       },
+       {
+        "who": "n6",
+        "to": [
+         42,
+         46
+        ],
+        "type": "dribbling",
+        "delay": 0.4,
+        "ball": "b6"
+       },
+       {
+        "who": "n7",
+        "to": [
+         62,
+         37
+        ],
+        "type": "dribbling",
+        "delay": 0.4,
+        "ball": "b7"
+       },
+       {
+        "who": "T",
+        "to": [
+         32.3,
+         35.7
+        ],
+        "type": "lauf",
+        "bend": -3,
+        "delay": 2.0
+       },
+       {
+        "who": "T",
+        "to": [
+         22,
+         42
+        ],
+        "type": "dribbling",
+        "after": true,
+        "ball": "b4"
+       }
+      ]
+     },
+     {
+      "label": "Tauschen, einer geht leer aus",
+      "say": "Alle laufen zu einem freien Ball. Einer findet keinen mehr und läuft zum Trainer.",
+      "moves": [
+       {
+        "who": "n2",
+        "to": [
+         50.3,
+         21.9
+        ],
+        "type": "lauf",
+        "delay": 0.6
+       },
+       {
+        "who": "n5",
+        "to": [
+         60.5,
+         20.9
+        ],
+        "type": "lauf",
+        "delay": 0.6
+       },
+       {
+        "who": "n3",
+        "to": [
+         60.5,
+         36.8
+        ],
+        "type": "lauf",
+        "delay": 0.6
+       },
+       {
+        "who": "n7",
+        "to": [
+         43.6,
+         46.8
+        ],
+        "type": "lauf",
+        "delay": 0.6
+       },
+       {
+        "who": "n4",
+        "to": [
+         43.6,
+         10.3
+        ],
+        "type": "lauf",
+        "delay": 0.6
+       },
+       {
+        "who": "n6",
+        "to": [
+         27,
+         44
+        ],
+        "type": "lauf",
+        "delay": 0.6
+       }
+      ]
+     },
+     {
+      "label": "Ball vom Trainer, alle wieder dabei",
+      "say": "Der Trainer spielt ihm den Ball zu, und er ist sofort wieder dabei. Alle dribbeln weiter bis zum nächsten Pfiff.",
+      "moves": [
+       {
+        "who": "b4",
+        "to": [
+         27.6,
+         44.6
+        ],
+        "type": "pass",
+        "delay": 0.4
+       },
+       {
+        "who": "n2",
+        "to": [
+         54,
+         28
+        ],
+        "type": "dribbling",
+        "delay": 1.4,
+        "ball": "b5"
+       },
+       {
+        "who": "n5",
+        "to": [
+         66,
+         30
+        ],
+        "type": "dribbling",
+        "delay": 1.4,
+        "ball": "b3"
+       },
+       {
+        "who": "n3",
+        "to": [
+         54,
+         41
+        ],
+        "type": "dribbling",
+        "delay": 1.4,
+        "ball": "b7"
+       },
+       {
+        "who": "n7",
+        "to": [
+         38,
+         50
+        ],
+        "type": "dribbling",
+        "delay": 1.4,
+        "ball": "b6"
+       },
+       {
+        "who": "n4",
+        "to": [
+         40,
+         21
+        ],
+        "type": "dribbling",
+        "delay": 1.4,
+        "ball": "b2"
+       },
+       {
+        "who": "n6",
+        "to": [
+         40,
+         50
+        ],
+        "type": "dribbling",
+        "delay": 1.4,
+        "ball": "b4"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "label": "Steigerung",
+   "say": "Und jetzt die zweite Steigerung, für die Älteren: Vor dem Tausch eine Finte am liegenden Ball. Den neuen Ball übernimmt jeder nur mit dem schwachen Fuß.",
+   "title": "Finte am Ball, schwacher Fuß",
+   "text": "Auf Pfiff liegt der Ball, und jeder macht zuerst eine Finte daran, zum Beispiel einen Übersteiger oder eine Schussfinte. Erst dann geht es zum neuen Ball. Die Übernahme und die ersten Kontakte macht jeder nur mit dem schwachen Fuß.",
+   "board": {
+    "players": [
+     {
+      "id": "n2",
+      "team": "a",
+      "x": 32,
+      "y": 12,
+      "label": "2"
+     },
+     {
+      "id": "n3",
+      "team": "a",
+      "x": 68,
+      "y": 12,
+      "label": "3"
+     },
+     {
+      "id": "n4",
+      "team": "a",
+      "x": 41,
+      "y": 28,
+      "label": "4"
+     },
+     {
+      "id": "n5",
+      "team": "a",
+      "x": 59,
+      "y": 28,
+      "label": "5"
+     },
+     {
+      "id": "n6",
+      "team": "a",
+      "x": 32,
+      "y": 44,
+      "label": "6"
+     },
+     {
+      "id": "n7",
+      "team": "a",
+      "x": 68,
+      "y": 44,
+      "label": "7"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 14,
+      "y": 40,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b2",
+      "x": 32.6,
+      "y": 12.6
+     },
+     {
+      "id": "b3",
+      "x": 68.6,
+      "y": 12.6
+     },
+     {
+      "id": "b4",
+      "x": 41.6,
+      "y": 28.6
+     },
+     {
+      "id": "b5",
+      "x": 59.6,
+      "y": 28.6
+     },
+     {
+      "id": "b6",
+      "x": 32.6,
+      "y": 44.6
+     },
+     {
+      "id": "b7",
+      "x": 68.6,
+      "y": 44.6
+     },
+     {
+      "id": "s1",
+      "x": 17.5,
+      "y": 40.5
+     },
+     {
+      "id": "s2",
+      "x": 10.5,
+      "y": 40.5
+     }
+    ],
+    "steps": [
+     {
+      "label": "Pfiff: Ball liegt, Finte am Ball",
+      "say": "Pfiff, der Ball liegt. Jetzt macht jeder eine Finte am Ball, einen Übersteiger oder eine Schussfinte.",
+      "moves": [
+       {
+        "who": "n2",
+        "to": [
+         42,
+         10
+        ],
+        "type": "dribbling",
+        "delay": 0.4,
+        "ball": "b2"
+       },
+       {
+        "who": "n3",
+        "to": [
+         62,
+         19
+        ],
+        "type": "dribbling",
+        "delay": 0.4,
+        "ball": "b3"
+       },
+       {
+        "who": "n4",
+        "to": [
+         34,
+         34
+        ],
+        "type": "dribbling",
+        "delay": 0.4,
+        "ball": "b4"
+       },
+       {
+        "who": "n5",
+        "to": [
+         52,
+         22
+        ],
+        "type": "dribbling",
+        "delay": 0.4,
+        "ball": "b5"
+       },
+       {
+        "who": "n6",
+        "to": [
+         42,
+         46
+        ],
+        "type": "dribbling",
+        "delay": 0.4,
+        "ball": "b6"
+       },
+       {
+        "who": "n7",
+        "to": [
+         62,
+         37
+        ],
+        "type": "dribbling",
+        "delay": 0.4,
+        "ball": "b7"
+       },
+       {
+        "who": "n2",
+        "to": [
+         42,
+         7.5
+        ],
+        "type": "lauf",
+        "delay": 2.2
+       },
+       {
+        "who": "n3",
+        "to": [
+         59.5,
+         19
+        ],
+        "type": "lauf",
+        "delay": 2.2
+       },
+       {
+        "who": "n4",
+        "to": [
+         31.5,
+         34
+        ],
+        "type": "lauf",
+        "delay": 2.2
+       },
+       {
+        "who": "n5",
+        "to": [
+         54.5,
+         22
+        ],
+        "type": "lauf",
+        "delay": 2.2
+       },
+       {
+        "who": "n6",
+        "to": [
+         42,
+         43.5
+        ],
+        "type": "lauf",
+        "delay": 2.2
+       },
+       {
+        "who": "n7",
+        "to": [
+         64.5,
+         37
+        ],
+        "type": "lauf",
+        "delay": 2.2
+       }
+      ]
+     },
+     {
+      "label": "Neuer Ball, nur der schwache Fuß",
+      "say": "Dann schnell zum neuen Ball. Übernommen wird nur mit dem schwachen Fuß, und gleich weiter.",
+      "moves": [
+       {
+        "who": "n2",
+        "to": [
+         50.3,
+         21.9
+        ],
+        "type": "lauf",
+        "delay": 0.6
+       },
+       {
+        "who": "n5",
+        "to": [
+         60.5,
+         20.9
+        ],
+        "type": "lauf",
+        "delay": 0.6
+       },
+       {
+        "who": "n3",
+        "to": [
+         60.5,
+         36.8
+        ],
+        "type": "lauf",
+        "delay": 0.6
+       },
+       {
+        "who": "n7",
+        "to": [
+         43.6,
+         46.8
+        ],
+        "type": "lauf",
+        "delay": 0.6
+       },
+       {
+        "who": "n6",
+        "to": [
+         32.3,
+         35.7
+        ],
+        "type": "lauf",
+        "delay": 0.6
+       },
+       {
+        "who": "n4",
+        "to": [
+         43.6,
+         10.3
+        ],
+        "type": "lauf",
+        "delay": 0.6
+       },
+       {
+        "who": "n2",
+        "to": [
+         54,
+         28
+        ],
+        "type": "dribbling",
+        "delay": 2.0,
+        "ball": "b5"
+       },
+       {
+        "who": "n5",
+        "to": [
+         66,
+         30
+        ],
+        "type": "dribbling",
+        "delay": 2.0,
+        "ball": "b3"
+       },
+       {
+        "who": "n3",
+        "to": [
+         54,
+         41
+        ],
+        "type": "dribbling",
+        "delay": 2.0,
+        "ball": "b7"
+       },
+       {
+        "who": "n7",
+        "to": [
+         38,
+         50
+        ],
+        "type": "dribbling",
+        "delay": 2.0,
+        "ball": "b6"
+       },
+       {
+        "who": "n6",
+        "to": [
+         30,
+         28
+        ],
+        "type": "dribbling",
+        "delay": 2.0,
+        "ball": "b4"
+       },
+       {
+        "who": "n4",
+        "to": [
+         40,
+         21
+        ],
+        "type": "dribbling",
+        "delay": 2.0,
+        "ball": "b2"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,785 @@
+{
+ "title": "Torwechsel im Eins gegen Eins",
+ "code": "UE-499",
+ "kind": "Spielform",
+ "focuses": [
+  "Erwärmung",
+  "1 gegen 1"
+ ],
+ "age_groups": [
+  "F-Jugend",
+  "E-Jugend",
+  "D-Jugend",
+  "C-Jugend",
+  "B-Jugend",
+  "A-Jugend",
+  "Amateure"
+ ],
+ "altersbereiche": [
+  "U9-U11",
+  "U12-U14",
+  "U15-U17",
+  "U18+"
+ ],
+ "duration_minutes": 15,
+ "players_min": 4,
+ "players_max": 20,
+ "field_size": "Felder 12 x 10 m",
+ "description": "Paare spielen in kleinen Feldern eins gegen eins, an jeder Seite steht ein Hütchentor. Wer den Ball hat, will durch das Tor des anderen dribbeln, das gibt einen Punkt. Die erste Runde läuft mit halbem Tempo, dann mit Dreiviertel und zum Schluss mit voller Kraft. Nach jeder Runde gibt es einen neuen Partner.",
+ "organisation": [
+  "Aufbauen: Felder von 12 mal 10 Metern, an beiden Grundlinien in der Mitte ein Hütchentor, drei Meter breit.",
+  "Verteilen: In jedem Feld ein Paar, einer von Team Neon und einer von Team Rot, jeder vor seinem Tor. Neon hat zuerst den Ball. Hier siehst du zwei Felder, es dürfen gern mehr sein. Der Trainer steht mit Ersatzbällen zwischen den Feldern.",
+  "Ablauf: Wer den Ball hat, dribbelt durch das Tor des anderen. Der andere verteidigt und darf den Ball erobern, dann greift er selbst an. Nach einem Punkt startet der andere mit Ball an seinem Tor.",
+  "Wertung/Wechsel: Jedes Dribbling durchs Tor gibt einen Punkt. Runden von einer Minute, erst halbes Tempo, dann Dreiviertel, dann volle Kraft. Nach jeder Runde ein neuer Partner. Jüngere: breitere Tore. Ältere: Fassung zwei."
+ ],
+ "organisation_show": [
+  "lines",
+  "cones",
+  "players",
+  "balls,arrows"
+ ],
+ "coaching_points": [
+  "Mit Tempo auf den Gegner zu",
+  "Finte, dann weg zur freien Seite",
+  "Ball verloren? Sofort zurück vors eigene Tor",
+  "Als Verteidiger seitlich stehen, auf den Ball schauen"
+ ],
+ "materials": [
+  "16 Hütchen für zwei Felder",
+  "1 Ball pro Paar"
+ ],
+ "access": "abo",
+ "hidden": true,
+ "wartet_auf_ton": true,
+ "say_intro": "Torwechsel im Eins gegen Eins. Zwei Spieler, ein Ball, zwei kleine Hütchentore. Wer den Ball hat, greift an. Hier siehst du zwei Felder, es dürfen gern mehr sein.",
+ "board": {
+  "lines": [
+   {
+    "type": "rect",
+    "x": 12,
+    "y": 6,
+    "w": 35,
+    "h": 42
+   },
+   {
+    "type": "rect",
+    "x": 53,
+    "y": 6,
+    "w": 35,
+    "h": 42
+   }
+  ],
+  "cones": [
+   {
+    "x": 12,
+    "y": 6,
+    "color": "orange"
+   },
+   {
+    "x": 47,
+    "y": 6,
+    "color": "orange"
+   },
+   {
+    "x": 12,
+    "y": 48,
+    "color": "orange"
+   },
+   {
+    "x": 47,
+    "y": 48,
+    "color": "orange"
+   },
+   {
+    "x": 53,
+    "y": 6,
+    "color": "orange"
+   },
+   {
+    "x": 88,
+    "y": 6,
+    "color": "orange"
+   },
+   {
+    "x": 53,
+    "y": 48,
+    "color": "orange"
+   },
+   {
+    "x": 88,
+    "y": 48,
+    "color": "orange"
+   },
+   {
+    "x": 24.5,
+    "y": 6,
+    "color": "orange"
+   },
+   {
+    "x": 34.5,
+    "y": 6,
+    "color": "orange"
+   },
+   {
+    "x": 24.5,
+    "y": 48,
+    "color": "orange"
+   },
+   {
+    "x": 34.5,
+    "y": 48,
+    "color": "orange"
+   },
+   {
+    "x": 65.5,
+    "y": 6,
+    "color": "orange"
+   },
+   {
+    "x": 75.5,
+    "y": 6,
+    "color": "orange"
+   },
+   {
+    "x": 65.5,
+    "y": 48,
+    "color": "orange"
+   },
+   {
+    "x": 75.5,
+    "y": 48,
+    "color": "orange"
+   }
+  ],
+  "players": [
+   {
+    "id": "n2",
+    "team": "a",
+    "x": 29.5,
+    "y": 38,
+    "label": "2"
+   },
+   {
+    "id": "r12",
+    "team": "b",
+    "x": 29.5,
+    "y": 16,
+    "label": "12"
+   },
+   {
+    "id": "n3",
+    "team": "a",
+    "x": 70.5,
+    "y": 38,
+    "label": "3"
+   },
+   {
+    "id": "r13",
+    "team": "b",
+    "x": 70.5,
+    "y": 16,
+    "label": "13"
+   },
+   {
+    "id": "T",
+    "team": "c",
+    "x": 50,
+    "y": 54,
+    "label": "T"
+   }
+  ],
+  "balls": [
+   {
+    "id": "b2",
+    "x": 30.1,
+    "y": 38.6
+   },
+   {
+    "id": "b3",
+    "x": 71.1,
+    "y": 38.6
+   },
+   {
+    "id": "s1",
+    "x": 53.5,
+    "y": 54.5
+   },
+   {
+    "id": "s2",
+    "x": 46.5,
+    "y": 54.5
+   }
+  ],
+  "dims": [
+   {
+    "x1": 53,
+    "y1": 58.6,
+    "x2": 88,
+    "y2": 58.6,
+    "text": "10 m"
+   },
+   {
+    "x1": 96,
+    "y1": 6,
+    "x2": 96,
+    "y2": 48,
+    "text": "12 m"
+   }
+  ],
+  "steps": [
+   {
+    "label": "Erste Runde, halbes Tempo",
+    "say": "Erste Runde, erst mal mit halbem Tempo. Neon dribbelt los, und der Rote kommt ihm entgegen.",
+    "moves": [
+     {
+      "who": "n2",
+      "to": [
+       27,
+       28
+      ],
+      "type": "dribbling",
+      "delay": 0.6,
+      "ball": "b2"
+     },
+     {
+      "who": "r12",
+      "to": [
+       31,
+       21
+      ],
+      "type": "lauf",
+      "delay": 0.9
+     },
+     {
+      "who": "n3",
+      "to": [
+       68,
+       28
+      ],
+      "type": "dribbling",
+      "delay": 0.6,
+      "ball": "b3"
+     },
+     {
+      "who": "r13",
+      "to": [
+       72,
+       21
+      ],
+      "type": "lauf",
+      "delay": 0.9
+     }
+    ]
+   },
+   {
+    "label": "Vorbei, oder der Ball ist weg",
+    "say": "Im ersten Feld geht Neon vorbei und dribbelt durchs Tor des Roten. Im zweiten gewinnt der Rote den Ball und dribbelt auf der anderen Seite durchs Tor von Neon.",
+    "moves": [
+     {
+      "who": "n2",
+      "to": [
+       21,
+       18
+      ],
+      "type": "dribbling",
+      "bend": -2,
+      "delay": 0.6,
+      "ball": "b2"
+     },
+     {
+      "who": "n2",
+      "to": [
+       29.5,
+       2.5
+      ],
+      "type": "dribbling",
+      "after": true,
+      "ball": "b2"
+     },
+     {
+      "who": "r12",
+      "to": [
+       26,
+       14
+      ],
+      "type": "lauf",
+      "delay": 1.2
+     },
+     {
+      "who": "r13",
+      "to": [
+       73,
+       40
+      ],
+      "type": "abnehmen",
+      "delay": 3.0,
+      "ball": "b3"
+     },
+     {
+      "who": "r13",
+      "to": [
+       70.5,
+       52.5
+      ],
+      "type": "dribbling",
+      "after": true,
+      "ball": "b3"
+     }
+    ]
+   },
+   {
+    "label": "Punkt, neue Runde, neuer Partner",
+    "say": "Beides gibt einen Punkt, einmal für Team Neon und einmal für Team Rot. Nach einer Minute wird's schneller, und jeder sucht sich einen neuen Partner.",
+    "moves": [
+     {
+      "who": "r12",
+      "to": [
+       70.5,
+       16
+      ],
+      "type": "lauf",
+      "bend": -3,
+      "delay": 1.6
+     },
+     {
+      "who": "r13",
+      "to": [
+       70.5,
+       44
+      ],
+      "type": "lauf",
+      "delay": 1.6
+     },
+     {
+      "who": "r13",
+      "to": [
+       29.5,
+       16
+      ],
+      "type": "lauf",
+      "bend": -3,
+      "after": true
+     }
+    ]
+   }
+  ]
+ },
+ "versions": [
+  {
+   "label": "Steigerung",
+   "say": "Und jetzt die Steigerung: Nach einem Punkt bekommt der andere sofort den Ball, ohne Pause.",
+   "title": "Sofort weiter nach dem Punkt",
+   "text": "Nach einem Punkt startet niemand mehr am eigenen Tor. Der Ball bleibt einfach liegen, der andere holt ihn sich sofort und greift an. Wer gerade getroffen hat, muss blitzschnell umschalten und sein Tor verteidigen.",
+   "board": {
+    "players": [
+     {
+      "id": "n2",
+      "team": "a",
+      "x": 29.5,
+      "y": 38,
+      "label": "2"
+     },
+     {
+      "id": "r12",
+      "team": "b",
+      "x": 29.5,
+      "y": 16,
+      "label": "12"
+     },
+     {
+      "id": "n3",
+      "team": "a",
+      "x": 70.5,
+      "y": 38,
+      "label": "3"
+     },
+     {
+      "id": "r13",
+      "team": "b",
+      "x": 70.5,
+      "y": 16,
+      "label": "13"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 50,
+      "y": 54,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b2",
+      "x": 30.1,
+      "y": 38.6
+     },
+     {
+      "id": "b3",
+      "x": 71.1,
+      "y": 38.6
+     },
+     {
+      "id": "s1",
+      "x": 53.5,
+      "y": 54.5
+     },
+     {
+      "id": "s2",
+      "x": 46.5,
+      "y": 54.5
+     }
+    ],
+    "steps": [
+     {
+      "label": "Durchs Tor: Punkt",
+      "say": "Neon geht am Roten vorbei und dribbelt durchs Tor. Das gibt einen Punkt für Team Neon.",
+      "moves": [
+       {
+        "who": "n2",
+        "to": [
+         21,
+         26
+        ],
+        "type": "dribbling",
+        "bend": -2,
+        "delay": 0.6,
+        "ball": "b2"
+       },
+       {
+        "who": "n2",
+        "to": [
+         29.5,
+         2.5
+        ],
+        "type": "dribbling",
+        "after": true,
+        "ball": "b2"
+       },
+       {
+        "who": "r12",
+        "to": [
+         26,
+         14
+        ],
+        "type": "lauf",
+        "delay": 1.4
+       },
+       {
+        "who": "n3",
+        "to": [
+         62,
+         26
+        ],
+        "type": "dribbling",
+        "bend": -2,
+        "delay": 0.6,
+        "ball": "b3"
+       },
+       {
+        "who": "n3",
+        "to": [
+         70.5,
+         2.5
+        ],
+        "type": "dribbling",
+        "after": true,
+        "ball": "b3"
+       },
+       {
+        "who": "r13",
+        "to": [
+         67,
+         14
+        ],
+        "type": "lauf",
+        "delay": 1.4
+       }
+      ]
+     },
+     {
+      "label": "Sofort Ball für Rot, umschalten",
+      "say": "Sofort holt sich der Rote den Ball und greift das andere Tor an. Neon schaltet um und läuft zurück.",
+      "moves": [
+       {
+        "who": "r12",
+        "to": [
+         30.2,
+         4.6
+        ],
+        "type": "lauf",
+        "delay": 0.4
+       },
+       {
+        "who": "r12",
+        "to": [
+         36,
+         30
+        ],
+        "type": "dribbling",
+        "after": true,
+        "ball": "b2"
+       },
+       {
+        "who": "n2",
+        "to": [
+         27,
+         34
+        ],
+        "type": "lauf",
+        "bend": 4,
+        "delay": 1.0
+       },
+       {
+        "who": "r13",
+        "to": [
+         71.2,
+         4.6
+        ],
+        "type": "lauf",
+        "delay": 0.4
+       },
+       {
+        "who": "r13",
+        "to": [
+         77,
+         30
+        ],
+        "type": "dribbling",
+        "after": true,
+        "ball": "b3"
+       },
+       {
+        "who": "n3",
+        "to": [
+         68,
+         34
+        ],
+        "type": "lauf",
+        "bend": 4,
+        "delay": 1.0
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "label": "Steigerung",
+   "say": "Und jetzt die zweite Steigerung, für die Älteren: Ein Tor zählt nur nach einer Finte. Und danach muss man den Ball noch zehn Sekunden halten.",
+   "title": "Finte, dann zehn Sekunden",
+   "text": "Durchs Tor dribbeln reicht nicht mehr, vorher muss eine Finte kommen, zum Beispiel ein Übersteiger oder eine Schussfinte. Nach dem Dribbling durchs Tor hält der Angreifer den Ball noch zehn Sekunden im Feld, der Verteidiger darf ihn weiter angreifen. Erst dann zählt der Punkt.",
+   "board": {
+    "players": [
+     {
+      "id": "n2",
+      "team": "a",
+      "x": 29.5,
+      "y": 38,
+      "label": "2"
+     },
+     {
+      "id": "r12",
+      "team": "b",
+      "x": 29.5,
+      "y": 16,
+      "label": "12"
+     },
+     {
+      "id": "n3",
+      "team": "a",
+      "x": 70.5,
+      "y": 38,
+      "label": "3"
+     },
+     {
+      "id": "r13",
+      "team": "b",
+      "x": 70.5,
+      "y": 16,
+      "label": "13"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 50,
+      "y": 54,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b2",
+      "x": 30.1,
+      "y": 38.6
+     },
+     {
+      "id": "b3",
+      "x": 71.1,
+      "y": 38.6
+     },
+     {
+      "id": "s1",
+      "x": 53.5,
+      "y": 54.5
+     },
+     {
+      "id": "s2",
+      "x": 46.5,
+      "y": 54.5
+     }
+    ],
+    "steps": [
+     {
+      "label": "Finte, dann durchs Tor",
+      "say": "Neon täuscht zur einen Seite an, geht zur anderen vorbei und dribbelt durchs Tor des Roten.",
+      "moves": [
+       {
+        "who": "n2",
+        "to": [
+         25,
+         27
+        ],
+        "type": "dribbling",
+        "delay": 0.6,
+        "ball": "b2"
+       },
+       {
+        "who": "n2",
+        "to": [
+         35,
+         19
+        ],
+        "type": "dribbling",
+        "after": true,
+        "ball": "b2"
+       },
+       {
+        "who": "n2",
+        "to": [
+         29.5,
+         2.5
+        ],
+        "type": "dribbling",
+        "after": true,
+        "ball": "b2"
+       },
+       {
+        "who": "r12",
+        "to": [
+         25,
+         20
+        ],
+        "type": "lauf",
+        "delay": 1.0
+       },
+       {
+        "who": "n3",
+        "to": [
+         66,
+         27
+        ],
+        "type": "dribbling",
+        "delay": 0.6,
+        "ball": "b3"
+       },
+       {
+        "who": "n3",
+        "to": [
+         76,
+         19
+        ],
+        "type": "dribbling",
+        "after": true,
+        "ball": "b3"
+       },
+       {
+        "who": "n3",
+        "to": [
+         70.5,
+         2.5
+        ],
+        "type": "dribbling",
+        "after": true,
+        "ball": "b3"
+       },
+       {
+        "who": "r13",
+        "to": [
+         66,
+         20
+        ],
+        "type": "lauf",
+        "delay": 1.0
+       }
+      ]
+     },
+     {
+      "label": "Zehn Sekunden halten: Punkt",
+      "say": "Jetzt noch zehn Sekunden den Ball halten, der Rote greift weiter an. Geschafft, das gibt einen Punkt für Team Neon. Dann startet der Rote mit Ball.",
+      "moves": [
+       {
+        "who": "n2",
+        "to": [
+         30,
+         10
+        ],
+        "type": "dribbling",
+        "delay": 0.4,
+        "ball": "b2"
+       },
+       {
+        "who": "n2",
+        "to": [
+         38,
+         13
+        ],
+        "type": "dribbling",
+        "after": true,
+        "ball": "b2"
+       },
+       {
+        "who": "r12",
+        "to": [
+         31,
+         17
+        ],
+        "type": "lauf",
+        "delay": 0.6
+       },
+       {
+        "who": "n3",
+        "to": [
+         71,
+         10
+        ],
+        "type": "dribbling",
+        "delay": 0.4,
+        "ball": "b3"
+       },
+       {
+        "who": "n3",
+        "to": [
+         79,
+         13
+        ],
+        "type": "dribbling",
+        "after": true,
+        "ball": "b3"
+       },
+       {
+        "who": "r13",
+        "to": [
+         72,
+         17
+        ],
+        "type": "lauf",
+        "delay": 0.6
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

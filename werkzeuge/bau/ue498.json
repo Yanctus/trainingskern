@@ -1,0 +1,659 @@
+{
+ "title": "Zwanzig Sekunden abschirmen",
+ "code": "UE-498",
+ "kind": "Übungsform",
+ "focuses": [
+  "Erwärmung",
+  "1 gegen 1",
+  "Dribbling"
+ ],
+ "age_groups": [
+  "F-Jugend",
+  "E-Jugend",
+  "D-Jugend",
+  "C-Jugend",
+  "B-Jugend",
+  "A-Jugend",
+  "Amateure"
+ ],
+ "altersbereiche": [
+  "U9-U11",
+  "U12-U14",
+  "U15-U17",
+  "U18+"
+ ],
+ "duration_minutes": 15,
+ "players_min": 4,
+ "players_max": 20,
+ "field_size": "Quadrate 5 x 5 m",
+ "description": "Paare arbeiten in kleinen Quadraten. Der Ballführende schirmt den Ball zwanzig Sekunden lang mit dem Körper ab, sein Partner versucht locker, an den Ball zu kommen. Hält er ihn zwanzig Sekunden, gibt das einen Punkt, dann tauschen die Rollen.",
+ "organisation": [
+  "Aufbauen: Quadrate von 5 mal 5 Metern, mit je vier Hütchen.",
+  "Verteilen: In jedem Quadrat ein Paar mit einem Ball, der Ballführende von Team Neon, sein Partner von Team Rot. Hier siehst du zwei Quadrate, es dürfen gern mehr sein. Der Trainer steht mit Ersatzbällen am Rand und zählt die Zeit.",
+  "Ablauf: Der Ballführende hält den Ball im Quadrat und schirmt ihn mit dem Körper ab. Sein Partner läuft um ihn herum und sucht den Weg zum Ball, erst nur mit halber Kraft.",
+  "Wertung/Wechsel: Zwanzig Sekunden gehalten gibt einen Punkt. Dann tauschen die Rollen. Jüngere: größeres Quadrat, fünfzehn Sekunden. Ältere: Fassung zwei."
+ ],
+ "organisation_show": [
+  "lines",
+  "cones",
+  "players",
+  "balls,arrows"
+ ],
+ "coaching_points": [
+  "Körper zwischen Gegner und Ball",
+  "Arm leicht raus, Abstand halten",
+  "Ball am fernen Fuß",
+  "Kleine Schritte, immer mitdrehen"
+ ],
+ "materials": [
+  "8 Hütchen für zwei Quadrate",
+  "1 Ball pro Paar"
+ ],
+ "access": "abo",
+ "hidden": true,
+ "wartet_auf_ton": true,
+ "say_intro": "Zwanzig Sekunden abschirmen. Eins gegen eins im kleinen Quadrat. Der Ballführende hält den Ball mit dem Körper fest, sein Partner will ran. Hier siehst du zwei Quadrate, es dürfen gern mehr sein.",
+ "board": {
+  "lines": [
+   {
+    "type": "rect",
+    "x": 20,
+    "y": 12,
+    "w": 25,
+    "h": 25
+   },
+   {
+    "type": "rect",
+    "x": 55,
+    "y": 12,
+    "w": 25,
+    "h": 25
+   }
+  ],
+  "cones": [
+   {
+    "x": 20,
+    "y": 12,
+    "color": "orange"
+   },
+   {
+    "x": 45,
+    "y": 12,
+    "color": "orange"
+   },
+   {
+    "x": 20,
+    "y": 37,
+    "color": "orange"
+   },
+   {
+    "x": 45,
+    "y": 37,
+    "color": "orange"
+   },
+   {
+    "x": 55,
+    "y": 12,
+    "color": "orange"
+   },
+   {
+    "x": 80,
+    "y": 12,
+    "color": "orange"
+   },
+   {
+    "x": 55,
+    "y": 37,
+    "color": "orange"
+   },
+   {
+    "x": 80,
+    "y": 37,
+    "color": "orange"
+   }
+  ],
+  "players": [
+   {
+    "id": "n2",
+    "team": "a",
+    "x": 30,
+    "y": 29,
+    "label": "2"
+   },
+   {
+    "id": "r12",
+    "team": "b",
+    "x": 38.5,
+    "y": 19,
+    "label": "12"
+   },
+   {
+    "id": "n3",
+    "team": "a",
+    "x": 65,
+    "y": 29,
+    "label": "3"
+   },
+   {
+    "id": "r13",
+    "team": "b",
+    "x": 73.5,
+    "y": 19,
+    "label": "13"
+   },
+   {
+    "id": "T",
+    "team": "c",
+    "x": 50,
+    "y": 50,
+    "label": "T"
+   }
+  ],
+  "balls": [
+   {
+    "id": "b2",
+    "x": 30.6,
+    "y": 29.6
+   },
+   {
+    "id": "b3",
+    "x": 65.6,
+    "y": 29.6
+   },
+   {
+    "id": "s1",
+    "x": 53.5,
+    "y": 50.5
+   },
+   {
+    "id": "s2",
+    "x": 46.5,
+    "y": 50.5
+   }
+  ],
+  "dims": [
+   {
+    "x1": 55,
+    "y1": 58.6,
+    "x2": 80,
+    "y2": 58.6,
+    "text": "5 m"
+   },
+   {
+    "x1": 88,
+    "y1": 12,
+    "x2": 88,
+    "y2": 37,
+    "text": "5 m"
+   }
+  ],
+  "steps": [
+   {
+    "label": "Der Partner kommt, Körper dazwischen",
+    "say": "Der Partner läuft locker an, mit halber Kraft. Der Ballführende dreht ihm den Rücken zu, der Körper steht zwischen Gegner und Ball.",
+    "moves": [
+     {
+      "who": "r12",
+      "to": [
+       35,
+       23
+      ],
+      "type": "lauf",
+      "delay": 0.8
+     },
+     {
+      "who": "n2",
+      "to": [
+       28,
+       34
+      ],
+      "type": "dreh",
+      "delay": 1.4
+     },
+     {
+      "who": "n2",
+      "to": [
+       29,
+       30
+      ],
+      "type": "dribbling",
+      "delay": 2.0,
+      "ball": "b2"
+     },
+     {
+      "who": "r13",
+      "to": [
+       70,
+       23
+      ],
+      "type": "lauf",
+      "delay": 0.8
+     },
+     {
+      "who": "n3",
+      "to": [
+       63,
+       34
+      ],
+      "type": "dreh",
+      "delay": 1.4
+     },
+     {
+      "who": "n3",
+      "to": [
+       64,
+       30
+      ],
+      "type": "dribbling",
+      "delay": 2.0,
+      "ball": "b3"
+     }
+    ]
+   },
+   {
+    "label": "Er geht außen herum, mitdrehen",
+    "say": "Jetzt geht der Partner außen herum und sucht den Weg zum Ball. Der Ballführende dreht mit und zieht den Ball auf die andere Seite.",
+    "moves": [
+     {
+      "who": "r12",
+      "to": [
+       27,
+       21
+      ],
+      "type": "lauf",
+      "bend": 4,
+      "delay": 0.6
+     },
+     {
+      "who": "n2",
+      "to": [
+       34,
+       33
+      ],
+      "type": "dreh",
+      "delay": 1.2,
+      "bend": -1
+     },
+     {
+      "who": "n2",
+      "to": [
+       31,
+       31
+      ],
+      "type": "dribbling",
+      "delay": 1.6,
+      "ball": "b2"
+     },
+     {
+      "who": "r13",
+      "to": [
+       62,
+       21
+      ],
+      "type": "lauf",
+      "bend": 4,
+      "delay": 0.6
+     },
+     {
+      "who": "n3",
+      "to": [
+       69,
+       33
+      ],
+      "type": "dreh",
+      "delay": 1.2,
+      "bend": -1
+     },
+     {
+      "who": "n3",
+      "to": [
+       66,
+       31
+      ],
+      "type": "dribbling",
+      "delay": 1.6,
+      "ball": "b3"
+     }
+    ]
+   },
+   {
+    "label": "Zwanzig Sekunden gehalten: Punkt",
+    "say": "Er kommt nicht an den Ball. Nach zwanzig Sekunden ruft der Trainer Stopp, und das gibt einen Punkt für Team Neon. Dann tauschen die Rollen, und der Rote schirmt ab.",
+    "moves": [
+     {
+      "who": "r12",
+      "to": [
+       24,
+       26
+      ],
+      "type": "lauf",
+      "delay": 0.4
+     },
+     {
+      "who": "n2",
+      "to": [
+       38,
+       31
+      ],
+      "type": "dreh",
+      "delay": 0.9
+     },
+     {
+      "who": "r13",
+      "to": [
+       59,
+       26
+      ],
+      "type": "lauf",
+      "delay": 0.4
+     },
+     {
+      "who": "n3",
+      "to": [
+       73,
+       31
+      ],
+      "type": "dreh",
+      "delay": 0.9
+     }
+    ]
+   }
+  ]
+ },
+ "versions": [
+  {
+   "label": "Coaching-Punkt",
+   "say": "Jetzt zum Coaching-Punkt: Der Körper steht zwischen Gegner und Ball. Der Arm geht leicht raus, und der Ball bleibt am fernen Fuß.",
+   "title": "Körper dazwischen, Arm aus",
+   "text": "Der Ballführende steht seitlich zum Partner, nie frontal. Mit dem Arm hält er ihn leicht auf Abstand, ohne zu stoßen oder zu halten. Den Ball führt er mit dem Fuß, der weiter weg ist, und mit kleinen Schritten dreht er immer mit.",
+   "board": {
+    "players": [
+     {
+      "id": "n2",
+      "team": "a",
+      "x": 30,
+      "y": 29,
+      "label": "2"
+     },
+     {
+      "id": "r12",
+      "team": "b",
+      "x": 38.5,
+      "y": 19,
+      "label": "12"
+     },
+     {
+      "id": "n3",
+      "team": "a",
+      "x": 65,
+      "y": 29,
+      "label": "3"
+     },
+     {
+      "id": "r13",
+      "team": "b",
+      "x": 73.5,
+      "y": 19,
+      "label": "13"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 50,
+      "y": 50,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b2",
+      "x": 30.6,
+      "y": 29.6
+     },
+     {
+      "id": "b3",
+      "x": 65.6,
+      "y": 29.6
+     },
+     {
+      "id": "s1",
+      "x": 53.5,
+      "y": 50.5
+     },
+     {
+      "id": "s2",
+      "x": 46.5,
+      "y": 50.5
+     }
+    ],
+    "steps": [
+     {
+      "label": "Der Partner kommt von der Seite",
+      "say": "Der Partner kommt von der Seite. Der Ballführende dreht sich so, dass sein Körper dazwischen ist.",
+      "moves": [
+       {
+        "who": "r12",
+        "to": [
+         34,
+         22
+        ],
+        "type": "lauf",
+        "delay": 0.4
+       },
+       {
+        "who": "n2",
+        "to": [
+         26,
+         34
+        ],
+        "type": "dreh",
+        "delay": 1.0
+       },
+       {
+        "who": "r13",
+        "to": [
+         69,
+         22
+        ],
+        "type": "lauf",
+        "delay": 0.4
+       },
+       {
+        "who": "n3",
+        "to": [
+         61,
+         34
+        ],
+        "type": "dreh",
+        "delay": 1.0
+       }
+      ]
+     },
+     {
+      "label": "Arm raus, Ball am fernen Fuß",
+      "say": "Der Arm geht leicht raus und hält Abstand. Der Ball wandert an den fernen Fuß, weg vom Gegner.",
+      "moves": [
+       {
+        "who": "n2",
+        "to": [
+         28,
+         31
+        ],
+        "type": "dribbling",
+        "delay": 0.8,
+        "ball": "b2"
+       },
+       {
+        "who": "n3",
+        "to": [
+         63,
+         31
+        ],
+        "type": "dribbling",
+        "delay": 0.8,
+        "ball": "b3"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "label": "Steigerung",
+   "say": "Und jetzt die Steigerung, für die Älteren: Der Partner geht mit voller Kraft drauf. Nach den zwanzig Sekunden kommt ein Antritt mit Ball aus dem Quadrat.",
+   "title": "Volle Kraft, dann Antritt",
+   "text": "Jetzt geht der Partner mit voller Kraft auf den Ball, fair und ohne Foul. Der Ballführende muss tief stehen, den Körper einsetzen und den Ball schützen. Ruft der Trainer nach zwanzig Sekunden Stopp, dribbelt er mit Tempo aus dem Quadrat.",
+   "board": {
+    "players": [
+     {
+      "id": "n2",
+      "team": "a",
+      "x": 30,
+      "y": 29,
+      "label": "2"
+     },
+     {
+      "id": "r12",
+      "team": "b",
+      "x": 38.5,
+      "y": 19,
+      "label": "12"
+     },
+     {
+      "id": "n3",
+      "team": "a",
+      "x": 65,
+      "y": 29,
+      "label": "3"
+     },
+     {
+      "id": "r13",
+      "team": "b",
+      "x": 73.5,
+      "y": 19,
+      "label": "13"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 50,
+      "y": 50,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b2",
+      "x": 30.6,
+      "y": 29.6
+     },
+     {
+      "id": "b3",
+      "x": 65.6,
+      "y": 29.6
+     },
+     {
+      "id": "s1",
+      "x": 53.5,
+      "y": 50.5
+     },
+     {
+      "id": "s2",
+      "x": 46.5,
+      "y": 50.5
+     }
+    ],
+    "steps": [
+     {
+      "label": "Volle Kraft, tief stehen",
+      "say": "Der Partner geht mit voller Kraft drauf. Der Ballführende steht tief, Körper rein, Ball weg vom Gegner.",
+      "moves": [
+       {
+        "who": "r12",
+        "to": [
+         34,
+         24
+        ],
+        "type": "lauf",
+        "delay": 0.4
+       },
+       {
+        "who": "n2",
+        "to": [
+         27,
+         34
+        ],
+        "type": "dreh",
+        "delay": 0.9
+       },
+       {
+        "who": "n2",
+        "to": [
+         28,
+         31
+        ],
+        "type": "dribbling",
+        "delay": 1.4,
+        "ball": "b2"
+       },
+       {
+        "who": "r13",
+        "to": [
+         69,
+         24
+        ],
+        "type": "lauf",
+        "delay": 0.4
+       },
+       {
+        "who": "n3",
+        "to": [
+         62,
+         34
+        ],
+        "type": "dreh",
+        "delay": 0.9
+       },
+       {
+        "who": "n3",
+        "to": [
+         63,
+         31
+        ],
+        "type": "dribbling",
+        "delay": 1.4,
+        "ball": "b3"
+       }
+      ]
+     },
+     {
+      "label": "Nach zwanzig Sekunden: Antritt raus",
+      "say": "Stopp, zwanzig Sekunden geschafft. Sofort der Antritt, mit Ball raus aus dem Quadrat. Dann tauschen die Rollen.",
+      "moves": [
+       {
+        "who": "n2",
+        "to": [
+         27,
+         44
+        ],
+        "type": "dribbling",
+        "delay": 0.6,
+        "ball": "b2"
+       },
+       {
+        "who": "n3",
+        "to": [
+         62,
+         44
+        ],
+        "type": "dribbling",
+        "delay": 0.6,
+        "ball": "b3"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,1040 @@
+{
+ "title": "Ball auf die Insel",
+ "code": "UE-495",
+ "kind": "Spielform",
+ "focuses": [
+  "Erwärmung",
+  "Dribbling"
+ ],
+ "age_groups": [
+  "F-Jugend",
+  "E-Jugend",
+  "D-Jugend",
+  "C-Jugend",
+  "B-Jugend",
+  "A-Jugend",
+  "Amateure"
+ ],
+ "altersbereiche": [
+  "U9-U11",
+  "U12-U14",
+  "U15-U17",
+  "U18+"
+ ],
+ "duration_minutes": 15,
+ "players_min": 6,
+ "players_max": 16,
+ "field_size": "20 x 20 m",
+ "description": "Im Feld liegen Reifen als Inseln, einer weniger, als Spieler da sind. Alle dribbeln zwischen den Inseln, und auf Pfiff stoppt jeder seinen Ball in einem freien Reifen. Wer keine Insel findet, dribbelt einmal ums Feld und spielt dann sofort wieder mit. Wer nie eine Zusatzaufgabe hatte, gewinnt.",
+ "organisation": [
+  "Aufbauen: Ein Feld von 20 mal 20 Metern, an jeder Ecke ein Hütchen. Im Feld verteilt liegen Reifen, einer weniger als Spieler.",
+  "Verteilen: Jeder Spieler hat einen Ball. Hier siehst du sechs Spieler und fünf Inseln, es dürfen gern mehr sein. Der Trainer steht mit Ersatzbällen am Rand.",
+  "Ablauf: Alle dribbeln zwischen den Inseln. Auf Pfiff stoppt jeder seinen Ball in einem freien Reifen, pro Insel nur ein Ball. Wer leer ausgeht, dribbelt einmal ums Feld und ist dann wieder dabei.",
+  "Wertung/Wechsel: Wer nie eine Zusatzaufgabe hatte, gewinnt. Niemand scheidet aus, nach jedem Pfiff dribbeln alle wieder raus. Jüngere: so viele Inseln wie Spieler, dann einen Reifen wegnehmen. Ältere: Fassung zwei."
+ ],
+ "organisation_show": [
+  "lines",
+  "cones",
+  "players",
+  "balls,arrows"
+ ],
+ "coaching_points": [
+  "Kopf hoch, wo ist die nächste freie Insel?",
+  "Ball eng führen, damit er im Reifen liegen bleibt",
+  "Kurz vor dem Reifen das Tempo rausnehmen",
+  "Nach dem Pfiff schnell, aber kontrolliert"
+ ],
+ "materials": [
+  "4 Hütchen",
+  "Reifen (einer weniger als Spieler)",
+  "1 Ball pro Spieler"
+ ],
+ "access": "abo",
+ "hidden": true,
+ "wartet_auf_ton": true,
+ "say_intro": "Ball auf die Insel. Die Reifen sind die Inseln, und es gibt immer eine zu wenig. Auf Pfiff muss jeder seinen Ball in eine freie Insel bringen. Hier siehst du sechs Spieler, es dürfen gern mehr sein.",
+ "board": {
+  "lines": [
+   {
+    "type": "rect",
+    "x": 26,
+    "y": 4,
+    "w": 48,
+    "h": 48
+   }
+  ],
+  "cones": [
+   {
+    "x": 26,
+    "y": 4,
+    "color": "orange"
+   },
+   {
+    "x": 74,
+    "y": 4,
+    "color": "orange"
+   },
+   {
+    "x": 26,
+    "y": 52,
+    "color": "orange"
+   },
+   {
+    "x": 74,
+    "y": 52,
+    "color": "orange"
+   },
+   {
+    "x": 38,
+    "y": 16,
+    "color": "orange",
+    "shape": "ring"
+   },
+   {
+    "x": 62,
+    "y": 16,
+    "color": "orange",
+    "shape": "ring"
+   },
+   {
+    "x": 50,
+    "y": 28,
+    "color": "orange",
+    "shape": "ring"
+   },
+   {
+    "x": 38,
+    "y": 40,
+    "color": "orange",
+    "shape": "ring"
+   },
+   {
+    "x": 62,
+    "y": 40,
+    "color": "orange",
+    "shape": "ring"
+   }
+  ],
+  "players": [
+   {
+    "id": "n2",
+    "team": "a",
+    "x": 31,
+    "y": 9,
+    "label": "2"
+   },
+   {
+    "id": "n3",
+    "team": "a",
+    "x": 50,
+    "y": 9,
+    "label": "3"
+   },
+   {
+    "id": "n4",
+    "team": "a",
+    "x": 69,
+    "y": 9,
+    "label": "4"
+   },
+   {
+    "id": "n5",
+    "team": "a",
+    "x": 31,
+    "y": 28,
+    "label": "5"
+   },
+   {
+    "id": "n6",
+    "team": "a",
+    "x": 69,
+    "y": 28,
+    "label": "6"
+   },
+   {
+    "id": "n7",
+    "team": "a",
+    "x": 50,
+    "y": 47,
+    "label": "7"
+   },
+   {
+    "id": "T",
+    "team": "c",
+    "x": 14,
+    "y": 40,
+    "label": "T"
+   }
+  ],
+  "balls": [
+   {
+    "id": "b2",
+    "x": 31.6,
+    "y": 9.6
+   },
+   {
+    "id": "b3",
+    "x": 50.6,
+    "y": 9.6
+   },
+   {
+    "id": "b4",
+    "x": 69.6,
+    "y": 9.6
+   },
+   {
+    "id": "b5",
+    "x": 31.6,
+    "y": 28.6
+   },
+   {
+    "id": "b6",
+    "x": 69.6,
+    "y": 28.6
+   },
+   {
+    "id": "b7",
+    "x": 50.6,
+    "y": 47.6
+   },
+   {
+    "id": "s1",
+    "x": 17.5,
+    "y": 40.5
+   },
+   {
+    "id": "s2",
+    "x": 10.5,
+    "y": 40.5
+   }
+  ],
+  "dims": [
+   {
+    "x1": 26,
+    "y1": 58.6,
+    "x2": 74,
+    "y2": 58.6,
+    "text": "20 m"
+   },
+   {
+    "x1": 82,
+    "y1": 4,
+    "x2": 82,
+    "y2": 52,
+    "text": "20 m"
+   }
+  ],
+  "steps": [
+   {
+    "label": "Alle dribbeln zwischen den Inseln",
+    "say": "Alle dribbeln locker zwischen den Inseln. Viele kleine Kontakte, und der Kopf bleibt oben.",
+    "moves": [
+     {
+      "who": "n2",
+      "to": [
+       30,
+       22
+      ],
+      "type": "dribbling",
+      "delay": 0.6,
+      "ball": "b2"
+     },
+     {
+      "who": "n3",
+      "to": [
+       44,
+       21
+      ],
+      "type": "dribbling",
+      "delay": 0.6,
+      "ball": "b3"
+     },
+     {
+      "who": "n4",
+      "to": [
+       56,
+       9
+      ],
+      "type": "dribbling",
+      "delay": 0.6,
+      "ball": "b4"
+     },
+     {
+      "who": "n5",
+      "to": [
+       44,
+       35
+      ],
+      "type": "dribbling",
+      "delay": 0.6,
+      "ball": "b5"
+     },
+     {
+      "who": "n6",
+      "to": [
+       70,
+       40
+      ],
+      "type": "dribbling",
+      "delay": 0.6,
+      "ball": "b6"
+     },
+     {
+      "who": "n7",
+      "to": [
+       56,
+       33
+      ],
+      "type": "dribbling",
+      "delay": 0.6,
+      "ball": "b7"
+     }
+    ]
+   },
+   {
+    "label": "Pfiff: Ball in eine freie Insel",
+    "say": "Jetzt der Pfiff. Jeder sucht sich eine freie Insel und stoppt seinen Ball genau im Reifen. Einer kommt zu spät, seine Insel ist schon besetzt.",
+    "moves": [
+     {
+      "who": "n2",
+      "to": [
+       36.6,
+       14.5
+      ],
+      "type": "dribbling",
+      "delay": 1.2,
+      "ball": "b2"
+     },
+     {
+      "who": "n3",
+      "to": [
+       48.4,
+       25.0
+      ],
+      "type": "dribbling",
+      "delay": 1.2,
+      "ball": "b3"
+     },
+     {
+      "who": "n4",
+      "to": [
+       60.4,
+       13.0
+      ],
+      "type": "dribbling",
+      "delay": 1.2,
+      "ball": "b4"
+     },
+     {
+      "who": "n5",
+      "to": [
+       39.9,
+       37.4
+      ],
+      "type": "dribbling",
+      "delay": 1.2,
+      "ball": "b5"
+     },
+     {
+      "who": "n7",
+      "to": [
+       60.4,
+       37.0
+      ],
+      "type": "dribbling",
+      "delay": 1.2,
+      "ball": "b7"
+     },
+     {
+      "who": "n6",
+      "to": [
+       66,
+       44
+      ],
+      "type": "dribbling",
+      "delay": 1.6,
+      "ball": "b6"
+     }
+    ]
+   },
+   {
+    "label": "Keine Insel: einmal ums Feld",
+    "say": "Er holt sich eine Zusatzaufgabe und dribbelt einmal außen ums ganze Feld. Danach ist er sofort wieder dabei.",
+    "moves": [
+     {
+      "who": "n6",
+      "to": [
+       70,
+       55
+      ],
+      "type": "dribbling",
+      "delay": 0.4,
+      "ball": "b6"
+     },
+     {
+      "who": "n6",
+      "to": [
+       23,
+       55
+      ],
+      "type": "dribbling",
+      "after": true,
+      "ball": "b6"
+     },
+     {
+      "who": "n6",
+      "to": [
+       23,
+       1.5
+      ],
+      "type": "dribbling",
+      "after": true,
+      "ball": "b6"
+     }
+    ]
+   },
+   {
+    "label": "Alle raus, nächster Pfiff",
+    "say": "Die anderen dribbeln schon wieder raus, und er kommt gleich dazu. Beim nächsten Pfiff geht's von vorn los. Wer am Ende nie eine Zusatzaufgabe hatte, hat gewonnen.",
+    "moves": [
+     {
+      "who": "n2",
+      "to": [
+       31,
+       25
+      ],
+      "type": "dribbling",
+      "delay": 0.6,
+      "ball": "b2"
+     },
+     {
+      "who": "n3",
+      "to": [
+       57,
+       22
+      ],
+      "type": "dribbling",
+      "delay": 0.6,
+      "ball": "b3"
+     },
+     {
+      "who": "n4",
+      "to": [
+       69,
+       10
+      ],
+      "type": "dribbling",
+      "delay": 0.6,
+      "ball": "b4"
+     },
+     {
+      "who": "n5",
+      "to": [
+       31,
+       46
+      ],
+      "type": "dribbling",
+      "delay": 0.6,
+      "ball": "b5"
+     },
+     {
+      "who": "n7",
+      "to": [
+       52,
+       46
+      ],
+      "type": "dribbling",
+      "delay": 0.6,
+      "ball": "b7"
+     },
+     {
+      "who": "n6",
+      "to": [
+       77,
+       1.5
+      ],
+      "type": "dribbling",
+      "delay": 0.2,
+      "ball": "b6"
+     },
+     {
+      "who": "n6",
+      "to": [
+       77,
+       46
+      ],
+      "type": "dribbling",
+      "after": true,
+      "ball": "b6"
+     },
+     {
+      "who": "n6",
+      "to": [
+       68,
+       46
+      ],
+      "type": "dribbling",
+      "after": true,
+      "ball": "b6"
+     }
+    ]
+   }
+  ]
+ },
+ "versions": [
+  {
+   "label": "Steigerung",
+   "say": "Und jetzt die Steigerung: Gestoppt wird nur mit der Sohle, und dann bleibt jeder mit dem Fuß auf dem Ball stehen.",
+   "title": "Sohle drauf, Fuß bleibt",
+   "text": "Der Ball wird im Reifen nur mit der Sohle gestoppt. Danach bleibt der Fuß auf dem Ball, bis der Trainer wieder pfeift. Wer den Ball aus dem Reifen rollen lässt, holt sich auch eine Zusatzaufgabe.",
+   "board": {
+    "players": [
+     {
+      "id": "n2",
+      "team": "a",
+      "x": 31,
+      "y": 9,
+      "label": "2"
+     },
+     {
+      "id": "n3",
+      "team": "a",
+      "x": 50,
+      "y": 9,
+      "label": "3"
+     },
+     {
+      "id": "n4",
+      "team": "a",
+      "x": 69,
+      "y": 9,
+      "label": "4"
+     },
+     {
+      "id": "n5",
+      "team": "a",
+      "x": 31,
+      "y": 28,
+      "label": "5"
+     },
+     {
+      "id": "n6",
+      "team": "a",
+      "x": 69,
+      "y": 28,
+      "label": "6"
+     },
+     {
+      "id": "n7",
+      "team": "a",
+      "x": 50,
+      "y": 47,
+      "label": "7"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 14,
+      "y": 40,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b2",
+      "x": 31.6,
+      "y": 9.6
+     },
+     {
+      "id": "b3",
+      "x": 50.6,
+      "y": 9.6
+     },
+     {
+      "id": "b4",
+      "x": 69.6,
+      "y": 9.6
+     },
+     {
+      "id": "b5",
+      "x": 31.6,
+      "y": 28.6
+     },
+     {
+      "id": "b6",
+      "x": 69.6,
+      "y": 28.6
+     },
+     {
+      "id": "b7",
+      "x": 50.6,
+      "y": 47.6
+     },
+     {
+      "id": "s1",
+      "x": 17.5,
+      "y": 40.5
+     },
+     {
+      "id": "s2",
+      "x": 10.5,
+      "y": 40.5
+     }
+    ],
+    "steps": [
+     {
+      "label": "Alle dribbeln zwischen den Inseln",
+      "say": "Alle dribbeln wieder zwischen den Inseln. Gleich kommt der Pfiff.",
+      "moves": [
+       {
+        "who": "n2",
+        "to": [
+         30,
+         22
+        ],
+        "type": "dribbling",
+        "delay": 0.6,
+        "ball": "b2"
+       },
+       {
+        "who": "n3",
+        "to": [
+         44,
+         21
+        ],
+        "type": "dribbling",
+        "delay": 0.6,
+        "ball": "b3"
+       },
+       {
+        "who": "n4",
+        "to": [
+         56,
+         9
+        ],
+        "type": "dribbling",
+        "delay": 0.6,
+        "ball": "b4"
+       },
+       {
+        "who": "n5",
+        "to": [
+         44,
+         35
+        ],
+        "type": "dribbling",
+        "delay": 0.6,
+        "ball": "b5"
+       },
+       {
+        "who": "n6",
+        "to": [
+         70,
+         40
+        ],
+        "type": "dribbling",
+        "delay": 0.6,
+        "ball": "b6"
+       },
+       {
+        "who": "n7",
+        "to": [
+         56,
+         33
+        ],
+        "type": "dribbling",
+        "delay": 0.6,
+        "ball": "b7"
+       }
+      ]
+     },
+     {
+      "label": "Sohle drauf, Fuß bleibt",
+      "say": "Pfiff. Jeder stoppt den Ball mit der Sohle im Reifen, und der Fuß bleibt oben drauf. Wer keine Insel hat, dribbelt ums Feld.",
+      "moves": [
+       {
+        "who": "n2",
+        "to": [
+         36.6,
+         14.5
+        ],
+        "type": "dribbling",
+        "delay": 0.6,
+        "ball": "b2"
+       },
+       {
+        "who": "n3",
+        "to": [
+         48.4,
+         25.0
+        ],
+        "type": "dribbling",
+        "delay": 0.6,
+        "ball": "b3"
+       },
+       {
+        "who": "n4",
+        "to": [
+         60.4,
+         13.0
+        ],
+        "type": "dribbling",
+        "delay": 0.6,
+        "ball": "b4"
+       },
+       {
+        "who": "n5",
+        "to": [
+         39.9,
+         37.4
+        ],
+        "type": "dribbling",
+        "delay": 0.6,
+        "ball": "b5"
+       },
+       {
+        "who": "n7",
+        "to": [
+         60.4,
+         37.0
+        ],
+        "type": "dribbling",
+        "delay": 0.6,
+        "ball": "b7"
+       },
+       {
+        "who": "n6",
+        "to": [
+         66,
+         44
+        ],
+        "type": "dribbling",
+        "delay": 1.0,
+        "ball": "b6"
+       },
+       {
+        "who": "n6",
+        "to": [
+         70,
+         55
+        ],
+        "type": "dribbling",
+        "after": true,
+        "ball": "b6"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "label": "Steigerung",
+   "say": "Und jetzt die zweite Steigerung, für die Älteren: Zwei Inseln weniger, und gedribbelt wird nur mit der Außenseite.",
+   "title": "Zwei Inseln weniger",
+   "text": "Jetzt fehlen zwei Inseln, also gehen bei jedem Pfiff zwei Spieler leer aus. Gedribbelt wird nur mit der Außenseite, links wie rechts. Wer leer ausgeht, dribbelt ums Feld und ist danach wieder dabei.",
+   "board": {
+    "players": [
+     {
+      "id": "n2",
+      "team": "a",
+      "x": 31,
+      "y": 9,
+      "label": "2"
+     },
+     {
+      "id": "n3",
+      "team": "a",
+      "x": 50,
+      "y": 9,
+      "label": "3"
+     },
+     {
+      "id": "n4",
+      "team": "a",
+      "x": 69,
+      "y": 9,
+      "label": "4"
+     },
+     {
+      "id": "n5",
+      "team": "a",
+      "x": 31,
+      "y": 28,
+      "label": "5"
+     },
+     {
+      "id": "n6",
+      "team": "a",
+      "x": 69,
+      "y": 28,
+      "label": "6"
+     },
+     {
+      "id": "n7",
+      "team": "a",
+      "x": 50,
+      "y": 47,
+      "label": "7"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 14,
+      "y": 40,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b2",
+      "x": 31.6,
+      "y": 9.6
+     },
+     {
+      "id": "b3",
+      "x": 50.6,
+      "y": 9.6
+     },
+     {
+      "id": "b4",
+      "x": 69.6,
+      "y": 9.6
+     },
+     {
+      "id": "b5",
+      "x": 31.6,
+      "y": 28.6
+     },
+     {
+      "id": "b6",
+      "x": 69.6,
+      "y": 28.6
+     },
+     {
+      "id": "b7",
+      "x": 50.6,
+      "y": 47.6
+     },
+     {
+      "id": "s1",
+      "x": 17.5,
+      "y": 40.5
+     },
+     {
+      "id": "s2",
+      "x": 10.5,
+      "y": 40.5
+     }
+    ],
+    "steps": [
+     {
+      "label": "Nur mit der Außenseite dribbeln",
+      "say": "Alle dribbeln nur mit der Außenseite zwischen den Inseln, mal links, mal rechts.",
+      "moves": [
+       {
+        "who": "n2",
+        "to": [
+         30,
+         22
+        ],
+        "type": "dribbling",
+        "delay": 0.6,
+        "ball": "b2"
+       },
+       {
+        "who": "n3",
+        "to": [
+         44,
+         21
+        ],
+        "type": "dribbling",
+        "delay": 0.6,
+        "ball": "b3"
+       },
+       {
+        "who": "n4",
+        "to": [
+         56,
+         9
+        ],
+        "type": "dribbling",
+        "delay": 0.6,
+        "ball": "b4"
+       },
+       {
+        "who": "n5",
+        "to": [
+         44,
+         35
+        ],
+        "type": "dribbling",
+        "delay": 0.6,
+        "ball": "b5"
+       },
+       {
+        "who": "n6",
+        "to": [
+         70,
+         40
+        ],
+        "type": "dribbling",
+        "delay": 0.6,
+        "ball": "b6"
+       },
+       {
+        "who": "n7",
+        "to": [
+         56,
+         33
+        ],
+        "type": "dribbling",
+        "delay": 0.6,
+        "ball": "b7"
+       }
+      ]
+     },
+     {
+      "label": "Pfiff: zwei gehen leer aus",
+      "say": "Pfiff. Vier finden eine Insel, zwei gehen leer aus. Die zwei dribbeln ums Feld und sind dann wieder dabei.",
+      "moves": [
+       {
+        "who": "n2",
+        "to": [
+         36.6,
+         14.5
+        ],
+        "type": "dribbling",
+        "delay": 0.6,
+        "ball": "b2"
+       },
+       {
+        "who": "n4",
+        "to": [
+         60.4,
+         13.0
+        ],
+        "type": "dribbling",
+        "delay": 0.6,
+        "ball": "b4"
+       },
+       {
+        "who": "n5",
+        "to": [
+         39.9,
+         37.4
+        ],
+        "type": "dribbling",
+        "delay": 0.6,
+        "ball": "b5"
+       },
+       {
+        "who": "n7",
+        "to": [
+         60.4,
+         37.0
+        ],
+        "type": "dribbling",
+        "delay": 0.6,
+        "ball": "b7"
+       },
+       {
+        "who": "n6",
+        "to": [
+         66,
+         44
+        ],
+        "type": "dribbling",
+        "delay": 1.0,
+        "ball": "b6"
+       },
+       {
+        "who": "n6",
+        "to": [
+         70,
+         55
+        ],
+        "type": "dribbling",
+        "after": true,
+        "ball": "b6"
+       },
+       {
+        "who": "n3",
+        "to": [
+         50,
+         26
+        ],
+        "type": "dribbling",
+        "delay": 1.0,
+        "ball": "b3"
+       },
+       {
+        "who": "n3",
+        "to": [
+         59,
+         2
+        ],
+        "type": "dribbling",
+        "after": true,
+        "ball": "b3"
+       }
+      ]
+     }
+    ],
+    "cones": [
+     {
+      "x": 26,
+      "y": 4,
+      "color": "orange",
+      "id": "h0"
+     },
+     {
+      "x": 74,
+      "y": 4,
+      "color": "orange",
+      "id": "h1"
+     },
+     {
+      "x": 26,
+      "y": 52,
+      "color": "orange",
+      "id": "h2"
+     },
+     {
+      "x": 74,
+      "y": 52,
+      "color": "orange",
+      "id": "h3"
+     },
+     {
+      "x": 38,
+      "y": 16,
+      "color": "orange",
+      "shape": "ring",
+      "id": "h4"
+     },
+     {
+      "x": 62,
+      "y": 16,
+      "color": "orange",
+      "shape": "ring",
+      "id": "h5"
+     },
+     {
+      "x": 38,
+      "y": 40,
+      "color": "orange",
+      "shape": "ring",
+      "id": "h6"
+     },
+     {
+      "x": 62,
+      "y": 40,
+      "color": "orange",
+      "shape": "ring",
+      "id": "h7"
+     }
+    ]
+   }
+  }
+ ]
+}

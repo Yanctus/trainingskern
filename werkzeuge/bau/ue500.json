@@ -1,0 +1,876 @@
+{
+ "title": "Pass durchs Hütchentor",
+ "code": "UE-500",
+ "kind": "Spielform",
+ "focuses": [
+  "Erwärmung",
+  "Passspiel"
+ ],
+ "age_groups": [
+  "F-Jugend",
+  "E-Jugend",
+  "D-Jugend",
+  "C-Jugend",
+  "B-Jugend",
+  "A-Jugend",
+  "Amateure"
+ ],
+ "altersbereiche": [
+  "U9-U11",
+  "U12-U14",
+  "U15-U17",
+  "U18+"
+ ],
+ "duration_minutes": 15,
+ "players_min": 6,
+ "players_max": 20,
+ "field_size": "25 x 25 m",
+ "description": "Im Feld stehen viele kleine Hütchentore. Die Spieler bewegen sich zu zweit mit einem Ball frei im Feld und passen sich den Ball durch ein Tor zu, jeder Pass durch ein Tor gibt einen Punkt. Durch dasselbe Tor darf ein Paar nie zweimal hintereinander spielen. Welches Paar hat nach zwei Minuten die meisten Punkte?",
+ "organisation": [
+  "Aufbauen: Ein Feld von 25 mal 25 Metern, an jeder Ecke ein Hütchen. Im Feld verteilt viele Hütchentore, jedes zwei Meter breit, hier sind es acht.",
+  "Verteilen: Paare mit je einem Ball, jedes Paar mit eigener Leibchenfarbe. Hier siehst du drei Paare, es dürfen gern mehr sein. Der Trainer steht mit Ersatzbällen am Rand und stoppt die Zeit.",
+  "Ablauf: Die Paare bewegen sich frei. Der Partner ohne Ball läuft sich hinter einem freien Tor an, und der Ball geht flach durchs Tor zu ihm. Er nimmt den Ball mit, sucht das nächste Tor, und der andere läuft sich dort frei.",
+  "Wertung/Wechsel: Jeder Pass durch ein Tor gibt einen Punkt, nie zweimal hintereinander durch dasselbe Tor. Nach zwei Minuten wird gezählt, dann eine Runde locker. Jüngere: breitere Tore, mehr Zeit. Ältere: Fassung zwei."
+ ],
+ "organisation_show": [
+  "lines",
+  "cones",
+  "players",
+  "balls,arrows"
+ ],
+ "coaching_points": [
+  "Kopf hoch, welches Tor ist frei?",
+  "Flach und genau passen, mit der Innenseite",
+  "Hinter dem Tor anbieten, nicht davor",
+  "Den Ball mit dem ersten Kontakt zum nächsten Tor mitnehmen"
+ ],
+ "materials": [
+  "4 Hütchen für das Feld",
+  "16 Hütchen für acht Tore",
+  "1 Ball pro Paar",
+  "Leibchen in mehreren Farben"
+ ],
+ "access": "abo",
+ "hidden": true,
+ "wartet_auf_ton": true,
+ "say_intro": "Pass durchs Hütchentor. Zu zweit mit einem Ball, und jeder Pass durch ein Tor gibt einen Punkt. Hier siehst du drei Paare, es dürfen gern mehr sein.",
+ "board": {
+  "lines": [
+   {
+    "type": "rect",
+    "x": 26,
+    "y": 4,
+    "w": 48,
+    "h": 48
+   }
+  ],
+  "cones": [
+   {
+    "x": 26,
+    "y": 4,
+    "color": "orange"
+   },
+   {
+    "x": 74,
+    "y": 4,
+    "color": "orange"
+   },
+   {
+    "x": 26,
+    "y": 52,
+    "color": "orange"
+   },
+   {
+    "x": 74,
+    "y": 52,
+    "color": "orange"
+   },
+   {
+    "x": 39.1,
+    "y": 16.6,
+    "color": "orange"
+   },
+   {
+    "x": 39.1,
+    "y": 12.6,
+    "color": "orange"
+   },
+   {
+    "x": 59.1,
+    "y": 17.7,
+    "color": "orange"
+   },
+   {
+    "x": 63.1,
+    "y": 17.5,
+    "color": "orange"
+   },
+   {
+    "x": 39.3,
+    "y": 47.6,
+    "color": "orange"
+   },
+   {
+    "x": 39.9,
+    "y": 43.6,
+    "color": "orange"
+   },
+   {
+    "x": 49.4,
+    "y": 30.5,
+    "color": "orange"
+   },
+   {
+    "x": 50.6,
+    "y": 26.7,
+    "color": "orange"
+   },
+   {
+    "x": 59.6,
+    "y": 40.9,
+    "color": "orange"
+   },
+   {
+    "x": 61.8,
+    "y": 44.2,
+    "color": "orange"
+   },
+   {
+    "x": 36.8,
+    "y": 31.5,
+    "color": "orange"
+   },
+   {
+    "x": 35.0,
+    "y": 35.1,
+    "color": "orange"
+   },
+   {
+    "x": 39.1,
+    "y": 27.0,
+    "color": "orange"
+   },
+   {
+    "x": 41.6,
+    "y": 23.9,
+    "color": "orange"
+   },
+   {
+    "x": 68,
+    "y": 10,
+    "color": "orange"
+   },
+   {
+    "x": 68,
+    "y": 14,
+    "color": "orange"
+   }
+  ],
+  "players": [
+   {
+    "id": "n2",
+    "team": "a",
+    "x": 30,
+    "y": 14,
+    "label": "2"
+   },
+   {
+    "id": "n3",
+    "team": "a",
+    "x": 50,
+    "y": 8,
+    "label": "3"
+   },
+   {
+    "id": "r12",
+    "team": "b",
+    "x": 60,
+    "y": 8,
+    "label": "12"
+   },
+   {
+    "id": "r13",
+    "team": "b",
+    "x": 70,
+    "y": 24,
+    "label": "13"
+   },
+   {
+    "id": "d22",
+    "team": "d",
+    "x": 32,
+    "y": 44,
+    "label": "22"
+   },
+   {
+    "id": "d23",
+    "team": "d",
+    "x": 50,
+    "y": 50,
+    "label": "23"
+   },
+   {
+    "id": "T",
+    "team": "c",
+    "x": 14,
+    "y": 40,
+    "label": "T"
+   }
+  ],
+  "balls": [
+   {
+    "id": "b2",
+    "x": 30.6,
+    "y": 14.6
+   },
+   {
+    "id": "b12",
+    "x": 60.6,
+    "y": 8.6
+   },
+   {
+    "id": "b22",
+    "x": 32.6,
+    "y": 44.6
+   },
+   {
+    "id": "s1",
+    "x": 17.5,
+    "y": 40.5
+   },
+   {
+    "id": "s2",
+    "x": 10.5,
+    "y": 40.5
+   }
+  ],
+  "dims": [
+   {
+    "x1": 26,
+    "y1": 58.6,
+    "x2": 74,
+    "y2": 58.6,
+    "text": "25 m"
+   },
+   {
+    "x1": 82,
+    "y1": 4,
+    "x2": 82,
+    "y2": 52,
+    "text": "25 m"
+   }
+  ],
+  "steps": [
+   {
+    "label": "Freilaufen, Pass durchs Tor",
+    "say": "Der Partner ohne Ball läuft sich hinter einem freien Tor frei. Dann geht der Pass flach durchs Tor, und das gibt einen Punkt.",
+    "moves": [
+     {
+      "who": "n3",
+      "to": [
+       47,
+       14
+      ],
+      "type": "lauf",
+      "delay": 0.4
+     },
+     {
+      "who": "b2",
+      "to": [
+       47.6,
+       14.6
+      ],
+      "type": "pass",
+      "after": true
+     },
+     {
+      "who": "r13",
+      "to": [
+       61,
+       26
+      ],
+      "type": "lauf",
+      "delay": 0.4
+     },
+     {
+      "who": "b12",
+      "to": [
+       61.6,
+       26.6
+      ],
+      "type": "pass",
+      "after": true
+     },
+     {
+      "who": "d23",
+      "to": [
+       46,
+       46
+      ],
+      "type": "lauf",
+      "delay": 0.4
+     },
+     {
+      "who": "b22",
+      "to": [
+       46.6,
+       46.6
+      ],
+      "type": "pass",
+      "after": true
+     }
+    ]
+   },
+   {
+    "label": "Mitnehmen, nächstes Tor suchen",
+    "say": "Er nimmt den Ball mit zum nächsten Tor. Sein Partner läuft schon auf die andere Seite und bietet sich an.",
+    "moves": [
+     {
+      "who": "n3",
+      "to": [
+       44,
+       24
+      ],
+      "type": "dribbling",
+      "delay": 0.4,
+      "ball": "b2"
+     },
+     {
+      "who": "r13",
+      "to": [
+       66,
+       36
+      ],
+      "type": "dribbling",
+      "delay": 0.4,
+      "ball": "b12"
+     },
+     {
+      "who": "d23",
+      "to": [
+       42,
+       36
+      ],
+      "type": "dribbling",
+      "delay": 0.4,
+      "ball": "b22"
+     },
+     {
+      "who": "n2",
+      "to": [
+       36,
+       20
+      ],
+      "type": "lauf",
+      "delay": 0.7
+     },
+     {
+      "who": "n2",
+      "to": [
+       56,
+       23
+      ],
+      "type": "lauf",
+      "after": true
+     },
+     {
+      "who": "n2",
+      "to": [
+       56,
+       30
+      ],
+      "type": "lauf",
+      "after": true
+     },
+     {
+      "who": "r12",
+      "to": [
+       53,
+       14
+      ],
+      "type": "lauf",
+      "delay": 0.7
+     },
+     {
+      "who": "r12",
+      "to": [
+       54,
+       46
+      ],
+      "type": "lauf",
+      "after": true
+     },
+     {
+      "who": "d22",
+      "to": [
+       30,
+       30
+      ],
+      "type": "lauf",
+      "delay": 0.7
+     }
+    ]
+   },
+   {
+    "label": "Wieder durchs Tor: Punkt",
+    "say": "Wieder durchs Tor, und wieder gibt das einen Punkt für das Paar. Nie zweimal hintereinander dasselbe Tor. Nach zwei Minuten wird gezählt, und das Paar mit den meisten Punkten gewinnt.",
+    "moves": [
+     {
+      "who": "b2",
+      "to": [
+       56.6,
+       30.6
+      ],
+      "type": "pass",
+      "delay": 0.4
+     },
+     {
+      "who": "b12",
+      "to": [
+       54.6,
+       46.6
+      ],
+      "type": "pass",
+      "delay": 0.4
+     },
+     {
+      "who": "b22",
+      "to": [
+       30.6,
+       30.6
+      ],
+      "type": "pass",
+      "delay": 0.4
+     }
+    ]
+   }
+  ]
+ },
+ "versions": [
+  {
+   "label": "Steigerung",
+   "say": "Und jetzt die Steigerung: Jeder hat höchstens zwei Kontakte.",
+   "title": "Höchstens zwei Kontakte",
+   "text": "Jeder darf den Ball höchstens zweimal berühren. Der erste Kontakt nimmt den Ball schon Richtung nächstes Tor mit, der zweite ist der Pass. Der Partner muss sich darum früher freilaufen.",
+   "board": {
+    "players": [
+     {
+      "id": "n2",
+      "team": "a",
+      "x": 30,
+      "y": 14,
+      "label": "2"
+     },
+     {
+      "id": "n3",
+      "team": "a",
+      "x": 50,
+      "y": 8,
+      "label": "3"
+     },
+     {
+      "id": "r12",
+      "team": "b",
+      "x": 60,
+      "y": 8,
+      "label": "12"
+     },
+     {
+      "id": "r13",
+      "team": "b",
+      "x": 70,
+      "y": 24,
+      "label": "13"
+     },
+     {
+      "id": "d22",
+      "team": "d",
+      "x": 32,
+      "y": 44,
+      "label": "22"
+     },
+     {
+      "id": "d23",
+      "team": "d",
+      "x": 50,
+      "y": 50,
+      "label": "23"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 14,
+      "y": 40,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b2",
+      "x": 30.6,
+      "y": 14.6
+     },
+     {
+      "id": "b12",
+      "x": 60.6,
+      "y": 8.6
+     },
+     {
+      "id": "b22",
+      "x": 32.6,
+      "y": 44.6
+     },
+     {
+      "id": "s1",
+      "x": 17.5,
+      "y": 40.5
+     },
+     {
+      "id": "s2",
+      "x": 10.5,
+      "y": 40.5
+     }
+    ],
+    "steps": [
+     {
+      "label": "Pass durchs Tor",
+      "say": "Der Partner läuft sich frei, und der Ball geht durchs Tor zu ihm.",
+      "moves": [
+       {
+        "who": "n3",
+        "to": [
+         47,
+         14
+        ],
+        "type": "lauf",
+        "delay": 0.4
+       },
+       {
+        "who": "b2",
+        "to": [
+         47.6,
+         14.6
+        ],
+        "type": "pass",
+        "after": true
+       },
+       {
+        "who": "r13",
+        "to": [
+         61,
+         26
+        ],
+        "type": "lauf",
+        "delay": 0.4
+       },
+       {
+        "who": "b12",
+        "to": [
+         61.6,
+         26.6
+        ],
+        "type": "pass",
+        "after": true
+       },
+       {
+        "who": "d23",
+        "to": [
+         46,
+         46
+        ],
+        "type": "lauf",
+        "delay": 0.4
+       },
+       {
+        "who": "b22",
+        "to": [
+         46.6,
+         46.6
+        ],
+        "type": "pass",
+        "after": true
+       }
+      ]
+     },
+     {
+      "label": "Mitnehmen und passen, zwei Kontakte",
+      "say": "Mit dem ersten Kontakt mitnehmen, mit dem zweiten gleich wieder durchs nächste Tor. Der Partner muss dafür schon früh unterwegs sein.",
+      "moves": [
+       {
+        "who": "n3",
+        "to": [
+         44,
+         24
+        ],
+        "type": "dribbling",
+        "delay": 0.2,
+        "ball": "b2"
+       },
+       {
+        "who": "r13",
+        "to": [
+         66,
+         36
+        ],
+        "type": "dribbling",
+        "delay": 0.2,
+        "ball": "b12"
+       },
+       {
+        "who": "d23",
+        "to": [
+         42,
+         36
+        ],
+        "type": "dribbling",
+        "delay": 0.2,
+        "ball": "b22"
+       },
+       {
+        "who": "n2",
+        "to": [
+         36,
+         20
+        ],
+        "type": "lauf",
+        "delay": 0.5
+       },
+       {
+        "who": "n2",
+        "to": [
+         56,
+         23
+        ],
+        "type": "lauf",
+        "after": true
+       },
+       {
+        "who": "n2",
+        "to": [
+         56,
+         30
+        ],
+        "type": "lauf",
+        "after": true
+       },
+       {
+        "who": "r12",
+        "to": [
+         53,
+         14
+        ],
+        "type": "lauf",
+        "delay": 0.5
+       },
+       {
+        "who": "r12",
+        "to": [
+         54,
+         46
+        ],
+        "type": "lauf",
+        "after": true
+       },
+       {
+        "who": "d22",
+        "to": [
+         30,
+         30
+        ],
+        "type": "lauf",
+        "delay": 0.5
+       },
+       {
+        "who": "b2",
+        "to": [
+         56.6,
+         30.6
+        ],
+        "type": "pass",
+        "delay": 2.6
+       },
+       {
+        "who": "b12",
+        "to": [
+         54.6,
+         46.6
+        ],
+        "type": "pass",
+        "delay": 2.6
+       },
+       {
+        "who": "b22",
+        "to": [
+         30.6,
+         30.6
+        ],
+        "type": "pass",
+        "delay": 2.6
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "label": "Steigerung",
+   "say": "Und jetzt die zweite Steigerung, für die Älteren: Ein Paar ohne Ball stellt Tore zu, nur durch Hineinstellen.",
+   "title": "Ein Paar stellt Tore zu",
+   "text": "Ein Paar spielt ohne Ball. Diese beiden stellen sich in Tore und machen sie so zu, angreifen dürfen sie nicht. Die anderen müssen schauen, welches Tor gerade frei ist, und dorthin spielen. Nach einer Minute wechselt das Paar ohne Ball.",
+   "board": {
+    "players": [
+     {
+      "id": "n2",
+      "team": "a",
+      "x": 30,
+      "y": 14,
+      "label": "2"
+     },
+     {
+      "id": "n3",
+      "team": "a",
+      "x": 50,
+      "y": 8,
+      "label": "3"
+     },
+     {
+      "id": "r12",
+      "team": "b",
+      "x": 60,
+      "y": 8,
+      "label": "12"
+     },
+     {
+      "id": "r13",
+      "team": "b",
+      "x": 70,
+      "y": 24,
+      "label": "13"
+     },
+     {
+      "id": "d22",
+      "team": "d",
+      "x": 32,
+      "y": 44,
+      "label": "22"
+     },
+     {
+      "id": "d23",
+      "team": "d",
+      "x": 50,
+      "y": 50,
+      "label": "23"
+     },
+     {
+      "id": "e31",
+      "team": "e",
+      "x": 39,
+      "y": 5,
+      "label": "31"
+     },
+     {
+      "id": "e32",
+      "team": "e",
+      "x": 59,
+      "y": 37,
+      "label": "32"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 14,
+      "y": 40,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b2",
+      "x": 30.6,
+      "y": 14.6
+     },
+     {
+      "id": "b12",
+      "x": 60.6,
+      "y": 8.6
+     },
+     {
+      "id": "b22",
+      "x": 32.6,
+      "y": 44.6
+     },
+     {
+      "id": "s1",
+      "x": 17.5,
+      "y": 40.5
+     },
+     {
+      "id": "s2",
+      "x": 10.5,
+      "y": 40.5
+     }
+    ],
+    "steps": [
+     {
+      "label": "Pink stellt das Tor zu",
+      "say": "Hier siehst du es bei Neon. Er dribbelt aufs Tor zu, doch ein Pinker stellt sich hinein. Das Tor ist zu.",
+      "moves": [
+       {
+        "who": "n2",
+        "to": [
+         33,
+         18
+        ],
+        "type": "dribbling",
+        "delay": 0.6,
+        "ball": "b2"
+       },
+       {
+        "who": "e31",
+        "to": [
+         39.1,
+         14.6
+        ],
+        "type": "lauf",
+        "delay": 0.6
+       },
+       {
+        "who": "e32",
+        "to": [
+         60.8,
+         41
+        ],
+        "type": "lauf",
+        "delay": 1.0
+       }
+      ]
+     },
+     {
+      "label": "Anderes Tor, Pass: Punkt",
+      "say": "Also sofort ein anderes Tor. Der Partner läuft sich dahinter frei, und der Pass geht durch. Das gibt einen Punkt für Team Neon.",
+      "moves": [
+       {
+        "who": "n3",
+        "to": [
+         46,
+         30
+        ],
+        "type": "lauf",
+        "delay": 0.4
+       },
+       {
+        "who": "b2",
+        "to": [
+         46.6,
+         30.6
+        ],
+        "type": "pass",
+        "after": true
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

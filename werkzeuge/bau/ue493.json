@@ -1,0 +1,1310 @@
+{
+ "title": "Ampel-Dribbling",
+ "code": "UE-493",
+ "kind": "Übungsform",
+ "focuses": [
+  "Erwärmung",
+  "Dribbling",
+  "Koordination"
+ ],
+ "age_groups": [
+  "F-Jugend",
+  "E-Jugend",
+  "D-Jugend",
+  "C-Jugend",
+  "B-Jugend",
+  "A-Jugend",
+  "Amateure"
+ ],
+ "altersbereiche": [
+  "U9-U11",
+  "U12-U14",
+  "U15-U17",
+  "U18+"
+ ],
+ "duration_minutes": 15,
+ "players_min": 6,
+ "players_max": 20,
+ "field_size": "20 x 20 m",
+ "description": "Jeder hat einen Ball und dribbelt frei im Feld, der Trainer ist die Ampel. Bei Grün geht es mit Tempo los, bei Gelb wird der Ball mit der Sohle zurückgezogen und die Richtung gewechselt, bei Rot steht der Ball sofort. Wer zu spät steht, macht fünf schnelle Sohlenkontakte und ist gleich wieder dabei. Erst locker, dann kommen die Farben immer schneller.",
+ "organisation": [
+  "Aufbauen: Ein Feld von 20 mal 20 Metern, an jeder Ecke ein Hütchen.",
+  "Verteilen: Jeder Spieler hat einen Ball und steht irgendwo im Feld. Hier siehst du acht Spieler, es dürfen gern mehr sein. Der Trainer steht mit Ersatzbällen am Rand.",
+  "Ablauf: Alle dribbeln frei. Der Trainer ruft Farben: Grün heißt Tempo, Gelb heißt Ball mit der Sohle zurückziehen und weg in eine neue Richtung, Rot heißt Sohle auf den Ball, Fuß drauf, Kopf hoch.",
+  "Wertung/Wechsel: Wer bei Rot nicht sofort steht, macht fünf schnelle Sohlenkontakte und spielt gleich weiter, niemand scheidet aus. Erst locker, dann kommen die Farben schneller, dazwischen eine ruhige Runde. Jüngere: größeres Feld, nur Grün und Rot. Ältere: Fassung zwei."
+ ],
+ "organisation_show": [
+  "lines",
+  "cones",
+  "players",
+  "balls,arrows"
+ ],
+ "coaching_points": [
+  "Ball eng am Fuß, viele kleine Kontakte",
+  "Kopf hoch, Ohren auf",
+  "Bei Rot sofort Sohle drauf",
+  "Nach dem Richtungswechsel schnell weg"
+ ],
+ "materials": [
+  "4 Hütchen",
+  "1 Ball pro Spieler"
+ ],
+ "access": "abo",
+ "hidden": true,
+ "wartet_auf_ton": true,
+ "say_intro": "Ampel-Dribbling. Jeder hat einen Ball, und der Trainer ist die Ampel. Er ruft eine Farbe, und alle reagieren sofort. Hier siehst du acht Spieler, es dürfen gern mehr sein.",
+ "board": {
+  "lines": [
+   {
+    "type": "rect",
+    "x": 26,
+    "y": 4,
+    "w": 48,
+    "h": 48
+   }
+  ],
+  "cones": [
+   {
+    "x": 26,
+    "y": 4,
+    "color": "orange"
+   },
+   {
+    "x": 74,
+    "y": 4,
+    "color": "orange"
+   },
+   {
+    "x": 26,
+    "y": 52,
+    "color": "orange"
+   },
+   {
+    "x": 74,
+    "y": 52,
+    "color": "orange"
+   }
+  ],
+  "players": [
+   {
+    "id": "n2",
+    "team": "a",
+    "x": 31,
+    "y": 10,
+    "label": "2"
+   },
+   {
+    "id": "n3",
+    "team": "a",
+    "x": 65,
+    "y": 10,
+    "label": "3"
+   },
+   {
+    "id": "n4",
+    "team": "a",
+    "x": 39.5,
+    "y": 19,
+    "label": "4"
+   },
+   {
+    "id": "n5",
+    "team": "a",
+    "x": 56.5,
+    "y": 19,
+    "label": "5"
+   },
+   {
+    "id": "n6",
+    "team": "a",
+    "x": 48,
+    "y": 28,
+    "label": "6"
+   },
+   {
+    "id": "n7",
+    "team": "a",
+    "x": 31,
+    "y": 37,
+    "label": "7"
+   },
+   {
+    "id": "n8",
+    "team": "a",
+    "x": 65,
+    "y": 37,
+    "label": "8"
+   },
+   {
+    "id": "n9",
+    "team": "a",
+    "x": 48,
+    "y": 46,
+    "label": "9"
+   },
+   {
+    "id": "T",
+    "team": "c",
+    "x": 14,
+    "y": 40,
+    "label": "T"
+   }
+  ],
+  "balls": [
+   {
+    "id": "b2",
+    "x": 31.6,
+    "y": 10.6
+   },
+   {
+    "id": "b3",
+    "x": 65.6,
+    "y": 10.6
+   },
+   {
+    "id": "b4",
+    "x": 40.1,
+    "y": 19.6
+   },
+   {
+    "id": "b5",
+    "x": 57.1,
+    "y": 19.6
+   },
+   {
+    "id": "b6",
+    "x": 48.6,
+    "y": 28.6
+   },
+   {
+    "id": "b7",
+    "x": 31.6,
+    "y": 37.6
+   },
+   {
+    "id": "b8",
+    "x": 65.6,
+    "y": 37.6
+   },
+   {
+    "id": "b9",
+    "x": 48.6,
+    "y": 46.6
+   },
+   {
+    "id": "s1",
+    "x": 17.5,
+    "y": 40.5
+   },
+   {
+    "id": "s2",
+    "x": 10.5,
+    "y": 40.5
+   }
+  ],
+  "dims": [
+   {
+    "x1": 26,
+    "y1": 58.6,
+    "x2": 74,
+    "y2": 58.6,
+    "text": "20 m"
+   },
+   {
+    "x1": 82,
+    "y1": 4,
+    "x2": 82,
+    "y2": 52,
+    "text": "20 m"
+   }
+  ],
+  "steps": [
+   {
+    "label": "Alle dribbeln locker los",
+    "say": "Jeder dribbelt locker durchs Feld, kreuz und quer. Viele kleine Kontakte, der Ball bleibt nah am Fuß.",
+    "moves": [
+     {
+      "who": "n2",
+      "to": [
+       38,
+       14
+      ],
+      "type": "dribbling",
+      "delay": 0.6,
+      "ball": "b2"
+     },
+     {
+      "who": "n3",
+      "to": [
+       58,
+       13
+      ],
+      "type": "dribbling",
+      "delay": 0.6,
+      "ball": "b3"
+     },
+     {
+      "who": "n4",
+      "to": [
+       33,
+       25
+      ],
+      "type": "dribbling",
+      "delay": 0.6,
+      "ball": "b4"
+     },
+     {
+      "who": "n5",
+      "to": [
+       63,
+       24
+      ],
+      "type": "dribbling",
+      "delay": 0.6,
+      "ball": "b5"
+     },
+     {
+      "who": "n6",
+      "to": [
+       54,
+       31
+      ],
+      "type": "dribbling",
+      "delay": 0.6,
+      "ball": "b6"
+     },
+     {
+      "who": "n7",
+      "to": [
+       37,
+       33
+      ],
+      "type": "dribbling",
+      "delay": 0.6,
+      "ball": "b7"
+     },
+     {
+      "who": "n8",
+      "to": [
+       60,
+       43
+      ],
+      "type": "dribbling",
+      "delay": 0.6,
+      "ball": "b8"
+     },
+     {
+      "who": "n9",
+      "to": [
+       42,
+       42
+      ],
+      "type": "dribbling",
+      "delay": 0.6,
+      "ball": "b9"
+     }
+    ]
+   },
+   {
+    "label": "Grün: mit Tempo",
+    "say": "Der Trainer ruft „Grün“. Jetzt geht's mit Tempo durchs Feld. Trotzdem Kopf hoch, damit keiner zusammenstößt.",
+    "moves": [
+     {
+      "who": "n2",
+      "to": [
+       52,
+       8
+      ],
+      "type": "dribbling",
+      "delay": 1.4,
+      "ball": "b2"
+     },
+     {
+      "who": "n3",
+      "to": [
+       69,
+       22
+      ],
+      "type": "dribbling",
+      "delay": 1.4,
+      "ball": "b3"
+     },
+     {
+      "who": "n4",
+      "to": [
+       29,
+       38
+      ],
+      "type": "dribbling",
+      "delay": 1.4,
+      "ball": "b4"
+     },
+     {
+      "who": "n5",
+      "to": [
+       66,
+       41
+      ],
+      "type": "dribbling",
+      "delay": 1.4,
+      "ball": "b5"
+     },
+     {
+      "who": "n6",
+      "to": [
+       42,
+       19
+      ],
+      "type": "dribbling",
+      "delay": 1.4,
+      "ball": "b6"
+     },
+     {
+      "who": "n7",
+      "to": [
+       37,
+       47
+      ],
+      "type": "dribbling",
+      "delay": 1.4,
+      "ball": "b7"
+     },
+     {
+      "who": "n8",
+      "to": [
+       51,
+       48
+      ],
+      "type": "dribbling",
+      "delay": 1.4,
+      "ball": "b8"
+     },
+     {
+      "who": "n9",
+      "to": [
+       54,
+       31
+      ],
+      "type": "dribbling",
+      "delay": 1.4,
+      "ball": "b9"
+     }
+    ]
+   },
+   {
+    "label": "Gelb: Sohle zurück und weg",
+    "say": "Bei „Gelb“ zieht jeder den Ball mit der Sohle zurück. Umdrehen, und weg in die andere Richtung.",
+    "moves": [
+     {
+      "who": "n2",
+      "to": [
+       45,
+       12
+      ],
+      "type": "dribbling",
+      "bend": 3,
+      "delay": 1.2,
+      "ball": "b2"
+     },
+     {
+      "who": "n3",
+      "to": [
+       62,
+       16
+      ],
+      "type": "dribbling",
+      "bend": 3,
+      "delay": 1.2,
+      "ball": "b3"
+     },
+     {
+      "who": "n4",
+      "to": [
+       32,
+       30
+      ],
+      "type": "dribbling",
+      "bend": 3,
+      "delay": 1.2,
+      "ball": "b4"
+     },
+     {
+      "who": "n5",
+      "to": [
+       64,
+       33
+      ],
+      "type": "dribbling",
+      "bend": 3,
+      "delay": 1.2,
+      "ball": "b5"
+     },
+     {
+      "who": "n6",
+      "to": [
+       49,
+       25
+      ],
+      "type": "dribbling",
+      "bend": 3,
+      "delay": 1.2,
+      "ball": "b6"
+     },
+     {
+      "who": "n7",
+      "to": [
+       38,
+       39
+      ],
+      "type": "dribbling",
+      "bend": 3,
+      "delay": 1.2,
+      "ball": "b7"
+     },
+     {
+      "who": "n8",
+      "to": [
+       58,
+       44
+      ],
+      "type": "dribbling",
+      "bend": 3,
+      "delay": 1.2,
+      "ball": "b8"
+     },
+     {
+      "who": "n9",
+      "to": [
+       46,
+       36
+      ],
+      "type": "dribbling",
+      "bend": 3,
+      "delay": 1.2,
+      "ball": "b9"
+     }
+    ]
+   },
+   {
+    "label": "Rot: Sohle drauf, Kopf hoch",
+    "say": "Dann kommt „Rot“. Sohle drauf, der Ball steht, Kopf hoch. Nur einer rollt noch ein Stück weiter.",
+    "moves": [
+     {
+      "who": "n2",
+      "to": [
+       42,
+       14
+      ],
+      "type": "dribbling",
+      "delay": 0.8,
+      "ball": "b2"
+     },
+     {
+      "who": "n3",
+      "to": [
+       59,
+       14
+      ],
+      "type": "dribbling",
+      "delay": 0.8,
+      "ball": "b3"
+     },
+     {
+      "who": "n4",
+      "to": [
+       33,
+       27
+      ],
+      "type": "dribbling",
+      "delay": 0.8,
+      "ball": "b4"
+     },
+     {
+      "who": "n6",
+      "to": [
+       51,
+       27
+      ],
+      "type": "dribbling",
+      "delay": 0.8,
+      "ball": "b6"
+     },
+     {
+      "who": "n7",
+      "to": [
+       38,
+       36
+      ],
+      "type": "dribbling",
+      "delay": 0.8,
+      "ball": "b7"
+     },
+     {
+      "who": "n8",
+      "to": [
+       61,
+       42
+      ],
+      "type": "dribbling",
+      "delay": 0.8,
+      "ball": "b8"
+     },
+     {
+      "who": "n9",
+      "to": [
+       43,
+       38
+      ],
+      "type": "dribbling",
+      "delay": 0.8,
+      "ball": "b9"
+     },
+     {
+      "who": "n5",
+      "to": [
+       62,
+       27
+      ],
+      "type": "dribbling",
+      "delay": 0.8,
+      "ball": "b5"
+     },
+     {
+      "who": "n5",
+      "to": [
+       59,
+       23
+      ],
+      "type": "dribbling",
+      "after": true,
+      "ball": "b5"
+     }
+    ]
+   },
+   {
+    "label": "Zu spät: fünf Sohlenkontakte",
+    "say": "Wer zu spät steht, macht fünf schnelle Sohlenkontakte und ist sofort wieder dabei. Keiner scheidet aus. Dann geht's weiter, und die Farben kommen immer schneller.",
+    "moves": [
+     {
+      "who": "n5",
+      "to": [
+       61,
+       23
+      ],
+      "type": "dribbling",
+      "delay": 0.5,
+      "ball": "b5"
+     },
+     {
+      "who": "n5",
+      "to": [
+       59,
+       23
+      ],
+      "type": "dribbling",
+      "after": true,
+      "ball": "b5"
+     },
+     {
+      "who": "n5",
+      "to": [
+       61,
+       23
+      ],
+      "type": "dribbling",
+      "after": true,
+      "ball": "b5"
+     },
+     {
+      "who": "n2",
+      "to": [
+       36,
+       9
+      ],
+      "type": "dribbling",
+      "delay": 3.6,
+      "ball": "b2"
+     },
+     {
+      "who": "n3",
+      "to": [
+       66,
+       9
+      ],
+      "type": "dribbling",
+      "delay": 3.6,
+      "ball": "b3"
+     },
+     {
+      "who": "n4",
+      "to": [
+       30,
+       20
+      ],
+      "type": "dribbling",
+      "delay": 3.6,
+      "ball": "b4"
+     },
+     {
+      "who": "n6",
+      "to": [
+       57,
+       33
+      ],
+      "type": "dribbling",
+      "delay": 3.6,
+      "ball": "b6"
+     },
+     {
+      "who": "n7",
+      "to": [
+       31,
+       43
+      ],
+      "type": "dribbling",
+      "delay": 3.6,
+      "ball": "b7"
+     },
+     {
+      "who": "n8",
+      "to": [
+       67,
+       47
+      ],
+      "type": "dribbling",
+      "delay": 3.6,
+      "ball": "b8"
+     },
+     {
+      "who": "n9",
+      "to": [
+       47,
+       44
+      ],
+      "type": "dribbling",
+      "delay": 3.6,
+      "ball": "b9"
+     },
+     {
+      "who": "n5",
+      "to": [
+       66,
+       17
+      ],
+      "type": "dribbling",
+      "delay": 3.6,
+      "ball": "b5"
+     }
+    ]
+   }
+  ]
+ },
+ "versions": [
+  {
+   "label": "Steigerung",
+   "say": "Und jetzt die Steigerung: Eine neue Farbe kommt dazu. Bei „Blau“ macht jeder einen Übersteiger und dribbelt in die andere Richtung.",
+   "title": "Blau heißt Übersteiger",
+   "text": "Zu Grün, Gelb und Rot kommt Blau dazu. Bei Blau macht jeder einen Übersteiger und nimmt den Ball mit der Außenseite in die andere Richtung mit. Der Trainer mischt die Farben, mal schnell hintereinander, mal mit einer Pause.",
+   "board": {
+    "players": [
+     {
+      "id": "n2",
+      "team": "a",
+      "x": 31,
+      "y": 10,
+      "label": "2"
+     },
+     {
+      "id": "n3",
+      "team": "a",
+      "x": 65,
+      "y": 10,
+      "label": "3"
+     },
+     {
+      "id": "n4",
+      "team": "a",
+      "x": 39.5,
+      "y": 19,
+      "label": "4"
+     },
+     {
+      "id": "n5",
+      "team": "a",
+      "x": 56.5,
+      "y": 19,
+      "label": "5"
+     },
+     {
+      "id": "n6",
+      "team": "a",
+      "x": 48,
+      "y": 28,
+      "label": "6"
+     },
+     {
+      "id": "n7",
+      "team": "a",
+      "x": 31,
+      "y": 37,
+      "label": "7"
+     },
+     {
+      "id": "n8",
+      "team": "a",
+      "x": 65,
+      "y": 37,
+      "label": "8"
+     },
+     {
+      "id": "n9",
+      "team": "a",
+      "x": 48,
+      "y": 46,
+      "label": "9"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 14,
+      "y": 40,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b2",
+      "x": 31.6,
+      "y": 10.6
+     },
+     {
+      "id": "b3",
+      "x": 65.6,
+      "y": 10.6
+     },
+     {
+      "id": "b4",
+      "x": 40.1,
+      "y": 19.6
+     },
+     {
+      "id": "b5",
+      "x": 57.1,
+      "y": 19.6
+     },
+     {
+      "id": "b6",
+      "x": 48.6,
+      "y": 28.6
+     },
+     {
+      "id": "b7",
+      "x": 31.6,
+      "y": 37.6
+     },
+     {
+      "id": "b8",
+      "x": 65.6,
+      "y": 37.6
+     },
+     {
+      "id": "b9",
+      "x": 48.6,
+      "y": 46.6
+     },
+     {
+      "id": "s1",
+      "x": 17.5,
+      "y": 40.5
+     },
+     {
+      "id": "s2",
+      "x": 10.5,
+      "y": 40.5
+     }
+    ],
+    "steps": [
+     {
+      "label": "Alle dribbeln, der Trainer ruft Blau",
+      "say": "Alle dribbeln locker durchs Feld. Jetzt ruft der Trainer „Blau“.",
+      "moves": [
+       {
+        "who": "n2",
+        "to": [
+         38,
+         14
+        ],
+        "type": "dribbling",
+        "delay": 0.6,
+        "ball": "b2"
+       },
+       {
+        "who": "n3",
+        "to": [
+         58,
+         13
+        ],
+        "type": "dribbling",
+        "delay": 0.6,
+        "ball": "b3"
+       },
+       {
+        "who": "n4",
+        "to": [
+         33,
+         25
+        ],
+        "type": "dribbling",
+        "delay": 0.6,
+        "ball": "b4"
+       },
+       {
+        "who": "n5",
+        "to": [
+         63,
+         24
+        ],
+        "type": "dribbling",
+        "delay": 0.6,
+        "ball": "b5"
+       },
+       {
+        "who": "n6",
+        "to": [
+         54,
+         31
+        ],
+        "type": "dribbling",
+        "delay": 0.6,
+        "ball": "b6"
+       },
+       {
+        "who": "n7",
+        "to": [
+         37,
+         33
+        ],
+        "type": "dribbling",
+        "delay": 0.6,
+        "ball": "b7"
+       },
+       {
+        "who": "n8",
+        "to": [
+         60,
+         43
+        ],
+        "type": "dribbling",
+        "delay": 0.6,
+        "ball": "b8"
+       },
+       {
+        "who": "n9",
+        "to": [
+         42,
+         42
+        ],
+        "type": "dribbling",
+        "delay": 0.6,
+        "ball": "b9"
+       }
+      ]
+     },
+     {
+      "label": "Übersteiger, in die andere Richtung",
+      "say": "Jeder macht einen Übersteiger und nimmt den Ball mit der Außenseite mit, in die andere Richtung. Dann wieder Tempo.",
+      "moves": [
+       {
+        "who": "n2",
+        "to": [
+         31,
+         10
+        ],
+        "type": "dribbling",
+        "bend": 4,
+        "delay": 0.4,
+        "ball": "b2"
+       },
+       {
+        "who": "n3",
+        "to": [
+         65,
+         10
+        ],
+        "type": "dribbling",
+        "bend": 4,
+        "delay": 0.4,
+        "ball": "b3"
+       },
+       {
+        "who": "n4",
+        "to": [
+         39.5,
+         19
+        ],
+        "type": "dribbling",
+        "bend": 4,
+        "delay": 0.4,
+        "ball": "b4"
+       },
+       {
+        "who": "n5",
+        "to": [
+         56.5,
+         19
+        ],
+        "type": "dribbling",
+        "bend": 4,
+        "delay": 0.4,
+        "ball": "b5"
+       },
+       {
+        "who": "n6",
+        "to": [
+         48,
+         28
+        ],
+        "type": "dribbling",
+        "bend": 4,
+        "delay": 0.4,
+        "ball": "b6"
+       },
+       {
+        "who": "n7",
+        "to": [
+         31,
+         37
+        ],
+        "type": "dribbling",
+        "bend": 4,
+        "delay": 0.4,
+        "ball": "b7"
+       },
+       {
+        "who": "n8",
+        "to": [
+         65,
+         37
+        ],
+        "type": "dribbling",
+        "bend": 4,
+        "delay": 0.4,
+        "ball": "b8"
+       },
+       {
+        "who": "n9",
+        "to": [
+         48,
+         46
+        ],
+        "type": "dribbling",
+        "bend": 4,
+        "delay": 0.4,
+        "ball": "b9"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "label": "Steigerung",
+   "say": "Und jetzt die zweite Steigerung, für die Älteren: Nur noch der schwache Fuß. Und nach „Rot“ geht's sofort fünf Meter mit Ball nach vorn.",
+   "title": "Schwacher Fuß und Antritt",
+   "text": "Alle dribbeln nur mit dem schwachen Fuß. Bei Rot steht der Ball wie gehabt, und gleich danach kommt ein Antritt über fünf Meter mit Ball. Danach locker weiter, bis die nächste Farbe kommt.",
+   "board": {
+    "players": [
+     {
+      "id": "n2",
+      "team": "a",
+      "x": 31,
+      "y": 10,
+      "label": "2"
+     },
+     {
+      "id": "n3",
+      "team": "a",
+      "x": 65,
+      "y": 10,
+      "label": "3"
+     },
+     {
+      "id": "n4",
+      "team": "a",
+      "x": 39.5,
+      "y": 19,
+      "label": "4"
+     },
+     {
+      "id": "n5",
+      "team": "a",
+      "x": 56.5,
+      "y": 19,
+      "label": "5"
+     },
+     {
+      "id": "n6",
+      "team": "a",
+      "x": 48,
+      "y": 28,
+      "label": "6"
+     },
+     {
+      "id": "n7",
+      "team": "a",
+      "x": 31,
+      "y": 37,
+      "label": "7"
+     },
+     {
+      "id": "n8",
+      "team": "a",
+      "x": 65,
+      "y": 37,
+      "label": "8"
+     },
+     {
+      "id": "n9",
+      "team": "a",
+      "x": 48,
+      "y": 46,
+      "label": "9"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 14,
+      "y": 40,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b2",
+      "x": 31.6,
+      "y": 10.6
+     },
+     {
+      "id": "b3",
+      "x": 65.6,
+      "y": 10.6
+     },
+     {
+      "id": "b4",
+      "x": 40.1,
+      "y": 19.6
+     },
+     {
+      "id": "b5",
+      "x": 57.1,
+      "y": 19.6
+     },
+     {
+      "id": "b6",
+      "x": 48.6,
+      "y": 28.6
+     },
+     {
+      "id": "b7",
+      "x": 31.6,
+      "y": 37.6
+     },
+     {
+      "id": "b8",
+      "x": 65.6,
+      "y": 37.6
+     },
+     {
+      "id": "b9",
+      "x": 48.6,
+      "y": 46.6
+     },
+     {
+      "id": "s1",
+      "x": 17.5,
+      "y": 40.5
+     },
+     {
+      "id": "s2",
+      "x": 10.5,
+      "y": 40.5
+     }
+    ],
+    "steps": [
+     {
+      "label": "Schwacher Fuß, bei Rot steht der Ball",
+      "say": "Alle dribbeln nur mit dem schwachen Fuß. Bei „Rot“ steht der Ball, Sohle drauf.",
+      "moves": [
+       {
+        "who": "n2",
+        "to": [
+         38,
+         14
+        ],
+        "type": "dribbling",
+        "delay": 0.6,
+        "ball": "b2"
+       },
+       {
+        "who": "n3",
+        "to": [
+         58,
+         13
+        ],
+        "type": "dribbling",
+        "delay": 0.6,
+        "ball": "b3"
+       },
+       {
+        "who": "n4",
+        "to": [
+         33,
+         25
+        ],
+        "type": "dribbling",
+        "delay": 0.6,
+        "ball": "b4"
+       },
+       {
+        "who": "n5",
+        "to": [
+         63,
+         24
+        ],
+        "type": "dribbling",
+        "delay": 0.6,
+        "ball": "b5"
+       },
+       {
+        "who": "n6",
+        "to": [
+         54,
+         31
+        ],
+        "type": "dribbling",
+        "delay": 0.6,
+        "ball": "b6"
+       },
+       {
+        "who": "n7",
+        "to": [
+         37,
+         33
+        ],
+        "type": "dribbling",
+        "delay": 0.6,
+        "ball": "b7"
+       },
+       {
+        "who": "n8",
+        "to": [
+         60,
+         43
+        ],
+        "type": "dribbling",
+        "delay": 0.6,
+        "ball": "b8"
+       },
+       {
+        "who": "n9",
+        "to": [
+         42,
+         42
+        ],
+        "type": "dribbling",
+        "delay": 0.6,
+        "ball": "b9"
+       }
+      ]
+     },
+     {
+      "label": "Antritt, fünf Meter mit Ball",
+      "say": "Und sofort der Antritt. Fünf Meter mit Ball, so schnell es geht. Danach wieder locker.",
+      "moves": [
+       {
+        "who": "n2",
+        "to": [
+         44,
+         23
+        ],
+        "type": "dribbling",
+        "delay": 0.6,
+        "ball": "b2"
+       },
+       {
+        "who": "n3",
+        "to": [
+         46,
+         15
+        ],
+        "type": "dribbling",
+        "delay": 0.6,
+        "ball": "b3"
+       },
+       {
+        "who": "n4",
+        "to": [
+         33,
+         37
+        ],
+        "type": "dribbling",
+        "delay": 0.6,
+        "ball": "b4"
+       },
+       {
+        "who": "n5",
+        "to": [
+         64,
+         37
+        ],
+        "type": "dribbling",
+        "delay": 0.6,
+        "ball": "b5"
+       },
+       {
+        "who": "n6",
+        "to": [
+         60,
+         20
+        ],
+        "type": "dribbling",
+        "delay": 0.6,
+        "ball": "b6"
+       },
+       {
+        "who": "n7",
+        "to": [
+         37,
+         45
+        ],
+        "type": "dribbling",
+        "delay": 0.6,
+        "ball": "b7"
+       },
+       {
+        "who": "n8",
+        "to": [
+         48,
+         43
+        ],
+        "type": "dribbling",
+        "delay": 0.6,
+        "ball": "b8"
+       },
+       {
+        "who": "n9",
+        "to": [
+         30,
+         40
+        ],
+        "type": "dribbling",
+        "delay": 0.6,
+        "ball": "b9"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

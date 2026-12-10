@@ -1,0 +1,678 @@
+{
+ "title": "Touchdown zu zweit",
+ "code": "UE-497",
+ "kind": "Spielform",
+ "focuses": [
+  "Erwärmung",
+  "1 gegen 1",
+  "Dribbling"
+ ],
+ "age_groups": [
+  "F-Jugend",
+  "E-Jugend",
+  "D-Jugend",
+  "C-Jugend",
+  "B-Jugend",
+  "A-Jugend",
+  "Amateure"
+ ],
+ "altersbereiche": [
+  "U9-U11",
+  "U12-U14",
+  "U15-U17",
+  "U18+"
+ ],
+ "duration_minutes": 15,
+ "players_min": 4,
+ "players_max": 20,
+ "field_size": "Gassen 10 x 6 m",
+ "description": "Paare spielen in Gassen nebeneinander eins gegen eins. Der Angreifer startet mit Ball an der Mittellinie und will den Ball auf der Endlinie hinter dem Verteidiger stoppen, das ist ein Touchdown. Der Verteidiger spiegelt ihn erst nur, mit halbem Tempo. Nach drei Versuchen tauschen die Rollen.",
+ "organisation": [
+  "Aufbauen: Gassen von 10 mal 6 Metern nebeneinander, mit Hütchen an den Ecken und an der Mittellinie.",
+  "Verteilen: In jeder Gasse ein Paar. Der Angreifer von Team Neon steht mit Ball an der Mittellinie, der Verteidiger von Team Rot ihm gegenüber. Hier siehst du zwei Gassen, es dürfen gern mehr sein. Der Trainer steht mit Ersatzbällen am Rand.",
+  "Ablauf: Der Angreifer dribbelt los und will den Ball auf der Endlinie hinter dem Verteidiger stoppen. Der Verteidiger spiegelt nur seine Bewegung und geht nicht an den Ball, erst mit halbem Tempo, dann etwas schneller.",
+  "Wertung/Wechsel: Ein Touchdown gibt einen Punkt. Nach drei Versuchen tauschen die Rollen, und Rot greift von der Mitte auf die andere Endlinie an. Jüngere: breitere Gassen. Ältere: Fassung zwei."
+ ],
+ "organisation_show": [
+  "lines",
+  "cones",
+  "players",
+  "balls,arrows"
+ ],
+ "coaching_points": [
+  "Auf den Verteidiger zu, dann Tempo",
+  "Finte, und weg zur anderen Seite",
+  "Ball nah am Fuß, kurz vor der Linie Sohle drauf",
+  "Verteidiger: seitlich, Füße nicht kreuzen"
+ ],
+ "materials": [
+  "12 Hütchen für zwei Gassen",
+  "1 Ball pro Paar"
+ ],
+ "access": "abo",
+ "hidden": true,
+ "wartet_auf_ton": true,
+ "say_intro": "Touchdown zu zweit. Eins gegen eins in einer Gasse. Wer den Ball auf der Endlinie hinter dem Verteidiger stoppt, macht einen Touchdown. Hier siehst du zwei Gassen, es dürfen gern mehr sein.",
+ "board": {
+  "lines": [
+   {
+    "type": "rect",
+    "x": 35,
+    "y": 6,
+    "w": 30,
+    "h": 18
+   },
+   {
+    "type": "rect",
+    "x": 35,
+    "y": 32,
+    "w": 30,
+    "h": 18
+   },
+   {
+    "type": "line",
+    "x1": 50,
+    "y1": 6,
+    "x2": 50,
+    "y2": 24,
+    "dashed": true
+   },
+   {
+    "type": "line",
+    "x1": 50,
+    "y1": 32,
+    "x2": 50,
+    "y2": 50,
+    "dashed": true
+   }
+  ],
+  "cones": [
+   {
+    "x": 35,
+    "y": 6,
+    "color": "orange"
+   },
+   {
+    "x": 65,
+    "y": 6,
+    "color": "orange"
+   },
+   {
+    "x": 35,
+    "y": 24,
+    "color": "orange"
+   },
+   {
+    "x": 65,
+    "y": 24,
+    "color": "orange"
+   },
+   {
+    "x": 35,
+    "y": 32,
+    "color": "orange"
+   },
+   {
+    "x": 65,
+    "y": 32,
+    "color": "orange"
+   },
+   {
+    "x": 35,
+    "y": 50,
+    "color": "orange"
+   },
+   {
+    "x": 65,
+    "y": 50,
+    "color": "orange"
+   },
+   {
+    "x": 50,
+    "y": 6,
+    "color": "orange"
+   },
+   {
+    "x": 50,
+    "y": 32,
+    "color": "orange"
+   },
+   {
+    "x": 50,
+    "y": 24,
+    "color": "orange"
+   },
+   {
+    "x": 50,
+    "y": 50,
+    "color": "orange"
+   }
+  ],
+  "players": [
+   {
+    "id": "n2",
+    "team": "a",
+    "x": 47,
+    "y": 15,
+    "label": "2"
+   },
+   {
+    "id": "r12",
+    "team": "b",
+    "x": 57,
+    "y": 15,
+    "label": "12"
+   },
+   {
+    "id": "n3",
+    "team": "a",
+    "x": 47,
+    "y": 41,
+    "label": "3"
+   },
+   {
+    "id": "r13",
+    "team": "b",
+    "x": 57,
+    "y": 41,
+    "label": "13"
+   },
+   {
+    "id": "T",
+    "team": "c",
+    "x": 20,
+    "y": 28,
+    "label": "T"
+   }
+  ],
+  "balls": [
+   {
+    "id": "b2",
+    "x": 47.6,
+    "y": 15.6
+   },
+   {
+    "id": "b3",
+    "x": 47.6,
+    "y": 41.6
+   },
+   {
+    "id": "s1",
+    "x": 23.5,
+    "y": 28.5
+   },
+   {
+    "id": "s2",
+    "x": 16.5,
+    "y": 28.5
+   }
+  ],
+  "dims": [
+   {
+    "x1": 35,
+    "y1": 58.6,
+    "x2": 65,
+    "y2": 58.6,
+    "text": "10 m"
+   },
+   {
+    "x1": 73,
+    "y1": 32,
+    "x2": 73,
+    "y2": 50,
+    "text": "6 m"
+   }
+  ],
+  "steps": [
+   {
+    "label": "Halbes Tempo, der Verteidiger spiegelt",
+    "say": "Der Angreifer dribbelt an der Mittellinie los, erst mit halbem Tempo. Der Verteidiger geht nicht an den Ball, er spiegelt nur jede Bewegung.",
+    "moves": [
+     {
+      "who": "n2",
+      "to": [
+       51,
+       11
+      ],
+      "type": "dribbling",
+      "delay": 1.0,
+      "ball": "b2"
+     },
+     {
+      "who": "r12",
+      "to": [
+       58,
+       10
+      ],
+      "type": "lauf",
+      "delay": 1.4
+     },
+     {
+      "who": "n3",
+      "to": [
+       51,
+       45
+      ],
+      "type": "dribbling",
+      "delay": 1.0,
+      "ball": "b3"
+     },
+     {
+      "who": "r13",
+      "to": [
+       58,
+       46
+      ],
+      "type": "lauf",
+      "delay": 1.4
+     }
+    ]
+   },
+   {
+    "label": "Antäuschen, dann vorbei",
+    "say": "Jetzt kommt die Finte. Kurz antäuschen, dann geht's auf die andere Seite am Verteidiger vorbei. Der kommt einen Schritt zu spät.",
+    "moves": [
+     {
+      "who": "n2",
+      "to": [
+       55,
+       20
+      ],
+      "type": "dribbling",
+      "delay": 0.8,
+      "ball": "b2"
+     },
+     {
+      "who": "r12",
+      "to": [
+       60,
+       16
+      ],
+      "type": "lauf",
+      "delay": 1.3
+     },
+     {
+      "who": "n3",
+      "to": [
+       55,
+       36
+      ],
+      "type": "dribbling",
+      "delay": 0.8,
+      "ball": "b3"
+     },
+     {
+      "who": "r13",
+      "to": [
+       60,
+       40
+      ],
+      "type": "lauf",
+      "delay": 1.3
+     }
+    ]
+   },
+   {
+    "label": "Touchdown: Punkt, später Rollentausch",
+    "say": "Weiter bis zur Endlinie, und dort Sohle drauf. Touchdown, das gibt einen Punkt für Team Neon. Dann zurück zur Mitte, und nach drei Versuchen tauschen die Rollen.",
+    "moves": [
+     {
+      "who": "n2",
+      "to": [
+       62.8,
+       19
+      ],
+      "type": "dribbling",
+      "delay": 0.4,
+      "ball": "b2"
+     },
+     {
+      "who": "r12",
+      "to": [
+       62,
+       14
+      ],
+      "type": "lauf",
+      "delay": 0.6
+     },
+     {
+      "who": "n3",
+      "to": [
+       62.8,
+       36
+      ],
+      "type": "dribbling",
+      "delay": 0.4,
+      "ball": "b3"
+     },
+     {
+      "who": "r13",
+      "to": [
+       62,
+       41
+      ],
+      "type": "lauf",
+      "delay": 0.6
+     }
+    ]
+   }
+  ]
+ },
+ "versions": [
+  {
+   "label": "Steigerung",
+   "say": "Und jetzt die Steigerung: Der Verteidiger darf jetzt an den Ball.",
+   "title": "Verteidiger spielt mit",
+   "text": "Der Verteidiger spiegelt nicht mehr nur, er darf den Ball spielen. Spitzelt er ihn weg oder aus der Gasse, gibt es keinen Punkt, und der nächste Versuch startet an der Mittellinie. Der Angreifer braucht jetzt eine echte Finte und Tempo.",
+   "board": {
+    "players": [
+     {
+      "id": "n2",
+      "team": "a",
+      "x": 47,
+      "y": 15,
+      "label": "2"
+     },
+     {
+      "id": "r12",
+      "team": "b",
+      "x": 57,
+      "y": 15,
+      "label": "12"
+     },
+     {
+      "id": "n3",
+      "team": "a",
+      "x": 47,
+      "y": 41,
+      "label": "3"
+     },
+     {
+      "id": "r13",
+      "team": "b",
+      "x": 57,
+      "y": 41,
+      "label": "13"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 20,
+      "y": 28,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b2",
+      "x": 47.6,
+      "y": 15.6
+     },
+     {
+      "id": "b3",
+      "x": 47.6,
+      "y": 41.6
+     },
+     {
+      "id": "s1",
+      "x": 23.5,
+      "y": 28.5
+     },
+     {
+      "id": "s2",
+      "x": 16.5,
+      "y": 28.5
+     }
+    ],
+    "steps": [
+     {
+      "label": "Der Verteidiger geht drauf",
+      "say": "Oben geht der Verteidiger drauf und spitzelt den Ball aus der Gasse. Kein Punkt. Unten täuscht der Angreifer an und geht vorbei.",
+      "moves": [
+       {
+        "who": "n2",
+        "to": [
+         52,
+         12
+        ],
+        "type": "dribbling",
+        "delay": 0.6,
+        "ball": "b2"
+       },
+       {
+        "who": "r12",
+        "to": [
+         55,
+         2
+        ],
+        "type": "spitzeln",
+        "delay": 1.4,
+        "ball": "b2"
+       },
+       {
+        "who": "n3",
+        "to": [
+         52,
+         45
+        ],
+        "type": "dribbling",
+        "delay": 0.6,
+        "ball": "b3"
+       },
+       {
+        "who": "n3",
+        "to": [
+         56,
+         36
+        ],
+        "type": "dribbling",
+        "after": true,
+        "ball": "b3"
+       },
+       {
+        "who": "r13",
+        "to": [
+         59,
+         44
+        ],
+        "type": "lauf",
+        "delay": 1.8
+       }
+      ]
+     },
+     {
+      "label": "Touchdown unten, neuer Versuch oben",
+      "say": "Unten liegt der Ball auf der Endlinie. Touchdown, das gibt einen Punkt für Team Neon. Oben holt der Angreifer den Ball, und es geht von der Mitte neu los.",
+      "moves": [
+       {
+        "who": "n3",
+        "to": [
+         62.8,
+         36
+        ],
+        "type": "dribbling",
+        "delay": 0.4,
+        "ball": "b3"
+       },
+       {
+        "who": "r13",
+        "to": [
+         62,
+         41
+        ],
+        "type": "lauf",
+        "delay": 0.6
+       },
+       {
+        "who": "n2",
+        "to": [
+         54.4,
+         4
+        ],
+        "type": "lauf",
+        "delay": 0.8
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "label": "Steigerung",
+   "say": "Und jetzt die zweite Steigerung, für die Älteren: Beide Endlinien zählen. Der Angreifer wählt die Seite, und ohne Finte zählt nichts.",
+   "title": "Zwei Endlinien, mit Finte",
+   "text": "Jetzt zählen die Endlinien auf beiden Seiten der Gasse. Der Verteidiger steht dem Angreifer in der Mitte gegenüber. Der Angreifer täuscht eine Seite an und dribbelt zur anderen Endlinie. Ein Touchdown ohne Finte zählt nicht.",
+   "board": {
+    "players": [
+     {
+      "id": "n2",
+      "team": "a",
+      "x": 46,
+      "y": 20,
+      "label": "2"
+     },
+     {
+      "id": "r12",
+      "team": "b",
+      "x": 54.5,
+      "y": 9,
+      "label": "12"
+     },
+     {
+      "id": "n3",
+      "team": "a",
+      "x": 46,
+      "y": 46,
+      "label": "3"
+     },
+     {
+      "id": "r13",
+      "team": "b",
+      "x": 54.5,
+      "y": 35,
+      "label": "13"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 20,
+      "y": 28,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b2",
+      "x": 46.6,
+      "y": 20.6
+     },
+     {
+      "id": "b3",
+      "x": 46.6,
+      "y": 46.6
+     },
+     {
+      "id": "s1",
+      "x": 23.5,
+      "y": 28.5
+     },
+     {
+      "id": "s2",
+      "x": 16.5,
+      "y": 28.5
+     }
+    ],
+    "steps": [
+     {
+      "label": "Finte zur einen Seite",
+      "say": "Oben täuscht der Angreifer nach rechts an, unten nach links. Beide Verteidiger gehen mit.",
+      "moves": [
+       {
+        "who": "n2",
+        "to": [
+         51,
+         18
+        ],
+        "type": "dribbling",
+        "delay": 0.6,
+        "ball": "b2"
+       },
+       {
+        "who": "r12",
+        "to": [
+         58,
+         12
+        ],
+        "type": "lauf",
+        "delay": 1.0
+       },
+       {
+        "who": "n3",
+        "to": [
+         41,
+         44
+        ],
+        "type": "dribbling",
+        "delay": 0.6,
+        "ball": "b3"
+       },
+       {
+        "who": "r13",
+        "to": [
+         47,
+         38
+        ],
+        "type": "lauf",
+        "delay": 1.0
+       }
+      ]
+     },
+     {
+      "label": "Andere Seite: Touchdown",
+      "say": "Und dann geht's blitzschnell zur anderen Endlinie. Touchdown, das gibt einen Punkt für Team Neon. Nach drei Versuchen tauschen die Rollen.",
+      "moves": [
+       {
+        "who": "n2",
+        "to": [
+         37.2,
+         17
+        ],
+        "type": "dribbling",
+        "delay": 0.4,
+        "ball": "b2"
+       },
+       {
+        "who": "r12",
+        "to": [
+         48,
+         11
+        ],
+        "type": "lauf",
+        "delay": 0.9
+       },
+       {
+        "who": "n3",
+        "to": [
+         62.8,
+         42
+        ],
+        "type": "dribbling",
+        "delay": 0.4,
+        "ball": "b3"
+       },
+       {
+        "who": "r13",
+        "to": [
+         56,
+         39
+        ],
+        "type": "lauf",
+        "delay": 0.9
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}
