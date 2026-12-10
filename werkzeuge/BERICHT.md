@@ -506,7 +506,7 @@ Neu in der App: Bewegungstyp `ruf`. Ruft der Trainer etwas (Farbe, Zahl, Richtun
 erscheint über seinem Kopf eine Sprechblase, bei Farben in der passenden Farbe
 (`farbe`: gruen, gelb, rot, orange = Team Rot, neon, blau, pink; ohne Farbe = weiß).
 Gilt in der Erklär-Animation (Stage) und im Platz-Modus/Plan-Spieler (LivePitch).
-Ohne `dauer` bleibt die Blase bis zum Ende des Schritts. Texte über 7 Zeichen werden etwas kleiner gezeichnet.
+Ohne `dauer` bleibt die Blase bis zum Ende des Schritts. Größe passend zu den Figuren (Schrift etwa ein Fünftel der Trainerhöhe), Texte über 7 Zeichen etwas kleiner, damit die Blase das Feld nicht verdeckt.
 Im Bau: `ruf("T", "Grün", "gruen", delay=1.0)` aus `bau/hilfe.py`; `regeln.py` prüft Text (höchstens 14 Zeichen) und Farbe.
 Der Ton bleibt gültig, weil nur Bewegungen dazukommen, kein Satz geändert wird.
 
