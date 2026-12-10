@@ -1,0 +1,816 @@
+{
+ "title": "Fünf Pässe, dann zum Springer",
+ "code": "UE-471",
+ "kind": "Spielform",
+ "focuses": [
+  "Passspiel",
+  "Zusammenspiel",
+  "Umschalten"
+ ],
+ "age_groups": [
+  "A-Jugend",
+  "Amateure"
+ ],
+ "altersbereiche": [
+  "U18+"
+ ],
+ "duration_minutes": 15,
+ "players_min": 11,
+ "players_max": 11,
+ "field_size": "18 x 25 m",
+ "description": "Vier gegen vier plus drei Springer auf einem kleinen Feld mit zwei Minitoren an jedem Ende. Team Neon hat in jedem Viertel einen Spieler, die Springer helfen hinten, in der Mitte und vorn. Nach mindestens fünf Pässen geht der Ball auf den Springer vorn, und mit ihm wird abgeschlossen. Erobert Rot den Ball, kontert es sofort mit einem Springer.",
+ "organisation": [
+  "Aufbauen: Ein Feld von 18 mal 25 Metern in vier gleich große Viertel teilen. An jedem Ende stehen zwei Minitore.",
+  "Verteilen: Team Neon mit vier Spielern, je einer pro Viertel, hinten zwei Innenverteidiger, vorn Achter und Zehner. Team Rot mit vier Spielern, die überall pressen dürfen. Drei Springer, einer hinten auf der Grundlinie, einer in der Mitte, einer vorn. Der Trainer steht mit Bällen an der Seitenlinie.",
+  "Ablauf: Neon bleibt in seinen Vierteln und spielt mit den Springern mindestens fünf Pässe. Danach darf der Ball auf den Springer vorn, und mit ihm wird kombiniert und abgeschlossen. Rot und die Springer bewegen sich frei.",
+  "Wertung: Ein Treffer von Neon ins Minitor nach fünf Pässen gibt einen Punkt für Team Neon. Erobert Rot den Ball und trifft mit einem Springer schnell ins Minitor hinter Neon, gibt das einen Punkt für Team Rot. Danach bringt der Trainer den nächsten Ball zum hinteren Springer."
+ ],
+ "organisation_show": [
+  "lines",
+  "cones",
+  "players",
+  "balls,arrows"
+ ],
+ "coaching_points": [
+  "Rot anlocken, dann den Freien finden",
+  "Breit und tief stehen, Passwege offen halten",
+  "Kopf hoch, wo ist der Springer?",
+  "Geduld, erst nach vorn, wenn es passt"
+ ],
+ "materials": [
+  "4 Minitore",
+  "Hütchen für Feld und Viertel",
+  "Leibchen in drei Farben",
+  "Viele Bälle"
+ ],
+ "access": "abo",
+ "hidden": true,
+ "wartet_auf_ton": true,
+ "say_intro": "Fünf Pässe, dann zum Springer. Vier gegen vier, dazu drei Springer. Neon hat in jedem Viertel einen Spieler und braucht fünf Pässe. Erst dann geht der Ball auf den Springer vorn, und mit ihm geht's ins Minitor.",
+ "board": {
+  "lines": [
+   {
+    "type": "rect",
+    "x": 14,
+    "y": 4,
+    "w": 68,
+    "h": 47
+   },
+   {
+    "type": "line",
+    "x1": 48,
+    "y1": 4,
+    "x2": 48,
+    "y2": 51,
+    "dashed": true
+   },
+   {
+    "type": "line",
+    "x1": 14,
+    "y1": 27.5,
+    "x2": 82,
+    "y2": 27.5,
+    "dashed": true
+   }
+  ],
+  "goals": [
+   {
+    "x": 14,
+    "y": 14.2,
+    "side": "left"
+   },
+   {
+    "x": 14,
+    "y": 40.8,
+    "side": "left"
+   },
+   {
+    "x": 82,
+    "y": 14.2,
+    "side": "right"
+   },
+   {
+    "x": 82,
+    "y": 40.8,
+    "side": "right"
+   }
+  ],
+  "cones": [
+   {
+    "x": 14,
+    "y": 4,
+    "color": "orange"
+   },
+   {
+    "x": 82,
+    "y": 4,
+    "color": "orange"
+   },
+   {
+    "x": 14,
+    "y": 51,
+    "color": "orange"
+   },
+   {
+    "x": 82,
+    "y": 51,
+    "color": "orange"
+   }
+  ],
+  "players": [
+   {
+    "id": "f1",
+    "team": "t",
+    "x": 14,
+    "y": 27.5,
+    "label": "F"
+   },
+   {
+    "id": "n4",
+    "team": "a",
+    "x": 31,
+    "y": 11,
+    "label": "4"
+   },
+   {
+    "id": "n5",
+    "team": "a",
+    "x": 31,
+    "y": 44,
+    "label": "5"
+   },
+   {
+    "id": "r13",
+    "team": "b",
+    "x": 22.5,
+    "y": 33,
+    "label": "13"
+   },
+   {
+    "id": "r12",
+    "team": "b",
+    "x": 39.5,
+    "y": 21,
+    "label": "12"
+   },
+   {
+    "id": "f2",
+    "team": "t",
+    "x": 48,
+    "y": 27.5,
+    "label": "F"
+   },
+   {
+    "id": "r19",
+    "team": "b",
+    "x": 56.5,
+    "y": 19,
+    "label": "19"
+   },
+   {
+    "id": "r18",
+    "team": "b",
+    "x": 56.5,
+    "y": 36,
+    "label": "18"
+   },
+   {
+    "id": "n10",
+    "team": "a",
+    "x": 65,
+    "y": 12,
+    "label": "10"
+   },
+   {
+    "id": "n8",
+    "team": "a",
+    "x": 65,
+    "y": 44,
+    "label": "8"
+   },
+   {
+    "id": "f3",
+    "team": "t",
+    "x": 82,
+    "y": 27.5,
+    "label": "F"
+   },
+   {
+    "id": "T",
+    "team": "c",
+    "x": 48,
+    "y": 55.3,
+    "label": "T"
+   }
+  ],
+  "balls": [
+   {
+    "id": "b1",
+    "x": 14.6,
+    "y": 28.1
+   },
+   {
+    "id": "s1",
+    "x": 51.5,
+    "y": 55.8
+   },
+   {
+    "id": "s2",
+    "x": 54,
+    "y": 55.8
+   }
+  ],
+  "steps": [
+   {
+    "label": "Eins, zwei, drei: Der Ball läuft hinten",
+    "say": "Der hintere Springer eröffnet auf den Innenverteidiger. Der spielt in die Mitte zum Springer, und der verlagert gleich auf den anderen Innenverteidiger. Drei Pässe.",
+    "moves": [
+     {
+      "who": "b1",
+      "to": [
+       31.6,
+       11.6
+      ],
+      "type": "pass",
+      "delay": 0.4
+     },
+     {
+      "who": "r13",
+      "to": [
+       27.5,
+       22
+      ],
+      "type": "lauf",
+      "delay": 1.6
+     },
+     {
+      "who": "b1",
+      "to": [
+       48.6,
+       28.1
+      ],
+      "type": "pass",
+      "delay": 3.4
+     },
+     {
+      "who": "r12",
+      "to": [
+       41,
+       31
+      ],
+      "type": "lauf",
+      "delay": 4.6
+     },
+     {
+      "who": "n5",
+      "to": [
+       40,
+       39
+      ],
+      "type": "lauf",
+      "delay": 5.6
+     },
+     {
+      "who": "b1",
+      "to": [
+       40.6,
+       39.6
+      ],
+      "type": "pass",
+      "delay": 6.6
+     }
+    ]
+   },
+   {
+    "label": "Vier, fünf: Achter und Zehner",
+    "say": "Der Innenverteidiger spielt nach vorn auf den Achter. Der Rote kommt, also geht der Ball quer rüber zum Zehner. Das sind fünf.",
+    "moves": [
+     {
+      "who": "b1",
+      "to": [
+       65.6,
+       44.6
+      ],
+      "type": "pass",
+      "delay": 0.6
+     },
+     {
+      "who": "r18",
+      "to": [
+       60,
+       40
+      ],
+      "type": "lauf",
+      "delay": 2.2
+     },
+     {
+      "who": "b1",
+      "to": [
+       65.6,
+       12.6
+      ],
+      "type": "pass",
+      "delay": 4.4
+     }
+    ]
+   },
+   {
+    "label": "Kopf hoch, auf den Springer vorn",
+    "say": "Jetzt darf der Springer vorn mitspielen. Der Zehner hebt den Kopf, spielt ihn an und startet sofort Richtung Minitor.",
+    "moves": [
+     {
+      "who": "n10",
+      "to": [
+       82.6,
+       28.1
+      ],
+      "type": "blick",
+      "delay": 0.6
+     },
+     {
+      "who": "b1",
+      "to": [
+       82.6,
+       28.1
+      ],
+      "type": "pass",
+      "after": true
+     },
+     {
+      "who": "n10",
+      "to": [
+       73.5,
+       16.5
+      ],
+      "type": "lauf",
+      "delay": 0.4
+     }
+    ]
+   },
+   {
+    "label": "Ablage und rein: Punkt",
+    "say": "Der Springer legt direkt ab, und der Zehner schiebt ins Minitor. Das gibt einen Punkt für Team Neon. Danach bringt der Trainer den nächsten Ball zum hinteren Springer.",
+    "moves": [
+     {
+      "who": "b1",
+      "to": [
+       74.1,
+       17.1
+      ],
+      "type": "pass",
+      "delay": 0.3
+     },
+     {
+      "who": "b1",
+      "to": [
+       82.8,
+       14.8
+      ],
+      "type": "pass",
+      "after": true
+     }
+    ]
+   }
+  ],
+  "dims": [
+   {
+    "x1": 14,
+    "y1": 58.6,
+    "x2": 82,
+    "y2": 58.6,
+    "text": "25 m"
+   }
+  ]
+ },
+ "versions": [
+  {
+   "label": "Coaching-Punkt",
+   "say": "Jetzt zum Coaching-Punkt: Rot anlocken und dann den Freien finden.",
+   "title": "Rot anlocken, Freien finden",
+   "text": "Neon spielt den Ball bewusst dorthin, wo ein Roter rausrücken muss. Geht er drauf, lässt er seinen Mann stehen. Der wird gefunden, direkt oder über einen Springer. Dafür muss jeder vorher schauen, wer gerade frei wird.",
+   "board": {
+    "players": [
+     {
+      "id": "f1",
+      "team": "t",
+      "x": 21,
+      "y": 27.5,
+      "label": "F"
+     },
+     {
+      "id": "n4",
+      "team": "a",
+      "x": 22.5,
+      "y": 11,
+      "label": "4"
+     },
+     {
+      "id": "n5",
+      "team": "a",
+      "x": 31,
+      "y": 44,
+      "label": "5"
+     },
+     {
+      "id": "r13",
+      "team": "b",
+      "x": 39.5,
+      "y": 38,
+      "label": "13"
+     },
+     {
+      "id": "r12",
+      "team": "b",
+      "x": 39.5,
+      "y": 18,
+      "label": "12"
+     },
+     {
+      "id": "f2",
+      "team": "t",
+      "x": 48,
+      "y": 27.5,
+      "label": "F"
+     },
+     {
+      "id": "r19",
+      "team": "b",
+      "x": 56.5,
+      "y": 19,
+      "label": "19"
+     },
+     {
+      "id": "r18",
+      "team": "b",
+      "x": 56.5,
+      "y": 36,
+      "label": "18"
+     },
+     {
+      "id": "n10",
+      "team": "a",
+      "x": 65,
+      "y": 12,
+      "label": "10"
+     },
+     {
+      "id": "n8",
+      "team": "a",
+      "x": 65,
+      "y": 44,
+      "label": "8"
+     },
+     {
+      "id": "f3",
+      "team": "t",
+      "x": 82,
+      "y": 27.5,
+      "label": "F"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 48,
+      "y": 55.3,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b1",
+      "x": 23.1,
+      "y": 11.6
+     },
+     {
+      "id": "s1",
+      "x": 51.5,
+      "y": 55.8
+     },
+     {
+      "id": "s2",
+      "x": 54,
+      "y": 55.8
+     }
+    ],
+    "steps": [
+     {
+      "label": "Ball zum Springer, der Rote geht drauf",
+      "say": "Der Innenverteidiger spielt zurück auf den hinteren Springer. Der Rote vor ihm geht mit und presst den Springer.",
+      "moves": [
+       {
+        "who": "b1",
+        "to": [
+         21.6,
+         28.1
+        ],
+        "type": "pass",
+        "delay": 0.4
+       },
+       {
+        "who": "r12",
+        "to": [
+         29.5,
+         21.5
+        ],
+        "type": "lauf",
+        "delay": 2.6
+       }
+      ]
+     },
+     {
+      "label": "Der Innenverteidiger ist frei",
+      "say": "Damit ist der Innenverteidiger frei. Er löst sich in seinem Viertel. Der Springer spielt in die Mitte, und der mittlere Springer schaut schon zu ihm.",
+      "moves": [
+       {
+        "who": "n4",
+        "to": [
+         35,
+         13
+        ],
+        "type": "lauf",
+        "delay": 0.4
+       },
+       {
+        "who": "b1",
+        "to": [
+         48.6,
+         28.1
+        ],
+        "type": "pass",
+        "delay": 3.0
+       },
+       {
+        "who": "f2",
+        "to": [
+         35.6,
+         13.6
+        ],
+        "type": "blick",
+        "delay": 6.0
+       }
+      ]
+     },
+     {
+      "label": "Über den Springer zum Freien",
+      "say": "Ein Kontakt, und der Ball ist beim Freien. Der Rote kommt zu spät, und Neon spielt in Ruhe nach vorn.",
+      "moves": [
+       {
+        "who": "b1",
+        "to": [
+         35.6,
+         13.6
+        ],
+        "type": "pass",
+        "delay": 0.3
+       },
+       {
+        "who": "r12",
+        "to": [
+         31,
+         18.5
+        ],
+        "type": "lauf",
+        "delay": 1.6
+       },
+       {
+        "who": "b1",
+        "to": [
+         65.6,
+         12.6
+        ],
+        "type": "pass",
+        "delay": 3.6
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "label": "Steigerung",
+   "say": "Und jetzt die Steigerung: Zwei Linien mehr, jetzt gibt es vier Bahnen.",
+   "title": "Vier Bahnen, nie dieselbe",
+   "text": "Zwei zusätzliche Längslinien teilen das Feld in vier Bahnen. Wer den Ball bekommt, steht in einer anderen Bahn als der Passgeber. So stehen die Spieler breiter, die Passwinkel werden besser, und Rot kann nicht alle Wege auf einmal zumachen.",
+   "board": {
+    "players": [
+     {
+      "id": "f1",
+      "team": "t",
+      "x": 14,
+      "y": 27.5,
+      "label": "F"
+     },
+     {
+      "id": "n4",
+      "team": "a",
+      "x": 31,
+      "y": 8.5,
+      "label": "4"
+     },
+     {
+      "id": "n5",
+      "team": "a",
+      "x": 31,
+      "y": 46,
+      "label": "5"
+     },
+     {
+      "id": "r13",
+      "team": "b",
+      "x": 22.5,
+      "y": 34.5,
+      "label": "13"
+     },
+     {
+      "id": "r12",
+      "team": "b",
+      "x": 39.5,
+      "y": 24.5,
+      "label": "12"
+     },
+     {
+      "id": "f2",
+      "team": "t",
+      "x": 48,
+      "y": 20.5,
+      "label": "F"
+     },
+     {
+      "id": "r19",
+      "team": "b",
+      "x": 56.5,
+      "y": 31,
+      "label": "19"
+     },
+     {
+      "id": "r18",
+      "team": "b",
+      "x": 56.5,
+      "y": 47,
+      "label": "18"
+     },
+     {
+      "id": "n10",
+      "team": "a",
+      "x": 65,
+      "y": 22,
+      "label": "10"
+     },
+     {
+      "id": "n8",
+      "team": "a",
+      "x": 65,
+      "y": 46.5,
+      "label": "8"
+     },
+     {
+      "id": "f3",
+      "team": "t",
+      "x": 82,
+      "y": 27.5,
+      "label": "F"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 48,
+      "y": 55.3,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b1",
+      "x": 31.6,
+      "y": 9.1
+     },
+     {
+      "id": "s1",
+      "x": 51.5,
+      "y": 55.8
+     },
+     {
+      "id": "s2",
+      "x": 54,
+      "y": 55.8
+     }
+    ],
+    "steps": [
+     {
+      "label": "Bahn wechseln mit jedem Pass",
+      "say": "Der Innenverteidiger steht außen und spielt schräg in die Mitte zum Springer. Der legt auf den anderen Innenverteidiger, wieder eine andere Bahn.",
+      "moves": [
+       {
+        "who": "b1",
+        "to": [
+         48.6,
+         21.1
+        ],
+        "type": "pass",
+        "delay": 0.4
+       },
+       {
+        "who": "b1",
+        "to": [
+         31.6,
+         46.6
+        ],
+        "type": "pass",
+        "delay": 3.8
+       }
+      ]
+     },
+     {
+      "label": "Der Achter kommt nach innen",
+      "say": "Der Achter kommt aus der äußeren Bahn nach innen. Der Innenverteidiger spielt ihn an, so geht der Pass nicht an der Linie entlang.",
+      "moves": [
+       {
+        "who": "n8",
+        "to": [
+         70,
+         34
+        ],
+        "type": "lauf",
+        "delay": 0.4
+       },
+       {
+        "who": "b1",
+        "to": [
+         70.6,
+         34.6
+        ],
+        "type": "pass",
+        "delay": 3.2
+       }
+      ]
+     },
+     {
+      "label": "Kopf hoch, auf den Springer vorn",
+      "say": "Kopf hoch. Der Springer vorn steht frei, und der Achter spielt ihn an.",
+      "moves": [
+       {
+        "who": "n8",
+        "to": [
+         82.6,
+         28.1
+        ],
+        "type": "blick",
+        "delay": 0.3
+       },
+       {
+        "who": "b1",
+        "to": [
+         82.6,
+         28.1
+        ],
+        "type": "pass",
+        "after": true
+       }
+      ]
+     }
+    ],
+    "lines": [
+     {
+      "type": "rect",
+      "x": 14,
+      "y": 4,
+      "w": 68,
+      "h": 47
+     },
+     {
+      "type": "line",
+      "x1": 48,
+      "y1": 4,
+      "x2": 48,
+      "y2": 51,
+      "dashed": true
+     },
+     {
+      "type": "line",
+      "x1": 14,
+      "y1": 27.5,
+      "x2": 82,
+      "y2": 27.5,
+      "dashed": true
+     },
+     {
+      "type": "line",
+      "x1": 14,
+      "y1": 14.1,
+      "x2": 82,
+      "y2": 14.1,
+      "dashed": true
+     },
+     {
+      "type": "line",
+      "x1": 14,
+      "y1": 40.9,
+      "x2": 82,
+      "y2": 40.9,
+      "dashed": true
+     }
+    ]
+   }
+  }
+ ]
+}
