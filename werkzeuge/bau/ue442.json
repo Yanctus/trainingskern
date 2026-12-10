@@ -1,0 +1,713 @@
+{
+ "title": "Druck lösen vor dem eigenen Tor",
+ "code": "UE-442",
+ "kind": "Spielform",
+ "focuses": [
+  "Passspiel",
+  "Zusammenspiel",
+  "Umschalten"
+ ],
+ "age_groups": [
+  "A-Jugend",
+  "Amateure"
+ ],
+ "altersbereiche": [
+  "U18+"
+ ],
+ "duration_minutes": 15,
+ "players_min": 6,
+ "players_max": 7,
+ "field_size": "40 x 35 m",
+ "description": "Vier gegen zwei im eigenen Drittel, auf der Seite neben dem Tor. Der Torwart baut mit Innenverteidiger, Außenverteidiger und Sechser auf, zwei Rote pressen. Ziel ist der flache Pass ins Minitor, das für den nächsten Mittelfeldspieler steht. Erobert Team Rot den Ball, kontert es sofort aufs große Tor.",
+ "organisation": [
+  "Aufbauen: Ein Feld von 40 mal 35 Metern in einer Ecke des Platzes, die Seitenlinie ist der Rand. Unten steht das große Tor, oben gegenüber ein Minitor. Vor dem großen Tor ist über die ganze Länge ein Streifen abgeteilt, ein Drittel der Feldbreite.",
+  "Verteilen: Team Neon baut auf. Der Torwart steht neben dem Tor am Rand des Streifens, vor ihm der Innenverteidiger, außen der Außenverteidiger und weiter vorn der Sechser. Zwei Rote pressen, eine Spitze und ein Flügelspieler. Der Trainer steht mit Bällen neben dem Tor.",
+  "Ablauf: Der Torwart eröffnet. Team Neon spielt sich vier gegen zwei frei und passt flach ins Minitor. Aufgebaut wird nur neben dem Streifen. Die zwei Roten schützen das Minitor und suchen den richtigen Moment zum Pressen. Erobern sie den Ball, kontern sie sofort aufs große Tor.",
+  "Wertung und Wechsel: Jeder Pass ins Minitor gibt einen Punkt für Team Neon, jeder Treffer ins große Tor gibt einen Punkt für Team Rot. Danach kommt ein neuer Ball vom Trainer zum Torwart. Nach ein paar Minuten wechseln die Pressenden."
+ ],
+ "organisation_show": [
+  "lines",
+  "cones",
+  "players",
+  "balls,arrows"
+ ],
+ "coaching_points": [
+  "Offen stehen, mit dem hinteren Fuß annehmen",
+  "Kurz, flach und scharf passen",
+  "Dem Mann am Ball immer zwei Anspielstationen geben",
+  "Kopf hoch, wo geht die Lücke nach vorn auf?"
+ ],
+ "materials": [
+  "1 großes Tor",
+  "2 Minitore",
+  "4 Hütchen",
+  "Leibchen in zwei Farben",
+  "Viele Bälle"
+ ],
+ "access": "abo",
+ "hidden": true,
+ "wartet_auf_ton": true,
+ "say_intro": "Druck lösen vor dem eigenen Tor. Vier gegen zwei im eigenen Drittel. Der Torwart baut mit drei Mitspielern auf, zwei Rote pressen, und am Ende geht der Ball flach ins Minitor.",
+ "board": {
+  "lines": [
+   {
+    "type": "rect",
+    "x": 22,
+    "y": 4,
+    "w": 60,
+    "h": 47
+   },
+   {
+    "type": "zone",
+    "x": 62,
+    "y": 4,
+    "w": 20,
+    "h": 47,
+    "color": "orange"
+   },
+   {
+    "type": "line",
+    "x1": 62,
+    "y1": 4,
+    "x2": 62,
+    "y2": 51,
+    "dashed": true
+   }
+  ],
+  "goals": [
+   {
+    "x": 72,
+    "y": 51,
+    "side": "bottom",
+    "size": "gross"
+   },
+   {
+    "x": 46,
+    "y": 4,
+    "side": "top"
+   }
+  ],
+  "cones": [
+   {
+    "x": 22,
+    "y": 4,
+    "color": "orange"
+   },
+   {
+    "x": 82,
+    "y": 4,
+    "color": "orange"
+   },
+   {
+    "x": 22,
+    "y": 51,
+    "color": "orange"
+   },
+   {
+    "x": 62,
+    "y": 4,
+    "color": "orange"
+   }
+  ],
+  "players": [
+   {
+    "id": "n1",
+    "team": "a",
+    "x": 59,
+    "y": 46.5,
+    "label": "TW"
+   },
+   {
+    "id": "n4",
+    "team": "a",
+    "x": 40,
+    "y": 40,
+    "label": "4"
+   },
+   {
+    "id": "n2",
+    "team": "a",
+    "x": 26,
+    "y": 23.5,
+    "label": "2"
+   },
+   {
+    "id": "n6",
+    "team": "a",
+    "x": 49.5,
+    "y": 18,
+    "label": "6"
+   },
+   {
+    "id": "r19",
+    "team": "b",
+    "x": 58,
+    "y": 27.5,
+    "label": "19"
+   },
+   {
+    "id": "r21",
+    "team": "b",
+    "x": 39.5,
+    "y": 11,
+    "label": "21"
+   },
+   {
+    "id": "T",
+    "team": "c",
+    "x": 30,
+    "y": 55.3,
+    "label": "T"
+   }
+  ],
+  "balls": [
+   {
+    "id": "b1",
+    "x": 59.6,
+    "y": 47.1
+   },
+   {
+    "id": "s1",
+    "x": 33.5,
+    "y": 55.8
+   },
+   {
+    "id": "s2",
+    "x": 36,
+    "y": 55.8
+   }
+  ],
+  "dims": [
+   {
+    "x1": 90,
+    "y1": 4,
+    "x2": 90,
+    "y2": 51,
+    "text": "35 m"
+   }
+  ],
+  "steps": [
+   {
+    "label": "Torwart am Ball, Spitze stellt zu",
+    "say": "Der Torwart hat den Ball neben dem Tor. Vor ihm stehen der Innenverteidiger, der Außenverteidiger und der Sechser. Die rote Spitze läuft an und stellt den Innenverteidiger zu.",
+    "moves": [
+     {
+      "who": "r19",
+      "to": [
+       46.5,
+       42.5
+      ],
+      "type": "lauf",
+      "delay": 6.6
+     }
+    ]
+   },
+   {
+    "label": "Flach raus auf den Außenverteidiger",
+    "say": "Also eröffnet der Torwart nach außen, flach und scharf auf den Außenverteidiger. Sofort läuft der rote Flügelspieler an.",
+    "moves": [
+     {
+      "who": "b1",
+      "to": [
+       26.6,
+       24.1
+      ],
+      "type": "pass",
+      "delay": 1.2
+     },
+     {
+      "who": "r21",
+      "to": [
+       31,
+       18
+      ],
+      "type": "lauf",
+      "delay": 4.6
+     }
+    ]
+   },
+   {
+    "label": "Der Sechser zeigt sich in der Lücke",
+    "say": "Der Sechser löst sich und zeigt sich in der Mitte. Er schaut zum Ball, und der Außenverteidiger spielt ihn flach an.",
+    "moves": [
+     {
+      "who": "n6",
+      "to": [
+       43,
+       23.5
+      ],
+      "type": "lauf",
+      "delay": 0.4
+     },
+     {
+      "who": "n6",
+      "to": [
+       26.6,
+       24.1
+      ],
+      "type": "blick",
+      "delay": 3.2
+     },
+     {
+      "who": "b1",
+      "to": [
+       43.6,
+       24.1
+      ],
+      "type": "pass",
+      "after": true
+     },
+     {
+      "who": "r19",
+      "to": [
+       47,
+       34
+      ],
+      "type": "lauf",
+      "delay": 4.2
+     }
+    ]
+   },
+   {
+    "label": "Aufdrehen, flach ins Minitor: Punkt",
+    "say": "Er nimmt mit dem hinteren Fuß an und dreht auf. Vor ihm ist alles frei. Flach ins Minitor, und das gibt einen Punkt für Team Neon. Der nächste Ball kommt vom Trainer zum Torwart.",
+    "moves": [
+     {
+      "who": "n6",
+      "to": [
+       46,
+       5
+      ],
+      "type": "blick",
+      "delay": 0.6,
+      "von": [
+       26.6,
+       24.1
+      ],
+      "dauer": 1.3
+     },
+     {
+      "who": "n6",
+      "to": [
+       46,
+       5
+      ],
+      "type": "dreh",
+      "delay": 1.0
+     },
+     {
+      "who": "b1",
+      "to": [
+       46.6,
+       3.4
+      ],
+      "type": "pass",
+      "delay": 4.6
+     },
+     {
+      "who": "r21",
+      "to": [
+       37,
+       16
+      ],
+      "type": "lauf",
+      "delay": 4.9
+     },
+     {
+      "who": "s2",
+      "to": [
+       59.6,
+       47.1
+      ],
+      "type": "pass",
+      "delay": 8.4
+     }
+    ]
+   }
+  ]
+ },
+ "versions": [
+  {
+   "label": "Coaching-Punkt",
+   "say": "Jetzt zum Coaching-Punkt: Mit einem zweiten Minitor heißt es Kopf hoch, welches ist frei?",
+   "title": "Zweites Minitor, Kopf hoch",
+   "text": "Ein zweites Minitor macht es dem Aufbauteam leichter. Zwei Rote können nicht beide Tore schützen und gleichzeitig pressen. Wer den Ball hat, schaut vor dem Pass, welches Minitor offen ist. Stellt Rot das eine zu, geht der Ball ins andere.",
+   "board": {
+    "players": [
+     {
+      "id": "n1",
+      "team": "a",
+      "x": 59,
+      "y": 46.5,
+      "label": "TW"
+     },
+     {
+      "id": "n4",
+      "team": "a",
+      "x": 40,
+      "y": 40,
+      "label": "4"
+     },
+     {
+      "id": "n2",
+      "team": "a",
+      "x": 26,
+      "y": 23.5,
+      "label": "2"
+     },
+     {
+      "id": "n6",
+      "team": "a",
+      "x": 49.5,
+      "y": 18,
+      "label": "6"
+     },
+     {
+      "id": "r19",
+      "team": "b",
+      "x": 58,
+      "y": 27.5,
+      "label": "19"
+     },
+     {
+      "id": "r21",
+      "team": "b",
+      "x": 39.5,
+      "y": 11,
+      "label": "21"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 30,
+      "y": 55.3,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b1",
+      "x": 59.6,
+      "y": 47.1
+     },
+     {
+      "id": "s1",
+      "x": 33.5,
+      "y": 55.8
+     },
+     {
+      "id": "s2",
+      "x": 36,
+      "y": 55.8
+     }
+    ],
+    "steps": [
+     {
+      "label": "Kurz auf den Innenverteidiger",
+      "say": "Oben stehen jetzt zwei Minitore. Die rote Spitze läuft diesmal den Torwart an. Der bleibt ruhig und spielt kurz auf den freien Innenverteidiger.",
+      "moves": [
+       {
+        "who": "r19",
+        "to": [
+         57,
+         38.5
+        ],
+        "type": "lauf",
+        "delay": 2.4
+       },
+       {
+        "who": "b1",
+        "to": [
+         40.6,
+         40.6
+        ],
+        "type": "pass",
+        "delay": 6.2
+       }
+      ]
+     },
+     {
+      "label": "Weiter nach außen, Rot schiebt",
+      "say": "Der Innenverteidiger spielt gleich weiter auf den Außenverteidiger. Die Spitze kommt nicht mehr hin. Der rote Flügelspieler bleibt in der Mitte und schützt dort das Minitor.",
+      "moves": [
+       {
+        "who": "b1",
+        "to": [
+         26.6,
+         24.1
+        ],
+        "type": "pass",
+        "delay": 0.6
+       },
+       {
+        "who": "r19",
+        "to": [
+         48,
+         36
+        ],
+        "type": "lauf",
+        "delay": 3.2
+       },
+       {
+        "who": "r21",
+        "to": [
+         43,
+         12.5
+        ],
+        "type": "lauf",
+        "delay": 6.4
+       }
+      ]
+     },
+     {
+      "label": "Kopf hoch, freies Minitor: Punkt",
+      "say": "Kopf hoch. Vor dem einen Minitor steht ein Roter, das andere ist offen. Der Außenverteidiger passt flach ins freie Minitor, und das gibt einen Punkt für Team Neon.",
+      "moves": [
+       {
+        "who": "n2",
+        "to": [
+         29,
+         5
+        ],
+        "type": "blick",
+        "delay": 0.3
+       },
+       {
+        "who": "b1",
+        "to": [
+         29.6,
+         3.4
+        ],
+        "type": "pass",
+        "delay": 3.0,
+        "after": true
+       },
+       {
+        "who": "r21",
+        "to": [
+         36,
+         10
+        ],
+        "type": "lauf",
+        "delay": 5.0
+       }
+      ]
+     }
+    ],
+    "goals": [
+     {
+      "x": 72,
+      "y": 51,
+      "side": "bottom",
+      "size": "gross"
+     },
+     {
+      "x": 46,
+      "y": 4,
+      "side": "top"
+     },
+     {
+      "x": 29,
+      "y": 4,
+      "side": "top"
+     }
+    ]
+   }
+  },
+  {
+   "label": "Steigerung",
+   "say": "Und jetzt die Steigerung: Ein dritter Roter presst mit, und jeder Ballverlust wird teuer.",
+   "title": "Dritter Roter presst mit",
+   "text": "Ein roter Achter kommt dazu. Draußen heißt es jetzt drei gegen drei, nur über den Torwart ist Neon noch in Überzahl. Das Aufbauteam muss sich besser freilaufen, schneller entscheiden und genauer passen. Erobert Rot den Ball, geht es sofort aufs große Tor.",
+   "board": {
+    "players": [
+     {
+      "id": "n1",
+      "team": "a",
+      "x": 59,
+      "y": 46.5,
+      "label": "TW"
+     },
+     {
+      "id": "n4",
+      "team": "a",
+      "x": 40,
+      "y": 40,
+      "label": "4"
+     },
+     {
+      "id": "n2",
+      "team": "a",
+      "x": 26,
+      "y": 23.5,
+      "label": "2"
+     },
+     {
+      "id": "n6",
+      "team": "a",
+      "x": 52,
+      "y": 21.5,
+      "label": "6"
+     },
+     {
+      "id": "r19",
+      "team": "b",
+      "x": 60.5,
+      "y": 30,
+      "label": "19"
+     },
+     {
+      "id": "r21",
+      "team": "b",
+      "x": 34.5,
+      "y": 10.5,
+      "label": "21"
+     },
+     {
+      "id": "r18",
+      "team": "b",
+      "x": 43.5,
+      "y": 9,
+      "label": "18"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 30,
+      "y": 55.3,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b1",
+      "x": 59.6,
+      "y": 47.1
+     },
+     {
+      "id": "s1",
+      "x": 33.5,
+      "y": 55.8
+     },
+     {
+      "id": "s2",
+      "x": 36,
+      "y": 55.8
+     }
+    ],
+    "steps": [
+     {
+      "label": "Wieder nach außen, Rot schiebt",
+      "say": "Der Torwart eröffnet wieder auf den Außenverteidiger. Der rote Flügelspieler läuft sofort an und macht außen zu. Die Spitze schiebt in die Mitte nach.",
+      "moves": [
+       {
+        "who": "b1",
+        "to": [
+         26.6,
+         24.1
+        ],
+        "type": "pass",
+        "delay": 1.0
+       },
+       {
+        "who": "r21",
+        "to": [
+         31,
+         17.5
+        ],
+        "type": "lauf",
+        "delay": 3.4
+       },
+       {
+        "who": "r19",
+        "to": [
+         56,
+         35
+        ],
+        "type": "lauf",
+        "delay": 6.8
+       }
+      ]
+     },
+     {
+      "label": "Der rote Achter nimmt den Ball ab",
+      "say": "Dem Außenverteidiger bleibt nur der Pass auf den Sechser. Darauf hat der rote Achter gewartet. Er geht von hinten drauf und nimmt ihm den Ball ab.",
+      "moves": [
+       {
+        "who": "b1",
+        "to": [
+         52.6,
+         22.1
+        ],
+        "type": "pass",
+        "delay": 1.2
+       },
+       {
+        "who": "r18",
+        "to": [
+         51,
+         29
+        ],
+        "type": "abnehmen",
+        "delay": 5.4,
+        "ball": "b1"
+       }
+      ]
+     },
+     {
+      "label": "Konter aufs große Tor: Punkt",
+      "say": "Sofort steil auf die Spitze. Die läuft in den Streifen vor dem Tor und schiebt am Torwart vorbei ein. Das gibt einen Punkt für Team Rot. So teuer ist ein Ballverlust vor dem eigenen Tor.",
+      "moves": [
+       {
+        "who": "r19",
+        "to": [
+         67,
+         41
+        ],
+        "type": "lauf",
+        "delay": 0.4
+       },
+       {
+        "who": "n1",
+        "to": [
+         66,
+         48.5
+        ],
+        "type": "lauf",
+        "delay": 1.0
+       },
+       {
+        "who": "b1",
+        "to": [
+         67.6,
+         41.6
+        ],
+        "type": "pass",
+        "delay": 1.0
+       },
+       {
+        "who": "b1",
+        "to": [
+         77,
+         51.6
+        ],
+        "type": "pass",
+        "delay": 0.8,
+        "after": true
+       },
+       {
+        "who": "n4",
+        "to": [
+         52,
+         43
+        ],
+        "type": "lauf",
+        "delay": 1.6
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

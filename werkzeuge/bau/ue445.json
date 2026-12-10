@@ -1,0 +1,1044 @@
+{
+ "title": "Drei Doppelpässe, drei Presser",
+ "code": "UE-445",
+ "kind": "Übungsform",
+ "focuses": [
+  "Passspiel",
+  "Zusammenspiel",
+  "Erwärmung"
+ ],
+ "age_groups": [
+  "A-Jugend",
+  "Amateure"
+ ],
+ "altersbereiche": [
+  "U18+"
+ ],
+ "duration_minutes": 10,
+ "players_min": 4,
+ "players_max": 8,
+ "field_size": "18 x 18 m",
+ "description": "Ein Aufwärmen mit Ball zum Thema Pressing. Acht Spieler stehen an acht Hütchen eines Quadrats und arbeiten in zwei Gruppen zu viert. Der Mann am Ball spielt drei Doppelpässe hintereinander, jedes Mal um einen anderen Presser herum, der nur halb anläuft. Danach dribbelt er zur Station auf der anderen Seite, und die nächste Runde läuft in die andere Richtung.",
+ "organisation": [
+  "Aufbauen: Ein Quadrat von 18 mal 18 Metern. Je ein Hütchen an den vier Ecken und in der Mitte jeder Seite, das sind acht Stationen.",
+  "Verteilen: An jeder Station steht ein Spieler, zwei Gruppen zu viert. Eine Gruppe arbeitet oben und rechts, die andere unten und links. Die Passgeber in der Mitte der beiden Seiten haben je einen Ball. Der Trainer steht mit Ersatzbällen neben dem Feld.",
+  "Ablauf: Der Passgeber spielt steil auf den Mann an der Ecke, und der erste Presser läuft an. Doppelpass um ihn herum. Dann kommt der zweite Presser, wieder Doppelpass. Zum Schluss presst der Passgeber selbst, der Ballführende legt auf den zweiten Presser ab und geht innen vorbei. Danach dribbelt er zur Station auf der anderen Seite.",
+  "Wechsel: Die Presser laufen nur halb an und nehmen den Ball nicht weg. Erst arbeitet eine Gruppe allein, bis der Ablauf sitzt, dann beide gleichzeitig in entgegengesetzter Richtung. Von Runde zu Runde wechseln die Rollen."
+ ],
+ "organisation_show": [
+  "lines",
+  "cones",
+  "players",
+  "balls,arrows"
+ ],
+ "coaching_points": [
+  "Kopf hoch, woher kommt der Presser?",
+  "Beim Pressen scharf antreten",
+  "Sofort umschalten vom Presser zum Passgeber",
+  "Pass genau in den Lauf, laut ansagen"
+ ],
+ "materials": [
+  "8 Hütchen",
+  "Mehrere Bälle"
+ ],
+ "access": "abo",
+ "hidden": true,
+ "wartet_auf_ton": true,
+ "say_intro": "Drei Doppelpässe, drei Presser. Ein Aufwärmen mit Ball. Acht Spieler an acht Hütchen, zwei Gruppen zu viert. Hier siehst du erst eine Gruppe. Wer presst, läuft nur halb an, und der Mann am Ball spielt sich mit Doppelpässen frei.",
+ "board": {
+  "lines": [
+   {
+    "type": "rect",
+    "x": 26,
+    "y": 4,
+    "w": 48,
+    "h": 48
+   }
+  ],
+  "goals": [],
+  "cones": [
+   {
+    "x": 26,
+    "y": 4,
+    "color": "orange"
+   },
+   {
+    "x": 74,
+    "y": 4,
+    "color": "orange"
+   },
+   {
+    "x": 26,
+    "y": 52,
+    "color": "orange"
+   },
+   {
+    "x": 74,
+    "y": 52,
+    "color": "orange"
+   },
+   {
+    "x": 50,
+    "y": 4,
+    "color": "neon"
+   },
+   {
+    "x": 50,
+    "y": 52,
+    "color": "neon"
+   },
+   {
+    "x": 26,
+    "y": 28,
+    "color": "neon"
+   },
+   {
+    "x": 74,
+    "y": 28,
+    "color": "neon"
+   }
+  ],
+  "players": [
+   {
+    "id": "n11",
+    "team": "a",
+    "x": 75.5,
+    "y": 25,
+    "label": "11"
+   },
+   {
+    "id": "n10",
+    "team": "a",
+    "x": 75.5,
+    "y": 7,
+    "label": "10"
+   },
+   {
+    "id": "n9",
+    "team": "a",
+    "x": 53,
+    "y": 5.5,
+    "label": "9"
+   },
+   {
+    "id": "n8",
+    "team": "a",
+    "x": 27.5,
+    "y": 6.5,
+    "label": "8"
+   },
+   {
+    "id": "T",
+    "team": "c",
+    "x": 14,
+    "y": 40,
+    "label": "T"
+   }
+  ],
+  "balls": [
+   {
+    "id": "b1",
+    "x": 76.1,
+    "y": 25.6
+   },
+   {
+    "id": "s1",
+    "x": 17.5,
+    "y": 40.5
+   },
+   {
+    "id": "s2",
+    "x": 10.5,
+    "y": 40.5
+   }
+  ],
+  "dims": [
+   {
+    "x1": 26,
+    "y1": 58.6,
+    "x2": 74,
+    "y2": 58.6,
+    "text": "18 m"
+   },
+   {
+    "x1": 82,
+    "y1": 4,
+    "x2": 82,
+    "y2": 52,
+    "text": "18 m"
+   }
+  ],
+  "steps": [
+   {
+    "label": "Steil auf den Zehner, erster Presser",
+    "say": "Der Passgeber an der Seite spielt steil hoch auf den Zehner an der Ecke. Sobald der Ball rollt, läuft der erste Presser an. Der Passgeber rückt nach innen.",
+    "moves": [
+     {
+      "who": "b1",
+      "to": [
+       76.1,
+       7.6
+      ],
+      "type": "pass",
+      "delay": 1.0
+     },
+     {
+      "who": "n9",
+      "to": [
+       68.5,
+       9.5
+      ],
+      "type": "lauf",
+      "delay": 4.4
+     },
+     {
+      "who": "n11",
+      "to": [
+       68,
+       19
+      ],
+      "type": "lauf",
+      "delay": 7.4
+     }
+    ]
+   },
+   {
+    "label": "Kopf hoch, Doppelpass außen vorbei",
+    "say": "Der Zehner schaut kurz, von wo der Druck kommt. Dann legt er ab und geht außen am Presser vorbei. Der Ball kommt zurück in den Lauf.",
+    "moves": [
+     {
+      "who": "n10",
+      "to": [
+       68.6,
+       19.6
+      ],
+      "type": "blick",
+      "delay": 0.4,
+      "von": [
+       68.5,
+       9.5
+      ],
+      "dauer": 1.3
+     },
+     {
+      "who": "b1",
+      "to": [
+       68.6,
+       19.6
+      ],
+      "type": "pass",
+      "after": true
+     },
+     {
+      "who": "n10",
+      "to": [
+       69,
+       3.5
+      ],
+      "type": "lauf",
+      "after": true
+     },
+     {
+      "who": "n10",
+      "to": [
+       59,
+       6
+      ],
+      "type": "lauf",
+      "after": true
+     },
+     {
+      "who": "b1",
+      "to": [
+       59.6,
+       6.6
+      ],
+      "type": "pass",
+      "after": true
+     }
+    ]
+   },
+   {
+    "label": "Zweiter Presser, zweiter Doppelpass",
+    "say": "Da kommt schon der zweite Presser von der anderen Ecke. Der Passgeber geht mit und bietet sich innen an. Ablegen, vorbei, und wieder kommt der Ball zurück.",
+    "moves": [
+     {
+      "who": "n8",
+      "to": [
+       51,
+       9.5
+      ],
+      "type": "lauf",
+      "delay": 0.8
+     },
+     {
+      "who": "n11",
+      "to": [
+       48,
+       19
+      ],
+      "type": "lauf",
+      "delay": 3.0
+     },
+     {
+      "who": "b1",
+      "to": [
+       48.6,
+       19.6
+      ],
+      "type": "pass",
+      "delay": 5.4
+     },
+     {
+      "who": "n10",
+      "to": [
+       51,
+       3.5
+      ],
+      "type": "lauf",
+      "after": true
+     },
+     {
+      "who": "n10",
+      "to": [
+       43,
+       6
+      ],
+      "type": "lauf",
+      "after": true
+     },
+     {
+      "who": "b1",
+      "to": [
+       43.6,
+       6.6
+      ],
+      "type": "pass",
+      "after": true
+     }
+    ]
+   },
+   {
+    "label": "Rollentausch, Doppelpass innen vorbei",
+    "say": "Jetzt wird der Passgeber zum Presser und läuft den Zehner an. Der legt quer auf den zweiten Presser und geht innen vorbei. Steil in den Lauf, und er ist durch.",
+    "moves": [
+     {
+      "who": "n11",
+      "to": [
+       45,
+       12
+      ],
+      "type": "lauf",
+      "delay": 2.2
+     },
+     {
+      "who": "b1",
+      "to": [
+       51.6,
+       10.1
+      ],
+      "type": "pass",
+      "delay": 5.2
+     },
+     {
+      "who": "n10",
+      "to": [
+       38,
+       14
+      ],
+      "type": "lauf",
+      "after": true
+     },
+     {
+      "who": "n10",
+      "to": [
+       44,
+       25
+      ],
+      "type": "lauf",
+      "after": true
+     },
+     {
+      "who": "b1",
+      "to": [
+       44.6,
+       25.6
+      ],
+      "type": "pass",
+      "after": true
+     }
+    ]
+   },
+   {
+    "label": "Dribbling, nächste Runde",
+    "say": "Der Zehner dribbelt hinüber zur Station auf der anderen Seite. Von dort startet die nächste Runde, jetzt in die andere Richtung, und jeder kommt mal in jede Rolle.",
+    "moves": [
+     {
+      "who": "n10",
+      "to": [
+       24.5,
+       31
+      ],
+      "type": "dribbling",
+      "delay": 1.0,
+      "ball": "b1"
+     }
+    ]
+   }
+  ]
+ },
+ "versions": [
+  {
+   "label": "Coaching-Punkt",
+   "say": "Jetzt zum Coaching-Punkt: Kopf hoch und lesen, aus welchem Winkel der Presser kommt.",
+   "title": "Winkel lesen, innen vorbei",
+   "text": "Der Presser kommt nicht jedes Mal gleich. Läuft er von innen an, geht der Weg außen an ihm vorbei. Kommt er an der Linie entlang, ist außen zu, und es geht innen vorbei. Der Mann am Ball schaut vor der Ablage hin und entscheidet dann, auf welcher Seite er startet.",
+   "board": {
+    "players": [
+     {
+      "id": "n11",
+      "team": "a",
+      "x": 75.5,
+      "y": 25,
+      "label": "11"
+     },
+     {
+      "id": "n10",
+      "team": "a",
+      "x": 75.5,
+      "y": 7,
+      "label": "10"
+     },
+     {
+      "id": "n9",
+      "team": "a",
+      "x": 53,
+      "y": 5.5,
+      "label": "9"
+     },
+     {
+      "id": "n8",
+      "team": "a",
+      "x": 27.5,
+      "y": 6.5,
+      "label": "8"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 14,
+      "y": 40,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b1",
+      "x": 76.1,
+      "y": 25.6
+     },
+     {
+      "id": "s1",
+      "x": 17.5,
+      "y": 40.5
+     },
+     {
+      "id": "s2",
+      "x": 10.5,
+      "y": 40.5
+     }
+    ],
+    "steps": [
+     {
+      "label": "Der Presser kommt an der Linie",
+      "say": "Gleicher Start, aber der erste Presser läuft diesmal an der Linie entlang an. Damit ist der Weg außen zu. Der Passgeber rückt wieder nach innen.",
+      "moves": [
+       {
+        "who": "b1",
+        "to": [
+         76.1,
+         7.6
+        ],
+        "type": "pass",
+        "delay": 0.8
+       },
+       {
+        "who": "n9",
+        "to": [
+         68.5,
+         5
+        ],
+        "type": "lauf",
+        "delay": 2.6
+       },
+       {
+        "who": "n11",
+        "to": [
+         68,
+         19
+        ],
+        "type": "lauf",
+        "delay": 6.0
+       }
+      ]
+     },
+     {
+      "label": "Winkel gelesen, innen vorbei",
+      "say": "Der Zehner schaut, wie der Presser kommt. Außen ist zu, also legt er ab und geht innen vorbei. Der Ball kommt in den Lauf, und er ist durch.",
+      "moves": [
+       {
+        "who": "n10",
+        "to": [
+         68.6,
+         19.6
+        ],
+        "type": "blick",
+        "delay": 0.4,
+        "von": [
+         68.5,
+         5
+        ],
+        "dauer": 1.3
+       },
+       {
+        "who": "b1",
+        "to": [
+         68.6,
+         19.6
+        ],
+        "type": "pass",
+        "after": true
+       },
+       {
+        "who": "n10",
+        "to": [
+         71,
+         13
+        ],
+        "type": "lauf",
+        "after": true
+       },
+       {
+        "who": "n10",
+        "to": [
+         61,
+         12
+        ],
+        "type": "lauf",
+        "after": true
+       },
+       {
+        "who": "b1",
+        "to": [
+         61.6,
+         12.6
+        ],
+        "type": "pass",
+        "after": true
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "label": "Steigerung",
+   "say": "Und jetzt die Steigerung: Beide Gruppen laufen gleichzeitig, in entgegengesetzter Richtung.",
+   "title": "Beide Gruppen gleichzeitig",
+   "text": "Sitzt der Ablauf, starten beide Gruppen zur selben Zeit. Die eine arbeitet oben, die andere unten, und in der Mitte wird es eng. Jetzt heißt es noch mehr schauen und reden. Das Tempo steigt, und wer presst, tritt scharf an.",
+   "board": {
+    "players": [
+     {
+      "id": "n11",
+      "team": "a",
+      "x": 75.5,
+      "y": 25,
+      "label": "11"
+     },
+     {
+      "id": "n10",
+      "team": "a",
+      "x": 75.5,
+      "y": 7,
+      "label": "10"
+     },
+     {
+      "id": "n9",
+      "team": "a",
+      "x": 53,
+      "y": 5.5,
+      "label": "9"
+     },
+     {
+      "id": "n8",
+      "team": "a",
+      "x": 27.5,
+      "y": 6.5,
+      "label": "8"
+     },
+     {
+      "id": "n7",
+      "team": "a",
+      "x": 24.5,
+      "y": 31,
+      "label": "7"
+     },
+     {
+      "id": "n6",
+      "team": "a",
+      "x": 24.5,
+      "y": 49,
+      "label": "6"
+     },
+     {
+      "id": "n4",
+      "team": "a",
+      "x": 47,
+      "y": 50.5,
+      "label": "4"
+     },
+     {
+      "id": "n2",
+      "team": "a",
+      "x": 72.5,
+      "y": 49.5,
+      "label": "2"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 14,
+      "y": 40,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b1",
+      "x": 76.1,
+      "y": 25.6
+     },
+     {
+      "id": "b2",
+      "x": 25.1,
+      "y": 31.6
+     },
+     {
+      "id": "s1",
+      "x": 17.5,
+      "y": 40.5
+     },
+     {
+      "id": "s2",
+      "x": 10.5,
+      "y": 40.5
+     }
+    ],
+    "steps": [
+     {
+      "label": "Beide steil, beide Presser laufen an",
+      "say": "Oben spielt der Passgeber steil auf den Zehner, unten der andere Passgeber auf den Sechser. Gleichzeitig laufen beide ersten Presser an, und die Passgeber rücken nach innen.",
+      "moves": [
+       {
+        "who": "b1",
+        "to": [
+         76.1,
+         7.6
+        ],
+        "type": "pass",
+        "delay": 1.0
+       },
+       {
+        "who": "n9",
+        "to": [
+         68.5,
+         9.5
+        ],
+        "type": "lauf",
+        "delay": 4.4
+       },
+       {
+        "who": "n11",
+        "to": [
+         68,
+         19
+        ],
+        "type": "lauf",
+        "delay": 7.4
+       },
+       {
+        "who": "b2",
+        "to": [
+         25.1,
+         49.6
+        ],
+        "type": "pass",
+        "delay": 1.0
+       },
+       {
+        "who": "n4",
+        "to": [
+         31.5,
+         46.5
+        ],
+        "type": "lauf",
+        "delay": 4.4
+       },
+       {
+        "who": "n7",
+        "to": [
+         32,
+         37
+        ],
+        "type": "lauf",
+        "delay": 7.4
+       }
+      ]
+     },
+     {
+      "label": "Doppelpass um den ersten Presser",
+      "say": "Zehner und Sechser schauen kurz, legen ab und gehen außen vorbei. Beide Bälle kommen zurück in den Lauf.",
+      "moves": [
+       {
+        "who": "n10",
+        "to": [
+         68.6,
+         19.6
+        ],
+        "type": "blick",
+        "delay": 0.4,
+        "von": [
+         68.5,
+         9.5
+        ],
+        "dauer": 1.3
+       },
+       {
+        "who": "b1",
+        "to": [
+         68.6,
+         19.6
+        ],
+        "type": "pass",
+        "after": true
+       },
+       {
+        "who": "n10",
+        "to": [
+         69,
+         3.5
+        ],
+        "type": "lauf",
+        "after": true
+       },
+       {
+        "who": "n10",
+        "to": [
+         59,
+         6
+        ],
+        "type": "lauf",
+        "after": true
+       },
+       {
+        "who": "b1",
+        "to": [
+         59.6,
+         6.6
+        ],
+        "type": "pass",
+        "after": true
+       },
+       {
+        "who": "n6",
+        "to": [
+         32.6,
+         37.6
+        ],
+        "type": "blick",
+        "delay": 0.4,
+        "von": [
+         31.5,
+         46.5
+        ],
+        "dauer": 1.3
+       },
+       {
+        "who": "b2",
+        "to": [
+         32.6,
+         37.6
+        ],
+        "type": "pass",
+        "after": true
+       },
+       {
+        "who": "n6",
+        "to": [
+         31,
+         52.5
+        ],
+        "type": "lauf",
+        "after": true
+       },
+       {
+        "who": "n6",
+        "to": [
+         41,
+         50
+        ],
+        "type": "lauf",
+        "after": true
+       },
+       {
+        "who": "b2",
+        "to": [
+         41.6,
+         50.6
+        ],
+        "type": "pass",
+        "after": true
+       }
+      ]
+     },
+     {
+      "label": "Zweiter Presser, zweiter Doppelpass",
+      "say": "Die zweiten Presser kommen von der anderen Ecke. Die Passgeber gehen mit und bieten sich innen an. Ablegen, vorbei, und der Ball kommt wieder zurück.",
+      "moves": [
+       {
+        "who": "n8",
+        "to": [
+         51,
+         9.5
+        ],
+        "type": "lauf",
+        "delay": 0.8
+       },
+       {
+        "who": "n11",
+        "to": [
+         48,
+         19
+        ],
+        "type": "lauf",
+        "delay": 3.0
+       },
+       {
+        "who": "b1",
+        "to": [
+         48.6,
+         19.6
+        ],
+        "type": "pass",
+        "delay": 5.4
+       },
+       {
+        "who": "n10",
+        "to": [
+         51,
+         3.5
+        ],
+        "type": "lauf",
+        "after": true
+       },
+       {
+        "who": "n10",
+        "to": [
+         43,
+         6
+        ],
+        "type": "lauf",
+        "after": true
+       },
+       {
+        "who": "b1",
+        "to": [
+         43.6,
+         6.6
+        ],
+        "type": "pass",
+        "after": true
+       },
+       {
+        "who": "n2",
+        "to": [
+         49,
+         46.5
+        ],
+        "type": "lauf",
+        "delay": 0.8
+       },
+       {
+        "who": "n7",
+        "to": [
+         52,
+         37
+        ],
+        "type": "lauf",
+        "delay": 3.0
+       },
+       {
+        "who": "b2",
+        "to": [
+         52.6,
+         37.6
+        ],
+        "type": "pass",
+        "delay": 5.4
+       },
+       {
+        "who": "n6",
+        "to": [
+         49,
+         52.5
+        ],
+        "type": "lauf",
+        "after": true
+       },
+       {
+        "who": "n6",
+        "to": [
+         57,
+         50
+        ],
+        "type": "lauf",
+        "after": true
+       },
+       {
+        "who": "b2",
+        "to": [
+         57.6,
+         50.6
+        ],
+        "type": "pass",
+        "after": true
+       }
+      ]
+     },
+     {
+      "label": "Rollentausch, dritter Doppelpass",
+      "say": "Jetzt pressen die Passgeber. Zehner und Sechser legen quer auf den zweiten Presser und gehen innen vorbei. In der Mitte wird's eng, also Kopf hoch und laut sein.",
+      "moves": [
+       {
+        "who": "n11",
+        "to": [
+         45,
+         12
+        ],
+        "type": "lauf",
+        "delay": 2.2
+       },
+       {
+        "who": "b1",
+        "to": [
+         51.6,
+         10.1
+        ],
+        "type": "pass",
+        "delay": 5.2
+       },
+       {
+        "who": "n10",
+        "to": [
+         38,
+         14
+        ],
+        "type": "lauf",
+        "after": true
+       },
+       {
+        "who": "n10",
+        "to": [
+         44,
+         25
+        ],
+        "type": "lauf",
+        "after": true
+       },
+       {
+        "who": "b1",
+        "to": [
+         44.6,
+         25.6
+        ],
+        "type": "pass",
+        "after": true
+       },
+       {
+        "who": "n7",
+        "to": [
+         55,
+         44
+        ],
+        "type": "lauf",
+        "delay": 2.2
+       },
+       {
+        "who": "b2",
+        "to": [
+         49.6,
+         47.1
+        ],
+        "type": "pass",
+        "delay": 5.2
+       },
+       {
+        "who": "n6",
+        "to": [
+         62,
+         42
+        ],
+        "type": "lauf",
+        "after": true
+       },
+       {
+        "who": "n6",
+        "to": [
+         56,
+         31
+        ],
+        "type": "lauf",
+        "after": true
+       },
+       {
+        "who": "b2",
+        "to": [
+         56.6,
+         31.6
+        ],
+        "type": "pass",
+        "after": true
+       }
+      ]
+     },
+     {
+      "label": "Dribbling, nächste Runde",
+      "say": "Beide dribbeln hinüber zur freien Station auf der anderen Seite. Von dort beginnt die nächste Runde, wieder in die andere Richtung.",
+      "moves": [
+       {
+        "who": "n10",
+        "to": [
+         24.5,
+         31
+        ],
+        "type": "dribbling",
+        "delay": 1.0,
+        "ball": "b1"
+       },
+       {
+        "who": "n6",
+        "to": [
+         75.5,
+         25
+        ],
+        "type": "dribbling",
+        "delay": 1.0,
+        "ball": "b2"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

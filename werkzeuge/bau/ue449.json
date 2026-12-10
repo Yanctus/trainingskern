@@ -1,0 +1,691 @@
+{
+ "title": "Sturmduo spielt sich frei",
+ "code": "UE-449",
+ "kind": "Übungsform",
+ "focuses": [
+  "Zusammenspiel",
+  "Passspiel",
+  "Torschuss"
+ ],
+ "age_groups": [
+  "A-Jugend",
+  "Amateure"
+ ],
+ "altersbereiche": [
+  "U18+"
+ ],
+ "duration_minutes": 15,
+ "players_min": 8,
+ "players_max": 12,
+ "field_size": "25 x 35 m",
+ "description": "Ein Passmuster für die beiden Spitzen. Nach einem Doppelpass im Mittelfeld kommt die zweite Spitze kurz und lässt sich anspielen, der Neuner läuft hinter seinen Dummy und bekommt den Steilpass. Dann geht es aufs große Tor mit Torwart. Trainiert werden Abdrücken vom Gegner, das Timing der Läufe und der Abschluss.",
+ "organisation": [
+  "Aufbauen: Ein Feld von 35 mal 25 Metern mit einem großen Tor und Torwart an einem Ende. Ein Dummy steht im Mittelfeld, zwei Dummys weiter vorn versetzt, je einer für jede Spitze. Ein Hütchen markiert den Start.",
+  "Verteilen: Der Achter steht mit Ball am Start, der Zehner am ersten Dummy. Vorn stehen der Neuner und die zweite Spitze vor ihren Dummys. Die anderen warten mit Bällen hinter dem Start, der Trainer steht an der Seite.",
+  "Ablauf: Doppelpass zwischen Achter und Zehner. Die zweite Spitze drückt sich vom Dummy ab, kommt kurz und wird angespielt. Sie spielt direkt steil in den Lauf des Neuners hinter seinen Dummy, und der Neuner schließt ab.",
+  "Wechsel: Nach jeder Aktion rückt jeder eine Station weiter, vom Start zum Zehner, dann zur zweiten Spitze und zum Neuner. Der Neuner stellt sich hinten wieder an. Ab und zu die Seite wechseln."
+ ],
+ "organisation_show": [
+  "lines",
+  "cones",
+  "players",
+  "balls,arrows"
+ ],
+ "coaching_points": [
+  "Arm rein, abdrücken, kurz kommen",
+  "Mit ein oder zwei Kontakten spielen",
+  "Erst starten, wenn der Ball kommt",
+  "Kopf hoch, wo steht der Torwart?"
+ ],
+ "materials": [
+  "1 großes Tor",
+  "3 Dummys",
+  "1 Hütchen",
+  "Viele Bälle"
+ ],
+ "access": "abo",
+ "hidden": true,
+ "wartet_auf_ton": true,
+ "say_intro": "Sturmduo spielt sich frei. Zwei Mittelfeldspieler, zwei Spitzen und ein Torwart. Einer der beiden Stürmer kommt kurz, der andere geht in die Tiefe. Die Dummys spielen die Verteidiger.",
+ "board": {
+  "lines": [
+   {
+    "type": "rect",
+    "x": 12,
+    "y": 4,
+    "w": 74,
+    "h": 47
+   }
+  ],
+  "goals": [
+   {
+    "x": 86,
+    "y": 27.5,
+    "side": "right",
+    "size": "gross"
+   }
+  ],
+  "cones": [
+   {
+    "x": 12,
+    "y": 26.5,
+    "color": "orange"
+   },
+   {
+    "x": 63,
+    "y": 35.5,
+    "color": "orange",
+    "shape": "dummy"
+   },
+   {
+    "x": 55,
+    "y": 19.5,
+    "color": "orange",
+    "shape": "dummy"
+   },
+   {
+    "x": 34,
+    "y": 27.5,
+    "color": "orange",
+    "shape": "dummy"
+   }
+  ],
+  "players": [
+   {
+    "id": "k1",
+    "team": "t",
+    "x": 83,
+    "y": 27.5,
+    "label": "TW"
+   },
+   {
+    "id": "n11",
+    "team": "a",
+    "x": 58,
+    "y": 36,
+    "label": "11"
+   },
+   {
+    "id": "n9",
+    "team": "a",
+    "x": 49,
+    "y": 18.5,
+    "label": "9"
+   },
+   {
+    "id": "n10",
+    "team": "a",
+    "x": 30,
+    "y": 22.5,
+    "label": "10"
+   },
+   {
+    "id": "n8",
+    "team": "a",
+    "x": 12.5,
+    "y": 31,
+    "label": "8"
+   },
+   {
+    "id": "n14",
+    "team": "a",
+    "x": 4,
+    "y": 21,
+    "label": "14"
+   },
+   {
+    "id": "n15",
+    "team": "a",
+    "x": 4,
+    "y": 41,
+    "label": "15"
+   },
+   {
+    "id": "T",
+    "team": "c",
+    "x": 22,
+    "y": 55.3,
+    "label": "T"
+   }
+  ],
+  "balls": [
+   {
+    "id": "b1",
+    "x": 13.1,
+    "y": 31.6
+   },
+   {
+    "id": "s1",
+    "x": 25.5,
+    "y": 55.8
+   },
+   {
+    "id": "s2",
+    "x": 28,
+    "y": 55.8
+   }
+  ],
+  "steps": [
+   {
+    "label": "Doppelpass am ersten Dummy",
+    "say": "Der Achter spielt flach auf den Zehner am ersten Dummy und geht sofort nach. Der Zehner lässt direkt prallen, genau in seinen Lauf.",
+    "moves": [
+     {
+      "who": "b1",
+      "to": [
+       30.6,
+       23.1
+      ],
+      "type": "pass",
+      "delay": 0.4
+     },
+     {
+      "who": "n8",
+      "to": [
+       24.5,
+       33
+      ],
+      "type": "lauf",
+      "delay": 2.0
+     },
+     {
+      "who": "b1",
+      "to": [
+       25.1,
+       33.6
+      ],
+      "type": "pass",
+      "delay": 4.6
+     }
+    ]
+   },
+   {
+    "label": "Zweite Spitze drückt ab und kommt kurz",
+    "say": "Vorn arbeitet die zweite Spitze. Erst mit dem Arm an den Dummy, als wäre es der Verteidiger. Dann drückt sie sich ab und kommt kurz. Der Achter spielt ihr den Ball flach in den Fuß.",
+    "moves": [
+     {
+      "who": "n11",
+      "to": [
+       60.5,
+       36
+      ],
+      "type": "lauf",
+      "delay": 1.6
+     },
+     {
+      "who": "n11",
+      "to": [
+       47,
+       36
+      ],
+      "type": "lauf",
+      "after": true
+     },
+     {
+      "who": "b1",
+      "to": [
+       47.6,
+       36.6
+      ],
+      "type": "pass",
+      "delay": 7.6
+     }
+    ]
+   },
+   {
+    "label": "Steil in den Lauf des Neuners",
+    "say": "Jetzt geht der Neuner vom Dummy weg und startet in seinen Rücken. Die zweite Spitze schaut kurz hoch und spielt direkt in den Lauf.",
+    "moves": [
+     {
+      "who": "n9",
+      "to": [
+       50,
+       12
+      ],
+      "type": "lauf",
+      "delay": 0.8
+     },
+     {
+      "who": "n9",
+      "to": [
+       64.5,
+       18
+      ],
+      "type": "lauf",
+      "after": true
+     },
+     {
+      "who": "n11",
+      "to": [
+       64.5,
+       18
+      ],
+      "type": "blick",
+      "delay": 4.0
+     },
+     {
+      "who": "b1",
+      "to": [
+       65.1,
+       18.6
+      ],
+      "type": "pass",
+      "after": true
+     }
+    ]
+   },
+   {
+    "label": "Kopf hoch, Abschluss ins kurze Eck",
+    "say": "Vor dem Abschluss hebt der Neuner den Kopf. Wo steht der Torwart? Dann flach ins kurze Eck. Danach rückt jeder eine Station weiter, und der Nächste startet mit dem Ball.",
+    "moves": [
+     {
+      "who": "n9",
+      "to": [
+       82,
+       26.5
+      ],
+      "type": "blick",
+      "delay": 0.3
+     },
+     {
+      "who": "b1",
+      "to": [
+       86,
+       23.5
+      ],
+      "type": "pass",
+      "after": true
+     }
+    ]
+   }
+  ],
+  "dims": [
+   {
+    "x1": 12,
+    "y1": 58.6,
+    "x2": 86,
+    "y2": 58.6,
+    "text": "35 m"
+   }
+  ]
+ },
+ "versions": [
+  {
+   "label": "Coaching-Punkt",
+   "say": "Jetzt zum Coaching-Punkt: Die zweite Spitze nimmt den Arm, und der Neuner startet erst, wenn der Ball kommt.",
+   "title": "Abdrücken und starten",
+   "text": "Die zweite Spitze geht erst ganz an den Verteidiger ran und spürt ihn mit dem Arm. Dann ein kurzer, harter Stoß ab, und sie hat den Meter für die Annahme. Der Neuner läuft nicht zu früh. Er startet, wenn der Ball zur zweiten Spitze unterwegs ist, und läuft so, dass er nicht im Abseits stünde.",
+   "board": {
+    "players": [
+     {
+      "id": "k1",
+      "team": "t",
+      "x": 83,
+      "y": 27.5,
+      "label": "TW"
+     },
+     {
+      "id": "n11",
+      "team": "a",
+      "x": 58,
+      "y": 36,
+      "label": "11"
+     },
+     {
+      "id": "n9",
+      "team": "a",
+      "x": 49,
+      "y": 18.5,
+      "label": "9"
+     },
+     {
+      "id": "n10",
+      "team": "a",
+      "x": 30,
+      "y": 22.5,
+      "label": "10"
+     },
+     {
+      "id": "n8",
+      "team": "a",
+      "x": 21,
+      "y": 34,
+      "label": "8"
+     },
+     {
+      "id": "n14",
+      "team": "a",
+      "x": 4,
+      "y": 21,
+      "label": "14"
+     },
+     {
+      "id": "n15",
+      "team": "a",
+      "x": 4,
+      "y": 41,
+      "label": "15"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 22,
+      "y": 55.3,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b1",
+      "x": 21.6,
+      "y": 34.6
+     },
+     {
+      "id": "s1",
+      "x": 25.5,
+      "y": 55.8
+     },
+     {
+      "id": "s2",
+      "x": 28,
+      "y": 55.8
+     }
+    ],
+    "steps": [
+     {
+      "label": "Arm an den Dummy, dann abdrücken",
+      "say": "Die zweite Spitze geht an den Dummy und spürt ihn mit dem Arm. Kurzer Druck, dann stößt sie sich ab und kommt kurz. Jetzt kommt der Ball.",
+      "moves": [
+       {
+        "who": "n11",
+        "to": [
+         60.5,
+         36
+        ],
+        "type": "lauf",
+        "delay": 0.6
+       },
+       {
+        "who": "n11",
+        "to": [
+         47,
+         36
+        ],
+        "type": "lauf",
+        "after": true
+       },
+       {
+        "who": "b1",
+        "to": [
+         47.6,
+         36.6
+        ],
+        "type": "pass",
+        "delay": 5.4
+       }
+      ]
+     },
+     {
+      "label": "Neuner startet, wenn der Ball kommt",
+      "say": "Der Neuner hat gewartet. Erst jetzt geht er vom Dummy weg und läuft in den Raum dahinter. Die zweite Spitze schaut hoch und spielt in den Lauf.",
+      "moves": [
+       {
+        "who": "n9",
+        "to": [
+         50,
+         12
+        ],
+        "type": "lauf",
+        "delay": 0.8
+       },
+       {
+        "who": "n9",
+        "to": [
+         64.5,
+         18
+        ],
+        "type": "lauf",
+        "after": true
+       },
+       {
+        "who": "n11",
+        "to": [
+         64.5,
+         18
+        ],
+        "type": "blick",
+        "delay": 4.0
+       },
+       {
+        "who": "b1",
+        "to": [
+         65.1,
+         18.6
+        ],
+        "type": "pass",
+        "after": true
+       }
+      ]
+     },
+     {
+      "label": "Kopf hoch, Abschluss",
+      "say": "Der Neuner nimmt mit dem ersten Kontakt mit. Kopf hoch, kurz zum Torwart schauen, und flach ins kurze Eck.",
+      "moves": [
+       {
+        "who": "n9",
+        "to": [
+         82,
+         26.5
+        ],
+        "type": "blick",
+        "delay": 1.4
+       },
+       {
+        "who": "b1",
+        "to": [
+         86,
+         23.5
+        ],
+        "type": "pass",
+        "after": true
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "label": "Steigerung",
+   "say": "Und jetzt die Steigerung: Der Achter spielt diagonal auf den Neuner, und die Spitzen spielen einen Doppelpass.",
+   "title": "Direkt zwischen den Spitzen",
+   "text": "Nach dem Doppelpass im Mittelfeld geht der Ball diesmal diagonal auf den Neuner. Der spielt direkt seinen Sturmpartner an und läuft um seinen Dummy herum in die Tiefe. Der Ball kommt sofort zurück. So wird das Spiel schneller, und die beiden Spitzen müssen sich blind verstehen.",
+   "board": {
+    "players": [
+     {
+      "id": "k1",
+      "team": "t",
+      "x": 83,
+      "y": 27.5,
+      "label": "TW"
+     },
+     {
+      "id": "n11",
+      "team": "a",
+      "x": 53,
+      "y": 37,
+      "label": "11"
+     },
+     {
+      "id": "n9",
+      "team": "a",
+      "x": 49,
+      "y": 18.5,
+      "label": "9"
+     },
+     {
+      "id": "n10",
+      "team": "a",
+      "x": 30,
+      "y": 22.5,
+      "label": "10"
+     },
+     {
+      "id": "n8",
+      "team": "a",
+      "x": 12.5,
+      "y": 31,
+      "label": "8"
+     },
+     {
+      "id": "n14",
+      "team": "a",
+      "x": 4,
+      "y": 21,
+      "label": "14"
+     },
+     {
+      "id": "n15",
+      "team": "a",
+      "x": 4,
+      "y": 41,
+      "label": "15"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 22,
+      "y": 55.3,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b1",
+      "x": 13.1,
+      "y": 31.6
+     },
+     {
+      "id": "s1",
+      "x": 25.5,
+      "y": 55.8
+     },
+     {
+      "id": "s2",
+      "x": 28,
+      "y": 55.8
+     }
+    ],
+    "steps": [
+     {
+      "label": "Doppelpass, dann diagonal auf den Neuner",
+      "say": "Wieder beginnt alles mit dem Doppelpass am ersten Dummy. Der Achter nimmt den Ball mit und spielt diesmal sofort diagonal auf den Neuner.",
+      "moves": [
+       {
+        "who": "b1",
+        "to": [
+         30.6,
+         23.1
+        ],
+        "type": "pass",
+        "delay": 0.4
+       },
+       {
+        "who": "n8",
+        "to": [
+         27,
+         40
+        ],
+        "type": "lauf",
+        "delay": 1.6
+       },
+       {
+        "who": "b1",
+        "to": [
+         27.6,
+         40.6
+        ],
+        "type": "pass",
+        "delay": 3.8
+       },
+       {
+        "who": "b1",
+        "to": [
+         49.6,
+         19.1
+        ],
+        "type": "pass",
+        "after": true
+       }
+      ]
+     },
+     {
+      "label": "Doppelpass zwischen den Spitzen",
+      "say": "Sein Sturmpartner steht etwas tiefer. Der Neuner spielt ihn direkt an und läuft sofort weiter, um den Dummy herum. Der Ball kommt mit dem ersten Kontakt zurück in seinen Lauf.",
+      "moves": [
+       {
+        "who": "b1",
+        "to": [
+         53.6,
+         37.6
+        ],
+        "type": "pass",
+        "delay": 0.4
+       },
+       {
+        "who": "n9",
+        "to": [
+         52,
+         12
+        ],
+        "type": "lauf",
+        "delay": 1.4
+       },
+       {
+        "who": "n9",
+        "to": [
+         69,
+         22
+        ],
+        "type": "lauf",
+        "after": true
+       },
+       {
+        "who": "b1",
+        "to": [
+         69.6,
+         22.6
+        ],
+        "type": "pass",
+        "delay": 5.0
+       }
+      ]
+     },
+     {
+      "label": "Kopf hoch, Abschluss",
+      "say": "Kopf hoch, kurz zum Torwart schauen, und flach ins kurze Eck. Danach rückt wieder jeder eine Station weiter.",
+      "moves": [
+       {
+        "who": "n9",
+        "to": [
+         82,
+         26.5
+        ],
+        "type": "blick",
+        "delay": 0.3
+       },
+       {
+        "who": "b1",
+        "to": [
+         86,
+         23.5
+        ],
+        "type": "pass",
+        "after": true
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

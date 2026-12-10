@@ -1,0 +1,744 @@
+{
+ "title": "Über Kreuz zum dritten Mann",
+ "code": "UE-447",
+ "kind": "Übungsform",
+ "focuses": [
+  "Passspiel",
+  "Zusammenspiel",
+  "Bewegung"
+ ],
+ "age_groups": [
+  "A-Jugend",
+  "Amateure"
+ ],
+ "altersbereiche": [
+  "U18+"
+ ],
+ "duration_minutes": 15,
+ "players_min": 10,
+ "players_max": 12,
+ "field_size": "25 x 18 m",
+ "description": "Ein Passzirkel für zehn Spieler mit zwei Läufern, die sich kreuzen. Der Ball geht über zwei Mittelspieler an den Dummys und kommt jedes Mal über den dritten Mann. Am Ende landet er schräg in der Ecke gegenüber, und von dort geht es in die andere Richtung. Trainiert werden Passschärfe, Timing und Tempo im Lauf.",
+ "organisation": [
+  "Aufbauen: Ein Feld von 25 mal 18 Metern mit vier Hütchen an den Ecken. In der Mitte stehen zwei Dummys, etwa acht Meter auseinander.",
+  "Verteilen: In jeder Ecke steht ein Paar, die Vorderen auf einer Seite haben einen Ball. Neben jedem Dummy steht ein Mittelspieler, die beiden spielen in beide Richtungen. Mit zwölf Spielern stehen in zwei Ecken drei. Der Trainer steht mit Bällen an der Seite.",
+  "Ablauf: Der Erste spielt den Mittelspieler an. Er und der Vordere aus der anderen Ecke seiner Seite laufen über Kreuz. Der Mittelspieler legt auf den Zweiten ab, der spielt den zweiten Mittelspieler an, und der legt für den Ersten ab. Der spielt schräg in die Ecke gegenüber.",
+  "Wechsel: Die beiden Läufer laufen durch und stellen sich auf der anderen Seite an. Der Mann in der Ecke startet den nächsten Durchgang in die andere Richtung. Nach drei bis vier Minuten tauscht der Trainer die beiden Mittelspieler aus."
+ ],
+ "organisation_show": [
+  "lines",
+  "cones",
+  "players",
+  "balls,arrows"
+ ],
+ "coaching_points": [
+  "Flach, fest und genau passen",
+  "Mit vollem Tempo über Kreuz",
+  "Direkt spielen, mal links, mal rechts",
+  "Laut rufen, wer den Ball kriegt"
+ ],
+ "materials": [
+  "4 Hütchen",
+  "2 Dummys",
+  "Viele Bälle"
+ ],
+ "access": "abo",
+ "hidden": true,
+ "wartet_auf_ton": true,
+ "say_intro": "Über Kreuz zum dritten Mann. Zehn Spieler, in jeder Ecke ein Paar und in der Mitte zwei Mittelspieler an den Dummys. Zwei Läufer kreuzen sich, und der Ball kommt immer über den dritten Mann.",
+ "board": {
+  "lines": [
+   {
+    "type": "rect",
+    "x": 13,
+    "y": 4,
+    "w": 66,
+    "h": 47
+   }
+  ],
+  "goals": [],
+  "cones": [
+   {
+    "x": 13,
+    "y": 4,
+    "color": "orange"
+   },
+   {
+    "x": 79,
+    "y": 4,
+    "color": "orange"
+   },
+   {
+    "x": 13,
+    "y": 51,
+    "color": "orange"
+   },
+   {
+    "x": 79,
+    "y": 51,
+    "color": "orange"
+   },
+   {
+    "x": 35.5,
+    "y": 27.5,
+    "color": "orange",
+    "shape": "dummy"
+   },
+   {
+    "x": 56.5,
+    "y": 27.5,
+    "color": "orange",
+    "shape": "dummy"
+   }
+  ],
+  "players": [
+   {
+    "id": "n10",
+    "team": "a",
+    "x": 74,
+    "y": 9,
+    "label": "10"
+   },
+   {
+    "id": "n11",
+    "team": "a",
+    "x": 83.5,
+    "y": 6.5,
+    "label": "11"
+   },
+   {
+    "id": "n9",
+    "team": "a",
+    "x": 73,
+    "y": 43,
+    "label": "9"
+   },
+   {
+    "id": "n4",
+    "team": "a",
+    "x": 82.5,
+    "y": 46.5,
+    "label": "4"
+   },
+   {
+    "id": "n3",
+    "team": "a",
+    "x": 17,
+    "y": 11,
+    "label": "3"
+   },
+   {
+    "id": "n5",
+    "team": "a",
+    "x": 8,
+    "y": 8,
+    "label": "5"
+   },
+   {
+    "id": "n2",
+    "team": "a",
+    "x": 18,
+    "y": 44,
+    "label": "2"
+   },
+   {
+    "id": "n6",
+    "team": "a",
+    "x": 9,
+    "y": 47,
+    "label": "6"
+   },
+   {
+    "id": "n8",
+    "team": "a",
+    "x": 60,
+    "y": 26.5,
+    "label": "8"
+   },
+   {
+    "id": "n7",
+    "team": "a",
+    "x": 40,
+    "y": 26.5,
+    "label": "7"
+   },
+   {
+    "id": "T",
+    "team": "c",
+    "x": 52,
+    "y": 55.3,
+    "label": "T"
+   }
+  ],
+  "balls": [
+   {
+    "id": "b1",
+    "x": 74.6,
+    "y": 9.6
+   },
+   {
+    "id": "s1",
+    "x": 55.5,
+    "y": 55.8
+   },
+   {
+    "id": "s2",
+    "x": 58,
+    "y": 55.8
+   }
+  ],
+  "steps": [
+   {
+    "label": "Pass in die Mitte, beide laufen über Kreuz",
+    "say": "Der Erste spielt flach auf den Mittelspieler am Dummy. Sofort sprintet er los, schräg Richtung andere Seite. Aus der anderen Ecke startet der Zweite. Ihre Wege kreuzen sich.",
+    "moves": [
+     {
+      "who": "b1",
+      "to": [
+       60.6,
+       27.1
+      ],
+      "type": "pass",
+      "delay": 0.4
+     },
+     {
+      "who": "n10",
+      "to": [
+       61,
+       35
+      ],
+      "type": "lauf",
+      "delay": 3.4
+     },
+     {
+      "who": "n9",
+      "to": [
+       64,
+       15
+      ],
+      "type": "lauf",
+      "delay": 6.4
+     }
+    ]
+   },
+   {
+    "label": "Ablage, dann zum zweiten Mittelspieler",
+    "say": "Der Mittelspieler legt direkt ab, genau in den Lauf des Zweiten. Der spielt mit dem ersten Kontakt weiter auf den zweiten Mittelspieler.",
+    "moves": [
+     {
+      "who": "b1",
+      "to": [
+       64.6,
+       15.6
+      ],
+      "type": "pass",
+      "delay": 0.6
+     },
+     {
+      "who": "b1",
+      "to": [
+       40.6,
+       27.1
+      ],
+      "type": "pass",
+      "delay": 3.6
+     },
+     {
+      "who": "n10",
+      "to": [
+       40,
+       42.5
+      ],
+      "type": "lauf",
+      "delay": 4.2
+     }
+    ]
+   },
+   {
+    "label": "Ablage für den Ersten, schräg in die Ecke",
+    "say": "Jetzt kommt der Erste wieder ins Spiel. Der zweite Mittelspieler lässt den Ball für ihn prallen. Und der Erste spielt schräg durch bis in die Ecke gegenüber.",
+    "moves": [
+     {
+      "who": "b1",
+      "to": [
+       40.6,
+       43.1
+      ],
+      "type": "pass",
+      "delay": 2.2
+     },
+     {
+      "who": "b1",
+      "to": [
+       17.6,
+       11.6
+      ],
+      "type": "pass",
+      "delay": 5.4
+     }
+    ]
+   },
+   {
+    "label": "Durchlaufen, dann in die andere Richtung",
+    "say": "Beide Läufer laufen durch und stellen sich auf dieser Seite an. Der Ball ist in der Ecke angekommen. Jetzt startet der Mann in der Ecke den nächsten Durchgang, in die andere Richtung.",
+    "moves": [
+     {
+      "who": "n10",
+      "to": [
+       27,
+       49
+      ],
+      "type": "lauf",
+      "delay": 0.4
+     },
+     {
+      "who": "n9",
+      "to": [
+       28,
+       7
+      ],
+      "type": "lauf",
+      "delay": 0.6
+     }
+    ]
+   }
+  ],
+  "dims": [
+   {
+    "x1": 13,
+    "y1": 58.6,
+    "x2": 79,
+    "y2": 58.6,
+    "text": "25 m"
+   },
+   {
+    "x1": 91,
+    "y1": 4,
+    "x2": 91,
+    "y2": 51,
+    "text": "18 m"
+   }
+  ]
+ },
+ "versions": [
+  {
+   "label": "Coaching-Punkt",
+   "say": "Jetzt zum Coaching-Punkt: Spiel den Ball vor den Mann, damit er im Lauf annehmen kann.",
+   "title": "Ball in den Lauf",
+   "text": "Die Läufer sollen nicht stehen bleiben müssen. Die Ablage kommt deshalb einen Schritt vor den Fuß, und der Läufer nimmt den Ball mit Tempo mit. Passt die Schärfe nicht, ist der Lauf kaputt. Erst wenn das sitzt, wird alles mit einem Kontakt gespielt.",
+   "board": {
+    "players": [
+     {
+      "id": "n10",
+      "team": "a",
+      "x": 74,
+      "y": 9,
+      "label": "10"
+     },
+     {
+      "id": "n11",
+      "team": "a",
+      "x": 83.5,
+      "y": 6.5,
+      "label": "11"
+     },
+     {
+      "id": "n9",
+      "team": "a",
+      "x": 73,
+      "y": 43,
+      "label": "9"
+     },
+     {
+      "id": "n4",
+      "team": "a",
+      "x": 82.5,
+      "y": 46.5,
+      "label": "4"
+     },
+     {
+      "id": "n3",
+      "team": "a",
+      "x": 17,
+      "y": 11,
+      "label": "3"
+     },
+     {
+      "id": "n5",
+      "team": "a",
+      "x": 8,
+      "y": 8,
+      "label": "5"
+     },
+     {
+      "id": "n2",
+      "team": "a",
+      "x": 18,
+      "y": 44,
+      "label": "2"
+     },
+     {
+      "id": "n6",
+      "team": "a",
+      "x": 9,
+      "y": 47,
+      "label": "6"
+     },
+     {
+      "id": "n8",
+      "team": "a",
+      "x": 60,
+      "y": 26.5,
+      "label": "8"
+     },
+     {
+      "id": "n7",
+      "team": "a",
+      "x": 40,
+      "y": 26.5,
+      "label": "7"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 52,
+      "y": 55.3,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b1",
+      "x": 74.6,
+      "y": 9.6
+     },
+     {
+      "id": "s1",
+      "x": 55.5,
+      "y": 55.8
+     },
+     {
+      "id": "s2",
+      "x": 58,
+      "y": 55.8
+     }
+    ],
+    "steps": [
+     {
+      "label": "Pass rein, beide sprinten los",
+      "say": "Der Erste spielt den Mittelspieler an und sprintet los. Auch der Zweite startet. Beide mit vollem Tempo.",
+      "moves": [
+       {
+        "who": "b1",
+        "to": [
+         60.6,
+         27.1
+        ],
+        "type": "pass",
+        "delay": 0.4
+       },
+       {
+        "who": "n10",
+        "to": [
+         61,
+         35
+        ],
+        "type": "lauf",
+        "delay": 2.4
+       },
+       {
+        "who": "n9",
+        "to": [
+         67,
+         23
+        ],
+        "type": "lauf",
+        "delay": 3.4
+       }
+      ]
+     },
+     {
+      "label": "Ablage einen Schritt vor den Fuß",
+      "say": "Der Mittelspieler spielt die Ablage einen Schritt vor den Zweiten. Der muss nicht abbremsen. Im Lauf geht der Ball weiter auf den zweiten Mittelspieler.",
+      "moves": [
+       {
+        "who": "b1",
+        "to": [
+         64.1,
+         14.1
+        ],
+        "type": "pass",
+        "delay": 0.6
+       },
+       {
+        "who": "n9",
+        "to": [
+         63.5,
+         13.5
+        ],
+        "type": "lauf",
+        "delay": 0.6
+       },
+       {
+        "who": "b1",
+        "to": [
+         40.6,
+         27.1
+        ],
+        "type": "pass",
+        "after": true
+       }
+      ]
+     },
+     {
+      "label": "Prallen lassen in den Lauf, schräg durch",
+      "say": "Der Erste ist schon unterwegs. Der Ball prallt genau in seinen Weg, und er spielt ihn ohne Stopp schräg in die Ecke.",
+      "moves": [
+       {
+        "who": "n10",
+        "to": [
+         40,
+         42.5
+        ],
+        "type": "lauf",
+        "delay": 0.4
+       },
+       {
+        "who": "b1",
+        "to": [
+         40.6,
+         43.1
+        ],
+        "type": "pass",
+        "delay": 2.0
+       },
+       {
+        "who": "b1",
+        "to": [
+         17.6,
+         11.6
+        ],
+        "type": "pass",
+        "after": true
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "label": "Steigerung",
+   "say": "Und jetzt die Steigerung: Am Ende kommt noch ein Doppelpass dazu, erst danach geht's in die andere Richtung.",
+   "title": "Doppelpass am Ende",
+   "text": "Der Ball kommt wie gewohnt schräg in die Ecke. Der Zweite läuft nach und bietet sich an. Mit ihm spielt der Mann in der Ecke einen Doppelpass. Dann Kopf hoch, kurz in die Mitte schauen, und sofort geht der nächste Durchgang los. Wer weiter ist, spielt alles direkt und läuft noch schneller.",
+   "board": {
+    "players": [
+     {
+      "id": "n10",
+      "team": "a",
+      "x": 40,
+      "y": 42.5,
+      "label": "10"
+     },
+     {
+      "id": "n11",
+      "team": "a",
+      "x": 83.5,
+      "y": 6.5,
+      "label": "11"
+     },
+     {
+      "id": "n9",
+      "team": "a",
+      "x": 50,
+      "y": 10,
+      "label": "9"
+     },
+     {
+      "id": "n4",
+      "team": "a",
+      "x": 82.5,
+      "y": 46.5,
+      "label": "4"
+     },
+     {
+      "id": "n3",
+      "team": "a",
+      "x": 17,
+      "y": 11,
+      "label": "3"
+     },
+     {
+      "id": "n5",
+      "team": "a",
+      "x": 8,
+      "y": 8,
+      "label": "5"
+     },
+     {
+      "id": "n2",
+      "team": "a",
+      "x": 18,
+      "y": 44,
+      "label": "2"
+     },
+     {
+      "id": "n6",
+      "team": "a",
+      "x": 9,
+      "y": 47,
+      "label": "6"
+     },
+     {
+      "id": "n8",
+      "team": "a",
+      "x": 60,
+      "y": 26.5,
+      "label": "8"
+     },
+     {
+      "id": "n7",
+      "team": "a",
+      "x": 40,
+      "y": 26.5,
+      "label": "7"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 52,
+      "y": 55.3,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b1",
+      "x": 40.6,
+      "y": 43.1
+     },
+     {
+      "id": "s1",
+      "x": 55.5,
+      "y": 55.8
+     },
+     {
+      "id": "s2",
+      "x": 58,
+      "y": 55.8
+     }
+    ],
+    "steps": [
+     {
+      "label": "Schräg in die Ecke, der Zweite rückt nach",
+      "say": "Der Erste spielt schräg in die Ecke und läuft durch. Der Zweite rückt nach und bietet sich für den Doppelpass an.",
+      "moves": [
+       {
+        "who": "b1",
+        "to": [
+         17.6,
+         11.6
+        ],
+        "type": "pass",
+        "delay": 0.4
+       },
+       {
+        "who": "n10",
+        "to": [
+         27,
+         49
+        ],
+        "type": "lauf",
+        "delay": 1.6
+       },
+       {
+        "who": "n9",
+        "to": [
+         33,
+         12
+        ],
+        "type": "lauf",
+        "delay": 3.0
+       }
+      ]
+     },
+     {
+      "label": "Doppelpass mit dem Zweiten",
+      "say": "Der Mann in der Ecke spielt den Zweiten an und geht ein paar Schritte. Direkt kommt der Ball zurück in seinen Weg.",
+      "moves": [
+       {
+        "who": "b1",
+        "to": [
+         33.6,
+         12.6
+        ],
+        "type": "pass",
+        "delay": 0.4
+       },
+       {
+        "who": "n3",
+        "to": [
+         22,
+         13
+        ],
+        "type": "lauf",
+        "delay": 1.4
+       },
+       {
+        "who": "b1",
+        "to": [
+         22.6,
+         13.6
+        ],
+        "type": "pass",
+        "delay": 2.6
+       }
+      ]
+     },
+     {
+      "label": "Kopf hoch, der nächste Durchgang läuft",
+      "say": "Kopf hoch. Er schaut kurz in die Mitte und spielt den Mittelspieler an. Schon kreuzen die nächsten zwei, diesmal in die andere Richtung.",
+      "moves": [
+       {
+        "who": "n3",
+        "to": [
+         38,
+         25
+        ],
+        "type": "blick",
+        "delay": 0.3
+       },
+       {
+        "who": "b1",
+        "to": [
+         40.6,
+         27.1
+        ],
+        "type": "pass",
+        "after": true
+       },
+       {
+        "who": "n3",
+        "to": [
+         33,
+         37
+        ],
+        "type": "lauf",
+        "delay": 4.6
+       },
+       {
+        "who": "n2",
+        "to": [
+         29,
+         22
+        ],
+        "type": "lauf",
+        "delay": 4.8
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}
