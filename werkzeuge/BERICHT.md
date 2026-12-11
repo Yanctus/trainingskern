@@ -548,3 +548,33 @@ ausgeblendeter Inhalt, alle Aufwärm-Blöcke mit Fokus „Erwärmung“. Torwart
 - 8 Wochen Grundlagen (9): W1/2 013→493, W4/1 019→504, W4/2 034→505, W5/1 088→508, W5/2 073→509, W6/2 028→512, W7/2 031→516, W8/1 105→520, W8/2 119→521
 - 6 Wochen Spielverständnis (5): W1/1 058→500, W2/2 073→508, W4/1 028→512, W6/1 119→520, W6/2 070→521
 - 6 Wochen Ballspaß (1): W5/1 004→508
+
+## Spielform und Übungsform nach DFB-Sinn (11.12.2026)
+
+Frage: Ist in den Plänen jede Spielform wirklich eine Spielform und jede Übungsform eine Übungsform?
+Maßstab (DFB): Spielform = Spiel mit Gegner und Ziel (Tore, Linien, Punkte), alle spielen gleichzeitig,
+die Spieler entscheiden selbst. Übungsform = vorgegebener Ablauf mit vielen Wiederholungen, ohne oder mit
+dosiertem Gegner. Staffeln, Wettläufe und Duelle „einer nach dem anderen" sind keine Spielformen.
+
+Geprüft: alle 193 Übungen, die in den 6 Mannschaftsplänen als Spielform oder Übungsform stehen, plus die Aufwärm-Blöcke.
+
+- 59 Blöcke getauscht (Ersatz zum Wochenthema, Alter passend, eingesprochen, je Plan keine doppelt):
+- E-Saison (19): W11 Aufw. 223→515, W9 Aufw. 107→043, W1 Aufw. 016→063, W42 Spiel 2 220→009, W40 Spiel 2 144→038, W36 Spiel 1 085→069, W33 Spiel 2 134→057, W29 Spiel 2 053→030, W27 Spiel 2 244→065, W23 Spiel 2 061→026, W22 Spiel 1 054→075, W16 Spiel 2 032→126, W13 Spiel 1 119→042, W10 Spiel 2 066→008, W9 Spiel 2 124→036, W8 Spiel 1 068→024, W2 Spiel 1 051→045, W2 Spiel 2 007→006, W1 Üben 004→022
+- D-Saison (12): W11 Aufw. 007→321, W4 Aufw. 107→063, W2 Aufw. 223→524, W42 Spiel 2 144→009, W40 Spiel 2 119→048, W39 Spiel 2 085→006, W36 Spiel 2 066→003, W25 Spiel 1 032→069, W17 Spiel 1 134→135, W11 Spiel 1 054→126, W5 Spiel 2 070→065, W39 Üben 231→087
+- 14W C+B (8): W3/T2 Aufw. 053→401, W14/T2 Spiel 2 144→174, W12/T2 Spiel 1 119→159, W11/T1 Spiel 1 061→135, W11/T2 Spiel 1 085→154, W5/T2 Spiel 1 070→222, W4/T2 Spiel 1 032→166, W4/T2 Spiel 2 035→173
+- 8W E (8): W6/T1 Aufw. 049→513, W2/T2 Aufw. 007→497, W2/T1 Aufw. 107→498, W1/T1 Aufw. 016→494, W6/T1 Spiel 1 070→065, W2/T2 Spiel 1 051→006, W2/T2 Spiel 2 124→050, W1/T1 Spiel 1 085→069
+- 6W D (5): W4/T2 Aufw. 049→513, W3/T2 Aufw. 107→497, W3/T1 Aufw. 007→498, W3/T2 Spiel 1 035→006, W3/T2 Spiel 2 124→050
+- 6W F (7): W4/T1 Aufw. 066→002, W2/T1 Aufw. 107→497, W1/T1 Aufw. 016→122, W6/T1 Spiel 1 079→009, W5/T1 Spiel 1 112→012, W2/T1 Spiel 1 051→006, W1/T1 Üben 083→001
+- Bei 16 Übungen die Art von „Spielform" auf „Übungsform" gestellt (Staffeln, Wettläufe, Duelle nacheinander):
+  UE-032, 035, 051, 054, 061, 066, 068, 070, 085, 112, 119, 124, 134, 144, 220, 244.
+  So schlägt sie auch der Trainings-Planer nicht mehr als Spielform vor.
+- Bewusst gelassen: UE-025 Balljäger (E W15, alle mit Ball), UE-131 Parcours-Wettlauf ins Spiel (E W9, endet im 5 gegen 5),
+  UE-165 Passen und Laufen zu zweit (Aufwärmen). Bei der E-Jugend war der Vorrat an freien Spielformen damit aufgebraucht.
+- Schwache Themen-Treffer: E W2 Spiel 1 (UE-045), E W9 Spiel 2 (UE-036), 14W W4/T2 und W11/T2 (Rondo/Kette statt 1 gegen 1),
+  D W11 Aufwärmen UE-321 (Reaktionsspiel ohne Ball).
+- Rückgelesen: 146 Trainings, 0 Abweichungen, 0 Regelverstöße.
+
+Touchdown (11.12.2026): UE-497 heißt jetzt „Linie erobern zu zweit", „Touchdown" ist überall durch „Punkt" ersetzt.
+4 Sätze haben sich geändert und laufen mit der alten Aufnahme, bis Norman sie neu einspricht.
+Weitere Übungen mit Hand-Spielen (nur zur Info, nicht geändert): UE-508 Handball mit Kopfballtor, UE-510 Ballfangen ohne Laufen,
+UE-094 Wurfstaffel im Team, UE-053 Hütchenhagel (Hütchen werden auf Kinder geworfen, Ausscheiden).
