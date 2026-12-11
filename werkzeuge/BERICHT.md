@@ -684,7 +684,8 @@ UE-005 012 015 018 021 027 031 032 033 036 041 042 045 046 051 052 056 060 062 0
 123 125 127 128 154 155 156 169 171 183 184 190 199 212 216 218 232 236 241 283 295 307 308 310 313 320 325 327 337 342
 343 347 348 350 351 354 356 358 362 364 365 369 370 372 375 380 382 383 390 394 396 399 403 404 406 412 415 420 421 426
 429 432 433 434 435 441 446 450 453 454 456 457 458 464 467 468 472 473 474 475 476 483 484 490 510 520.
-Zusammen mit Runde 1 haben jetzt 173 Einheiten Zonenmaße. Hochladen: 148 Einheiten (Runde 2 plus Summen-Korrektur) – Rücklese-Prüfung steht noch aus.
+Zusammen mit Runde 1 haben jetzt 173 Einheiten Zonenmaße. Hochgeladen: 148 Einheiten (Runde 2 plus Summen-Korrektur); alle zurückgelesen, 0 Abweichungen,
+keine anderen Felder und keine anderen Einheiten geändert. Ton bleibt gültig.
 Angesehen: rund 60 Tafeln in 2D, 8 in 3D (UE-012, 015, 031, 122, 421, 472, 476, 483).
 
 Bewusst ohne Zonenmaß: zwei gleiche Hälften (Mittellinie reicht, rund 40), Strafraum/Mittelkreis auf Großfeld,
