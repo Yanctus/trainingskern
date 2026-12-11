@@ -735,7 +735,7 @@ Norman: „kannst gerne machen“. Schritt-Überschriften im Bild (`label`) und 
 der Zehner, Innen-/Außenverteidiger), sonst Rolle oder Ort („der Partner“, „der Nächste“, „der Verteidiger“, „Pass nach außen“).
 Ausnahmen mit Absicht: UE-020 „Zahlenkette“ (Spielidee sind die Nummern) heißt jetzt „Nummer 1 spielt auf Nummer 2“;
 UE-368 nennt die gerufene Zahl in Anführungszeichen („Trainer ruft „Drei““).
-Geändert: 242 Texte in 127 sichtbaren Einheiten (Runde 1: 116 Texte „Die Acht …“ in 47 Einheiten; Runde 2: 126 Texte
+Geändert: 242 Texte in 124 sichtbaren Einheiten (Runde 1: 116 Texte „Die Acht …“ in 47 Einheiten; Runde 2: 126 Texte
 „Spieler acht“ in 80 Einheiten). Alle zurückgelesen, 0 Abweichungen, keine anderen Felder geändert. Danach in allen sichtbaren
 Einheiten kein Bildtext mit „die Acht“ oder „Spieler acht“ mehr.
 Ton bleibt gültig: Die Aufnahmen hängen nur am Sprechtext (`say`), der ist unverändert (geprüft: `audio` aller 554 gleich).
