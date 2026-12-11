@@ -86,7 +86,8 @@ Der Nutzer ist Norman (Vereinskern). Der App-Code liegt in Base44, nicht in dies
   runden.js-Zeilen eintragen. Nächster freier Code: UE-536.
 - Maßlinien (11.12.2026): eckige Felder zeigen Länge und Breite (96 Einheiten ergänzt; ohne Platz „100 × 65 m“ auf einer Linie).
   regeln.py meldet eine einzelne Maßlinie.
-  Zonen (11.12.2026): 67 Einheiten haben jetzt Maße für Zonen; rund 230 brauchen Handarbeit (kein Platz, Teilzonen, Gassen).
+  Zonen (11.12.2026): 173 Einheiten haben Zonenmaße; jede Kette ergibt genau das Gesamtmaß. Hälften, Strafraum und
+  Halbfeld bewusst ohne. Rest siehe BERICHT.md, Abschnitt „Zonen bemaßen“.
   Neue Einheiten bemaßen jede Zonentiefe gleich mit (nie über dem Feld, sonst verdecken Figuren in 3D die Zahl).
 - Zuruf (10.12.2026): Bewegung `ruf` zeigt eine Sprechblase über dem Trainer (Farbe, Zahl, Kommando, Pfiff);
   in 63 Einheiten eingetragen. Neue Einheiten mit Zurufen bekommen sie gleich mit (`ruf()` in bau/hilfe.py).

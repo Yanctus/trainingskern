@@ -661,7 +661,35 @@ UE-012 035 065 066 076 089 094 109 110 111 120 121 123 126 135 144 146 147 148 1
 Prüfung: alle 67 zurückgelesen, genau wie geplant, keine anderen Felder und keine anderen Einheiten geändert;
 18 Beispiele als Tafel (2D und 3D) angesehen. Ton bleibt gültig.
 
-Offen (Handarbeit nötig): 70 Einheiten ohne Platz für eine waagrechte Kette (Feld zu nah an der unteren Maßlinie oder
-Trainer/Figuren darunter), 10 ohne Platz für eine senkrechte, 11 mit Zonen unter 3 m, dazu Teilzonen, Gassen und Halbfeld.
-Grob 230 Einheiten. Liste: /tmp/claude-0/zon/skip.txt (nur in dieser Sitzung).
+Zweite Runde (11.12.2026, Norman: „müssen wir das nicht auch machen“): die restlichen Übungen mit Zonen.
+Neue Ausweichplätze, in dieser Reihenfolge (jede Zahl muss in 2D frei sein und darf in 3D nicht hinter Figur oder Tor stehen):
+1. Kette zwischen Feld und Gesamtmaß (wie Runde 1), Linie darf knapp an Figuren vorbei, die Zahlen nicht.
+2. Gesamtmaß ein Stück tiefer, Kette dazwischen.
+3. Gesamtmaß über das Feld, Kette an seine Stelle.
+4. Kette über dem Feld, wenn vor keiner Zahl eine Figur steht.
+5. Kette innen am Feldrand entlang.
+6. Sonst jede unterschiedliche Zonenbreite einmal als kurzes Maß in ihrer Zone; das größte Stück fällt weg,
+   wenn es nur einmal vorkommt (ergibt sich aus dem Gesamtmaß).
+Neu auch: Innenzonen (Rechteck frei im Feld, mindestens 4 m) bekommen ein Maß „A × B m“ an ihrer Kante;
+Felder mit nur einer Maßlinie „A × B m“ bekommen Ketten wie die anderen; Zonen ab 1,5 m, aber nie zwei schmale nebeneinander.
+
+Fehler aus Runde 1 behoben: Ketten mussten nicht genau das Gesamtmaß ergeben (z. B. 7 + 7 + 7 m bei 20 m).
+Jetzt ergibt jede geschlossene Kette genau das Gesamtmaß (0,5-m-Schritte, gleich gezeichnete Teile bleiben symmetrisch,
+z. B. 6,5 + 7 + 6,5 m). 39 Einheiten korrigiert:
+UE-065 109 110 120 123 135 146 147 159 162 166 167 168 172 184 189 193 195 201 208 211 228 232 333 345 347 360 361 375 377
+383 389 391 397 400 427 438 454 477.
+
+Ergebnis Runde 2: 116 Einheiten mit neuen Zonenmaßen:
+UE-005 012 015 018 021 027 031 032 033 036 041 042 045 046 051 052 056 060 062 068 070 072 073 084 085 087 098 101 108 122
+123 125 127 128 154 155 156 169 171 183 184 190 199 212 216 218 232 236 241 283 295 307 308 310 313 320 325 327 337 342
+343 347 348 350 351 354 356 358 362 364 365 369 370 372 375 380 382 383 390 394 396 399 403 404 406 412 415 420 421 426
+429 432 433 434 435 441 446 450 453 454 456 457 458 464 467 468 472 473 474 475 476 483 484 490 510 520.
+Zusammen mit Runde 1 haben jetzt 173 Einheiten Zonenmaße. Hochladen: 148 Einheiten (Runde 2 plus Summen-Korrektur) – Rücklese-Prüfung steht noch aus.
+Angesehen: rund 60 Tafeln in 2D, 8 in 3D (UE-012, 015, 031, 122, 421, 472, 476, 483).
+
+Bewusst ohne Zonenmaß: zwei gleiche Hälften (Mittellinie reicht, rund 40), Strafraum/Mittelkreis auf Großfeld,
+„Halbes Spielfeld“ und Felder ohne Zahl im Feldtext (Gassen, Kreise), Pass- und Hütchenfiguren.
+Kein sauberer Platz (bleibt ohne): UE-029, 071 (zu schmale Streifen nebeneinander), 151, 229, 305, 323, 460 (Innenzone
+ohne Platz), 319, 444. UE-433 und 466: Maßlinie „45 × 65 m“ bzw. „55 × 65 m“ passt in der Reihenfolge nicht zur
+Zeichnung (breiter als hoch) – nicht angefasst, sollte jemand ansehen.
 Neue Einheiten bemaßen Zonen gleich mit (Regel in anleitung/START_E_SPIELFORMEN.md).

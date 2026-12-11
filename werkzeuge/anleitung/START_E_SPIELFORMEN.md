@@ -46,6 +46,8 @@ Zonen, die für die Regel wichtig sind (Schusszone, Endzone, Mittelzone, Ruhezon
 - Die Zonenlinie muss metergenau liegen (6 m von 25 m Länge = 24 % der Feldlänge auf der Tafel).
 - Maßlinien dürfen keine Figur, kein Tor und keine andere Maßlinie berühren; der Trainer und seine Ersatzbälle stehen
   dann unten links oder rechts, nicht neben der Zonen-Maßlinie. `pruefen` meldet Berührungen mit Spielern; Tore selbst prüfen.
+- Oben über dem Feld nur, wenn keine Figur direkt unter der Zahl steht (in 3D verdeckt sie sonst die Zahl).
+- Mehrere Teilmaße in einer Reihe müssen zusammen genau das Gesamtmaß ergeben (0,5-m-Schritte, z. B. 6,5 + 7 + 6,5 m bei 20 m).
 
 ## Sprache (zusätzlich zu ZUSATZ_U18.md)
 - „die Spieler“, nicht „die Kinder“. Einfach, warm, nicht kindlich. Keine Positionen: nach Rolle oder Ort benennen („der
