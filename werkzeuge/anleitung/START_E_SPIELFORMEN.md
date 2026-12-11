@@ -40,7 +40,7 @@ Arbeitsverzeichnis: /home/user/trainingskern/werkzeuge.
 Zonen, die für die Regel wichtig sind (Schusszone, Endzone, Mittelzone, Ruhezone), bekommen zusätzlich zu den zwei Feld-Maßlinien
 (`dims()` aus hilfe.py: Länge unten, Breite rechts) EINE eigene Maßlinie mit ihrer Tiefe, z. B. „6 m“:
 - Liegt die Zone quer übers Feld (Grenze waagrecht): senkrechte Maßlinie LINKS außen neben dem Feld (x etwa Feldrand minus 5),
-  genau von der Grundlinie bis zur Zonenlinie. Bei zwei gleichen Zonen (oben und unten) nur EINE bemaßen.
+  genau von der Grundlinie bis zur Zonenlinie. Bei zwei gleichen Zonen BEIDE bemaßen (Norman, 11.12.2026).
 - Liegt die Zone längs (Grenze senkrecht, z. B. Mittelzone im langen Feld quer): waagrechte Maßlinie OBEN über dem Feld
   (y etwa Feldrand minus 2,5), genau über die Zone.
 - Die Zonenlinie muss metergenau liegen (6 m von 25 m Länge = 24 % der Feldlänge auf der Tafel).

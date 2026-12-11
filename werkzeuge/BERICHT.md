@@ -742,3 +742,14 @@ Ton bleibt gültig: Die Aufnahmen hängen nur am Sprechtext (`say`), der ist unv
 Nicht geändert: gesprochener Text („Spieler acht“ in 157 sichtbaren Einheiten, bräuchte neues Einsprechen) sowie
 Aufbau-Texte (`organisation`, 34 Einheiten), Beschreibungen (`description`, 7) und `progression` (1) mit „Spieler acht“ –
 nur mit Normans OK.
+
+## Beide gleichen Zonen bemaßen (11.12.2026)
+
+Norman zu UE-045: „du sollst beide Zonen links und rechts bemaßen“. Bisher bekam von zwei gleichen Zonen nur eine ein Maß.
+Jetzt bekommt jede Zone ihr eigenes Maß (gleiche Höhe bzw. gespiegelt; wenn dort kein Platz ist, innen am Feldrand).
+25 neue Maße in 19 Einheiten: UE-012 017 018 021 027 041 042 045 051 060 062 065 098 126 226 241 377 404 456.
+Alle zurückgelesen, 0 Abweichungen; danach über alle 554: keine gleiche Zone mehr ohne Maß, keine zu dicht stehenden Zahlen,
+keine Maße für Lücken. Angesehen: 21 Tafeln 2D, UE-045 und UE-051 in 3D. Regel in anleitung/START_E_SPIELFORMEN.md angepasst.
+UE-045: Die zwei kleinen Felder oben und unten in der Mitte sind die „kleinen Außenzonen“ der Übung (Anspiel dort = 1 Tor,
+steht in Beschreibung, Aufbau und Schritt 2 mit Ton). Nicht entfernt, Rückfrage an Norman.
+
