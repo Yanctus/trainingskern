@@ -751,5 +751,5 @@ Jetzt bekommt jede Zone ihr eigenes Maß (gleiche Höhe bzw. gespiegelt; wenn do
 Alle zurückgelesen, 0 Abweichungen; danach über alle 554: keine gleiche Zone mehr ohne Maß, keine zu dicht stehenden Zahlen,
 keine Maße für Lücken. Angesehen: 21 Tafeln 2D, UE-045 und UE-051 in 3D. Regel in anleitung/START_E_SPIELFORMEN.md angepasst.
 UE-045: Die zwei kleinen Felder oben und unten in der Mitte sind die „kleinen Außenzonen“ der Übung (Anspiel dort = 1 Tor,
-steht in Beschreibung, Aufbau und Schritt 2 mit Ton). Nicht entfernt, Rückfrage an Norman.
+steht in Beschreibung, Aufbau und Schritt 2 mit Ton). Bleiben so (Norman, 11.12.2026: Bemaßung korrekt).
 
