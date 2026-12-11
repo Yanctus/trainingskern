@@ -1,0 +1,699 @@
+{
+ "title": "Funino mit umgedrehten Toren",
+ "code": "UE-531",
+ "kind": "Spielform",
+ "focuses": [
+  "Dribbling",
+  "Torschuss",
+  "Zusammenspiel"
+ ],
+ "age_groups": [
+  "F-Jugend",
+  "E-Jugend",
+  "D-Jugend"
+ ],
+ "altersbereiche": [
+  "U9-U11"
+ ],
+ "duration_minutes": 15,
+ "players_min": 6,
+ "players_max": 8,
+ "field_size": "25 x 20 m",
+ "description": "Funino, also drei gegen drei auf vier Minitore, aber die Tore sind umgedreht. Sie stehen auf der Linie der Schusszone, und die Öffnung zeigt zur Grundlinie. Wer treffen will, muss hinter das Tor dribbeln oder einen Mitspieler dort anspielen. Jeder Treffer gibt einen Punkt.",
+ "organisation": [
+  "Aufbauen: Funino, also drei gegen drei auf vier Minitore. Ein Feld von 25 mal 20 Metern, sechs Meter vor jeder Grundlinie eine gestrichelte Linie. Auf diese Linie kommen je zwei Minitore, umgedreht: Die Öffnung zeigt zur Grundlinie, nicht zur Mitte.",
+  "Verteilen: Drei gegen drei ohne Torwart. Neon greift die zwei Tore oben an, Rot die zwei Tore unten. Der Trainer steht mit Ersatzbällen unten an der Ecke. Bei sieben oder acht Spielern spielt ihr vier gegen vier.",
+  "Ablauf: Getroffen wird nur von hinten, also aus dem Raum zwischen Tor und Grundlinie. Dahin kommt man außen am Tor vorbei, durch die Lücke zwischen den Toren oder mit einem Pass zum Mitspieler. Ausball: Der Gegner dribbelt ein, kein Einwurf.",
+  "Wertung/Wechsel: Jeder Treffer gibt einen Punkt. Danach holt sich das andere Team den Ball aus dem Tor und greift sofort an. Nach drei Minuten Seiten tauschen. Jüngere: größeres Feld. Stärkere: Fassung zwei."
+ ],
+ "organisation_show": [
+  "lines",
+  "cones",
+  "players",
+  "balls,arrows"
+ ],
+ "coaching_points": [
+  "Hinters Tor: außen vorbei oder durch die Lücke",
+  "Partner startet hinters Tor, dann Pass",
+  "Hinter dem Tor ruhig bleiben, genau schießen",
+  "Verteidigen: den Raum hinter dem Tor zumachen"
+ ],
+ "materials": [
+  "4 Minitore",
+  "8 Hütchen, davon zwei neon",
+  "Bälle",
+  "Leibchen in zwei Farben"
+ ],
+ "access": "abo",
+ "hidden": true,
+ "wartet_auf_ton": true,
+ "say_intro": "Funino mit umgedrehten Toren. Funino, also drei gegen drei auf vier Minitore, aber die Tore stehen auf der Linie der Schusszone und schauen zur Grundlinie. Getroffen wird also nur von hinten.",
+ "board": {
+  "lines": [
+   {
+    "type": "rect",
+    "x": 31,
+    "y": 4,
+    "w": 38,
+    "h": 48
+   },
+   {
+    "type": "line",
+    "x1": 31,
+    "y1": 15.5,
+    "x2": 69,
+    "y2": 15.5,
+    "dashed": true
+   },
+   {
+    "type": "line",
+    "x1": 31,
+    "y1": 40.5,
+    "x2": 69,
+    "y2": 40.5,
+    "dashed": true
+   }
+  ],
+  "goals": [
+   {
+    "x": 40,
+    "y": 15.5,
+    "side": "bottom"
+   },
+   {
+    "x": 60,
+    "y": 15.5,
+    "side": "bottom"
+   },
+   {
+    "x": 40,
+    "y": 40.5,
+    "side": "top"
+   },
+   {
+    "x": 60,
+    "y": 40.5,
+    "side": "top"
+   }
+  ],
+  "cones": [
+   {
+    "x": 31,
+    "y": 4,
+    "color": "orange"
+   },
+   {
+    "x": 69,
+    "y": 4,
+    "color": "orange"
+   },
+   {
+    "x": 31,
+    "y": 52,
+    "color": "orange"
+   },
+   {
+    "x": 69,
+    "y": 52,
+    "color": "orange"
+   }
+  ],
+  "players": [
+   {
+    "id": "n2",
+    "team": "a",
+    "x": 48,
+    "y": 38,
+    "label": "2"
+   },
+   {
+    "id": "n3",
+    "team": "a",
+    "x": 36,
+    "y": 30,
+    "label": "3"
+   },
+   {
+    "id": "n4",
+    "team": "a",
+    "x": 66,
+    "y": 30,
+    "label": "4"
+   },
+   {
+    "id": "r5",
+    "team": "b",
+    "x": 38,
+    "y": 8,
+    "label": "5"
+   },
+   {
+    "id": "r6",
+    "team": "b",
+    "x": 56,
+    "y": 6,
+    "label": "6"
+   },
+   {
+    "id": "r7",
+    "team": "b",
+    "x": 50,
+    "y": 22,
+    "label": "7"
+   },
+   {
+    "id": "T",
+    "team": "c",
+    "x": 21,
+    "y": 47,
+    "label": "T"
+   }
+  ],
+  "balls": [
+   {
+    "id": "b1",
+    "x": 48.6,
+    "y": 38.6
+   },
+   {
+    "id": "s1",
+    "x": 18.5,
+    "y": 51.5
+   },
+   {
+    "id": "s2",
+    "x": 21.5,
+    "y": 52.5
+   }
+  ],
+  "steps": [
+   {
+    "label": "Neon spielt nach außen",
+    "say": "Neon greift nach oben an. Der Ball geht nach außen, zum Neon-Spieler auf der rechten Seite. Rot schiebt rüber.",
+    "moves": [
+     {
+      "who": "b1",
+      "to": [
+       66.6,
+       30.6
+      ],
+      "type": "pass"
+     },
+     {
+      "who": "r7",
+      "to": [
+       58,
+       25
+      ],
+      "type": "lauf",
+      "delay": 0.3
+     },
+     {
+      "who": "n3",
+      "to": [
+       40,
+       24
+      ],
+      "type": "lauf",
+      "delay": 0.3
+     }
+    ]
+   },
+   {
+    "label": "Außen vorbei, hinters Tor",
+    "say": "Er dribbelt außen am Tor vorbei und biegt hinter das Tor ab. Der Rote dahinter kommt einen Schritt zu spät.",
+    "moves": [
+     {
+      "who": "n4",
+      "to": [
+       67,
+       13
+      ],
+      "type": "dribbling",
+      "ball": "b1"
+     },
+     {
+      "who": "n4",
+      "to": [
+       63,
+       9
+      ],
+      "type": "dribbling",
+      "after": true,
+      "ball": "b1"
+     },
+     {
+      "who": "r6",
+      "to": [
+       55,
+       11
+      ],
+      "type": "lauf",
+      "delay": 0.6
+     },
+     {
+      "who": "r7",
+      "to": [
+       60,
+       26
+      ],
+      "type": "lauf",
+      "delay": 0.2
+     }
+    ]
+   },
+   {
+    "label": "Von hinten ins Tor: Punkt",
+    "say": "Jetzt hat er freie Bahn und schießt von hinten ins Tor. Das gibt einen Punkt für Team Neon.",
+    "moves": [
+     {
+      "who": "b1",
+      "to": [
+       60.5,
+       17.1
+      ],
+      "type": "pass"
+     }
+    ]
+   },
+   {
+    "label": "Rot holt den Ball und greift an",
+    "say": "Nach dem Punkt holt sich Rot den Ball aus dem Tor und greift sofort an, jetzt auf die Tore unten. Neon muss schnell zurück und hinter die eigenen Tore.",
+    "moves": [
+     {
+      "who": "r6",
+      "to": [
+       59.5,
+       13.5
+      ],
+      "type": "lauf"
+     },
+     {
+      "who": "r6",
+      "to": [
+       51,
+       11
+      ],
+      "type": "dribbling",
+      "after": true,
+      "ball": "b1"
+     },
+     {
+      "who": "r6",
+      "to": [
+       50,
+       24
+      ],
+      "type": "dribbling",
+      "after": true,
+      "ball": "b1"
+     },
+     {
+      "who": "n3",
+      "to": [
+       44,
+       32
+      ],
+      "type": "lauf",
+      "delay": 0.5
+     },
+     {
+      "who": "n2",
+      "to": [
+       52,
+       44
+      ],
+      "type": "lauf",
+      "delay": 0.6
+     }
+    ]
+   }
+  ],
+  "dims": [
+   {
+    "x1": 31,
+    "y1": 58.6,
+    "x2": 69,
+    "y2": 58.6,
+    "text": "20 m"
+   },
+   {
+    "x1": 77,
+    "y1": 4,
+    "x2": 77,
+    "y2": 52,
+    "text": "25 m"
+   },
+   {
+    "x1": 26,
+    "y1": 4,
+    "x2": 26,
+    "y2": 15.5,
+    "text": "6 m"
+   }
+  ]
+ },
+ "versions": [
+  {
+   "label": "Steigerung",
+   "say": "Und jetzt die Steigerung: Trifft einer mit dem ersten Kontakt nach einem Pass, zählt der Treffer doppelt.",
+   "title": "Direkt nach Pass doppelt",
+   "text": "Ein Treffer direkt nach einem Pass, also mit dem ersten Kontakt, gibt zwei Punkte. Darum lohnt es sich, ohne Ball hinter das Tor zu starten. Der Ballführende schaut hoch und spielt genau in den Lauf.",
+   "board": {
+    "players": [
+     {
+      "id": "n2",
+      "team": "a",
+      "x": 50,
+      "y": 36,
+      "label": "2"
+     },
+     {
+      "id": "n3",
+      "team": "a",
+      "x": 36,
+      "y": 30,
+      "label": "3"
+     },
+     {
+      "id": "n4",
+      "team": "a",
+      "x": 66,
+      "y": 44,
+      "label": "4"
+     },
+     {
+      "id": "r5",
+      "team": "b",
+      "x": 38,
+      "y": 8,
+      "label": "5"
+     },
+     {
+      "id": "r6",
+      "team": "b",
+      "x": 62,
+      "y": 5,
+      "label": "6"
+     },
+     {
+      "id": "r7",
+      "team": "b",
+      "x": 62,
+      "y": 24,
+      "label": "7"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 21,
+      "y": 47,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b1",
+      "x": 50.6,
+      "y": 36.6
+     },
+     {
+      "id": "s1",
+      "x": 18.5,
+      "y": 51.5
+     },
+     {
+      "id": "s2",
+      "x": 21.5,
+      "y": 52.5
+     }
+    ],
+    "steps": [
+     {
+      "label": "Ohne Ball hinters Tor starten",
+      "say": "Der Ballführende dribbelt an. Sein Partner startet durch die Lücke zwischen den Toren nach hinten.",
+      "moves": [
+       {
+        "who": "n2",
+        "to": [
+         50,
+         29
+        ],
+        "type": "dribbling",
+        "ball": "b1"
+       },
+       {
+        "who": "r7",
+        "to": [
+         57,
+         28
+        ],
+        "type": "lauf",
+        "delay": 0.2
+       },
+       {
+        "who": "n3",
+        "to": [
+         47,
+         22
+        ],
+        "type": "lauf",
+        "delay": 0.1
+       },
+       {
+        "who": "n3",
+        "to": [
+         48,
+         9
+        ],
+        "type": "lauf",
+        "after": true
+       }
+      ]
+     },
+     {
+      "label": "Pass, direkt rein: zwei Punkte",
+      "say": "Der Ballführende schaut hoch und spielt ihn an. Der schießt direkt, mit dem ersten Kontakt, ins Tor. Das gibt zwei Punkte für Team Neon.",
+      "moves": [
+       {
+        "who": "n2",
+        "to": [
+         48.6,
+         9.6
+        ],
+        "type": "blick"
+       },
+       {
+        "who": "b1",
+        "to": [
+         48.6,
+         9.6
+        ],
+        "type": "pass",
+        "after": true
+       },
+       {
+        "who": "b1",
+        "to": [
+         41,
+         17.1
+        ],
+        "type": "pass",
+        "after": true
+       },
+       {
+        "who": "r5",
+        "to": [
+         42,
+         8
+        ],
+        "type": "lauf",
+        "delay": 0.4
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "label": "Steigerung",
+   "say": "Und jetzt die zweite Steigerung: Jedes Team greift nur noch zwei Tore über Kreuz an.",
+   "title": "Zwei Tore über Kreuz",
+   "text": "Neon greift nur noch die Tore oben links und unten rechts an, Rot oben rechts und unten links. Neben jedes Tor kommt ein Hütchen in der Farbe des Teams, das dort treffen darf. Jetzt muss man auch mal nach hinten spielen, um hinter das zweite Tor zu kommen.",
+   "board": {
+    "players": [
+     {
+      "id": "n2",
+      "team": "a",
+      "x": 50,
+      "y": 28,
+      "label": "2"
+     },
+     {
+      "id": "n3",
+      "team": "a",
+      "x": 34,
+      "y": 28,
+      "label": "3"
+     },
+     {
+      "id": "n4",
+      "team": "a",
+      "x": 66,
+      "y": 30,
+      "label": "4"
+     },
+     {
+      "id": "r5",
+      "team": "b",
+      "x": 38,
+      "y": 8,
+      "label": "5"
+     },
+     {
+      "id": "r6",
+      "team": "b",
+      "x": 52,
+      "y": 46,
+      "label": "6"
+     },
+     {
+      "id": "r7",
+      "team": "b",
+      "x": 50,
+      "y": 12,
+      "label": "7"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 21,
+      "y": 47,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b1",
+      "x": 50.6,
+      "y": 28.6
+     },
+     {
+      "id": "s1",
+      "x": 18.5,
+      "y": 51.5
+     },
+     {
+      "id": "s2",
+      "x": 21.5,
+      "y": 52.5
+     }
+    ],
+    "steps": [
+     {
+      "label": "Oben links ist zu",
+      "say": "Oben links passt Rot gut auf. Also dribbelt der Neon-Spieler kurz an und spielt dann nach rechts, raus aus dem Gedränge.",
+      "moves": [
+       {
+        "who": "n2",
+        "to": [
+         47,
+         24
+        ],
+        "type": "dribbling",
+        "ball": "b1"
+       },
+       {
+        "who": "r7",
+        "to": [
+         48,
+         18
+        ],
+        "type": "lauf",
+        "delay": 0.2
+       },
+       {
+        "who": "b1",
+        "to": [
+         66.6,
+         30.6
+        ],
+        "type": "pass",
+        "after": true
+       }
+      ]
+     },
+     {
+      "label": "Unten rechts von hinten: Punkt",
+      "say": "Der Neon-Spieler dribbelt außen vorbei, hinter das Tor unten rechts, und schießt von hinten rein. Das gibt einen Punkt für Team Neon.",
+      "moves": [
+       {
+        "who": "n4",
+        "to": [
+         67,
+         45
+        ],
+        "type": "dribbling",
+        "ball": "b1"
+       },
+       {
+        "who": "n4",
+        "to": [
+         63,
+         48
+        ],
+        "type": "dribbling",
+        "after": true,
+        "ball": "b1"
+       },
+       {
+        "who": "r6",
+        "to": [
+         56,
+         46
+        ],
+        "type": "lauf",
+        "delay": 0.4
+       },
+       {
+        "who": "b1",
+        "to": [
+         60,
+         39
+        ],
+        "type": "pass",
+        "after": true
+       }
+      ]
+     }
+    ],
+    "cones": [
+     {
+      "x": 45.5,
+      "y": 15.5,
+      "color": "neon",
+      "id": "k1"
+     },
+     {
+      "x": 54.5,
+      "y": 15.5,
+      "color": "orange",
+      "id": "k2"
+     },
+     {
+      "x": 45.5,
+      "y": 40.5,
+      "color": "orange",
+      "id": "k3"
+     },
+     {
+      "x": 54.5,
+      "y": 40.5,
+      "color": "neon",
+      "id": "k4"
+     }
+    ]
+   }
+  }
+ ]
+}

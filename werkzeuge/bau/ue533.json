@@ -1,0 +1,800 @@
+{
+ "title": "Konter vom Rand",
+ "code": "UE-533",
+ "kind": "Spielform",
+ "focuses": [
+  "Umschalten",
+  "Dribbling",
+  "Zusammenspiel"
+ ],
+ "age_groups": [
+  "F-Jugend",
+  "E-Jugend",
+  "D-Jugend"
+ ],
+ "altersbereiche": [
+  "U9-U11"
+ ],
+ "duration_minutes": 15,
+ "players_min": 6,
+ "players_max": 8,
+ "field_size": "25 x 20 m",
+ "description": "Funino, also drei gegen drei auf vier Minitore, und rund ums Feld liegen viele Bälle. Fällt ein Tor, holt sich das Team, das den Gegentreffer bekommen hat, sofort einen Ball vom Rand und kontert. Die Torschützen müssen blitzschnell umschalten und verteidigen. Jeder Treffer aus der Schusszone gibt einen Punkt.",
+ "organisation": [
+  "Aufbauen: Funino, also drei gegen drei auf vier Minitore. Ein Feld von 25 mal 20 Metern, je zwei Minitore an der oberen und an der unteren Grundlinie, nahe den Ecken. Sechs Meter vor jeder Grundlinie eine gestrichelte Linie, das ist die Schusszone. Rund ums Feld liegen viele Bälle.",
+  "Verteilen: Drei gegen drei ohne Torwart. Neon greift die zwei Tore oben an, Rot die zwei Tore unten. Der Trainer steht mit Ersatzbällen unten an der Ecke und legt Bälle nach. Bei sieben oder acht Spielern spielt ihr vier gegen vier.",
+  "Ablauf: Ein Tor zählt nur aus der Schusszone. Fällt ein Tor, holt sich ein Spieler des Teams, das den Gegentreffer bekommen hat, sofort irgendeinen Ball vom Rand und dribbelt rein: Konter. Die Torschützen schalten sofort um und verteidigen. Ausball: Der Gegner dribbelt einen Ball vom Rand ein.",
+  "Wertung/Wechsel: Jeder Treffer gibt einen Punkt. Bälle aus den Toren legt der Trainer wieder an den Rand. Nach drei Minuten Seiten tauschen. Jüngere: größeres Feld. Stärkere: Fassung eins."
+ ],
+ "organisation_show": [
+  "lines",
+  "cones",
+  "players",
+  "balls,arrows"
+ ],
+ "coaching_points": [
+  "Gegentor? Sofort Ball holen und los",
+  "Nach dem eigenen Treffer sofort zurück",
+  "Konter: schnell nach vorn, früh abschließen",
+  "Kopf hoch: Wo liegt der nächste Ball am Rand?"
+ ],
+ "materials": [
+  "4 Minitore",
+  "4 Hütchen",
+  "10 Bälle und mehr",
+  "Leibchen in zwei Farben"
+ ],
+ "access": "abo",
+ "hidden": true,
+ "wartet_auf_ton": true,
+ "say_intro": "Konter vom Rand. Funino, also drei gegen drei auf vier Minitore, und rund ums Feld liegen viele Bälle. Fällt ein Tor, holt sich das andere Team sofort einen Ball vom Rand und kontert.",
+ "board": {
+  "lines": [
+   {
+    "type": "rect",
+    "x": 31,
+    "y": 4,
+    "w": 38,
+    "h": 48
+   },
+   {
+    "type": "line",
+    "x1": 31,
+    "y1": 15.5,
+    "x2": 69,
+    "y2": 15.5,
+    "dashed": true
+   },
+   {
+    "type": "line",
+    "x1": 31,
+    "y1": 40.5,
+    "x2": 69,
+    "y2": 40.5,
+    "dashed": true
+   }
+  ],
+  "goals": [
+   {
+    "x": 40,
+    "y": 4,
+    "side": "top"
+   },
+   {
+    "x": 60,
+    "y": 4,
+    "side": "top"
+   },
+   {
+    "x": 40,
+    "y": 52,
+    "side": "bottom"
+   },
+   {
+    "x": 60,
+    "y": 52,
+    "side": "bottom"
+   }
+  ],
+  "cones": [
+   {
+    "x": 31,
+    "y": 4,
+    "color": "orange"
+   },
+   {
+    "x": 69,
+    "y": 4,
+    "color": "orange"
+   },
+   {
+    "x": 31,
+    "y": 52,
+    "color": "orange"
+   },
+   {
+    "x": 69,
+    "y": 52,
+    "color": "orange"
+   }
+  ],
+  "players": [
+   {
+    "id": "n2",
+    "team": "a",
+    "x": 44,
+    "y": 22,
+    "label": "2"
+   },
+   {
+    "id": "n3",
+    "team": "a",
+    "x": 60,
+    "y": 24,
+    "label": "3"
+   },
+   {
+    "id": "n4",
+    "team": "a",
+    "x": 34,
+    "y": 36,
+    "label": "4"
+   },
+   {
+    "id": "r5",
+    "team": "b",
+    "x": 34,
+    "y": 9,
+    "label": "5"
+   },
+   {
+    "id": "r6",
+    "team": "b",
+    "x": 54,
+    "y": 7,
+    "label": "6"
+   },
+   {
+    "id": "r7",
+    "team": "b",
+    "x": 62,
+    "y": 44,
+    "label": "7"
+   },
+   {
+    "id": "T",
+    "team": "c",
+    "x": 21,
+    "y": 47,
+    "label": "T"
+   }
+  ],
+  "balls": [
+   {
+    "id": "b1",
+    "x": 44.6,
+    "y": 22.6
+   },
+   {
+    "id": "b3",
+    "x": 72.5,
+    "y": 12
+   },
+   {
+    "id": "b4",
+    "x": 72.5,
+    "y": 28
+   },
+   {
+    "id": "b5",
+    "x": 72.5,
+    "y": 44
+   },
+   {
+    "id": "b6",
+    "x": 27.5,
+    "y": 26
+   },
+   {
+    "id": "b7",
+    "x": 27.5,
+    "y": 38
+   },
+   {
+    "id": "b8",
+    "x": 50,
+    "y": 1.8
+   },
+   {
+    "id": "b9",
+    "x": 50,
+    "y": 55.5
+   },
+   {
+    "id": "s1",
+    "x": 18.5,
+    "y": 51.5
+   },
+   {
+    "id": "s2",
+    "x": 21.5,
+    "y": 52.5
+   }
+  ],
+  "steps": [
+   {
+    "label": "Neon trifft aus der Schusszone",
+    "say": "Neon spielt in die Schusszone, und der Neon-Spieler schießt oben rechts ins Tor. Das gibt einen Punkt für Team Neon.",
+    "moves": [
+     {
+      "who": "n3",
+      "to": [
+       57,
+       12
+      ],
+      "type": "lauf"
+     },
+     {
+      "who": "b1",
+      "to": [
+       57.6,
+       12.6
+      ],
+      "type": "pass",
+      "after": true
+     },
+     {
+      "who": "b1",
+      "to": [
+       60.5,
+       2.5
+      ],
+      "type": "pass",
+      "after": true
+     }
+    ]
+   },
+   {
+    "label": "Sofort Ball vom Rand: Konter",
+    "say": "Jetzt bloß nicht warten. Ein Roter holt sich sofort einen Ball vom Rand und dribbelt rein. Konter!",
+    "moves": [
+     {
+      "who": "r6",
+      "to": [
+       71.9,
+       11.4
+      ],
+      "type": "lauf"
+     },
+     {
+      "who": "r6",
+      "to": [
+       63,
+       26
+      ],
+      "type": "dribbling",
+      "after": true,
+      "ball": "b3"
+     },
+     {
+      "who": "r5",
+      "to": [
+       42,
+       30
+      ],
+      "type": "lauf",
+      "delay": 0.3
+     },
+     {
+      "who": "n3",
+      "to": [
+       58,
+       20
+      ],
+      "type": "lauf",
+      "delay": 0.6
+     }
+    ]
+   },
+   {
+    "label": "Neon muss umschalten",
+    "say": "Die Neon-Spieler stehen noch oben und müssen zurück. Zu spät. Der Rote spielt in die Schusszone unten.",
+    "moves": [
+     {
+      "who": "r6",
+      "to": [
+       60,
+       34
+      ],
+      "type": "dribbling",
+      "ball": "b3"
+     },
+     {
+      "who": "b3",
+      "to": [
+       62.6,
+       44.6
+      ],
+      "type": "pass",
+      "after": true
+     },
+     {
+      "who": "n2",
+      "to": [
+       50,
+       38
+      ],
+      "type": "lauf",
+      "delay": 0.1
+     },
+     {
+      "who": "n3",
+      "to": [
+       64,
+       30
+      ],
+      "type": "lauf",
+      "delay": 0.2
+     }
+    ]
+   },
+   {
+    "label": "Konter: Punkt, Neon holt Ball",
+    "say": "Und der schießt ins Tor unten rechts. Das gibt einen Punkt für Team Rot. Und jetzt holt sich Neon sofort einen Ball vom Rand, und der nächste Konter läuft.",
+    "moves": [
+     {
+      "who": "b3",
+      "to": [
+       59,
+       53.6
+      ],
+      "type": "pass"
+     },
+     {
+      "who": "n2",
+      "to": [
+       56,
+       46
+      ],
+      "type": "lauf",
+      "delay": 0.1
+     },
+     {
+      "who": "n4",
+      "to": [
+       26.9,
+       37.4
+      ],
+      "type": "lauf",
+      "delay": 0.4
+     },
+     {
+      "who": "n4",
+      "to": [
+       38,
+       30
+      ],
+      "type": "dribbling",
+      "after": true,
+      "ball": "b7"
+     }
+    ]
+   }
+  ],
+  "dims": [
+   {
+    "x1": 31,
+    "y1": 58.6,
+    "x2": 69,
+    "y2": 58.6,
+    "text": "20 m"
+   },
+   {
+    "x1": 77,
+    "y1": 4,
+    "x2": 77,
+    "y2": 52,
+    "text": "25 m"
+   },
+   {
+    "x1": 26,
+    "y1": 4,
+    "x2": 26,
+    "y2": 15.5,
+    "text": "6 m"
+   }
+  ]
+ },
+ "versions": [
+  {
+   "label": "Steigerung",
+   "say": "Und jetzt die Steigerung: Wer einen Ball ins Aus spielt, holt ihn selbst zurück. So lange spielt sein Team in Unterzahl.",
+   "title": "Ausball selbst zurückholen",
+   "text": "Wer den Ball ins Aus spielt, holt ihn selbst und legt ihn wieder an den Rand. Solange er weg ist, spielt sein Team zu zweit gegen drei. Der Gegner dribbelt sofort einen Ball vom Rand ein und nutzt die Überzahl.",
+   "board": {
+    "players": [
+     {
+      "id": "n2",
+      "team": "a",
+      "x": 36,
+      "y": 26,
+      "label": "2"
+     },
+     {
+      "id": "n3",
+      "team": "a",
+      "x": 46,
+      "y": 46,
+      "label": "3"
+     },
+     {
+      "id": "n4",
+      "team": "a",
+      "x": 64,
+      "y": 12,
+      "label": "4"
+     },
+     {
+      "id": "r5",
+      "team": "b",
+      "x": 44,
+      "y": 8,
+      "label": "5"
+     },
+     {
+      "id": "r6",
+      "team": "b",
+      "x": 56,
+      "y": 30,
+      "label": "6"
+     },
+     {
+      "id": "r7",
+      "team": "b",
+      "x": 66,
+      "y": 46,
+      "label": "7"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 21,
+      "y": 47,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b1",
+      "x": 56.6,
+      "y": 30.6
+     },
+     {
+      "id": "b3",
+      "x": 72.5,
+      "y": 12
+     },
+     {
+      "id": "b4",
+      "x": 72.5,
+      "y": 28
+     },
+     {
+      "id": "b5",
+      "x": 72.5,
+      "y": 44
+     },
+     {
+      "id": "b6",
+      "x": 27.5,
+      "y": 26
+     },
+     {
+      "id": "b7",
+      "x": 27.5,
+      "y": 38
+     },
+     {
+      "id": "b8",
+      "x": 50,
+      "y": 1.8
+     },
+     {
+      "id": "b9",
+      "x": 50,
+      "y": 55.5
+     },
+     {
+      "id": "s1",
+      "x": 18.5,
+      "y": 51.5
+     },
+     {
+      "id": "s2",
+      "x": 21.5,
+      "y": 52.5
+     }
+    ],
+    "steps": [
+     {
+      "label": "Ball ins Aus",
+      "say": "Der Rote will rechts rüberspielen, aber der Ball rollt ins Aus.",
+      "moves": [
+       {
+        "who": "b1",
+        "to": [
+         75,
+         21
+        ],
+        "type": "pass"
+       }
+      ]
+     },
+     {
+      "label": "Selbst holen, Neon dribbelt ein",
+      "say": "Jetzt muss er den Ball selbst holen und an den Rand legen. Gleichzeitig dribbelt Neon links mit einem Ball vom Rand ein. Drei gegen zwei.",
+      "moves": [
+       {
+        "who": "r6",
+        "to": [
+         74.4,
+         20.4
+        ],
+        "type": "lauf"
+       },
+       {
+        "who": "r6",
+        "to": [
+         72,
+         18
+        ],
+        "type": "dribbling",
+        "after": true,
+        "ball": "b1"
+       },
+       {
+        "who": "n2",
+        "to": [
+         26.9,
+         25.4
+        ],
+        "type": "lauf",
+        "delay": 0.1
+       },
+       {
+        "who": "n2",
+        "to": [
+         38,
+         20
+        ],
+        "type": "dribbling",
+        "after": true,
+        "ball": "b6"
+       }
+      ]
+     },
+     {
+      "label": "Überzahl nutzen: Punkt",
+      "say": "Neon spielt nach rechts in die Schusszone, und der Neon-Spieler schießt. Das gibt einen Punkt für Team Neon. Erst wenn der Ball am Rand liegt, ist der Rote wieder dabei.",
+      "moves": [
+       {
+        "who": "b6",
+        "to": [
+         64.6,
+         12.6
+        ],
+        "type": "pass"
+       },
+       {
+        "who": "b6",
+        "to": [
+         61,
+         2.5
+        ],
+        "type": "pass",
+        "after": true
+       },
+       {
+        "who": "r5",
+        "to": [
+         52,
+         10
+        ],
+        "type": "lauf",
+        "delay": 0.2
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "label": "Coaching-Punkt",
+   "say": "Jetzt zum Coaching-Punkt: Nach dem eigenen Treffer sofort zurück und die Mitte zumachen. Nicht jubeln und stehen bleiben.",
+   "title": "Treffer? Sofort zurück",
+   "text": "Nach dem eigenen Treffer kommt der Konter sofort. Also nicht jubeln und stehen bleiben, sondern zurücklaufen und die Mitte zumachen. Wer am nächsten dran ist, läuft den Roten mit dem Ball an.",
+   "board": {
+    "players": [
+     {
+      "id": "n2",
+      "team": "a",
+      "x": 44,
+      "y": 22,
+      "label": "2"
+     },
+     {
+      "id": "n3",
+      "team": "a",
+      "x": 57,
+      "y": 12,
+      "label": "3"
+     },
+     {
+      "id": "n4",
+      "team": "a",
+      "x": 34,
+      "y": 36,
+      "label": "4"
+     },
+     {
+      "id": "r5",
+      "team": "b",
+      "x": 34,
+      "y": 9,
+      "label": "5"
+     },
+     {
+      "id": "r6",
+      "team": "b",
+      "x": 66,
+      "y": 26,
+      "label": "6"
+     },
+     {
+      "id": "r7",
+      "team": "b",
+      "x": 60,
+      "y": 44,
+      "label": "7"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 21,
+      "y": 47,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b1",
+      "x": 57.6,
+      "y": 12.6
+     },
+     {
+      "id": "b3",
+      "x": 72.5,
+      "y": 12
+     },
+     {
+      "id": "b4",
+      "x": 72.5,
+      "y": 28
+     },
+     {
+      "id": "b5",
+      "x": 72.5,
+      "y": 44
+     },
+     {
+      "id": "b6",
+      "x": 27.5,
+      "y": 26
+     },
+     {
+      "id": "b7",
+      "x": 27.5,
+      "y": 38
+     },
+     {
+      "id": "b8",
+      "x": 50,
+      "y": 1.8
+     },
+     {
+      "id": "b9",
+      "x": 50,
+      "y": 55.5
+     },
+     {
+      "id": "s1",
+      "x": 18.5,
+      "y": 51.5
+     },
+     {
+      "id": "s2",
+      "x": 21.5,
+      "y": 52.5
+     }
+    ],
+    "steps": [
+     {
+      "label": "Punkt, und sofort zurück",
+      "say": "Neon trifft oben rechts, das gibt einen Punkt für Team Neon. Und sofort laufen alle drei zurück in die Mitte.",
+      "moves": [
+       {
+        "who": "b1",
+        "to": [
+         60.5,
+         2.5
+        ],
+        "type": "pass"
+       },
+       {
+        "who": "n3",
+        "to": [
+         56,
+         26
+        ],
+        "type": "lauf",
+        "after": true
+       },
+       {
+        "who": "n2",
+        "to": [
+         48,
+         32
+        ],
+        "type": "lauf",
+        "delay": 0.5
+       },
+       {
+        "who": "n4",
+        "to": [
+         42,
+         40
+        ],
+        "type": "lauf",
+        "delay": 0.5
+       }
+      ]
+     },
+     {
+      "label": "Mitte zu, Ball erobert",
+      "say": "Der Rote holt sich einen Ball vom Rand und will kontern. Aber die Mitte ist zu. Ein Neon-Spieler geht drauf und erobert den Ball.",
+      "moves": [
+       {
+        "who": "r6",
+        "to": [
+         71.9,
+         27.4
+        ],
+        "type": "lauf"
+       },
+       {
+        "who": "r6",
+        "to": [
+         63,
+         32
+        ],
+        "type": "dribbling",
+        "after": true,
+        "ball": "b4"
+       },
+       {
+        "who": "n3",
+        "to": [
+         54,
+         22
+        ],
+        "type": "abnehmen",
+        "after": true,
+        "ball": "b4"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -578,3 +578,90 @@ Touchdown (11.12.2026): UE-497 heißt jetzt „Linie erobern zu zweit", „Touch
 4 Sätze haben sich geändert und laufen mit der alten Aufnahme, bis Norman sie neu einspricht.
 Weitere Übungen mit Hand-Spielen (nur zur Info, nicht geändert): UE-508 Handball mit Kopfballtor, UE-510 Ballfangen ohne Laufen,
 UE-094 Wurfstaffel im Team, UE-053 Hütchenhagel (Hütchen werden auf Kinder geworfen, Ausscheiden).
+
+## 11 neue Spielformen für U9-U11 (11.12.2026)
+
+Anlass: Für die E-Jugend gab es kaum noch freie echte Spielformen. Ideen aus DFB-Training online und Funino-Formen,
+nur als Idee übernommen, Text und Zeichnung neu. Alle: Art Spielform, F/E/D-Jugend, U9-U11, 15 Minuten, Abo,
+Grundform + 2 Fassungen, `hidden` + `wartet_auf_ton`. Bauskripte: werkzeuge/bau/ue525…535.py, Anleitung: anleitung/START_E_SPIELFORMEN.md.
+
+| Code | Titel | ID |
+|---|---|---|
+| UE-525 | Alle Duelle in einem Feld | 6b1ba6580d2e0292437860bc |
+| UE-526 | Einer gegen zwei vom Balldepot | 6b1ba6580d2e0292437860bd |
+| UE-527 | Vier Dribbeltore, 4 gegen 4 | 6b1ba6580d2e0292437860be |
+| UE-528 | Erst Hütchentor, dann Minitor | 6b1ba6580d2e0292437860bf |
+| UE-529 | Doppeltes 2 gegen 2 | 6b1ba58a6bf004d316d71a77 |
+| UE-530 | Funino über Kreuz | 6b1ba61cd5858e2b8a1f9c6a |
+| UE-531 | Funino mit umgedrehten Toren | 6b1ba6e71d96eea18de26e17 |
+| UE-532 | Wer trifft, macht Pause | 6b1ba699117970a316032507 |
+| UE-533 | Konter vom Rand | 6b1ba78f02b3d47f99a382a1 |
+| UE-534 | Hilf im Nachbarfeld | 6b1ba699117970a316032508 |
+| UE-535 | Drei Teams, eine Ruhezone | 6b1ba699117970a316032509 |
+
+Prüfung: je Einheit pruefen 0/0, passbahn 0, blickpruefung 0, vergleichen 0 Abweichungen, Sprechtext ohne Nummern;
+alle 11 aus der Datenbank zurückgelesen (ausgeblendet, wartet auf Ton). In der App nicht angesehen (ausgeblendet = 404).
+
+Annahmen, die Norman beim Einsprechen prüfen sollte:
+- UE-525 Alle Duelle in einem Feld: Drei Paare gezeigt; Bälle am Rand an beiden Seitenlinien; „der andere des Paares“ = der, der gerade nicht am Ball war; Fassung 2: Torschütze holt seinen Ball aus dem Tor; Sichtkegel vor dem Schuss (Kopf hoch), abnehmen und spitzeln je einmal
+- UE-526 Einer gegen zwei vom Balldepot: Ein Feld gezeigt; Depot = fünf Hütchen im Kreis (zur Seite offen) mit drei Bällen plus einer am Fuß; Schusszone 5 m bemaßt (oben links); Punkte zählt jeder für sich, weil die Rollen rotieren; Fassung 2 mit Zuruf-Blasen des Trainers (Eins, zwei …/Sechs!)
+- UE-527 Vier Dribbeltore, 4 gegen 4: Stangentore als Windrad um die Mitte; Startplätze so, dass in 3D keine Stange verdeckt ist; Rot erobert mit abnehmen und dribbelt durchs Tor; kein Sichtkegel
+- UE-528 Erst Hütchentor, dann Minitor: Hütchentore 2 m als Raute; Annahme: nach einem Treffer holt sich das andere Team den Ball aus dem Tor und muss selbst erst durch ein Hütchentor; kein Sichtkegel
+- UE-529 Doppeltes 2 gegen 2: Tore im Windrad verteilt; Sichtkegel beim Passgeber vor dem Pass durchs Tor; Pink erobert per abnehmen
+- UE-530 Funino über Kreuz: Statt Eckhütchen nur die Markierungshütchen (je zwei neben jedem Tor); nach Treffer holt das andere Team den Ball aus seinem Tor und dribbelt an; kein Sichtkegel
+- UE-531 Funino mit umgedrehten Toren: Annahme: nach Treffer holt das andere Team den Ball aus dem Tor und greift sofort an; Fassung zwei mit je einem Markierungshütchen innen neben jedem Tor (neon/orange); Sichtkegel nur in Fassung eins
+- UE-532 Wer trifft, macht Pause: Regel ergänzt: Es wartet immer nur einer; wer trifft, geht raus, wer wartet, kommt rein (gilt auch beim Treffer in Unterzahl). Nach einem Treffer dribbelt der Gegner von seiner Grundlinie an. Minitore bei einem Viertel/drei Vierteln der Breite.
+- UE-533 Konter vom Rand: Sieben Randbälle gezeichnet; Annahme: Bälle aus den Toren legt der Trainer an den Rand; Wertungshinweis „Stärkere: Fassung eins“ (Fassung zwei ist Coaching-Punkt); Neon erobert in Fassung zwei per abnehmen; kein Sichtkegel
+- UE-534 Hilf im Nachbarfeld: Ohne Schusszonen zählt ein Treffer von überall; nach einem Treffer dribbelt das andere Team im selben Feld an. field_size „2 Felder je 20 x 20 m“, Maßlinien 40 m / 20 m. Ein Sichtkegel in Fassung 2.
+- UE-535 Drei Teams, eine Ruhezone: Neuer Ball nach Treffer kommt vom Trainer in die Ruhezone. Ausball = Ballgewinn für das verteidigende Team. Holt sich der Angreifer den Ball vorher zurück, greift er weiter an. Fassung 2: wer länger als drei Sekunden bleibt, verliert den Ball an das Team dieser Seite.
+
+Zeilen für `src/lib/runden.js` (App-Code, noch nicht eingetragen, weil die Base44-Sandbox gerade kein Guthaben hat):
+
+```js
+  "UE-525": { ablauf: "Alle Paare spielen gleichzeitig eins gegen eins, jeder nur gegen seinen Partner, Neon auf die Tore oben, Rot auf die Tore unten", punkte: "Jeder Treffer gibt einen Punkt, nach Tor oder Aus holt der andere sofort einen neuen Ball vom Rand", wechsel: "Nach einer Minute neuer Partner" },
+  "UE-526": { ablauf: "Angreifer holt einen Ball aus dem Depot und greift eine Seite an, dort verteidigt einer", punkte: "Tor aus der Schusszone gibt einen Punkt, Kontertor in fünf Sekunden gibt dem Verteidiger einen Punkt", wechsel: "Nach vier Angriffen rotieren die Rollen" },
+  "UE-527": { ablauf: "Vier gegen vier, beide Teams dribbeln durch jedes der vier Stangentore", punkte: "Jedes Dribbling durchs Tor gibt einen Punkt, nie zweimal nacheinander dasselbe Tor", wechsel: "Drei Minuten spielen, eine Minute Pause" },
+  "UE-528": { ablauf: "Drei gegen drei, erst durch ein Hütchentor dribbeln oder passen, dann sind die Minitore offen", punkte: "Ein Treffer bei offenen Toren gibt einen Punkt", wechsel: "Nach jedem Ballverlust sind die Tore wieder zu" },
+  "UE-529": { ablauf: "Zwei Spiele 2 gegen 2 gleichzeitig in einem Feld (Neon gegen Rot, Blau gegen Pink), vier Hütchentore für alle", punkte: "Durchdribbeln oder Pass durchs Tor mit Annahme dahinter gibt einen Punkt", wechsel: "Nach zwei Minuten neue Gegner: Neon gegen Blau, Rot gegen Pink" },
+  "UE-530": { ablauf: "Funino 3 gegen 3, jedes Team greift zwei diagonal gegenüberliegende Minitore an (Neon oben links und unten rechts, Rot oben rechts und unten links)", punkte: "Ein Treffer aus der Schusszone gibt einen Punkt", wechsel: "Nach einem Treffer dribbelt das andere Team von seinem Tor aus an" },
+  "UE-531": { ablauf: "Funino 3 gegen 3, die Minitore stehen auf der Schusszonenlinie mit der Öffnung zur Grundlinie: treffen nur von hinten", punkte: "Ein Treffer von hinten ins Tor gibt einen Punkt", wechsel: "Nach einem Treffer holt sich das andere Team den Ball aus dem Tor und greift an" },
+  "UE-532": { ablauf: "Funino drei gegen drei: Wer trifft, geht hinter die eigene Grundlinie und wartet, sein Team spielt in Unterzahl", punkte: "Jeder Treffer aus der Schusszone gibt einen Punkt", wechsel: "Fällt das nächste Tor, kommt der Wartende wieder rein und der neue Torschütze geht raus" },
+  "UE-533": { ablauf: "Funino 3 gegen 3, rund ums Feld liegen Bälle; nach einem Tor holt sich das Team mit dem Gegentreffer sofort einen Ball vom Rand und kontert", punkte: "Ein Treffer aus der Schusszone gibt einen Punkt", wechsel: "Nach drei Minuten Seiten tauschen" },
+  "UE-534": { ablauf: "Zwei Felder nebeneinander, je drei gegen drei, jeder darf jederzeit ins Nachbarfeld wechseln", punkte: "Jeder Treffer gibt einen Punkt, beide Felder zählen zusammen", wechsel: "Nach fünf Minuten die Spieler neu auf die Felder verteilen" },
+  "UE-535": { ablauf: "Ein Team greift aus der Ruhezone eine Seite an, das zweite verteidigt, das dritte wartet auf der anderen Seite", punkte: "Jeder Treffer gibt einen Punkt, danach sofort die andere Seite angreifen", wechsel: "Wer den Ball erobert, muss erst in die Ruhezone und greift dann die andere Seite an" },
+```
+
+### Einbau in die Pläne (vorbereitet, erst nach dem Einsprechen)
+
+Ausgeblendete Einheiten zeigen im Plan 404, darum wird erst getauscht, wenn Norman eingesprochen hat.
+Getauscht werden Spielform-Blöcke, in denen bisher eine U12-U14-Übung stand; Wochenthema passt jeweils.
+Hinweis wird „Darauf achtest du: <erster Coaching-Punkt>.“ Daten: /tmp/claude-0/espf/einbau.json (nur in dieser Sitzung).
+
+- Saisonplan E-Jugend (11): W8 Spiel 2 201→526, W9 Spiel 1 131→525, W14 Spiel 1 129→534, W21 Spiel 2 236→532,
+  W24 Spiel 2 187→528, W28 Spiel 1 224→533, W31 Spiel 1 233→529, W33 Spiel 1 189→530, W34 Spiel 1 249→531,
+  W37 Spiel 2 148→527, W42 Spiel 1 191→535
+- 8 Wochen Grundlagen E (2): W4/T2 Spiel 2 188→529, W8/T2 Spiel 2 174→533
+
+## Zonen bemaßen (11.12.2026)
+
+Frage von Norman: Zonen und aufgeteilte Bereiche auch bemaßen, für alle 500+ Übungen?
+Antwort: ja, wo es sauber geht. Automatische Regel:
+
+- Zonengrenzen = gestrichelte Linien oder Zonen-/Rechteck-Kanten, die quer über das ganze Feld gehen.
+- Eine Maßkette pro Richtung: senkrecht auf der Seite gegenüber der Breiten-Maßlinie, waagrecht nur zwischen Feld
+  und unterer Gesamt-Maßlinie, nie über dem Feld (in 3D verdecken Figuren sonst die Zahlen).
+- Meter aus den vorhandenen Feld-Maßlinien umgerechnet; unter 20 m ganz oder halb („10,5 m“), darüber in 5er-Schritten;
+  Zahlen aus dem Text haben Vorrang, Summe muss passen.
+- Nicht bemaßt: zwei gleiche Hälften (Mittellinie reicht), Streifen unter 3 m, Teilzonen, Gassen, Halbfeld/Großfeld.
+
+Ergebnis: 67 Einheiten ergänzt (nur `dims`, auch in Fassungen, wo sie eigene Maße brauchen):
+UE-012 035 065 066 076 089 094 109 110 111 120 121 123 126 135 144 146 147 148 149 150 159 162 164 166 167 168 172 184 189
+193 195 198 201 205 208 211 220 226 228 232 243 249 255 293 301 333 345 347 360 361 369 375 377 383 389 391 397 400 427
+435 438 440 454 471 477 478.
+Prüfung: alle 67 zurückgelesen, genau wie geplant, keine anderen Felder und keine anderen Einheiten geändert;
+18 Beispiele als Tafel (2D und 3D) angesehen. Ton bleibt gültig.
+
+Offen (Handarbeit nötig): 70 Einheiten ohne Platz für eine waagrechte Kette (Feld zu nah an der unteren Maßlinie oder
+Trainer/Figuren darunter), 10 ohne Platz für eine senkrechte, 11 mit Zonen unter 3 m, dazu Teilzonen, Gassen und Halbfeld.
+Grob 230 Einheiten. Liste: /tmp/claude-0/zon/skip.txt (nur in dieser Sitzung).
+Neue Einheiten bemaßen Zonen gleich mit (Regel in anleitung/START_E_SPIELFORMEN.md).

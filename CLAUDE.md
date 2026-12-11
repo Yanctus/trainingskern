@@ -77,12 +77,17 @@ Der Nutzer ist Norman (Vereinskern). Der App-Code liegt in Base44, nicht in dies
   Bericht: werkzeuge/BERICHT.md, Abschnitt U18+.
 - Aufwärmen (10.12.2026): 32 neue Aufwärmübungen UE-493…UE-524 (alle Altersbereiche), eingesprochen und sichtbar.
   11.12.2026: in allen 6 Mannschaftsplänen jeder unpassende Aufwärm-Block ersetzt (96 Blöcke, je Plan keine doppelt);
-  jetzt hat jeder erste Block den Fokus „Erwärmung“. Nächster freier Code: UE-525. Bericht: werkzeuge/BERICHT.md.
+  jetzt hat jeder erste Block den Fokus „Erwärmung“. Bericht: werkzeuge/BERICHT.md.
 - DFB-Check (11.12.2026): 59 Blöcke getauscht, jetzt steht in jeder Spielform eine echte Spielform (keine Staffel,
   kein Wettlauf, kein Duell nacheinander); 16 Übungen von Spielform auf Übungsform umgestellt. UE-497 heißt „Linie erobern zu zweit“
-  (4 Sätze warten auf Neueinsprechen). Für die E-Jugend sind kaum noch freie Spielformen da: neue Spielformen U9-U11 wären gut.
+  (4 Sätze warten auf Neueinsprechen).
+- Neue Spielformen U9-U11 (11.12.2026): UE-525…UE-535 gebaut, ausgeblendet mit `wartet_auf_ton`.
+  Sobald Norman sie eingesprochen hat: 13 vorbereitete Plan-Tausche einspielen (Liste in BERICHT.md) und die
+  runden.js-Zeilen eintragen. Nächster freier Code: UE-536.
 - Maßlinien (11.12.2026): eckige Felder zeigen Länge und Breite (96 Einheiten ergänzt; ohne Platz „100 × 65 m“ auf einer Linie).
   regeln.py meldet eine einzelne Maßlinie.
+  Zonen (11.12.2026): 67 Einheiten haben jetzt Maße für Zonen; rund 230 brauchen Handarbeit (kein Platz, Teilzonen, Gassen).
+  Neue Einheiten bemaßen jede Zonentiefe gleich mit (nie über dem Feld, sonst verdecken Figuren in 3D die Zahl).
 - Zuruf (10.12.2026): Bewegung `ruf` zeigt eine Sprechblase über dem Trainer (Farbe, Zahl, Kommando, Pfiff);
   in 63 Einheiten eingetragen. Neue Einheiten mit Zurufen bekommen sie gleich mit (`ruf()` in bau/hilfe.py).
 - Ton (Stand 9.12. plus U18+): 300 Einheiten sichtbar mit Ton, 228 warten auf Ton

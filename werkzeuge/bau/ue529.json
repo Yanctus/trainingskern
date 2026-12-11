@@ -1,0 +1,754 @@
+{
+ "title": "Doppeltes 2 gegen 2",
+ "code": "UE-529",
+ "kind": "Spielform",
+ "focuses": [
+  "Dribbling",
+  "Passspiel",
+  "1 gegen 1"
+ ],
+ "age_groups": [
+  "F-Jugend",
+  "E-Jugend",
+  "D-Jugend"
+ ],
+ "altersbereiche": [
+  "U9-U11"
+ ],
+ "duration_minutes": 15,
+ "players_min": 8,
+ "players_max": 8,
+ "field_size": "20 x 20 m",
+ "description": "Zwei Spiele zwei gegen zwei laufen gleichzeitig in einem Feld, jedes mit seinem eigenen Ball. Die vier Hütchentore im Feld gehören allen. Wer durch ein Tor dribbelt oder durch ein Tor passt und der Mitspieler nimmt dahinter an, bekommt einen Punkt. Weil überall Spieler unterwegs sind, geht es nur mit dem Kopf oben.",
+ "organisation": [
+  "Aufbauen: Ein Feld von 20 mal 20 Metern mit Hütchen an den Ecken. Im Feld stehen vier Hütchentore, je zwei Meter breit, verteilt und in verschiedene Richtungen gedreht.",
+  "Verteilen: Vier Paare in vier Farben. Neon spielt gegen Rot, Blau gegen Pink, jedes Spiel mit seinem eigenen Ball. Der Trainer steht mit Ersatzbällen am Rand.",
+  "Ablauf: Beide Spiele laufen gleichzeitig durcheinander. Ein Punkt: durch ein Hütchentor dribbeln, oder durch ein Tor passen, und der Mitspieler nimmt dahinter an. Danach geht es mit dem Ball weiter zum nächsten Tor. Wer den Ball erobert, greift sofort selbst an.",
+  "Wertung/Wechsel: Jeder Punkt zählt für sein Team. Ausball: Der Gegner dribbelt ein. Nach zwei Minuten neue Gegner, Neon gegen Blau und Rot gegen Pink. Jüngere: Tore drei Meter breit. Stärkere: Fassung zwei."
+ ],
+ "organisation_show": [
+  "lines",
+  "cones",
+  "players",
+  "balls,arrows"
+ ],
+ "coaching_points": [
+  "Kopf hoch, im Feld sind noch zwei andere",
+  "Freies Tor suchen, nicht das volle",
+  "Partner läuft hinters Tor und ruft",
+  "Pass flach und fest durchs Tor"
+ ],
+ "materials": [
+  "12 Hütchen",
+  "2 Bälle und Ersatzbälle",
+  "Leibchen in vier Farben"
+ ],
+ "access": "abo",
+ "hidden": true,
+ "wartet_auf_ton": true,
+ "say_intro": "Doppeltes zwei gegen zwei. Zwei Spiele in einem Feld, Neon gegen Rot und Blau gegen Pink, jedes mit seinem eigenen Ball. Die vier Hütchentore gehören allen. Durchdribbeln oder durchpassen, beides gibt einen Punkt.",
+ "board": {
+  "lines": [
+   {
+    "type": "rect",
+    "x": 26,
+    "y": 5,
+    "w": 48,
+    "h": 48
+   }
+  ],
+  "goals": [],
+  "cones": [
+   {
+    "x": 26,
+    "y": 5,
+    "color": "orange"
+   },
+   {
+    "x": 74,
+    "y": 5,
+    "color": "orange"
+   },
+   {
+    "x": 26,
+    "y": 53,
+    "color": "orange"
+   },
+   {
+    "x": 74,
+    "y": 53,
+    "color": "orange"
+   },
+   {
+    "x": 41.6,
+    "y": 16,
+    "color": "orange"
+   },
+   {
+    "x": 46.4,
+    "y": 16,
+    "color": "orange"
+   },
+   {
+    "x": 64,
+    "y": 20.6,
+    "color": "orange"
+   },
+   {
+    "x": 64,
+    "y": 25.4,
+    "color": "orange"
+   },
+   {
+    "x": 53.6,
+    "y": 42,
+    "color": "orange"
+   },
+   {
+    "x": 58.4,
+    "y": 42,
+    "color": "orange"
+   },
+   {
+    "x": 36,
+    "y": 32.6,
+    "color": "orange"
+   },
+   {
+    "x": 36,
+    "y": 37.4,
+    "color": "orange"
+   }
+  ],
+  "players": [
+   {
+    "id": "n2",
+    "team": "a",
+    "x": 54,
+    "y": 28,
+    "label": "2"
+   },
+   {
+    "id": "n3",
+    "team": "a",
+    "x": 34,
+    "y": 48,
+    "label": "3"
+   },
+   {
+    "id": "r4",
+    "team": "b",
+    "x": 45,
+    "y": 42,
+    "label": "4"
+   },
+   {
+    "id": "r5",
+    "team": "b",
+    "x": 66,
+    "y": 44,
+    "label": "5"
+   },
+   {
+    "id": "d6",
+    "team": "d",
+    "x": 44,
+    "y": 26,
+    "label": "6"
+   },
+   {
+    "id": "d7",
+    "team": "d",
+    "x": 44,
+    "y": 6,
+    "label": "7"
+   },
+   {
+    "id": "e8",
+    "team": "e",
+    "x": 28,
+    "y": 9,
+    "label": "8"
+   },
+   {
+    "id": "e9",
+    "team": "e",
+    "x": 58,
+    "y": 10,
+    "label": "9"
+   },
+   {
+    "id": "T",
+    "team": "c",
+    "x": 14,
+    "y": 46,
+    "label": "T"
+   }
+  ],
+  "balls": [
+   {
+    "id": "b1",
+    "x": 54.6,
+    "y": 28.6
+   },
+   {
+    "id": "b2",
+    "x": 44.6,
+    "y": 26.6
+   },
+   {
+    "id": "s1",
+    "x": 11.5,
+    "y": 50.5
+   },
+   {
+    "id": "s2",
+    "x": 14.5,
+    "y": 51.5
+   }
+  ],
+  "steps": [
+   {
+    "label": "Zwei Spiele, zwei Bälle",
+    "say": "Neon dribbelt los, und Rot läuft hinterher. Gleichzeitig hat oben Blau den Ball, und Pink kommt angelaufen. Alle laufen durcheinander, also Kopf hoch.",
+    "moves": [
+     {
+      "who": "n2",
+      "to": [
+       57,
+       23
+      ],
+      "type": "dribbling",
+      "ball": "b1"
+     },
+     {
+      "who": "r4",
+      "to": [
+       52,
+       33
+      ],
+      "type": "lauf",
+      "delay": 0.2
+     },
+     {
+      "who": "e8",
+      "to": [
+       37,
+       18
+      ],
+      "type": "lauf",
+      "delay": 0.1
+     },
+     {
+      "who": "e9",
+      "to": [
+       52,
+       8
+      ],
+      "type": "lauf",
+      "delay": 0.3
+     }
+    ]
+   },
+   {
+    "label": "Gedribbelt und gepasst: zweimal Punkt",
+    "say": "Rechts dribbelt Neon durchs Tor. Oben schaut der Blaue hoch, sieht seinen Partner hinter dem Tor und spielt ihn an. Das gibt einen Punkt für Team Neon und einen für Team Blau.",
+    "moves": [
+     {
+      "who": "n2",
+      "to": [
+       71,
+       23
+      ],
+      "type": "dribbling",
+      "ball": "b1"
+     },
+     {
+      "who": "r4",
+      "to": [
+       58,
+       31
+      ],
+      "type": "lauf",
+      "delay": 0.3
+     },
+     {
+      "who": "d6",
+      "to": [
+       44.6,
+       6.6
+      ],
+      "type": "blick",
+      "delay": 0.1
+     },
+     {
+      "who": "b2",
+      "to": [
+       44.6,
+       6.6
+      ],
+      "type": "pass",
+      "after": true
+     }
+    ]
+   },
+   {
+    "label": "Pink erobert, Neon spielt weiter",
+    "say": "Jetzt geht Pink drauf, nimmt dem Blauen den Ball ab und dribbelt sofort durchs Tor zurück. Punkt für Team Pink. Neon sucht schon das nächste Tor und spielt zum Partner.",
+    "moves": [
+     {
+      "who": "e9",
+      "to": [
+       45,
+       20
+      ],
+      "type": "abnehmen",
+      "ball": "b2"
+     },
+     {
+      "who": "n3",
+      "to": [
+       57,
+       37
+      ],
+      "type": "lauf",
+      "delay": 0.2
+     },
+     {
+      "who": "b1",
+      "to": [
+       57.6,
+       37.6
+      ],
+      "type": "pass",
+      "after": true
+     }
+    ]
+   },
+   {
+    "label": "Nächstes Tor: Punkt, dann neue Gegner",
+    "say": "Der Neon-Spieler dribbelt unten durchs nächste Tor. Wieder ein Punkt für Team Neon. So geht's immer weiter, von Tor zu Tor. Nach zwei Minuten gibt's neue Gegner, Neon gegen Blau und Rot gegen Pink.",
+    "moves": [
+     {
+      "who": "n3",
+      "to": [
+       55.5,
+       49
+      ],
+      "type": "dribbling",
+      "ball": "b1"
+     },
+     {
+      "who": "r5",
+      "to": [
+       61,
+       47
+      ],
+      "type": "lauf",
+      "delay": 0.4
+     }
+    ]
+   }
+  ],
+  "dims": [
+   {
+    "x1": 26,
+    "y1": 58.6,
+    "x2": 74,
+    "y2": 58.6,
+    "text": "20 m"
+   },
+   {
+    "x1": 82,
+    "y1": 5,
+    "x2": 82,
+    "y2": 53,
+    "text": "20 m"
+   }
+  ]
+ },
+ "versions": [
+  {
+   "label": "Steigerung",
+   "say": "Und jetzt die Steigerung: Nur noch Passtore zählen.",
+   "title": "Nur noch Passtore",
+   "text": "Durchdribbeln gibt keinen Punkt mehr. Es zählt nur noch ein Pass durchs Tor, den der Mitspieler dahinter annimmt. Also immer zu zweit: Einer hat den Ball, der andere sucht sich den Platz hinter einem freien Tor.",
+   "board": {
+    "players": [
+     {
+      "id": "n2",
+      "team": "a",
+      "x": 54,
+      "y": 28,
+      "label": "2"
+     },
+     {
+      "id": "n3",
+      "team": "a",
+      "x": 56,
+      "y": 46,
+      "label": "3"
+     },
+     {
+      "id": "r4",
+      "team": "b",
+      "x": 45,
+      "y": 42,
+      "label": "4"
+     },
+     {
+      "id": "r5",
+      "team": "b",
+      "x": 66,
+      "y": 44,
+      "label": "5"
+     },
+     {
+      "id": "d6",
+      "team": "d",
+      "x": 44,
+      "y": 26,
+      "label": "6"
+     },
+     {
+      "id": "d7",
+      "team": "d",
+      "x": 44,
+      "y": 6,
+      "label": "7"
+     },
+     {
+      "id": "e8",
+      "team": "e",
+      "x": 28,
+      "y": 9,
+      "label": "8"
+     },
+     {
+      "id": "e9",
+      "team": "e",
+      "x": 58,
+      "y": 10,
+      "label": "9"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 14,
+      "y": 46,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b1",
+      "x": 54.6,
+      "y": 28.6
+     },
+     {
+      "id": "b2",
+      "x": 44.6,
+      "y": 26.6
+     },
+     {
+      "id": "s1",
+      "x": 11.5,
+      "y": 50.5
+     },
+     {
+      "id": "s2",
+      "x": 14.5,
+      "y": 51.5
+     }
+    ],
+    "steps": [
+     {
+      "label": "Dribbeln zählt nicht mehr",
+      "say": "Rechts dribbelt Neon durchs Tor. Das zählt jetzt nicht mehr. Oben spielt Blau durchs Tor, der Partner nimmt dahinter an, und das gibt einen Punkt für Team Blau.",
+      "moves": [
+       {
+        "who": "n2",
+        "to": [
+         57,
+         23
+        ],
+        "type": "dribbling",
+        "ball": "b1"
+       },
+       {
+        "who": "n2",
+        "to": [
+         71,
+         23
+        ],
+        "type": "dribbling",
+        "after": true,
+        "ball": "b1"
+       },
+       {
+        "who": "r4",
+        "to": [
+         61,
+         32
+        ],
+        "type": "lauf",
+        "delay": 0.3
+       },
+       {
+        "who": "e8",
+        "to": [
+         37,
+         18
+        ],
+        "type": "lauf",
+        "delay": 0.1
+       },
+       {
+        "who": "d6",
+        "to": [
+         44.6,
+         6.6
+        ],
+        "type": "blick",
+        "delay": 0.3
+       },
+       {
+        "who": "b2",
+        "to": [
+         44.6,
+         6.6
+        ],
+        "type": "pass",
+        "after": true
+       }
+      ]
+     },
+     {
+      "label": "Pass durchs Tor: Punkt",
+      "say": "Also anders. Der Partner läuft hinters Tor, der Neon-Spieler schaut hoch und spielt durchs Tor zurück. Angenommen, und das gibt einen Punkt für Team Neon.",
+      "moves": [
+       {
+        "who": "n3",
+        "to": [
+         55,
+         23
+        ],
+        "type": "lauf"
+       },
+       {
+        "who": "n2",
+        "to": [
+         55.6,
+         23.6
+        ],
+        "type": "blick",
+        "delay": 0.6
+       },
+       {
+        "who": "b1",
+        "to": [
+         55.6,
+         23.6
+        ],
+        "type": "pass",
+        "after": true
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "label": "Steigerung",
+   "say": "Und jetzt die zweite Steigerung: Nie zweimal hintereinander durch dasselbe Tor, sonst zählt es nicht.",
+   "title": "Nie zweimal dasselbe Tor",
+   "text": "Nach einem Punkt muss das Team ein anderes Tor suchen. Gleich wieder zurück durchs selbe Tor zählt nicht. So müssen alle den Kopf heben und auch mal weite Wege gehen.",
+   "board": {
+    "players": [
+     {
+      "id": "n2",
+      "team": "a",
+      "x": 54,
+      "y": 28,
+      "label": "2"
+     },
+     {
+      "id": "n3",
+      "team": "a",
+      "x": 34,
+      "y": 48,
+      "label": "3"
+     },
+     {
+      "id": "r4",
+      "team": "b",
+      "x": 45,
+      "y": 42,
+      "label": "4"
+     },
+     {
+      "id": "r5",
+      "team": "b",
+      "x": 66,
+      "y": 44,
+      "label": "5"
+     },
+     {
+      "id": "d6",
+      "team": "d",
+      "x": 44,
+      "y": 26,
+      "label": "6"
+     },
+     {
+      "id": "d7",
+      "team": "d",
+      "x": 44,
+      "y": 6,
+      "label": "7"
+     },
+     {
+      "id": "e8",
+      "team": "e",
+      "x": 28,
+      "y": 9,
+      "label": "8"
+     },
+     {
+      "id": "e9",
+      "team": "e",
+      "x": 58,
+      "y": 10,
+      "label": "9"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 14,
+      "y": 46,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b1",
+      "x": 54.6,
+      "y": 28.6
+     },
+     {
+      "id": "b2",
+      "x": 44.6,
+      "y": 26.6
+     },
+     {
+      "id": "s1",
+      "x": 11.5,
+      "y": 50.5
+     },
+     {
+      "id": "s2",
+      "x": 14.5,
+      "y": 51.5
+     }
+    ],
+    "steps": [
+     {
+      "label": "Durchs Tor rechts: Punkt",
+      "say": "Neon dribbelt rechts durchs Tor, oben spielt Blau durchs Tor zum Partner. Das gibt einen Punkt für Team Neon und einen für Team Blau.",
+      "moves": [
+       {
+        "who": "n2",
+        "to": [
+         57,
+         23
+        ],
+        "type": "dribbling",
+        "ball": "b1"
+       },
+       {
+        "who": "n2",
+        "to": [
+         71,
+         23
+        ],
+        "type": "dribbling",
+        "after": true,
+        "ball": "b1"
+       },
+       {
+        "who": "r4",
+        "to": [
+         58,
+         31
+        ],
+        "type": "lauf",
+        "delay": 0.3
+       },
+       {
+        "who": "d6",
+        "to": [
+         44.6,
+         6.6
+        ],
+        "type": "blick",
+        "delay": 0.2
+       },
+       {
+        "who": "b2",
+        "to": [
+         44.6,
+         6.6
+        ],
+        "type": "pass",
+        "after": true
+       }
+      ]
+     },
+     {
+      "label": "Neues Tor suchen: Punkt",
+      "say": "Gleich wieder zurück durchs selbe Tor zählt nicht. Also spielt Neon zum Partner, und der dribbelt unten durchs nächste Tor. Das gibt einen Punkt für Team Neon. Auch Blau dreht ab und sucht sich ein neues Tor.",
+      "moves": [
+       {
+        "who": "n3",
+        "to": [
+         57,
+         37
+        ],
+        "type": "lauf"
+       },
+       {
+        "who": "b1",
+        "to": [
+         57.6,
+         37.6
+        ],
+        "type": "pass",
+        "after": true
+       },
+       {
+        "who": "n3",
+        "to": [
+         55.5,
+         49
+        ],
+        "type": "dribbling",
+        "after": true,
+        "ball": "b1"
+       },
+       {
+        "who": "d7",
+        "to": [
+         36,
+         16
+        ],
+        "type": "dribbling",
+        "delay": 0.3,
+        "ball": "b2"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}
