@@ -631,7 +631,13 @@ Zeilen für `src/lib/runden.js` (App-Code, noch nicht eingetragen, weil die Base
   "UE-535": { ablauf: "Ein Team greift aus der Ruhezone eine Seite an, das zweite verteidigt, das dritte wartet auf der anderen Seite", punkte: "Jeder Treffer gibt einen Punkt, danach sofort die andere Seite angreifen", wechsel: "Wer den Ball erobert, muss erst in die Ruhezone und greift dann die andere Seite an" },
 ```
 
-### Einbau in die Pläne (vorbereitet, erst nach dem Einsprechen)
+### Einbau in die Pläne (erledigt 11.12.2026, nach Normans Einsprechen)
+
+Alle 11 eingesprochen und sichtbar; die 13 Tausche unten sind eingespielt (nur `blocks.N.einheit_id` und `blocks.N.hint`).
+Vorher geprüft: in allen 13 Blöcken stand noch die erwartete alte Übung, keine neue Übung war schon im Plan.
+Zurückgelesen: alle 13 richtig, Minuten und Phasen unverändert, je Plan keine Übung doppelt.
+
+Ursprüngliche Planung:
 
 Ausgeblendete Einheiten zeigen im Plan 404, darum wird erst getauscht, wenn Norman eingesprochen hat.
 Getauscht werden Spielform-Blöcke, in denen bisher eine U12-U14-Übung stand; Wochenthema passt jeweils.
