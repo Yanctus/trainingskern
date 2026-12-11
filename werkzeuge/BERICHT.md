@@ -753,3 +753,24 @@ keine Maße für Lücken. Angesehen: 21 Tafeln 2D, UE-045 und UE-051 in 3D. Rege
 UE-045: Die zwei kleinen Felder oben und unten in der Mitte sind die „kleinen Außenzonen“ der Übung (Anspiel dort = 1 Tor,
 steht in Beschreibung, Aufbau und Schritt 2 mit Ton). Bleiben so (Norman, 11.12.2026: Bemaßung korrekt).
 
+## Aufbau- und Beschreibungstexte nach Sprachregel (11.12.2026)
+
+Norman: „ja mach das bitte“. In Aufbau (`organisation`) und Beschreibung stand noch „Spieler sieben“ usw.
+Umgeschrieben auf Rolle oder Position: 50 Aufbau-Sätze, 5 Beschreibungen, 3 Bildtitel in 35 Einheiten
+(UE-090 219 232 235 244 245 249 255 256 261 262 263 265 266 267 268 269 270 274 275 276 283 284 285 286 287
+288 289 290 291 295 296 297 369 390).
+- Torwart-Übungen: Schützen heißen „ein Mitspieler“ / „der rechte/linke Mitspieler“.
+- Einzeltraining: Position, wo die Beschreibung sie nennt (Achter UE-274/286, Neuner UE-283, Außenverteidiger
+  UE-284/285, Innenverteidiger UE-287/297, Zehner UE-290, Flügelspieler UE-295), sonst „der Spieler“.
+- Passmuster UE-235: Sechser, Innenverteidiger, Zehner, Außenverteidiger, Außenspieler.
+- UE-369 Fassung 2: „Ein Verteidiger kommt rüber“, „Ablegen zum Mitspieler“; UE-390 Fassung 1: „Ein Mittelfeldspieler presst vorn“.
+Hochgeladen nur die geänderten Listenplätze (`organisation.N`). Alle 554 zurückgelesen: 0 Abweichungen,
+kein sichtbarer Text mehr mit „Spieler + Zahl“, Ton (`audio`, `say_intro`) unverändert.
+
+Noch offen (nicht beauftragt): Bildtitel, die Spieler nur mit der Nummer nennen, z. B. „6 passt auf 7“ (UE-005 bis
+UE-015), „Zwei spielt auf Fünf“ (UE-018), „Zehn auf Acht“ (UE-017), „Pass zur Vier“ (UE-001), „Steil auf Acht“ (UE-171),
+„Neun kommt, Zehn geht“ (UE-352), „Zwei läuft an, Acht sichert“ (UE-314). Rund 60 Titel; Zähl- und Rufspiele
+(UE-020 Nummernfolge, UE-046, UE-335, UE-368) sind gewollt und bleiben.
+
+runden.js für UE-525…535: weiter offen. Am 11.12.2026 erneut versucht, die Base44-Sandbox meldet wieder
+„out of integration credits“. Die Zeilen stehen oben im Abschnitt der neuen Spielformen.
