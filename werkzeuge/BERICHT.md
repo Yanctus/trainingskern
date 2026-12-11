@@ -520,3 +520,31 @@ Eingetragen: 122 Zurufe in 63 Einheiten (alle Sätze mit „ruft“, „Zuruf“
   UE-250/UE-469 (Trainer ruft einen Springer bzw. ein Muster ohne Wort), UE-491 (unklar, wer ruft).
 - Prüfung: alle 63 aus der Datenbank zurückgelesen, 0 Abweichungen; Regelprüfung unverändert; 117 Rufe mit dem
   echten App-Code gebaut; UE-493 und UE-264 lokal angesehen. Sichtbar/ausgeblendet und Ton-Status unverändert.
+
+## Maßlinien: Länge und Breite (11.12.2026)
+
+Anlass: UE-421 „Nach dem Treffer ins Duell“ (25 x 35 m) zeigte nur „35 m“. Norman: Länge und Breite zeigen, alle prüfen.
+
+- Alle 543 Einheiten durchgesehen. 96 sichtbare Einheiten mit eckigem Feld hatten nur eine Maßlinie (Grundform und/oder Fassungen).
+- 46 bekommen eine zweite, senkrechte Maßlinie (rechts neben dem Feld, sonst links), mit Abstand zu Toren samt Netz und zu Figuren.
+- 50 haben dafür keinen Platz (Feld füllt die Tafelbreite oder Tore an der Seite): dort steht auf der vorhandenen Linie
+  beides, z. B. „100 × 65 m“ (TA-001…006, UE-330, 422, 444 u. a.).
+- Bewusst nicht: ausgeblendete Einheiten (ALT/EW/SF), Kreise, Dreiecke, Paare und Gassen (eine Zahl reicht dort), „Halbes Spielfeld“.
+- Nur `dims` geändert. Prüfung: alle 96 zurückgelesen, vergleichen 0 Abweichungen; Regelprüfung: keine neuen Maßlinien-Hinweise;
+  UE-421, 422, 133, 213 lokal mit dem App-Code angesehen. Ton bleibt gültig (kein Text geändert).
+- Neu in regeln.py: Feld „A x B“ mit nur einer Maßlinie ohne „×“ gibt einen Hinweis. Alle Einheiten: 0 Treffer.
+
+## Aufwärm-Blöcke in den Plänen getauscht (11.12.2026)
+
+Jeder erste Block (aktivierung), der keine Aufwärmübung war (kein Fokus „Erwärmung“), hat jetzt eine der neuen Aufwärmübungen
+UE-493…524, passend zum Wochenthema (sonst ein verwandtes Thema). Die vorhandenen echten Aufwärmübungen bleiben.
+Je Plan keine Übung doppelt. Minuten (15) unverändert, Hinweis „Darauf achtest du: …“ aus dem ersten Coaching-Punkt.
+Nur `blocks.0.einheit_id` und `blocks.0.hint` geändert; Titel, Thema, Einleitung und die anderen drei Blöcke unverändert.
+Prüfung: alle 146 Trainings der 6 Pläne zurückgelesen, 96 genau wie geplant, 0 andere Änderungen, keine Dopplung, kein
+ausgeblendeter Inhalt, alle Aufwärm-Blöcke mit Fokus „Erwärmung“. Torwart- und Einzeltraining-Plan nicht angefasst.
+- Saisonplan E-Jugend (30): W2 168→497, W6 070→512, W7 248→519, W13 116→513, W14 167→520, W15 103→493, W16 120→498, W17 125→500, W18 190→504, W19 024→508, W20 164→514, W21 198→517, W22 136→494, W23 181→499, W24 139→501, W25 093→505, W27 210→523, W28 009→521, W30 231→496, W31 150→502, W32 175→506, W33 241→509, W34 229→503, W35 225→518, W36 013→495, W37 219→516, W39 022→507, W40 111→510, W41 245→511, W42 097→522
+- Saisonplan D-Jugend (30): W5 046→512, W7 009→520, W9 093→504, W10 246→508, W12 067→513, W14 181→521, W16 087→505, W17 135→509, W18 131→497, W19 164→514, W20 183→516, W21 171→522, W22 132→500, W23 190→506, W25 035→498, W26 158→493, W27 224→517, W28 236→503, W29 139→501, W30 180→507, W32 061→499, W33 229→494, W34 225→519, W35 191→510, W37 175→515, W38 239→511, W39 124→495, W40 195→496, W41 156→518, W42 220→502
+- 14 Wochen Tempo und Entscheidungen (21): W2/1 175→504, W5/1 130→512, W5/2 158→513, W6/1 148→516, W6/2 154→517, W7/1 174→520, W7/2 191→521, W8/1 114→500, W8/2 139→501, W9/1 073→505, W9/2 093→506, W10/1 024→508, W10/2 134→509, W11/1 124→497, W11/2 182→498, W12/1 159→514, W12/2 103→493, W13/1 125→518, W13/2 128→499, W14/1 132→510, W14/2 137→511
+- 8 Wochen Grundlagen (9): W1/2 013→493, W4/1 019→504, W4/2 034→505, W5/1 088→508, W5/2 073→509, W6/2 028→512, W7/2 031→516, W8/1 105→520, W8/2 119→521
+- 6 Wochen Spielverständnis (5): W1/1 058→500, W2/2 073→508, W4/1 028→512, W6/1 119→520, W6/2 070→521
+- 6 Wochen Ballspaß (1): W5/1 004→508

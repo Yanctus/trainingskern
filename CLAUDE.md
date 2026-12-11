@@ -75,9 +75,11 @@ Der Nutzer ist Norman (Vereinskern). Der App-Code liegt in Base44, nicht in dies
 - U18+ (10.12.2026): 73 neue Einheiten UE-420…UE-492, ausgeblendet mit `wartet_auf_ton`;
   99 bestehende Übungen zusätzlich als U18+ markiert. GK-10 („DO NOT PUBLISH") nicht gebaut.
   Bericht: werkzeuge/BERICHT.md, Abschnitt U18+.
-- Aufwärmen (10.12.2026): 32 neue Aufwärmübungen UE-493…UE-524 (alle Altersbereiche), ausgeblendet mit `wartet_auf_ton`.
-  Nach dem Einsprechen: in den Saisonplänen E/D die 30 unpassenden Aufwärm-Blöcke ersetzen (nur 12 von 42 sind echte
-  Aufwärmübungen). Nächster freier Code: UE-525. Bericht: werkzeuge/BERICHT.md, Abschnitt Aufwärmübungen.
+- Aufwärmen (10.12.2026): 32 neue Aufwärmübungen UE-493…UE-524 (alle Altersbereiche), eingesprochen und sichtbar.
+  11.12.2026: in allen 6 Mannschaftsplänen jeder unpassende Aufwärm-Block ersetzt (96 Blöcke, je Plan keine doppelt);
+  jetzt hat jeder erste Block den Fokus „Erwärmung“. Nächster freier Code: UE-525. Bericht: werkzeuge/BERICHT.md.
+- Maßlinien (11.12.2026): eckige Felder zeigen Länge und Breite (96 Einheiten ergänzt; ohne Platz „100 × 65 m“ auf einer Linie).
+  regeln.py meldet eine einzelne Maßlinie.
 - Zuruf (10.12.2026): Bewegung `ruf` zeigt eine Sprechblase über dem Trainer (Farbe, Zahl, Kommando, Pfiff);
   in 63 Einheiten eingetragen. Neue Einheiten mit Zurufen bekommen sie gleich mit (`ruf()` in bau/hilfe.py).
 - Ton (Stand 9.12. plus U18+): 300 Einheiten sichtbar mit Ton, 228 warten auf Ton

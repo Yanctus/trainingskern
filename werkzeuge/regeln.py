@@ -196,6 +196,13 @@ def regeln(u):
         out.append(f"{code}: duration_minutes 10-20")
     if (u.get("players_min") or 0) > (u.get("players_max") or 0):
         out.append(f"{code}: players_min größer als players_max")
+    # Eckiges Feld (field_size „A x B“): Länge UND Breite zeigen, sonst sieht man nur eine Weite (Norman, 11.12.2026, UE-421).
+    # Zwei Maßlinien (dims() in bau/hilfe.py); nur wenn kein Platz ist, eine Linie mit beiden Zahlen, z. B. „100 × 65 m“.
+    if re.search(r"\d+\s*[x×]\s*\d+", u.get("field_size") or ""):
+        for b, name in [(u.get("board") or {}, "Grundform")] + [(v.get("board") or {}, v.get("label", "Fassung")) for v in u.get("versions") or []]:
+            d = b.get("dims") or []
+            if len(d) == 1 and "×" not in d[0].get("text", ""):
+                out.append(f"{code} {name}: nur eine Maßlinie ('{d[0]['text']}'), Feld ist {u['field_size']}: Länge und Breite zeigen")
     # 9 Übungen sind frei mit Konto, UE-001 offen; alles andere ist Pro (Inhaber, 22.11.2026; 26.11.2026 auf 9,
     # nur Übungen ohne offene Tonpunkte)
     FREI = {"UE-004", "UE-007", "UE-008", "UE-011", "UE-021", "UE-230", "UE-235", "UE-240", "UE-290"}
