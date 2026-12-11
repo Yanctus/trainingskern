@@ -48,6 +48,9 @@ Zonen, die für die Regel wichtig sind (Schusszone, Endzone, Mittelzone, Ruhezon
   dann unten links oder rechts, nicht neben der Zonen-Maßlinie. `pruefen` meldet Berührungen mit Spielern; Tore selbst prüfen.
 - Oben über dem Feld nur, wenn keine Figur direkt unter der Zahl steht (in 3D verdeckt sie sonst die Zahl).
 - Mehrere Teilmaße in einer Reihe müssen zusammen genau das Gesamtmaß ergeben (0,5-m-Schritte, z. B. 6,5 + 7 + 6,5 m bei 20 m).
+- Nur echte Zonen bemaßen: das Spielfeld zwischen zwei Endzonen bekommt KEIN eigenes Maß (es ist keine Zone).
+- Zwei waagrechte Maßlinien übereinander mindestens 5 Einheiten auseinander, wenn die Zahlen übereinander liegen
+  (sonst laufen sie in 3D ineinander). Lieber das kurze Maß innen an den Feldrand oder versetzt neben die Gesamtzahl.
 
 ## Sprache (zusätzlich zu ZUSATZ_U18.md)
 - „die Spieler“, nicht „die Kinder“. Einfach, warm, nicht kindlich. Keine Positionen: nach Rolle oder Ort benennen („der

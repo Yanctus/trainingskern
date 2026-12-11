@@ -701,6 +701,24 @@ ohne Platz), 319, 444. UE-433 und 466: Maßlinie „45 × 65 m“ bzw. „55 × 
 Zeichnung (breiter als hoch) – nicht angefasst, sollte jemand ansehen.
 Neue Einheiten bemaßen Zonen gleich mit (Regel in anleitung/START_E_SPIELFORMEN.md).
 
+Korrektur (11.12.2026, Normans Hinweis zu UE-045 „Breit oder tief“): Die Kette hat auch das Spielfeld zwischen zwei Zonen
+bemaßt („3,5 | 11 | 3,5 m“), als wäre in der Mitte eine dritte Zone. Außerdem standen Kette und Gesamtmaß nur 2,5 Einheiten
+auseinander, in 3D liefen „11 m“ und „18 m“ ineinander.
+Neue Regeln:
+- Bemaßt werden nur echte Zonen (gefüllt) oder Stücke zwischen Feldrand und gestrichelter Linie. Ein Stück, das an einer
+  Zonenkante endet, ohne selbst Zone zu sein, fällt weg. Gleich breite Zonen bekommen ihr Maß nur einmal.
+- Zwei Maßlinien übereinander brauchen mindestens 5 Einheiten Abstand, wenn ihre Zahlen sich seitlich überlappen
+  (3,5 reichten in 3D noch nicht). Sonst: Gesamtmaß über das Feld (nur wenn bis 15 Einheiten darunter keine Figur vor der Zahl
+  steht und die Linie an Trainer und Figuren vorbeigeht), oder Kette innen an den unteren Feldrand, oder das Kettenstück unter
+  der Gesamtzahl weglassen.
+Geändert: 26 Einheiten (33 Tafeln, nur `dims`): UE-005 012 015 018 021 027 032 033 036 042 045 046 062 065 098 101 111 120 123
+126 184 226 362 377 404 490. Alle zurückgelesen, 0 Abweichungen. Danach Prüfung über alle 554: keine Lücken-Stücke, keine zu
+dicht stehenden Zahlen mehr. Angesehen: 20 Tafeln in 2D, 10 in 3D (u. a. UE-045, 015, 033, 062, 098, 111, 120, 123, 404).
+
+Nebenbei gefunden (nicht geändert): In 39 sichtbaren Einheiten stehen Schritt-Texte wie „Die Acht spielt …“ im Bild, und in
+157 sichtbaren Einheiten sagt der Sprechtext „Spieler acht“. Beides verstößt gegen die Sprachregel. Bildtexte lassen sich
+ohne Ton ändern; der Sprechtext bräuchte neues Einsprechen – nur mit Normans OK.
+
 ## Athletik in den E-Plänen (11.12.2026)
 
 Frage Norman: Sind Athletik-Übungen in der E-Jugend noch doppelt drin?
