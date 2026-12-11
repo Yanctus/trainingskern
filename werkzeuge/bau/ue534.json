@@ -1,0 +1,799 @@
+{
+ "title": "Hilf im Nachbarfeld",
+ "code": "UE-534",
+ "kind": "Spielform",
+ "focuses": [
+  "Umschalten",
+  "Verteidigen",
+  "Zusammenspiel"
+ ],
+ "age_groups": [
+  "F-Jugend",
+  "E-Jugend",
+  "D-Jugend"
+ ],
+ "altersbereiche": [
+  "U9-U11"
+ ],
+ "duration_minutes": 15,
+ "players_min": 12,
+ "players_max": 12,
+ "field_size": "2 Felder je 20 x 20 m",
+ "description": "Zweimal Funino nebeneinander, also in jedem Feld drei gegen drei auf vier Minitore. Jeder darf jederzeit ins Nachbarfeld wechseln und dort beim Angreifen oder Verteidigen helfen. Dann ist dort Überzahl und im eigenen Feld Unterzahl. Die Punkte aus beiden Feldern zählen zusammen.",
+ "organisation": [
+  "Aufbauen: Zwei Felder von je 20 mal 20 Metern direkt nebeneinander, zusammen 40 mal 20 Meter, mit einer Linie dazwischen. In jedem Feld stehen je zwei Minitore an der oberen und an der unteren Grundlinie.",
+  "Verteilen: Zwei Teams zu sechst, je drei in jedem Feld. Team Neon greift in beiden Feldern die Tore oben an, Team Rot die Tore unten. Der Trainer steht mit Ersatzbällen an der Linie zwischen den Feldern.",
+  "Ablauf: In beiden Feldern läuft gleichzeitig drei gegen drei ohne Torwart, geschossen wird von überall. Jeder darf jederzeit über die Linie ins Nachbarfeld und dort helfen, und genauso wieder zurück. Nach einem Treffer dribbelt das andere Team im selben Feld von seiner Grundlinie an, nach einem Ausball dribbelt der Gegner ein.",
+  "Wertung/Wechsel: Jeder Treffer gibt einen Punkt, die Punkte aus beiden Feldern zählen zusammen. Nach fünf Minuten die Spieler neu auf die Felder verteilen. Jüngere: größere Felder. Stärkere: Fassung zwei."
+ ],
+ "organisation_show": [
+  "lines",
+  "cones",
+  "players",
+  "balls,arrows"
+ ],
+ "coaching_points": [
+  "Rüber, wo Hilfe gebraucht wird",
+  "Wer wechselt, sprintet",
+  "Fehlt einer, rücken die anderen eng zusammen",
+  "Brennt es im eigenen Feld, sofort zurück"
+ ],
+ "materials": [
+  "8 Minitore",
+  "6 Hütchen",
+  "Leibchen in zwei Farben",
+  "Ersatzbälle"
+ ],
+ "access": "abo",
+ "hidden": true,
+ "wartet_auf_ton": true,
+ "say_intro": "Hilf im Nachbarfeld. Zweimal Funino nebeneinander, also in jedem Feld drei gegen drei auf vier Minitore. Jeder darf jederzeit ins Nachbarfeld wechseln und dort helfen. Die Punkte aus beiden Feldern zählen zusammen.",
+ "board": {
+  "massstab": "gross",
+  "lines": [
+   {
+    "type": "rect",
+    "x": 10,
+    "y": 6,
+    "w": 80,
+    "h": 40
+   },
+   {
+    "type": "line",
+    "x1": 50,
+    "y1": 6,
+    "x2": 50,
+    "y2": 46,
+    "dashed": true
+   }
+  ],
+  "goals": [
+   {
+    "x": 20,
+    "y": 6,
+    "side": "top"
+   },
+   {
+    "x": 40,
+    "y": 6,
+    "side": "top"
+   },
+   {
+    "x": 60,
+    "y": 6,
+    "side": "top"
+   },
+   {
+    "x": 80,
+    "y": 6,
+    "side": "top"
+   },
+   {
+    "x": 20,
+    "y": 46,
+    "side": "bottom"
+   },
+   {
+    "x": 40,
+    "y": 46,
+    "side": "bottom"
+   },
+   {
+    "x": 60,
+    "y": 46,
+    "side": "bottom"
+   },
+   {
+    "x": 80,
+    "y": 46,
+    "side": "bottom"
+   }
+  ],
+  "cones": [
+   {
+    "x": 10,
+    "y": 6,
+    "color": "orange"
+   },
+   {
+    "x": 50,
+    "y": 6,
+    "color": "orange"
+   },
+   {
+    "x": 90,
+    "y": 6,
+    "color": "orange"
+   },
+   {
+    "x": 10,
+    "y": 46,
+    "color": "orange"
+   },
+   {
+    "x": 50,
+    "y": 46,
+    "color": "orange"
+   },
+   {
+    "x": 90,
+    "y": 46,
+    "color": "orange"
+   }
+  ],
+  "players": [
+   {
+    "id": "n2",
+    "team": "a",
+    "x": 17,
+    "y": 26,
+    "label": "2"
+   },
+   {
+    "id": "n3",
+    "team": "a",
+    "x": 30,
+    "y": 34,
+    "label": "3"
+   },
+   {
+    "id": "n4",
+    "team": "a",
+    "x": 41,
+    "y": 24,
+    "label": "4"
+   },
+   {
+    "id": "r8",
+    "team": "b",
+    "x": 20,
+    "y": 13,
+    "label": "8"
+   },
+   {
+    "id": "r9",
+    "team": "b",
+    "x": 32,
+    "y": 19,
+    "label": "9"
+   },
+   {
+    "id": "r10",
+    "team": "b",
+    "x": 41,
+    "y": 12,
+    "label": "10"
+   },
+   {
+    "id": "r11",
+    "team": "b",
+    "x": 58,
+    "y": 24,
+    "label": "11"
+   },
+   {
+    "id": "r12",
+    "team": "b",
+    "x": 70,
+    "y": 16,
+    "label": "12"
+   },
+   {
+    "id": "r13",
+    "team": "b",
+    "x": 82,
+    "y": 26,
+    "label": "13"
+   },
+   {
+    "id": "n5",
+    "team": "a",
+    "x": 60,
+    "y": 37,
+    "label": "5"
+   },
+   {
+    "id": "n6",
+    "team": "a",
+    "x": 72,
+    "y": 33,
+    "label": "6"
+   },
+   {
+    "id": "n7",
+    "team": "a",
+    "x": 84,
+    "y": 39,
+    "label": "7"
+   },
+   {
+    "id": "T",
+    "team": "c",
+    "x": 50,
+    "y": 53.5,
+    "label": "T"
+   }
+  ],
+  "balls": [
+   {
+    "id": "b1",
+    "x": 30.6,
+    "y": 34.6
+   },
+   {
+    "id": "b2",
+    "x": 70.6,
+    "y": 16.6
+   },
+   {
+    "id": "s1",
+    "x": 53,
+    "y": 54.2
+   },
+   {
+    "id": "s2",
+    "x": 55.5,
+    "y": 54.8
+   }
+  ],
+  "steps": [
+   {
+    "label": "Zweimal drei gegen drei",
+    "say": "In beiden Feldern spielen drei gegen drei. Links dribbelt Neon nach oben, rechts greift Rot nach unten an.",
+    "moves": [
+     {
+      "who": "n3",
+      "to": [
+       29,
+       28
+      ],
+      "type": "dribbling",
+      "delay": 2.0,
+      "ball": "b1"
+     },
+     {
+      "who": "r9",
+      "to": [
+       30,
+       22
+      ],
+      "type": "lauf",
+      "delay": 2.3
+     },
+     {
+      "who": "r12",
+      "to": [
+       69,
+       23
+      ],
+      "type": "dribbling",
+      "delay": 3.8,
+      "ball": "b2"
+     },
+     {
+      "who": "n6",
+      "to": [
+       70.5,
+       30
+      ],
+      "type": "lauf",
+      "delay": 4.1
+     }
+    ]
+   },
+   {
+    "label": "Wechsel ins Nachbarfeld",
+    "say": "Jetzt schau nach rechts unten. Der Neon-Spieler sprintet über die Linie ins linke Feld. Links heißt es jetzt vier gegen drei, rechts nur noch zwei gegen drei.",
+    "moves": [
+     {
+      "who": "n5",
+      "to": [
+       46,
+       31
+      ],
+      "type": "lauf",
+      "delay": 1.6
+     }
+    ]
+   },
+   {
+    "label": "Überzahl links: Punkt",
+    "say": "Der Pass geht sofort zum Freien. Er dribbelt nach vorn und trifft. Das gibt einen Punkt für Team Neon.",
+    "moves": [
+     {
+      "who": "b1",
+      "to": [
+       46.6,
+       31.6
+      ],
+      "type": "pass",
+      "delay": 0.3
+     },
+     {
+      "who": "n5",
+      "to": [
+       47.5,
+       15
+      ],
+      "type": "dribbling",
+      "delay": 1.6,
+      "ball": "b1"
+     },
+     {
+      "who": "b1",
+      "to": [
+       41.5,
+       4.5
+      ],
+      "type": "pass",
+      "after": true
+     },
+     {
+      "who": "r9",
+      "to": [
+       37,
+       20
+      ],
+      "type": "lauf",
+      "delay": 1.8
+     }
+    ]
+   },
+   {
+    "label": "Unterzahl rechts: Punkt für Rot",
+    "say": "Rechts nutzt Rot die Überzahl. Ein Pass in die Lücke, und der Rote trifft unten. Das gibt einen Punkt für Team Rot. Beide Felder zählen zusammen, also eins zu eins, und es geht sofort weiter.",
+    "moves": [
+     {
+      "who": "r11",
+      "to": [
+       57.5,
+       35
+      ],
+      "type": "lauf",
+      "delay": 1.2
+     },
+     {
+      "who": "b2",
+      "to": [
+       58.1,
+       35.6
+      ],
+      "type": "pass",
+      "delay": 2.6
+     },
+     {
+      "who": "b2",
+      "to": [
+       59.5,
+       47.6
+      ],
+      "type": "pass",
+      "after": true
+     },
+     {
+      "who": "n6",
+      "to": [
+       66,
+       34
+      ],
+      "type": "lauf",
+      "delay": 2.8
+     }
+    ]
+   }
+  ],
+  "dims": [
+   {
+    "x1": 10,
+    "y1": 58.6,
+    "x2": 90,
+    "y2": 58.6,
+    "text": "40 m"
+   },
+   {
+    "x1": 97,
+    "y1": 6,
+    "x2": 97,
+    "y2": 46,
+    "text": "20 m"
+   }
+  ]
+ },
+ "versions": [
+  {
+   "label": "Steigerung",
+   "say": "Und jetzt die Steigerung: Wechseln darf nur, wessen Team im eigenen Feld gerade nicht am Ball ist.",
+   "title": "Wechseln nur ohne Ball",
+   "text": "Hat das eigene Team im eigenen Feld den Ball, bleiben alle drei dort und spielen den Angriff zu Ende. Ist der Gegner am Ball, darf einer rüber und drüben helfen. So muss jeder abwägen, ob er drüben mehr hilft, als er hier fehlt.",
+   "board": {
+    "players": [
+     {
+      "id": "n2",
+      "team": "a",
+      "x": 17,
+      "y": 26,
+      "label": "2"
+     },
+     {
+      "id": "n3",
+      "team": "a",
+      "x": 30,
+      "y": 34,
+      "label": "3"
+     },
+     {
+      "id": "n4",
+      "team": "a",
+      "x": 41,
+      "y": 24,
+      "label": "4"
+     },
+     {
+      "id": "r8",
+      "team": "b",
+      "x": 20,
+      "y": 13,
+      "label": "8"
+     },
+     {
+      "id": "r9",
+      "team": "b",
+      "x": 32,
+      "y": 19,
+      "label": "9"
+     },
+     {
+      "id": "r10",
+      "team": "b",
+      "x": 41,
+      "y": 12,
+      "label": "10"
+     },
+     {
+      "id": "r11",
+      "team": "b",
+      "x": 58,
+      "y": 24,
+      "label": "11"
+     },
+     {
+      "id": "r12",
+      "team": "b",
+      "x": 70,
+      "y": 16,
+      "label": "12"
+     },
+     {
+      "id": "r13",
+      "team": "b",
+      "x": 82,
+      "y": 26,
+      "label": "13"
+     },
+     {
+      "id": "n5",
+      "team": "a",
+      "x": 60,
+      "y": 37,
+      "label": "5"
+     },
+     {
+      "id": "n6",
+      "team": "a",
+      "x": 72,
+      "y": 33,
+      "label": "6"
+     },
+     {
+      "id": "n7",
+      "team": "a",
+      "x": 84,
+      "y": 39,
+      "label": "7"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 50,
+      "y": 53.5,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b1",
+      "x": 30.6,
+      "y": 34.6
+     },
+     {
+      "id": "b2",
+      "x": 70.6,
+      "y": 16.6
+     },
+     {
+      "id": "s1",
+      "x": 53,
+      "y": 54.2
+     },
+     {
+      "id": "s2",
+      "x": 55.5,
+      "y": 54.8
+     }
+    ],
+    "steps": [
+     {
+      "label": "Rot links ohne Ball: darf rüber",
+      "say": "Links hat Neon den Ball, also bleiben die drei von Neon drin. Die Roten links sind nicht am Ball. Einer von ihnen läuft rüber und hilft rechts beim Angriff.",
+      "moves": [
+       {
+        "who": "n3",
+        "to": [
+         29,
+         28
+        ],
+        "type": "dribbling",
+        "delay": 0.8,
+        "ball": "b1"
+       },
+       {
+        "who": "r10",
+        "to": [
+         53.5,
+         19
+        ],
+        "type": "lauf",
+        "delay": 5.0
+       }
+      ]
+     },
+     {
+      "label": "Überzahl rechts: Punkt",
+      "say": "Rechts heißt es jetzt vier gegen drei. Der Pass kommt zum Helfer, er dribbelt durch und trifft unten. Das gibt einen Punkt für Team Rot.",
+      "moves": [
+       {
+        "who": "b2",
+        "to": [
+         54.1,
+         19.6
+        ],
+        "type": "pass",
+        "delay": 1.8
+       },
+       {
+        "who": "r10",
+        "to": [
+         53,
+         38
+        ],
+        "type": "dribbling",
+        "after": true,
+        "ball": "b2"
+       },
+       {
+        "who": "b2",
+        "to": [
+         57.5,
+         47.6
+        ],
+        "type": "pass",
+        "after": true
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "label": "Steigerung",
+   "say": "Und jetzt die zweite Steigerung: Trifft einer, der gerade gewechselt hat, zählt das doppelt.",
+   "title": "Wechsler trifft doppelt",
+   "text": "Ein Tor von einem Spieler, der gerade ins Nachbarfeld gewechselt ist, zählt doppelt. Das lockt zum Wechseln, aber im eigenen Feld fehlt dann einer. Wer zurück will, darf jederzeit wieder rüber.",
+   "board": {
+    "players": [
+     {
+      "id": "n2",
+      "team": "a",
+      "x": 17,
+      "y": 26,
+      "label": "2"
+     },
+     {
+      "id": "n3",
+      "team": "a",
+      "x": 30,
+      "y": 34,
+      "label": "3"
+     },
+     {
+      "id": "n4",
+      "team": "a",
+      "x": 41,
+      "y": 24,
+      "label": "4"
+     },
+     {
+      "id": "r8",
+      "team": "b",
+      "x": 20,
+      "y": 13,
+      "label": "8"
+     },
+     {
+      "id": "r9",
+      "team": "b",
+      "x": 32,
+      "y": 19,
+      "label": "9"
+     },
+     {
+      "id": "r10",
+      "team": "b",
+      "x": 41,
+      "y": 12,
+      "label": "10"
+     },
+     {
+      "id": "r11",
+      "team": "b",
+      "x": 58,
+      "y": 24,
+      "label": "11"
+     },
+     {
+      "id": "r12",
+      "team": "b",
+      "x": 70,
+      "y": 16,
+      "label": "12"
+     },
+     {
+      "id": "r13",
+      "team": "b",
+      "x": 82,
+      "y": 26,
+      "label": "13"
+     },
+     {
+      "id": "n5",
+      "team": "a",
+      "x": 60,
+      "y": 37,
+      "label": "5"
+     },
+     {
+      "id": "n6",
+      "team": "a",
+      "x": 72,
+      "y": 33,
+      "label": "6"
+     },
+     {
+      "id": "n7",
+      "team": "a",
+      "x": 84,
+      "y": 39,
+      "label": "7"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 50,
+      "y": 53.5,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b1",
+      "x": 30.6,
+      "y": 34.6
+     },
+     {
+      "id": "b2",
+      "x": 70.6,
+      "y": 16.6
+     },
+     {
+      "id": "s1",
+      "x": 53,
+      "y": 54.2
+     },
+     {
+      "id": "s2",
+      "x": 55.5,
+      "y": 54.8
+     }
+    ],
+    "steps": [
+     {
+      "label": "Wechsel ins Nachbarfeld",
+      "say": "Rechts unten sprintet ein Neon-Spieler über die Linie ins linke Feld. Der Ballführende hebt den Kopf und sieht ihn.",
+      "moves": [
+       {
+        "who": "n5",
+        "to": [
+         46,
+         31
+        ],
+        "type": "lauf",
+        "delay": 0.4
+       },
+       {
+        "who": "n3",
+        "to": [
+         46,
+         31
+        ],
+        "type": "blick",
+        "delay": 3.4
+       }
+      ]
+     },
+     {
+      "label": "Wechsler trifft: zwei Punkte",
+      "say": "Er bekommt den Ball, dribbelt nach vorn und trifft. Er hat gerade gewechselt, also gibt das zwei Punkte für Team Neon.",
+      "moves": [
+       {
+        "who": "b1",
+        "to": [
+         46.6,
+         31.6
+        ],
+        "type": "pass"
+       },
+       {
+        "who": "n5",
+        "to": [
+         47.5,
+         15
+        ],
+        "type": "dribbling",
+        "after": true,
+        "ball": "b1"
+       },
+       {
+        "who": "b1",
+        "to": [
+         41.5,
+         4.5
+        ],
+        "type": "pass",
+        "after": true
+       },
+       {
+        "who": "r9",
+        "to": [
+         37,
+         20
+        ],
+        "type": "lauf",
+        "delay": 1.0
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

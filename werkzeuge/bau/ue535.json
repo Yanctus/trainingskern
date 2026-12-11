@@ -1,0 +1,863 @@
+{
+ "title": "Drei Teams, eine Ruhezone",
+ "code": "UE-535",
+ "kind": "Spielform",
+ "focuses": [
+  "Umschalten",
+  "Zusammenspiel",
+  "Verteidigen"
+ ],
+ "age_groups": [
+  "F-Jugend",
+  "E-Jugend",
+  "D-Jugend"
+ ],
+ "altersbereiche": [
+  "U9-U11"
+ ],
+ "duration_minutes": 15,
+ "players_min": 9,
+ "players_max": 9,
+ "field_size": "35 x 20 m",
+ "description": "Drei Teams zu dritt auf einem langen Feld, in der Mitte eine Ruhezone, in der niemand angegriffen werden darf. Ein Team startet dort mit Ball und greift eine Seite an, das zweite verteidigt sie, das dritte wartet auf der anderen Seite. Wer trifft, greift sofort die andere Seite an. Wer den Ball erobert, muss erst in die Ruhezone und greift dann die andere Seite an.",
+ "organisation": [
+  "Aufbauen: Ein Feld von 35 mal 20 Metern, auf jeder kurzen Seite zwei Minitore. In der Mitte eine Ruhezone von sechs Metern, mit gestrichelten Linien markiert.",
+  "Verteilen: Drei Teams zu dritt, Team Neon, Team Rot und Team Blau. Neon startet mit Ball in der Ruhezone, Rot verteidigt die linke Hälfte, Blau die rechte. Der Trainer steht mit Ersatzbällen am Rand.",
+  "Ablauf: In der Ruhezone darf niemand angegriffen werden. Trifft das angreifende Team, spielt der Trainer einen neuen Ball in die Ruhezone, und es greift sofort die andere Seite an. Erobert der Verteidiger den Ball, muss er erst in die Ruhezone und greift dann die andere Seite an. Das Team mit dem Ballverlust will das verhindern und verteidigt danach diese Hälfte. Ausball gilt wie ein Ballgewinn für das verteidigende Team.",
+  "Wertung/Wechsel: Jeder Treffer gibt einen Punkt für das Team. Nach fünf Minuten wird zusammengezählt. Jüngere: größeres Feld, breitere Ruhezone. Stärkere: Fassung zwei."
+ ],
+ "organisation_show": [
+  "lines",
+  "cones",
+  "players",
+  "balls,arrows"
+ ],
+ "coaching_points": [
+  "Nach dem Ballgewinn schnell in die Ruhezone",
+  "In der Ruhezone kurz ordnen, dann Tempo",
+  "Ball verloren? Sofort hinterher und stören",
+  "Wer wartet, steht schon richtig"
+ ],
+ "materials": [
+  "4 Minitore",
+  "8 Hütchen",
+  "Leibchen in drei Farben",
+  "Ersatzbälle"
+ ],
+ "access": "abo",
+ "hidden": true,
+ "wartet_auf_ton": true,
+ "say_intro": "Drei Teams, eine Ruhezone. Drei gegen drei, und ein drittes Team wartet schon auf der anderen Seite. In der Ruhezone in der Mitte darf niemand angegriffen werden. Wer trifft, greift sofort die andere Seite an.",
+ "board": {
+  "lines": [
+   {
+    "type": "rect",
+    "x": 10.5,
+    "y": 6.5,
+    "w": 77.0,
+    "h": 44.0
+   },
+   {
+    "type": "line",
+    "x1": 42.4,
+    "y1": 6.5,
+    "x2": 42.4,
+    "y2": 50.5,
+    "dashed": true
+   },
+   {
+    "type": "line",
+    "x1": 55.6,
+    "y1": 6.5,
+    "x2": 55.6,
+    "y2": 50.5,
+    "dashed": true
+   }
+  ],
+  "goals": [
+   {
+    "x": 10.5,
+    "y": 17.5,
+    "side": "left"
+   },
+   {
+    "x": 10.5,
+    "y": 39.5,
+    "side": "left"
+   },
+   {
+    "x": 87.5,
+    "y": 17.5,
+    "side": "right"
+   },
+   {
+    "x": 87.5,
+    "y": 39.5,
+    "side": "right"
+   }
+  ],
+  "cones": [
+   {
+    "x": 10.5,
+    "y": 6.5,
+    "color": "orange"
+   },
+   {
+    "x": 87.5,
+    "y": 6.5,
+    "color": "orange"
+   },
+   {
+    "x": 10.5,
+    "y": 50.5,
+    "color": "orange"
+   },
+   {
+    "x": 87.5,
+    "y": 50.5,
+    "color": "orange"
+   },
+   {
+    "x": 42.4,
+    "y": 6.5,
+    "color": "orange"
+   },
+   {
+    "x": 55.6,
+    "y": 6.5,
+    "color": "orange"
+   },
+   {
+    "x": 42.4,
+    "y": 50.5,
+    "color": "orange"
+   },
+   {
+    "x": 55.6,
+    "y": 50.5,
+    "color": "orange"
+   }
+  ],
+  "players": [
+   {
+    "id": "n2",
+    "team": "a",
+    "x": 44,
+    "y": 22,
+    "label": "2"
+   },
+   {
+    "id": "n3",
+    "team": "a",
+    "x": 54,
+    "y": 30,
+    "label": "3"
+   },
+   {
+    "id": "n4",
+    "team": "a",
+    "x": 44,
+    "y": 42,
+    "label": "4"
+   },
+   {
+    "id": "r5",
+    "team": "b",
+    "x": 22,
+    "y": 12,
+    "label": "5"
+   },
+   {
+    "id": "r6",
+    "team": "b",
+    "x": 20,
+    "y": 36,
+    "label": "6"
+   },
+   {
+    "id": "r7",
+    "team": "b",
+    "x": 31,
+    "y": 24,
+    "label": "7"
+   },
+   {
+    "id": "d8",
+    "team": "d",
+    "x": 70,
+    "y": 13,
+    "label": "8"
+   },
+   {
+    "id": "d9",
+    "team": "d",
+    "x": 81,
+    "y": 28,
+    "label": "9"
+   },
+   {
+    "id": "d10",
+    "team": "d",
+    "x": 72,
+    "y": 38,
+    "label": "10"
+   },
+   {
+    "id": "T",
+    "team": "c",
+    "x": 62,
+    "y": 55.3,
+    "label": "T"
+   }
+  ],
+  "balls": [
+   {
+    "id": "b1",
+    "x": 54.6,
+    "y": 30.6
+   },
+   {
+    "id": "b2",
+    "x": 62.6,
+    "y": 55.9
+   },
+   {
+    "id": "s1",
+    "x": 65,
+    "y": 55.8
+   },
+   {
+    "id": "s2",
+    "x": 67.5,
+    "y": 55.8
+   }
+  ],
+  "steps": [
+   {
+    "label": "Neon startet aus der Ruhezone",
+    "say": "Neon hat den Ball in der Ruhezone, dort darf niemand angreifen. Jetzt dribbelt Neon raus nach links, gegen Rot. Team Blau wartet in der anderen Hälfte.",
+    "moves": [
+     {
+      "who": "n3",
+      "to": [
+       39,
+       27
+      ],
+      "type": "dribbling",
+      "delay": 3.4,
+      "ball": "b1"
+     },
+     {
+      "who": "n2",
+      "to": [
+       32,
+       10
+      ],
+      "type": "lauf",
+      "delay": 3.6
+     },
+     {
+      "who": "n4",
+      "to": [
+       34,
+       42
+      ],
+      "type": "lauf",
+      "delay": 3.6
+     },
+     {
+      "who": "r7",
+      "to": [
+       32.5,
+       25
+      ],
+      "type": "lauf",
+      "delay": 4.0
+     }
+    ]
+   },
+   {
+    "label": "Pass nach außen: Punkt",
+    "say": "Ein Pass zum Mitspieler unten, und der schießt ins Tor. Das gibt einen Punkt für Team Neon.",
+    "moves": [
+     {
+      "who": "b1",
+      "to": [
+       34.6,
+       42.6
+      ],
+      "type": "pass",
+      "delay": 0.3
+     },
+     {
+      "who": "b1",
+      "to": [
+       8.8,
+       40.2
+      ],
+      "type": "pass",
+      "after": true
+     }
+    ]
+   },
+   {
+    "label": "Neuer Ball, andere Seite",
+    "say": "Sofort spielt der Trainer einen neuen Ball in die Ruhezone. Neon holt ihn und greift rechts an, gegen Blau. Rot wartet jetzt in seiner Hälfte.",
+    "moves": [
+     {
+      "who": "b2",
+      "to": [
+       52.0,
+       42.0
+      ],
+      "type": "pass",
+      "delay": 0.3
+     },
+     {
+      "who": "n3",
+      "to": [
+       51.4,
+       41.4
+      ],
+      "type": "lauf",
+      "delay": 0.3
+     },
+     {
+      "who": "n3",
+      "to": [
+       63,
+       36
+      ],
+      "type": "dribbling",
+      "delay": 1.0,
+      "after": true,
+      "ball": "b2"
+     },
+     {
+      "who": "n2",
+      "to": [
+       62,
+       12
+      ],
+      "type": "lauf",
+      "delay": 3.8
+     },
+     {
+      "who": "n4",
+      "to": [
+       60,
+       47
+      ],
+      "type": "lauf",
+      "delay": 3.8
+     }
+    ]
+   },
+   {
+    "label": "Blau erobert den Ball",
+    "say": "Blau geht dazwischen und nimmt Neon den Ball ab. Jetzt muss Blau erst in die Ruhezone, und Neon will das verhindern.",
+    "moves": [
+     {
+      "who": "d10",
+      "to": [
+       60,
+       26
+      ],
+      "type": "abnehmen",
+      "delay": 0.4,
+      "ball": "b2"
+     },
+     {
+      "who": "n3",
+      "to": [
+       58,
+       32
+      ],
+      "type": "lauf",
+      "delay": 3.4
+     },
+     {
+      "who": "n4",
+      "to": [
+       56,
+       38
+      ],
+      "type": "lauf",
+      "delay": 3.6
+     }
+    ]
+   },
+   {
+    "label": "Ruhezone, dann gegen Rot",
+    "say": "Blau ist in der Ruhezone und dort sicher. Dann geht's sofort nach links, gegen Rot. Neon bleibt in dieser Hälfte und verteidigt sie ab jetzt. Trifft Blau, gibt das einen Punkt für Team Blau, und Blau greift wieder die andere Seite an.",
+    "moves": [
+     {
+      "who": "d10",
+      "to": [
+       50,
+       24
+      ],
+      "type": "dribbling",
+      "ball": "b2"
+     },
+     {
+      "who": "d10",
+      "to": [
+       42,
+       20
+      ],
+      "type": "dribbling",
+      "delay": 0.8,
+      "after": true,
+      "ball": "b2"
+     },
+     {
+      "who": "d8",
+      "to": [
+       58,
+       18
+      ],
+      "type": "lauf",
+      "delay": 2.6
+     },
+     {
+      "who": "d8",
+      "to": [
+       42,
+       12
+      ],
+      "type": "lauf",
+      "after": true
+     },
+     {
+      "who": "d9",
+      "to": [
+       67,
+       21
+      ],
+      "type": "lauf",
+      "delay": 2.6
+     },
+     {
+      "who": "d9",
+      "to": [
+       46,
+       34
+      ],
+      "type": "lauf",
+      "after": true
+     },
+     {
+      "who": "n2",
+      "to": [
+       67,
+       15
+      ],
+      "type": "lauf",
+      "delay": 5.0
+     },
+     {
+      "who": "n3",
+      "to": [
+       66,
+       29
+      ],
+      "type": "lauf",
+      "delay": 5.0
+     },
+     {
+      "who": "n4",
+      "to": [
+       67,
+       42
+      ],
+      "type": "lauf",
+      "delay": 5.0
+     }
+    ]
+   }
+  ],
+  "dims": [
+   {
+    "x1": 10.5,
+    "y1": 58.6,
+    "x2": 87.5,
+    "y2": 58.6,
+    "text": "35 m"
+   },
+   {
+    "x1": 95,
+    "y1": 6.5,
+    "x2": 95,
+    "y2": 50.5,
+    "text": "20 m"
+   },
+   {
+    "x1": 42.4,
+    "y1": 4,
+    "x2": 55.6,
+    "y2": 4,
+    "text": "6 m"
+   }
+  ]
+ },
+ "versions": [
+  {
+   "label": "Coaching-Punkt",
+   "say": "Jetzt zum Coaching-Punkt: Nach dem Ballgewinn sofort raus aus dem Gedränge und in die Ruhezone.",
+   "title": "Raus aus dem Gedränge",
+   "text": "Wer den Ball erobert, dribbelt nicht ins Gedränge und sucht nicht gleich den Abschluss. Sofort weg vom Gegner und auf dem kürzesten Weg in die Ruhezone, am besten mit einem Pass zu einem Mitspieler, der schon dort steht. Erst dort ist der Ball sicher.",
+   "board": {
+    "players": [
+     {
+      "id": "n2",
+      "team": "a",
+      "x": 26,
+      "y": 10,
+      "label": "2"
+     },
+     {
+      "id": "n3",
+      "team": "a",
+      "x": 32,
+      "y": 30,
+      "label": "3"
+     },
+     {
+      "id": "n4",
+      "team": "a",
+      "x": 30,
+      "y": 46,
+      "label": "4"
+     },
+     {
+      "id": "r5",
+      "team": "b",
+      "x": 15,
+      "y": 20,
+      "label": "5"
+     },
+     {
+      "id": "r6",
+      "team": "b",
+      "x": 19,
+      "y": 37,
+      "label": "6"
+     },
+     {
+      "id": "r7",
+      "team": "b",
+      "x": 41,
+      "y": 18,
+      "label": "7"
+     },
+     {
+      "id": "d8",
+      "team": "d",
+      "x": 70,
+      "y": 13,
+      "label": "8"
+     },
+     {
+      "id": "d9",
+      "team": "d",
+      "x": 81,
+      "y": 28,
+      "label": "9"
+     },
+     {
+      "id": "d10",
+      "team": "d",
+      "x": 72,
+      "y": 38,
+      "label": "10"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 62,
+      "y": 55.3,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b1",
+      "x": 32.6,
+      "y": 30.6
+     },
+     {
+      "id": "b2",
+      "x": 62.6,
+      "y": 55.9
+     },
+     {
+      "id": "s1",
+      "x": 65,
+      "y": 55.8
+     },
+     {
+      "id": "s2",
+      "x": 67.5,
+      "y": 55.8
+     }
+    ],
+    "steps": [
+     {
+      "label": "Rot erobert den Ball",
+      "say": "Neon greift links an. Der Rote geht dazwischen und nimmt den Ball ab. Gleichzeitig läuft sein Mitspieler sofort in die Ruhezone.",
+      "moves": [
+       {
+        "who": "n3",
+        "to": [
+         26,
+         27
+        ],
+        "type": "dribbling",
+        "delay": 0.6,
+        "ball": "b1"
+       },
+       {
+        "who": "r5",
+        "to": [
+         23,
+         21
+        ],
+        "type": "abnehmen",
+        "delay": 2.4,
+        "ball": "b1"
+       },
+       {
+        "who": "r7",
+        "to": [
+         48.5,
+         22
+        ],
+        "type": "lauf",
+        "delay": 4.0
+       }
+      ]
+     },
+     {
+      "label": "Pass in die Ruhezone",
+      "say": "Nicht ins Gedränge dribbeln. Ein schneller Pass in die Ruhezone, und der Ball ist sicher. Von dort greift Rot sofort rechts an, gegen Blau.",
+      "moves": [
+       {
+        "who": "b1",
+        "to": [
+         49.1,
+         22.6
+        ],
+        "type": "pass",
+        "delay": 1.4
+       },
+       {
+        "who": "r7",
+        "to": [
+         62,
+         24
+        ],
+        "type": "dribbling",
+        "delay": 1.6,
+        "after": true,
+        "ball": "b1"
+       },
+       {
+        "who": "n2",
+        "to": [
+         36,
+         14
+        ],
+        "type": "lauf",
+        "delay": 2.0
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "label": "Steigerung",
+   "say": "Und jetzt die Steigerung: In der Ruhezone darf ein Team höchstens drei Sekunden bleiben.",
+   "title": "Höchstens drei Sekunden",
+   "text": "Der Trainer zählt laut mit, sobald ein Team mit Ball in der Ruhezone ist. Bei drei muss es raus sein und angreifen. Wer länger bleibt, verliert den Ball an das Team, das diese Seite verteidigt. So bleibt keine Zeit zum Ausruhen, und das Spiel wird schneller.",
+   "board": {
+    "players": [
+     {
+      "id": "n2",
+      "team": "a",
+      "x": 44,
+      "y": 22,
+      "label": "2"
+     },
+     {
+      "id": "n3",
+      "team": "a",
+      "x": 54,
+      "y": 30,
+      "label": "3"
+     },
+     {
+      "id": "n4",
+      "team": "a",
+      "x": 44,
+      "y": 42,
+      "label": "4"
+     },
+     {
+      "id": "r5",
+      "team": "b",
+      "x": 22,
+      "y": 12,
+      "label": "5"
+     },
+     {
+      "id": "r6",
+      "team": "b",
+      "x": 20,
+      "y": 36,
+      "label": "6"
+     },
+     {
+      "id": "r7",
+      "team": "b",
+      "x": 31,
+      "y": 24,
+      "label": "7"
+     },
+     {
+      "id": "d8",
+      "team": "d",
+      "x": 70,
+      "y": 13,
+      "label": "8"
+     },
+     {
+      "id": "d9",
+      "team": "d",
+      "x": 81,
+      "y": 28,
+      "label": "9"
+     },
+     {
+      "id": "d10",
+      "team": "d",
+      "x": 72,
+      "y": 38,
+      "label": "10"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 62,
+      "y": 55.3,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b1",
+      "x": 54.6,
+      "y": 30.6
+     },
+     {
+      "id": "b2",
+      "x": 62.6,
+      "y": 55.9
+     },
+     {
+      "id": "s1",
+      "x": 65,
+      "y": 55.8
+     },
+     {
+      "id": "s2",
+      "x": 67.5,
+      "y": 55.8
+     }
+    ],
+    "steps": [
+     {
+      "label": "Der Trainer zählt mit",
+      "say": "Neon hat den Ball in der Ruhezone. Ab jetzt zählt der Trainer laut: eins, zwei, drei.",
+      "moves": [
+       {
+        "who": "n3",
+        "to": [
+         54,
+         25
+        ],
+        "type": "dribbling",
+        "delay": 0.8,
+        "ball": "b1"
+       },
+       {
+        "who": "T",
+        "type": "ruf",
+        "text": "Eins",
+        "delay": 2.9,
+        "dauer": 0.6
+       },
+       {
+        "who": "T",
+        "type": "ruf",
+        "text": "Zwei",
+        "delay": 3.6,
+        "dauer": 0.6
+       },
+       {
+        "who": "T",
+        "type": "ruf",
+        "text": "Drei!",
+        "delay": 4.3
+       }
+      ]
+     },
+     {
+      "label": "Bei drei raus und angreifen",
+      "say": "Bei drei ist Neon schon draußen und greift rechts an, gegen Blau. Blau hat kaum Zeit, sich zu ordnen. Wer zu lange bleibt, verliert den Ball.",
+      "moves": [
+       {
+        "who": "n3",
+        "to": [
+         63,
+         24
+        ],
+        "type": "dribbling",
+        "delay": 0.3,
+        "ball": "b1"
+       },
+       {
+        "who": "n2",
+        "to": [
+         62,
+         10
+        ],
+        "type": "lauf",
+        "delay": 0.4
+       },
+       {
+        "who": "n4",
+        "to": [
+         61,
+         46
+        ],
+        "type": "lauf",
+        "delay": 0.4
+       },
+       {
+        "who": "d10",
+        "to": [
+         70,
+         32
+        ],
+        "type": "lauf",
+        "delay": 1.4
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}
