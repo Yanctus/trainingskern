@@ -1,0 +1,855 @@
+{
+ "title": "Alle Duelle in einem Feld",
+ "code": "UE-525",
+ "kind": "Spielform",
+ "focuses": [
+  "1 gegen 1",
+  "Dribbling",
+  "Umschalten"
+ ],
+ "age_groups": [
+  "F-Jugend",
+  "E-Jugend",
+  "D-Jugend"
+ ],
+ "altersbereiche": [
+  "U9-U11"
+ ],
+ "duration_minutes": 15,
+ "players_min": 4,
+ "players_max": 16,
+ "field_size": "25 x 20 m",
+ "description": "Alle Paare spielen gleichzeitig im selben Feld eins gegen eins, jeder nur gegen seinen festen Partner. Team Neon greift die beiden Minitore oben an, Team Rot die beiden unten. Weil alle Duelle durcheinanderlaufen, muss jeder den Kopf heben. Jeder Treffer gibt einen Punkt, und nach einer Minute gibt es einen neuen Partner.",
+ "organisation": [
+  "Aufbauen: Ein Feld von 25 mal 20 Metern, hochkant. Oben und unten je zwei Minitore nahe den Ecken, an beiden Seitenlinien liegen Bälle.",
+  "Verteilen: Paare bilden, einer von Team Neon und einer von Team Rot, jedes Paar mit einem Ball. Hier siehst du drei Paare, es dürfen bis zu acht sein. Der Trainer steht mit Ersatzbällen am Rand.",
+  "Ablauf: Alle Paare spielen gleichzeitig eins gegen eins, jeder nur gegen seinen Partner. Neon greift die Tore oben an, Rot die Tore unten. Geht der Ball ins Tor oder ins Aus, holt sich der andere des Paares sofort einen neuen Ball vom Rand und greift an.",
+  "Wertung/Wechsel: Jeder Treffer gibt einen Punkt. Nach einer Minute sucht sich jeder einen neuen Partner. Jüngere: weniger Paare im Feld. Stärkere: Fassung zwei."
+ ],
+ "organisation_show": [
+  "lines",
+  "cones",
+  "players",
+  "balls,arrows"
+ ],
+ "coaching_points": [
+  "Kopf hoch, die anderen Duelle sehen",
+  "Mit Tempo auf den Verteidiger zu",
+  "Finte, dann weg zur freien Seite",
+  "Ball weg? Sofort zwischen Gegner und Tor"
+ ],
+ "materials": [
+  "4 Minitore",
+  "8 Hütchen",
+  "Viele Bälle am Rand",
+  "Leibchen in zwei Farben"
+ ],
+ "access": "abo",
+ "hidden": true,
+ "wartet_auf_ton": true,
+ "say_intro": "Alle Duelle in einem Feld. Jeder spielt eins gegen eins gegen seinen festen Partner, aber alle Paare gleichzeitig im selben Feld. Neon greift die Tore oben an, Rot die Tore unten. Hier siehst du drei Paare, es dürfen gern mehr sein.",
+ "board": {
+  "lines": [
+   {
+    "type": "rect",
+    "x": 30.8,
+    "y": 4,
+    "w": 38.4,
+    "h": 48
+   }
+  ],
+  "goals": [
+   {
+    "x": 40.4,
+    "y": 4,
+    "side": "top"
+   },
+   {
+    "x": 59.6,
+    "y": 4,
+    "side": "top"
+   },
+   {
+    "x": 40.4,
+    "y": 52,
+    "side": "bottom"
+   },
+   {
+    "x": 59.6,
+    "y": 52,
+    "side": "bottom"
+   }
+  ],
+  "cones": [
+   {
+    "x": 30.8,
+    "y": 4,
+    "color": "orange"
+   },
+   {
+    "x": 69.2,
+    "y": 4,
+    "color": "orange"
+   },
+   {
+    "x": 30.8,
+    "y": 52,
+    "color": "orange"
+   },
+   {
+    "x": 69.2,
+    "y": 52,
+    "color": "orange"
+   }
+  ],
+  "players": [
+   {
+    "id": "n2",
+    "team": "a",
+    "x": 36,
+    "y": 44,
+    "label": "2"
+   },
+   {
+    "id": "r12",
+    "team": "b",
+    "x": 40,
+    "y": 28,
+    "label": "12"
+   },
+   {
+    "id": "r13",
+    "team": "b",
+    "x": 52,
+    "y": 10,
+    "label": "13"
+   },
+   {
+    "id": "n3",
+    "team": "a",
+    "x": 50,
+    "y": 26,
+    "label": "3"
+   },
+   {
+    "id": "n4",
+    "team": "a",
+    "x": 64,
+    "y": 42,
+    "label": "4"
+   },
+   {
+    "id": "r14",
+    "team": "b",
+    "x": 62,
+    "y": 24,
+    "label": "14"
+   },
+   {
+    "id": "T",
+    "team": "c",
+    "x": 88,
+    "y": 46,
+    "label": "T"
+   }
+  ],
+  "balls": [
+   {
+    "id": "b2",
+    "x": 36.6,
+    "y": 44.6
+   },
+   {
+    "id": "b13",
+    "x": 52.6,
+    "y": 10.6
+   },
+   {
+    "id": "b4",
+    "x": 64.6,
+    "y": 42.6
+   },
+   {
+    "id": "d1",
+    "x": 27.5,
+    "y": 16
+   },
+   {
+    "id": "d2",
+    "x": 27.5,
+    "y": 26
+   },
+   {
+    "id": "d3",
+    "x": 27.5,
+    "y": 36
+   },
+   {
+    "id": "d4",
+    "x": 72.5,
+    "y": 16
+   },
+   {
+    "id": "d5",
+    "x": 72.5,
+    "y": 26
+   },
+   {
+    "id": "s1",
+    "x": 91,
+    "y": 49.5
+   },
+   {
+    "id": "s2",
+    "x": 86,
+    "y": 50.5
+   }
+  ],
+  "dims": [
+   {
+    "x1": 30.8,
+    "y1": 58.6,
+    "x2": 69.2,
+    "y2": 58.6,
+    "text": "20 m"
+   },
+   {
+    "x1": 77.2,
+    "y1": 4,
+    "x2": 77.2,
+    "y2": 52,
+    "text": "25 m"
+   }
+  ],
+  "steps": [
+   {
+    "label": "Drei Duelle gleichzeitig",
+    "say": "Drei Paare, drei Bälle, und alle spielen gleichzeitig. Jeder hat nur seinen Partner als Gegner. Die anderen laufen ihm aber ständig durchs Bild.",
+    "moves": [
+     {
+      "who": "n2",
+      "to": [
+       42,
+       37
+      ],
+      "type": "dribbling",
+      "ball": "b2"
+     },
+     {
+      "who": "r12",
+      "to": [
+       43,
+       31
+      ],
+      "type": "lauf",
+      "delay": 0.2
+     },
+     {
+      "who": "r13",
+      "to": [
+       49,
+       17
+      ],
+      "type": "dribbling",
+      "ball": "b13"
+     },
+     {
+      "who": "n3",
+      "to": [
+       49,
+       22
+      ],
+      "type": "lauf",
+      "delay": 0.2
+     },
+     {
+      "who": "n4",
+      "to": [
+       58,
+       37
+      ],
+      "type": "dribbling",
+      "ball": "b4"
+     },
+     {
+      "who": "r14",
+      "to": [
+       58,
+       30
+      ],
+      "type": "lauf",
+      "delay": 0.2
+     }
+    ]
+   },
+   {
+    "label": "Vorbei, erobert, ins Aus",
+    "say": "Links geht Neon mit einer Finte am Verteidiger vorbei. In der Mitte erobert Neon den Ball und dreht nach oben. Und rechts spitzelt der Rote den Ball ins Aus.",
+    "moves": [
+     {
+      "who": "n2",
+      "to": [
+       35,
+       30
+      ],
+      "type": "dribbling",
+      "bend": -2,
+      "ball": "b2"
+     },
+     {
+      "who": "n2",
+      "to": [
+       37,
+       18
+      ],
+      "type": "dribbling",
+      "after": true,
+      "ball": "b2"
+     },
+     {
+      "who": "r12",
+      "to": [
+       41,
+       25
+      ],
+      "type": "lauf",
+      "delay": 0.8
+     },
+     {
+      "who": "n3",
+      "to": [
+       53,
+       15
+      ],
+      "type": "abnehmen",
+      "delay": 3.2,
+      "ball": "b13"
+     },
+     {
+      "who": "r14",
+      "to": [
+       71.5,
+       41
+      ],
+      "type": "spitzeln",
+      "delay": 6.3,
+      "ball": "b4"
+     }
+    ]
+   },
+   {
+    "label": "Kopf hoch, Treffer: Punkt",
+    "say": "Links schaut Neon kurz hoch und schießt ins Tor. Das gibt einen Punkt für Team Neon. In der Mitte ist der Neon-Spieler schon unterwegs zum anderen Tor.",
+    "moves": [
+     {
+      "who": "n2",
+      "to": [
+       40,
+       6
+      ],
+      "type": "blick"
+     },
+     {
+      "who": "b2",
+      "to": [
+       40.4,
+       2.5
+      ],
+      "type": "pass",
+      "after": true
+     },
+     {
+      "who": "n3",
+      "to": [
+       55,
+       10
+      ],
+      "type": "dribbling",
+      "delay": 5.2,
+      "ball": "b13"
+     },
+     {
+      "who": "r13",
+      "to": [
+       50,
+       14
+      ],
+      "type": "lauf",
+      "delay": 5.5
+     }
+    ]
+   },
+   {
+    "label": "Neuer Ball vom Rand, weiter",
+    "say": "Ball im Tor oder im Aus? Dann holt sich der andere sofort einen neuen Ball vom Rand und greift an. Jeder Treffer gibt einen Punkt, und nach einer Minute sucht sich jeder einen neuen Partner.",
+    "moves": [
+     {
+      "who": "r12",
+      "to": [
+       28.1,
+       25.4
+      ],
+      "type": "lauf"
+     },
+     {
+      "who": "r12",
+      "to": [
+       36,
+       34
+      ],
+      "type": "dribbling",
+      "after": true,
+      "ball": "d2"
+     },
+     {
+      "who": "n2",
+      "to": [
+       36,
+       26
+      ],
+      "type": "lauf",
+      "delay": 0.8
+     },
+     {
+      "who": "r14",
+      "to": [
+       71.9,
+       25.4
+      ],
+      "type": "lauf",
+      "delay": 0.2
+     },
+     {
+      "who": "r14",
+      "to": [
+       63,
+       33
+      ],
+      "type": "dribbling",
+      "after": true,
+      "ball": "d5"
+     },
+     {
+      "who": "n4",
+      "to": [
+       61,
+       42
+      ],
+      "type": "lauf",
+      "delay": 1.0
+     }
+    ]
+   }
+  ]
+ },
+ "versions": [
+  {
+   "label": "Steigerung",
+   "say": "Und jetzt die Steigerung: Über Kreuz. Neon trifft oben links und unten rechts, Rot oben rechts und unten links.",
+   "title": "Über Kreuz",
+   "text": "Jedes Team hat ein Tor oben und eins unten, über Kreuz. Neon trifft oben links und unten rechts, Rot oben rechts und unten links. Neonfarbene und orange Hütchen neben den Toren zeigen, wem welches Tor gehört. Wer abdreht, hat plötzlich ein Tor ganz nah.",
+   "board": {
+    "players": [
+     {
+      "id": "n2",
+      "team": "a",
+      "x": 36,
+      "y": 44,
+      "label": "2"
+     },
+     {
+      "id": "r12",
+      "team": "b",
+      "x": 40,
+      "y": 28,
+      "label": "12"
+     },
+     {
+      "id": "r13",
+      "team": "b",
+      "x": 52,
+      "y": 10,
+      "label": "13"
+     },
+     {
+      "id": "n3",
+      "team": "a",
+      "x": 50,
+      "y": 26,
+      "label": "3"
+     },
+     {
+      "id": "n4",
+      "team": "a",
+      "x": 64,
+      "y": 42,
+      "label": "4"
+     },
+     {
+      "id": "r14",
+      "team": "b",
+      "x": 62,
+      "y": 24,
+      "label": "14"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 88,
+      "y": 46,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b2",
+      "x": 36.6,
+      "y": 44.6
+     },
+     {
+      "id": "b13",
+      "x": 52.6,
+      "y": 10.6
+     },
+     {
+      "id": "b4",
+      "x": 64.6,
+      "y": 42.6
+     },
+     {
+      "id": "d1",
+      "x": 27.5,
+      "y": 16
+     },
+     {
+      "id": "d2",
+      "x": 27.5,
+      "y": 26
+     },
+     {
+      "id": "d3",
+      "x": 27.5,
+      "y": 36
+     },
+     {
+      "id": "d4",
+      "x": 72.5,
+      "y": 16
+     },
+     {
+      "id": "d5",
+      "x": 72.5,
+      "y": 26
+     },
+     {
+      "id": "s1",
+      "x": 91,
+      "y": 49.5
+     },
+     {
+      "id": "s2",
+      "x": 86,
+      "y": 50.5
+     }
+    ],
+    "steps": [
+     {
+      "label": "Neon dreht ab nach unten rechts",
+      "say": "Die Hütchen neben den Toren zeigen die Farbe. Rechts dreht Neon einfach ab und schießt unten rechts ins Tor. Das gibt einen Punkt für Team Neon.",
+      "moves": [
+       {
+        "who": "n4",
+        "to": [
+         62,
+         47
+        ],
+        "type": "dribbling",
+        "ball": "b4"
+       },
+       {
+        "who": "b4",
+        "to": [
+         60,
+         53.6
+        ],
+        "type": "pass",
+        "after": true
+       },
+       {
+        "who": "r14",
+        "to": [
+         64,
+         34
+        ],
+        "type": "lauf",
+        "delay": 0.4
+       }
+      ]
+     },
+     {
+      "label": "Rot trifft oben rechts: Punkt",
+      "say": "Oben dreht der Rote auch ab und trifft oben rechts. Das gibt einen Punkt für Team Rot. Wer den Kopf hebt, sieht immer zwei Tore.",
+      "moves": [
+       {
+        "who": "r13",
+        "to": [
+         57,
+         9
+        ],
+        "type": "dribbling",
+        "ball": "b13"
+       },
+       {
+        "who": "b13",
+        "to": [
+         59.6,
+         2.5
+        ],
+        "type": "pass",
+        "after": true
+       },
+       {
+        "who": "n3",
+        "to": [
+         53,
+         16
+        ],
+        "type": "lauf",
+        "delay": 0.3
+       }
+      ]
+     }
+    ],
+    "cones": [
+     {
+      "x": 30.8,
+      "y": 4,
+      "color": "orange",
+      "id": "e1"
+     },
+     {
+      "x": 69.2,
+      "y": 4,
+      "color": "orange",
+      "id": "e2"
+     },
+     {
+      "x": 30.8,
+      "y": 52,
+      "color": "orange",
+      "id": "e3"
+     },
+     {
+      "x": 69.2,
+      "y": 52,
+      "color": "orange",
+      "id": "e4"
+     },
+     {
+      "x": 35,
+      "y": 6.5,
+      "color": "neon",
+      "id": "m1"
+     },
+     {
+      "x": 65,
+      "y": 6.5,
+      "color": "orange",
+      "id": "m2"
+     },
+     {
+      "x": 35,
+      "y": 49.5,
+      "color": "orange",
+      "id": "m3"
+     },
+     {
+      "x": 65,
+      "y": 49.5,
+      "color": "neon",
+      "id": "m4"
+     }
+    ]
+   }
+  },
+  {
+   "label": "Steigerung",
+   "say": "Und jetzt die zweite Steigerung: Alle vier Tore sind offen. Und wer trifft, bleibt am Ball und greift sofort ein anderes Tor an.",
+   "title": "Alle Tore offen",
+   "text": "Jetzt darf jeder in alle vier Tore treffen. Wer trifft, holt sich seinen Ball sofort zurück und greift ein anderes Tor an. Sein Partner muss blitzschnell umschalten und wieder dazwischen. So kommt keiner zur Ruhe.",
+   "board": {
+    "players": [
+     {
+      "id": "n2",
+      "team": "a",
+      "x": 36,
+      "y": 44,
+      "label": "2"
+     },
+     {
+      "id": "r12",
+      "team": "b",
+      "x": 40,
+      "y": 28,
+      "label": "12"
+     },
+     {
+      "id": "r13",
+      "team": "b",
+      "x": 52,
+      "y": 10,
+      "label": "13"
+     },
+     {
+      "id": "n3",
+      "team": "a",
+      "x": 50,
+      "y": 26,
+      "label": "3"
+     },
+     {
+      "id": "n4",
+      "team": "a",
+      "x": 64,
+      "y": 42,
+      "label": "4"
+     },
+     {
+      "id": "r14",
+      "team": "b",
+      "x": 62,
+      "y": 24,
+      "label": "14"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 88,
+      "y": 46,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b2",
+      "x": 36.6,
+      "y": 44.6
+     },
+     {
+      "id": "b13",
+      "x": 52.6,
+      "y": 10.6
+     },
+     {
+      "id": "b4",
+      "x": 64.6,
+      "y": 42.6
+     },
+     {
+      "id": "d1",
+      "x": 27.5,
+      "y": 16
+     },
+     {
+      "id": "d2",
+      "x": 27.5,
+      "y": 26
+     },
+     {
+      "id": "d3",
+      "x": 27.5,
+      "y": 36
+     },
+     {
+      "id": "d4",
+      "x": 72.5,
+      "y": 16
+     },
+     {
+      "id": "d5",
+      "x": 72.5,
+      "y": 26
+     },
+     {
+      "id": "s1",
+      "x": 91,
+      "y": 49.5
+     },
+     {
+      "id": "s2",
+      "x": 86,
+      "y": 50.5
+     }
+    ],
+    "steps": [
+     {
+      "label": "Unten links getroffen: Punkt",
+      "say": "Links unten steht Neon nah am Tor und schießt einfach rein. Auch das zählt jetzt. Das gibt einen Punkt für Team Neon.",
+      "moves": [
+       {
+        "who": "b2",
+        "to": [
+         40.4,
+         53.6
+        ],
+        "type": "pass"
+       },
+       {
+        "who": "r12",
+        "to": [
+         38,
+         38
+        ],
+        "type": "lauf",
+        "delay": 0.4
+       }
+      ]
+     },
+     {
+      "label": "Am Ball bleiben, anderes Tor",
+      "say": "Sofort holt er sich den Ball zurück und dribbelt los, Richtung Tor oben links. Der Rote muss schnell wieder dazwischen.",
+      "moves": [
+       {
+        "who": "n2",
+        "to": [
+         40.4,
+         52.6
+        ],
+        "type": "lauf"
+       },
+       {
+        "who": "n2",
+        "to": [
+         34,
+         40
+        ],
+        "type": "dribbling",
+        "after": true,
+        "ball": "b2"
+       },
+       {
+        "who": "n2",
+        "to": [
+         35,
+         30
+        ],
+        "type": "dribbling",
+        "after": true,
+        "ball": "b2"
+       },
+       {
+        "who": "r12",
+        "to": [
+         37,
+         24
+        ],
+        "type": "lauf",
+        "delay": 0.4
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

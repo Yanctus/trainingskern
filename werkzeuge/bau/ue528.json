@@ -1,0 +1,693 @@
+{
+ "title": "Erst Hütchentor, dann Minitor",
+ "code": "UE-528",
+ "kind": "Spielform",
+ "focuses": [
+  "Dribbling",
+  "Passspiel",
+  "Zusammenspiel"
+ ],
+ "age_groups": [
+  "F-Jugend",
+  "E-Jugend",
+  "D-Jugend"
+ ],
+ "altersbereiche": [
+  "U9-U11"
+ ],
+ "duration_minutes": 15,
+ "players_min": 6,
+ "players_max": 8,
+ "field_size": "20 x 20 m",
+ "description": "Drei gegen drei auf vier Minitore, Team Neon greift oben an, Team Rot unten. In der Mitte stehen vier kleine Hütchentore. Die Minitore sind erst offen, wenn das Team am Ball durch ein Hütchentor gedribbelt oder gepasst hat. Dann gibt ein Treffer einen Punkt, und nach jedem Ballverlust beginnt es von vorn.",
+ "organisation": [
+  "Aufbauen: Ein Feld von 20 mal 20 Metern, oben und unten je zwei Minitore. In der Mitte vier kleine Hütchentore, je 2 Meter breit, wie eine Raute.",
+  "Verteilen: Drei gegen drei, Team Neon greift die Tore oben an, Team Rot die Tore unten. Bei acht Spielern vier gegen vier. Der Trainer steht mit Ersatzbällen am Rand.",
+  "Ablauf: Erst durch ein Hütchentor dribbeln oder passen, beim Pass nimmt ein Mitspieler hinter dem Tor an. Dann sind die Minitore offen. Nach einem Treffer holt sich das andere Team den Ball aus dem Tor und muss selbst erst durch ein Hütchentor.",
+  "Wertung/Wechsel: Jeder Treffer bei offenen Toren gibt einen Punkt. Nach jedem Ballverlust sind die Tore wieder zu. Jüngere: breitere Hütchentore. Stärkere: Fassung zwei."
+ ],
+ "organisation_show": [
+  "lines",
+  "cones",
+  "players",
+  "balls,arrows"
+ ],
+ "coaching_points": [
+  "Kopf hoch: Welches Hütchentor ist frei?",
+  "Hinter dem Tor anbieten, nicht davor",
+  "Tore offen? Sofort Richtung Minitor",
+  "Ball weg? Hütchentore zumachen"
+ ],
+ "materials": [
+  "4 Minitore",
+  "12 Hütchen",
+  "Ersatzbälle",
+  "Leibchen in zwei Farben"
+ ],
+ "access": "abo",
+ "hidden": true,
+ "wartet_auf_ton": true,
+ "say_intro": "Erst Hütchentor, dann Minitor. Drei gegen drei auf vier Minitore, und in der Mitte stehen vier kleine Hütchentore. Erst wenn ein Team durch ein Hütchentor gedribbelt oder gepasst hat, darf es aufs Minitor schießen.",
+ "board": {
+  "lines": [
+   {
+    "type": "rect",
+    "x": 26,
+    "y": 4,
+    "w": 48,
+    "h": 48
+   }
+  ],
+  "goals": [
+   {
+    "x": 38,
+    "y": 4,
+    "side": "top"
+   },
+   {
+    "x": 62,
+    "y": 4,
+    "side": "top"
+   },
+   {
+    "x": 38,
+    "y": 52,
+    "side": "bottom"
+   },
+   {
+    "x": 62,
+    "y": 52,
+    "side": "bottom"
+   }
+  ],
+  "cones": [
+   {
+    "x": 26,
+    "y": 4,
+    "color": "orange"
+   },
+   {
+    "x": 74,
+    "y": 4,
+    "color": "orange"
+   },
+   {
+    "x": 26,
+    "y": 52,
+    "color": "orange"
+   },
+   {
+    "x": 74,
+    "y": 52,
+    "color": "orange"
+   },
+   {
+    "x": 47.6,
+    "y": 19,
+    "color": "orange"
+   },
+   {
+    "x": 52.4,
+    "y": 19,
+    "color": "orange"
+   },
+   {
+    "x": 47.6,
+    "y": 37,
+    "color": "orange"
+   },
+   {
+    "x": 52.4,
+    "y": 37,
+    "color": "orange"
+   },
+   {
+    "x": 40,
+    "y": 25.6,
+    "color": "orange"
+   },
+   {
+    "x": 40,
+    "y": 30.4,
+    "color": "orange"
+   },
+   {
+    "x": 60,
+    "y": 25.6,
+    "color": "orange"
+   },
+   {
+    "x": 60,
+    "y": 30.4,
+    "color": "orange"
+   }
+  ],
+  "players": [
+   {
+    "id": "n2",
+    "team": "a",
+    "x": 30,
+    "y": 30,
+    "label": "2"
+   },
+   {
+    "id": "n3",
+    "team": "a",
+    "x": 50,
+    "y": 35,
+    "label": "3"
+   },
+   {
+    "id": "n4",
+    "team": "a",
+    "x": 66,
+    "y": 38,
+    "label": "4"
+   },
+   {
+    "id": "r12",
+    "team": "b",
+    "x": 50,
+    "y": 9,
+    "label": "12"
+   },
+   {
+    "id": "r13",
+    "team": "b",
+    "x": 40,
+    "y": 48,
+    "label": "13"
+   },
+   {
+    "id": "r14",
+    "team": "b",
+    "x": 59,
+    "y": 22,
+    "label": "14"
+   },
+   {
+    "id": "T",
+    "team": "c",
+    "x": 90,
+    "y": 46,
+    "label": "T"
+   }
+  ],
+  "balls": [
+   {
+    "id": "b1",
+    "x": 30.6,
+    "y": 30.6
+   },
+   {
+    "id": "s1",
+    "x": 93,
+    "y": 49.5
+   },
+   {
+    "id": "s2",
+    "x": 88,
+    "y": 50.5
+   }
+  ],
+  "dims": [
+   {
+    "x1": 26,
+    "y1": 58.6,
+    "x2": 74,
+    "y2": 58.6,
+    "text": "20 m"
+   },
+   {
+    "x1": 82,
+    "y1": 4,
+    "x2": 82,
+    "y2": 52,
+    "text": "20 m"
+   }
+  ],
+  "steps": [
+   {
+    "label": "Minitore noch zu",
+    "say": "Neon hat den Ball, aber die Minitore sind noch zu. Erst muss der Ball durch eins der Hütchentore in der Mitte.",
+    "moves": [
+     {
+      "who": "b1",
+      "to": [
+       50.6,
+       35.6
+      ],
+      "type": "pass",
+      "delay": 1.2
+     },
+     {
+      "who": "r14",
+      "to": [
+       57,
+       25
+      ],
+      "type": "lauf",
+      "delay": 1.4
+     }
+    ]
+   },
+   {
+    "label": "Pass durchs Hütchentor",
+    "say": "Rechts läuft ein Mitspieler hinter das Hütchentor. Der Pass geht hindurch, und er nimmt an. Jetzt sind die Minitore offen.",
+    "moves": [
+     {
+      "who": "n4",
+      "to": [
+       68,
+       27
+      ],
+      "type": "lauf"
+     },
+     {
+      "who": "n4",
+      "to": [
+       68,
+       20
+      ],
+      "type": "lauf",
+      "after": true
+     },
+     {
+      "who": "b1",
+      "to": [
+       68.6,
+       20.6
+      ],
+      "type": "pass",
+      "after": true
+     },
+     {
+      "who": "r14",
+      "to": [
+       62,
+       19
+      ],
+      "type": "lauf",
+      "delay": 1.6
+     }
+    ]
+   },
+   {
+    "label": "Tore offen, Treffer: Punkt",
+    "say": "Er zieht nach oben und schießt ins Minitor. Das gibt einen Punkt für Team Neon.",
+    "moves": [
+     {
+      "who": "n4",
+      "to": [
+       66,
+       12
+      ],
+      "type": "dribbling",
+      "ball": "b1"
+     },
+     {
+      "who": "b1",
+      "to": [
+       62,
+       3
+      ],
+      "type": "pass",
+      "after": true
+     },
+     {
+      "who": "r12",
+      "to": [
+       57,
+       8
+      ],
+      "type": "lauf",
+      "delay": 0.4
+     }
+    ]
+   },
+   {
+    "label": "Rot startet von vorn",
+    "say": "Jetzt holt sich Rot den Ball aus dem Tor. Auch Rot muss erst durch ein Hütchentor, bevor die Tore unten offen sind. Und nach jedem Ballverlust geht's wieder von vorn los.",
+    "moves": [
+     {
+      "who": "r12",
+      "to": [
+       61.4,
+       5.4
+      ],
+      "type": "lauf"
+     },
+     {
+      "who": "r12",
+      "to": [
+       50,
+       12
+      ],
+      "type": "dribbling",
+      "after": true,
+      "ball": "b1"
+     },
+     {
+      "who": "r12",
+      "to": [
+       50,
+       25
+      ],
+      "type": "dribbling",
+      "after": true,
+      "ball": "b1"
+     },
+     {
+      "who": "n3",
+      "to": [
+       44,
+       33
+      ],
+      "type": "lauf",
+      "delay": 2.4
+     }
+    ]
+   }
+  ]
+ },
+ "versions": [
+  {
+   "label": "Steigerung",
+   "say": "Und jetzt die Steigerung: Wer vor dem Abschluss durch zwei verschiedene Hütchentore kommt, dessen Treffer zählt doppelt.",
+   "title": "Zwei Hütchentore, doppelt",
+   "text": "Ein Hütchentor öffnet die Minitore wie gewohnt. Schafft das Team vor dem Abschluss zwei verschiedene Hütchentore, zählt der Treffer doppelt. Das Team entscheidet selbst, ob es schnell schießt oder noch ein Tor mitnimmt.",
+   "board": {
+    "players": [
+     {
+      "id": "n2",
+      "team": "a",
+      "x": 30,
+      "y": 30,
+      "label": "2"
+     },
+     {
+      "id": "n3",
+      "team": "a",
+      "x": 50,
+      "y": 35,
+      "label": "3"
+     },
+     {
+      "id": "n4",
+      "team": "a",
+      "x": 66,
+      "y": 38,
+      "label": "4"
+     },
+     {
+      "id": "r12",
+      "team": "b",
+      "x": 50,
+      "y": 9,
+      "label": "12"
+     },
+     {
+      "id": "r13",
+      "team": "b",
+      "x": 40,
+      "y": 48,
+      "label": "13"
+     },
+     {
+      "id": "r14",
+      "team": "b",
+      "x": 59,
+      "y": 22,
+      "label": "14"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 90,
+      "y": 46,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b1",
+      "x": 30.6,
+      "y": 30.6
+     },
+     {
+      "id": "s1",
+      "x": 93,
+      "y": 49.5
+     },
+     {
+      "id": "s2",
+      "x": 88,
+      "y": 50.5
+     }
+    ],
+    "steps": [
+     {
+      "label": "Erstes Hütchentor links",
+      "say": "Neon dribbelt links durchs Hütchentor. Die Minitore sind jetzt offen, aber er will noch eins mehr.",
+      "moves": [
+       {
+        "who": "n2",
+        "to": [
+         34,
+         28
+        ],
+        "type": "dribbling",
+        "ball": "b1"
+       },
+       {
+        "who": "n2",
+        "to": [
+         46,
+         28
+        ],
+        "type": "dribbling",
+        "after": true,
+        "ball": "b1"
+       },
+       {
+        "who": "r13",
+        "to": [
+         37,
+         38
+        ],
+        "type": "lauf",
+        "delay": 0.6
+       }
+      ]
+     },
+     {
+      "label": "Zweites Tor, Treffer: doppelt",
+      "say": "Gleich weiter durchs Hütchentor oben, und dann Schuss. Zwei verschiedene Hütchentore, das gibt zwei Punkte für Team Neon.",
+      "moves": [
+       {
+        "who": "n2",
+        "to": [
+         50,
+         24
+        ],
+        "type": "dribbling",
+        "ball": "b1"
+       },
+       {
+        "who": "n2",
+        "to": [
+         50,
+         14
+        ],
+        "type": "dribbling",
+        "after": true,
+        "ball": "b1"
+       },
+       {
+        "who": "b1",
+        "to": [
+         38,
+         3
+        ],
+        "type": "pass",
+        "after": true
+       },
+       {
+        "who": "r12",
+        "to": [
+         55,
+         11
+        ],
+        "type": "lauf",
+        "delay": 0.8
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "label": "Steigerung",
+   "say": "Und jetzt die zweite Steigerung: Nur ein Pass durchs Hütchentor öffnet die Minitore. Dribbeln reicht nicht mehr.",
+   "title": "Nur ein Pass öffnet",
+   "text": "Durch ein Hütchentor dribbeln öffnet die Minitore nicht mehr. Der Ball muss durch ein Hütchentor gepasst werden, und ein Mitspieler nimmt dahinter an. Wer den Ball hat, braucht also einen Mitspieler, der sich hinter einem freien Tor anbietet.",
+   "board": {
+    "players": [
+     {
+      "id": "n2",
+      "team": "a",
+      "x": 30,
+      "y": 30,
+      "label": "2"
+     },
+     {
+      "id": "n3",
+      "team": "a",
+      "x": 50,
+      "y": 35,
+      "label": "3"
+     },
+     {
+      "id": "n4",
+      "team": "a",
+      "x": 66,
+      "y": 38,
+      "label": "4"
+     },
+     {
+      "id": "r12",
+      "team": "b",
+      "x": 50,
+      "y": 9,
+      "label": "12"
+     },
+     {
+      "id": "r13",
+      "team": "b",
+      "x": 40,
+      "y": 48,
+      "label": "13"
+     },
+     {
+      "id": "r14",
+      "team": "b",
+      "x": 59,
+      "y": 22,
+      "label": "14"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 90,
+      "y": 46,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b1",
+      "x": 30.6,
+      "y": 30.6
+     },
+     {
+      "id": "s1",
+      "x": 93,
+      "y": 49.5
+     },
+     {
+      "id": "s2",
+      "x": 88,
+      "y": 50.5
+     }
+    ],
+    "steps": [
+     {
+      "label": "Gedribbelt: Tore bleiben zu",
+      "say": "Neon dribbelt links durchs Hütchentor. Das zählt jetzt nicht, die Minitore bleiben zu.",
+      "moves": [
+       {
+        "who": "n2",
+        "to": [
+         34,
+         28
+        ],
+        "type": "dribbling",
+        "ball": "b1"
+       },
+       {
+        "who": "n2",
+        "to": [
+         46,
+         28
+        ],
+        "type": "dribbling",
+        "after": true,
+        "ball": "b1"
+       },
+       {
+        "who": "r13",
+        "to": [
+         37,
+         38
+        ],
+        "type": "lauf",
+        "delay": 0.6
+       }
+      ]
+     },
+     {
+      "label": "Pass durchs Tor, Treffer: Punkt",
+      "say": "Rechts bietet sich ein Mitspieler hinter dem Hütchentor an. Der Pass geht hindurch, die Tore sind offen, und er trifft. Das gibt einen Punkt für Team Neon.",
+      "moves": [
+       {
+        "who": "n4",
+        "to": [
+         68,
+         27
+        ],
+        "type": "lauf"
+       },
+       {
+        "who": "b1",
+        "to": [
+         68.6,
+         27.6
+        ],
+        "type": "pass",
+        "after": true
+       },
+       {
+        "who": "n4",
+        "to": [
+         66,
+         12
+        ],
+        "type": "dribbling",
+        "after": true,
+        "ball": "b1"
+       },
+       {
+        "who": "b1",
+        "to": [
+         62,
+         3
+        ],
+        "type": "pass",
+        "after": true
+       },
+       {
+        "who": "r14",
+        "to": [
+         62,
+         17
+        ],
+        "type": "lauf",
+        "delay": 1.8
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,684 @@
+{
+ "title": "Vier Dribbeltore, 4 gegen 4",
+ "code": "UE-527",
+ "kind": "Spielform",
+ "focuses": [
+  "Dribbling",
+  "1 gegen 1",
+  "Zusammenspiel"
+ ],
+ "age_groups": [
+  "F-Jugend",
+  "E-Jugend",
+  "D-Jugend"
+ ],
+ "altersbereiche": [
+  "U9-U11"
+ ],
+ "duration_minutes": 15,
+ "players_min": 8,
+ "players_max": 10,
+ "field_size": "25 x 25 m",
+ "description": "Vier gegen vier ohne Torwart, im Feld stehen vier Stangentore, eins nahe jeder Seite. Beide Teams dürfen durch jedes Tor dribbeln, aus beiden Richtungen. Ein Punkt zählt nur, wenn der Ball durchs Tor gedribbelt wird, nicht per Pass. Danach bleibt das Team am Ball und sucht ein anderes Tor.",
+ "organisation": [
+  "Aufbauen: Ein Feld von 25 mal 25 Metern. Im Feld vier Stangentore, je 4 Meter breit, eins nahe jeder Seite und schräg versetzt.",
+  "Verteilen: Zwei Teams zu viert, Team Neon und Team Rot, ohne Torwart. Bei zehn Spielern fünf gegen fünf. Der Trainer steht mit Ersatzbällen am Rand.",
+  "Ablauf: Beide Teams dürfen durch jedes der vier Tore dribbeln, aus beiden Richtungen. Ein Pass durchs Tor zählt nicht. Nach einem Punkt bleibt das Team am Ball und sucht das nächste Tor, aber nie zweimal hintereinander dasselbe.",
+  "Wertung/Wechsel: Jedes Dribbling durchs Tor gibt einen Punkt. Spielzeit drei Minuten, dann eine Minute Pause. Jüngere: breitere Tore. Stärkere: Fassung zwei."
+ ],
+ "organisation_show": [
+  "lines",
+  "cones",
+  "players",
+  "balls,arrows"
+ ],
+ "coaching_points": [
+  "Kopf hoch: Welches Tor ist frei?",
+  "Ins freie Tor, nicht ins volle",
+  "Mit Tempo durchs Tor, Ball eng am Fuß",
+  "Ist ein Tor zu, schnell zum nächsten spielen"
+ ],
+ "materials": [
+  "8 Stangen",
+  "4 Hütchen",
+  "Ersatzbälle",
+  "Leibchen in zwei Farben"
+ ],
+ "access": "abo",
+ "hidden": true,
+ "wartet_auf_ton": true,
+ "say_intro": "Vier Dribbeltore, vier gegen vier. Im Feld stehen vier Stangentore, und beide Teams dürfen durch jedes Tor dribbeln. Ein Punkt zählt nur per Dribbling, nicht per Pass.",
+ "board": {
+  "lines": [
+   {
+    "type": "rect",
+    "x": 26,
+    "y": 4,
+    "w": 48,
+    "h": 48
+   }
+  ],
+  "cones": [
+   {
+    "x": 26,
+    "y": 4,
+    "color": "orange"
+   },
+   {
+    "x": 74,
+    "y": 4,
+    "color": "orange"
+   },
+   {
+    "x": 26,
+    "y": 52,
+    "color": "orange"
+   },
+   {
+    "x": 74,
+    "y": 52,
+    "color": "orange"
+   },
+   {
+    "x": 40.2,
+    "y": 14,
+    "color": "orange",
+    "shape": "stange"
+   },
+   {
+    "x": 47.8,
+    "y": 14,
+    "color": "orange",
+    "shape": "stange"
+   },
+   {
+    "x": 64,
+    "y": 18.2,
+    "color": "orange",
+    "shape": "stange"
+   },
+   {
+    "x": 64,
+    "y": 25.8,
+    "color": "orange",
+    "shape": "stange"
+   },
+   {
+    "x": 52.2,
+    "y": 42,
+    "color": "orange",
+    "shape": "stange"
+   },
+   {
+    "x": 59.8,
+    "y": 42,
+    "color": "orange",
+    "shape": "stange"
+   },
+   {
+    "x": 36,
+    "y": 30.2,
+    "color": "orange",
+    "shape": "stange"
+   },
+   {
+    "x": 36,
+    "y": 37.8,
+    "color": "orange",
+    "shape": "stange"
+   }
+  ],
+  "players": [
+   {
+    "id": "n2",
+    "team": "a",
+    "x": 30,
+    "y": 8,
+    "label": "2"
+   },
+   {
+    "id": "n3",
+    "team": "a",
+    "x": 47,
+    "y": 30,
+    "label": "3"
+   },
+   {
+    "id": "n4",
+    "team": "a",
+    "x": 57,
+    "y": 14,
+    "label": "4"
+   },
+   {
+    "id": "n5",
+    "team": "a",
+    "x": 68,
+    "y": 42,
+    "label": "5"
+   },
+   {
+    "id": "r12",
+    "team": "b",
+    "x": 66.5,
+    "y": 11,
+    "label": "12"
+   },
+   {
+    "id": "r13",
+    "team": "b",
+    "x": 33,
+    "y": 24,
+    "label": "13"
+   },
+   {
+    "id": "r14",
+    "team": "b",
+    "x": 58,
+    "y": 37,
+    "label": "14"
+   },
+   {
+    "id": "r15",
+    "team": "b",
+    "x": 44,
+    "y": 48,
+    "label": "15"
+   },
+   {
+    "id": "T",
+    "team": "c",
+    "x": 91,
+    "y": 44,
+    "label": "T"
+   }
+  ],
+  "balls": [
+   {
+    "id": "b1",
+    "x": 47.6,
+    "y": 30.6
+   },
+   {
+    "id": "s1",
+    "x": 94,
+    "y": 47.5
+   },
+   {
+    "id": "s2",
+    "x": 89,
+    "y": 48.5
+   }
+  ],
+  "dims": [
+   {
+    "x1": 26,
+    "y1": 58.6,
+    "x2": 74,
+    "y2": 58.6,
+    "text": "25 m"
+   },
+   {
+    "x1": 82,
+    "y1": 4,
+    "x2": 82,
+    "y2": 52,
+    "text": "25 m"
+   }
+  ],
+  "steps": [
+   {
+    "label": "Neon sucht ein freies Tor",
+    "say": "Neon hat den Ball und sucht ein freies Tor. Oben stellt sich ein Roter davor, also geht der Pass nach rechts.",
+    "moves": [
+     {
+      "who": "r13",
+      "to": [
+       44,
+       19
+      ],
+      "type": "lauf"
+     },
+     {
+      "who": "b1",
+      "to": [
+       57.6,
+       14.6
+      ],
+      "type": "pass",
+      "delay": 2.6
+     },
+     {
+      "who": "r12",
+      "to": [
+       63,
+       11
+      ],
+      "type": "lauf",
+      "delay": 3.0
+     }
+    ]
+   },
+   {
+    "label": "Durchs Tor gedribbelt: Punkt",
+    "say": "Neon nimmt an, zieht nach innen und dribbelt durchs Tor. Das gibt einen Punkt für Team Neon.",
+    "moves": [
+     {
+      "who": "n4",
+      "to": [
+       59,
+       22
+      ],
+      "type": "dribbling",
+      "ball": "b1"
+     },
+     {
+      "who": "n4",
+      "to": [
+       70,
+       22
+      ],
+      "type": "dribbling",
+      "after": true,
+      "ball": "b1"
+     },
+     {
+      "who": "r12",
+      "to": [
+       69,
+       15
+      ],
+      "type": "lauf",
+      "delay": 0.8
+     }
+    ]
+   },
+   {
+    "label": "Am Ball bleiben, nächstes Tor",
+    "say": "Neon bleibt am Ball. Dasselbe Tor zählt jetzt nicht, also geht's zurück in die Mitte und weiter zum Tor auf der anderen Seite.",
+    "moves": [
+     {
+      "who": "n4",
+      "to": [
+       67,
+       30
+      ],
+      "type": "dribbling",
+      "ball": "b1"
+     },
+     {
+      "who": "b1",
+      "to": [
+       47.6,
+       30.6
+      ],
+      "type": "pass",
+      "after": true
+     },
+     {
+      "who": "n3",
+      "to": [
+       42,
+       33
+      ],
+      "type": "dribbling",
+      "after": true,
+      "ball": "b1"
+     },
+     {
+      "who": "r15",
+      "to": [
+       41,
+       40
+      ],
+      "type": "lauf",
+      "delay": 2.6
+     }
+    ]
+   },
+   {
+    "label": "Rot erobert, durchs Tor: Punkt",
+    "say": "Da kommt der Rote dazwischen, erobert den Ball und dribbelt selbst durchs Tor. Das gibt einen Punkt für Team Rot. Jetzt bleibt Rot am Ball und sucht das nächste Tor.",
+    "moves": [
+     {
+      "who": "r15",
+      "to": [
+       30,
+       33.5
+      ],
+      "type": "abnehmen",
+      "ball": "b1"
+     }
+    ]
+   }
+  ]
+ },
+ "versions": [
+  {
+   "label": "Steigerung",
+   "say": "Und jetzt die Steigerung: Mit einer Finte vor dem Tor gibt's zwei Punkte.",
+   "title": "Finte vor dem Tor",
+   "text": "Ein Dribbling durchs Tor gibt einen Punkt. Kommt vorher eine Finte, zum Beispiel ein Übersteiger oder eine Körpertäuschung, gibt es zwei Punkte. So lohnt es sich, den Verteidiger erst auszuspielen.",
+   "board": {
+    "players": [
+     {
+      "id": "n2",
+      "team": "a",
+      "x": 30,
+      "y": 8,
+      "label": "2"
+     },
+     {
+      "id": "n3",
+      "team": "a",
+      "x": 47,
+      "y": 30,
+      "label": "3"
+     },
+     {
+      "id": "n4",
+      "team": "a",
+      "x": 57,
+      "y": 14,
+      "label": "4"
+     },
+     {
+      "id": "n5",
+      "team": "a",
+      "x": 68,
+      "y": 42,
+      "label": "5"
+     },
+     {
+      "id": "r12",
+      "team": "b",
+      "x": 66.5,
+      "y": 11,
+      "label": "12"
+     },
+     {
+      "id": "r13",
+      "team": "b",
+      "x": 33,
+      "y": 24,
+      "label": "13"
+     },
+     {
+      "id": "r14",
+      "team": "b",
+      "x": 58,
+      "y": 37,
+      "label": "14"
+     },
+     {
+      "id": "r15",
+      "team": "b",
+      "x": 44,
+      "y": 48,
+      "label": "15"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 91,
+      "y": 44,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b1",
+      "x": 57.6,
+      "y": 14.6
+     },
+     {
+      "id": "s1",
+      "x": 94,
+      "y": 47.5
+     },
+     {
+      "id": "s2",
+      "x": 89,
+      "y": 48.5
+     }
+    ],
+    "steps": [
+     {
+      "label": "Finte vor dem Tor",
+      "say": "Neon dribbelt aufs Tor zu. Kurz vorher täuscht er nach unten an, und der Rote geht mit.",
+      "moves": [
+       {
+        "who": "n4",
+        "to": [
+         58,
+         21
+        ],
+        "type": "dribbling",
+        "ball": "b1"
+       },
+       {
+        "who": "r12",
+        "to": [
+         62,
+         15
+        ],
+        "type": "lauf",
+        "delay": 0.4
+       },
+       {
+        "who": "r12",
+        "to": [
+         60,
+         27
+        ],
+        "type": "lauf",
+        "after": true
+       }
+      ]
+     },
+     {
+      "label": "Andere Seite, durch: zwei Punkte",
+      "say": "Dann blitzschnell zur anderen Seite und durchs Tor. Mit Finte gibt das zwei Punkte für Team Neon.",
+      "moves": [
+       {
+        "who": "n4",
+        "to": [
+         60,
+         20
+        ],
+        "type": "dribbling",
+        "ball": "b1"
+       },
+       {
+        "who": "n4",
+        "to": [
+         70,
+         22.5
+        ],
+        "type": "dribbling",
+        "after": true,
+        "ball": "b1"
+       },
+       {
+        "who": "r12",
+        "to": [
+         62,
+         30
+        ],
+        "type": "lauf",
+        "delay": 0.6
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "label": "Steigerung",
+   "say": "Und jetzt die zweite Steigerung: Erst drei Pässe im Team, dann darf gedribbelt werden.",
+   "title": "Erst drei Pässe",
+   "text": "Ein Team darf erst durch ein Tor dribbeln, wenn es vorher drei Pässe gespielt hat. Wer den Ball verliert, fängt wieder bei null an. Das Team ohne Ball versucht, die Pässe zu stören und die Tore zuzustellen.",
+   "board": {
+    "players": [
+     {
+      "id": "n2",
+      "team": "a",
+      "x": 30,
+      "y": 8,
+      "label": "2"
+     },
+     {
+      "id": "n3",
+      "team": "a",
+      "x": 47,
+      "y": 30,
+      "label": "3"
+     },
+     {
+      "id": "n4",
+      "team": "a",
+      "x": 57,
+      "y": 14,
+      "label": "4"
+     },
+     {
+      "id": "n5",
+      "team": "a",
+      "x": 68,
+      "y": 42,
+      "label": "5"
+     },
+     {
+      "id": "r12",
+      "team": "b",
+      "x": 66.5,
+      "y": 11,
+      "label": "12"
+     },
+     {
+      "id": "r13",
+      "team": "b",
+      "x": 33,
+      "y": 24,
+      "label": "13"
+     },
+     {
+      "id": "r14",
+      "team": "b",
+      "x": 58,
+      "y": 37,
+      "label": "14"
+     },
+     {
+      "id": "r15",
+      "team": "b",
+      "x": 44,
+      "y": 48,
+      "label": "15"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 91,
+      "y": 44,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b1",
+      "x": 47.6,
+      "y": 30.6
+     },
+     {
+      "id": "s1",
+      "x": 94,
+      "y": 47.5
+     },
+     {
+      "id": "s2",
+      "x": 89,
+      "y": 48.5
+     }
+    ],
+    "steps": [
+     {
+      "label": "Eins, zwei, drei Pässe",
+      "say": "Eins, zwei, drei. Neon zählt laut mit, der dritte Pass kommt in die Mitte zurück.",
+      "moves": [
+       {
+        "who": "b1",
+        "to": [
+         57.6,
+         14.6
+        ],
+        "type": "pass"
+       },
+       {
+        "who": "b1",
+        "to": [
+         68.6,
+         42.6
+        ],
+        "type": "pass",
+        "after": true
+       },
+       {
+        "who": "n4",
+        "to": [
+         60,
+         30
+        ],
+        "type": "lauf",
+        "delay": 0.8
+       },
+       {
+        "who": "b1",
+        "to": [
+         60.6,
+         30.6
+        ],
+        "type": "pass",
+        "after": true
+       }
+      ]
+     },
+     {
+      "label": "Jetzt durchs Tor: Punkt",
+      "say": "Jetzt darf er dribbeln. Er zieht los und dribbelt durchs Tor. Das gibt einen Punkt für Team Neon.",
+      "moves": [
+       {
+        "who": "n4",
+        "to": [
+         60,
+         22
+        ],
+        "type": "dribbling",
+        "ball": "b1"
+       },
+       {
+        "who": "n4",
+        "to": [
+         70,
+         22
+        ],
+        "type": "dribbling",
+        "after": true,
+        "ball": "b1"
+       },
+       {
+        "who": "r12",
+        "to": [
+         69,
+         15
+        ],
+        "type": "lauf",
+        "delay": 0.8
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

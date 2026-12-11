@@ -1,0 +1,723 @@
+{
+ "title": "Einer gegen zwei vom Balldepot",
+ "code": "UE-526",
+ "kind": "Spielform",
+ "focuses": [
+  "Dribbling",
+  "1 gegen 1",
+  "Umschalten"
+ ],
+ "age_groups": [
+  "F-Jugend",
+  "E-Jugend",
+  "D-Jugend"
+ ],
+ "altersbereiche": [
+  "U9-U11"
+ ],
+ "duration_minutes": 15,
+ "players_min": 3,
+ "players_max": 12,
+ "field_size": "20 x 20 m",
+ "description": "Ein Angreifer holt sich einen Ball aus dem Depot in der Mitte und greift eine Seite seiner Wahl an. Auf jeder Seite wartet ein Verteidiger, und ein Tor zählt nur aus der Schusszone. Erobert ein Verteidiger den Ball, hat er fünf Sekunden für ein Kontertor auf der anderen Seite. Nach vier Angriffen rotieren die Rollen.",
+ "organisation": [
+  "Aufbauen: Ein Feld von 20 mal 20 Metern, oben und unten je zwei Minitore, davor eine Schusszone von 5 Metern. In der Mitte liegen vier, fünf Bälle in einem kleinen Hütchenkreis.",
+  "Verteilen: Drei Spieler je Feld. Der Angreifer von Team Neon steht am Depot, in jeder Hälfte wartet ein Verteidiger von Team Rot. Hier siehst du ein Feld, bei mehr Spielern baust du weitere daneben. Der Trainer steht mit Ersatzbällen am Rand.",
+  "Ablauf: Der Angreifer holt sich einen Ball aus dem Depot und dribbelt auf eine Seite seiner Wahl, ein Tor zählt nur aus der Schusszone. Erobert ein Verteidiger den Ball, hat er fünf Sekunden für ein Kontertor auf der anderen Seite. Danach holt sich der Angreifer sofort den nächsten Ball.",
+  "Wertung/Wechsel: Jedes Tor gibt einen Punkt, auch das Kontertor, und jeder zählt für sich. Nach vier Angriffen rotieren die Rollen, keiner wartet. Jüngere: größere Schusszone. Stärkere: Fassung eins."
+ ],
+ "organisation_show": [
+  "lines",
+  "cones",
+  "players",
+  "balls,arrows"
+ ],
+ "coaching_points": [
+  "Seite schnell wählen, dann Tempo",
+  "Den Verteidiger anlaufen, Finte, vorbei",
+  "Erst in die Schusszone, dann flach schießen",
+  "Ball erobert? Sofort ab zur anderen Seite"
+ ],
+ "materials": [
+  "4 Minitore",
+  "13 Hütchen",
+  "5 Bälle pro Feld",
+  "Leibchen in zwei Farben"
+ ],
+ "access": "abo",
+ "hidden": true,
+ "wartet_auf_ton": true,
+ "say_intro": "Einer gegen zwei vom Balldepot. Ein Angreifer, zwei Verteidiger, in der Mitte ein Depot mit Bällen. Der Angreifer sucht sich eine Seite aus und will aus der Schusszone treffen. Hier siehst du ein Feld, bei mehr Spielern baust du weitere daneben.",
+ "board": {
+  "lines": [
+   {
+    "type": "rect",
+    "x": 26,
+    "y": 4,
+    "w": 48,
+    "h": 48
+   },
+   {
+    "type": "line",
+    "x1": 26,
+    "y1": 16,
+    "x2": 74,
+    "y2": 16,
+    "dashed": true
+   },
+   {
+    "type": "line",
+    "x1": 26,
+    "y1": 40,
+    "x2": 74,
+    "y2": 40,
+    "dashed": true
+   }
+  ],
+  "goals": [
+   {
+    "x": 38,
+    "y": 4,
+    "side": "top"
+   },
+   {
+    "x": 62,
+    "y": 4,
+    "side": "top"
+   },
+   {
+    "x": 38,
+    "y": 52,
+    "side": "bottom"
+   },
+   {
+    "x": 62,
+    "y": 52,
+    "side": "bottom"
+   }
+  ],
+  "cones": [
+   {
+    "x": 26,
+    "y": 4,
+    "color": "orange"
+   },
+   {
+    "x": 74,
+    "y": 4,
+    "color": "orange"
+   },
+   {
+    "x": 26,
+    "y": 52,
+    "color": "orange"
+   },
+   {
+    "x": 74,
+    "y": 52,
+    "color": "orange"
+   },
+   {
+    "x": 52,
+    "y": 31.5,
+    "color": "orange"
+   },
+   {
+    "x": 48,
+    "y": 31.5,
+    "color": "orange"
+   },
+   {
+    "x": 46,
+    "y": 28,
+    "color": "orange"
+   },
+   {
+    "x": 48,
+    "y": 24.5,
+    "color": "orange"
+   },
+   {
+    "x": 52,
+    "y": 24.5,
+    "color": "orange"
+   }
+  ],
+  "players": [
+   {
+    "id": "n2",
+    "team": "a",
+    "x": 58.5,
+    "y": 28,
+    "label": "2"
+   },
+   {
+    "id": "r12",
+    "team": "b",
+    "x": 50,
+    "y": 12,
+    "label": "12"
+   },
+   {
+    "id": "r13",
+    "team": "b",
+    "x": 40,
+    "y": 44,
+    "label": "13"
+   },
+   {
+    "id": "T",
+    "team": "c",
+    "x": 90,
+    "y": 46,
+    "label": "T"
+   }
+  ],
+  "balls": [
+   {
+    "id": "b1",
+    "x": 59.1,
+    "y": 28.6
+   },
+   {
+    "id": "d1",
+    "x": 48.3,
+    "y": 26.6
+   },
+   {
+    "id": "d2",
+    "x": 48.3,
+    "y": 29.4
+   },
+   {
+    "id": "d3",
+    "x": 51,
+    "y": 28
+   },
+   {
+    "id": "s1",
+    "x": 93,
+    "y": 49.5
+   },
+   {
+    "id": "s2",
+    "x": 88,
+    "y": 50.5
+   }
+  ],
+  "dims": [
+   {
+    "x1": 26,
+    "y1": 58.6,
+    "x2": 74,
+    "y2": 58.6,
+    "text": "20 m"
+   },
+   {
+    "x1": 82,
+    "y1": 4,
+    "x2": 82,
+    "y2": 52,
+    "text": "20 m"
+   },
+   {
+    "x1": 21,
+    "y1": 4,
+    "x2": 21,
+    "y2": 16,
+    "text": "5 m"
+   }
+  ],
+  "steps": [
+   {
+    "label": "Ball aus dem Depot, Seite wählen",
+    "say": "Der Angreifer hat sich einen Ball aus dem Depot geholt und wählt eine Seite, hier oben. Dort wartet der Verteidiger in seiner Hälfte.",
+    "moves": [
+     {
+      "who": "n2",
+      "to": [
+       60,
+       20
+      ],
+      "type": "dribbling",
+      "ball": "b1"
+     },
+     {
+      "who": "r12",
+      "to": [
+       55,
+       13.5
+      ],
+      "type": "lauf",
+      "delay": 0.4
+     }
+    ]
+   },
+   {
+    "label": "Vorbei und geschossen: Punkt",
+    "say": "Er geht vorbei, ist in der Schusszone und schießt. Das gibt einen Punkt für den Angreifer.",
+    "moves": [
+     {
+      "who": "n2",
+      "to": [
+       66,
+       13
+      ],
+      "type": "dribbling",
+      "bend": -2,
+      "ball": "b1"
+     },
+     {
+      "who": "b1",
+      "to": [
+       62,
+       2.5
+      ],
+      "type": "pass",
+      "after": true
+     },
+     {
+      "who": "r12",
+      "to": [
+       60,
+       11.5
+      ],
+      "type": "lauf",
+      "delay": 0.5
+     }
+    ]
+   },
+   {
+    "label": "Nächster Ball, jetzt nach unten",
+    "say": "Sofort holt er sich den nächsten Ball aus dem Depot. Diesmal geht's nach unten, und dort kommt ihm der andere Verteidiger entgegen.",
+    "moves": [
+     {
+      "who": "n2",
+      "to": [
+       57,
+       27.4
+      ],
+      "type": "lauf"
+     },
+     {
+      "who": "n2",
+      "to": [
+       50.4,
+       27.4
+      ],
+      "type": "lauf",
+      "after": true
+     },
+     {
+      "who": "n2",
+      "to": [
+       56,
+       28
+      ],
+      "type": "dribbling",
+      "after": true,
+      "ball": "d3"
+     },
+     {
+      "who": "n2",
+      "to": [
+       57,
+       35
+      ],
+      "type": "dribbling",
+      "after": true,
+      "ball": "d3"
+     },
+     {
+      "who": "r13",
+      "to": [
+       56,
+       40.5
+      ],
+      "type": "lauf",
+      "delay": 2.6
+     }
+    ]
+   },
+   {
+    "label": "Erobert: fünf Sekunden Konter",
+    "say": "Der Verteidiger erobert den Ball. Jetzt hat er fünf Sekunden und dribbelt sofort zur anderen Seite.",
+    "moves": [
+     {
+      "who": "r13",
+      "to": [
+       48,
+       36
+      ],
+      "type": "abnehmen",
+      "ball": "d3"
+     },
+     {
+      "who": "r13",
+      "to": [
+       40,
+       26
+      ],
+      "type": "dribbling",
+      "after": true,
+      "ball": "d3"
+     },
+     {
+      "who": "r13",
+      "to": [
+       40,
+       15
+      ],
+      "type": "dribbling",
+      "after": true,
+      "ball": "d3"
+     },
+     {
+      "who": "n2",
+      "to": [
+       45,
+       36
+      ],
+      "type": "lauf",
+      "delay": 1.2
+     }
+    ]
+   },
+   {
+    "label": "Kontertor: Punkt, nächster Ball",
+    "say": "Er schießt aus der Schusszone. Auch das gibt einen Punkt, für den Verteidiger. Dann holt der Angreifer sofort den nächsten Ball, und nach vier Angriffen wird gewechselt.",
+    "moves": [
+     {
+      "who": "d3",
+      "to": [
+       38,
+       2.5
+      ],
+      "type": "pass"
+     },
+     {
+      "who": "n2",
+      "to": [
+       58,
+       33
+      ],
+      "type": "lauf",
+      "delay": 2.4
+     }
+    ]
+   }
+  ]
+ },
+ "versions": [
+  {
+   "label": "Steigerung",
+   "say": "Und jetzt die Steigerung: Beide Verteidiger dürfen überall verteidigen. Jetzt ist es ein echtes eins gegen zwei.",
+   "title": "Echtes eins gegen zwei",
+   "text": "Die Verteidiger sind nicht mehr an ihre Hälfte gebunden. Greift der Angreifer oben an, kommt der zweite Verteidiger von hinten dazu. Der Angreifer muss schnell entscheiden und die Lücke zwischen den beiden finden.",
+   "board": {
+    "players": [
+     {
+      "id": "n2",
+      "team": "a",
+      "x": 58.5,
+      "y": 28,
+      "label": "2"
+     },
+     {
+      "id": "r12",
+      "team": "b",
+      "x": 50,
+      "y": 12,
+      "label": "12"
+     },
+     {
+      "id": "r13",
+      "team": "b",
+      "x": 40,
+      "y": 44,
+      "label": "13"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 90,
+      "y": 46,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b1",
+      "x": 59.1,
+      "y": 28.6
+     },
+     {
+      "id": "d1",
+      "x": 48.3,
+      "y": 26.6
+     },
+     {
+      "id": "d2",
+      "x": 48.3,
+      "y": 29.4
+     },
+     {
+      "id": "d3",
+      "x": 51,
+      "y": 28
+     },
+     {
+      "id": "s1",
+      "x": 93,
+      "y": 49.5
+     },
+     {
+      "id": "s2",
+      "x": 88,
+      "y": 50.5
+     }
+    ],
+    "steps": [
+     {
+      "label": "Beide kommen",
+      "say": "Der Angreifer geht nach oben. Der Verteidiger oben kommt entgegen, und der von unten läuft von hinten mit.",
+      "moves": [
+       {
+        "who": "n2",
+        "to": [
+         60,
+         21
+        ],
+        "type": "dribbling",
+        "ball": "b1"
+       },
+       {
+        "who": "r12",
+        "to": [
+         55,
+         14
+        ],
+        "type": "lauf",
+        "delay": 0.3
+       },
+       {
+        "who": "r13",
+        "to": [
+         56,
+         33
+        ],
+        "type": "lauf",
+        "delay": 0.6
+       }
+      ]
+     },
+     {
+      "label": "Durch die Lücke: Punkt",
+      "say": "Er zieht schnell nach außen, an beiden vorbei, und schießt aus der Schusszone. Das gibt einen Punkt für den Angreifer.",
+      "moves": [
+       {
+        "who": "n2",
+        "to": [
+         67,
+         18
+        ],
+        "type": "dribbling",
+        "ball": "b1"
+       },
+       {
+        "who": "n2",
+        "to": [
+         67,
+         12
+        ],
+        "type": "dribbling",
+        "after": true,
+        "ball": "b1"
+       },
+       {
+        "who": "b1",
+        "to": [
+         62,
+         2.5
+        ],
+        "type": "pass",
+        "after": true
+       },
+       {
+        "who": "r12",
+        "to": [
+         60,
+         15
+        ],
+        "type": "lauf",
+        "delay": 0.5
+       },
+       {
+        "who": "r13",
+        "to": [
+         61,
+         24
+        ],
+        "type": "lauf",
+        "delay": 0.5
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "label": "Steigerung",
+   "say": "Und jetzt die zweite Steigerung: Der Angreifer hat nur acht Sekunden, vom Depot bis zum Schuss.",
+   "title": "Acht Sekunden bis zum Schuss",
+   "text": "Sobald der Ball aus dem Depot ist, zählt der Trainer laut bis acht. Bis dahin muss der Schuss aus der Schusszone kommen, sonst gibt es keinen Punkt. Der Angreifer wählt schnell eine Seite und geht mit Tempo auf den Verteidiger zu.",
+   "board": {
+    "players": [
+     {
+      "id": "n2",
+      "team": "a",
+      "x": 58.5,
+      "y": 28,
+      "label": "2"
+     },
+     {
+      "id": "r12",
+      "team": "b",
+      "x": 50,
+      "y": 12,
+      "label": "12"
+     },
+     {
+      "id": "r13",
+      "team": "b",
+      "x": 40,
+      "y": 44,
+      "label": "13"
+     },
+     {
+      "id": "T",
+      "team": "c",
+      "x": 90,
+      "y": 46,
+      "label": "T"
+     }
+    ],
+    "balls": [
+     {
+      "id": "b1",
+      "x": 59.1,
+      "y": 28.6
+     },
+     {
+      "id": "d1",
+      "x": 48.3,
+      "y": 26.6
+     },
+     {
+      "id": "d2",
+      "x": 48.3,
+      "y": 29.4
+     },
+     {
+      "id": "d3",
+      "x": 51,
+      "y": 28
+     },
+     {
+      "id": "s1",
+      "x": 93,
+      "y": 49.5
+     },
+     {
+      "id": "s2",
+      "x": 88,
+      "y": 50.5
+     }
+    ],
+    "steps": [
+     {
+      "label": "Der Trainer zählt mit",
+      "say": "Der Trainer zählt laut mit. Der Angreifer wählt sofort die Seite unten und dribbelt mit Tempo los.",
+      "moves": [
+       {
+        "who": "T",
+        "type": "ruf",
+        "text": "Eins, zwei …",
+        "delay": 0.2
+       },
+       {
+        "who": "n2",
+        "to": [
+         58,
+         33
+        ],
+        "type": "dribbling",
+        "delay": 0.6,
+        "ball": "b1"
+       },
+       {
+        "who": "n2",
+        "to": [
+         44,
+         36
+        ],
+        "type": "dribbling",
+        "after": true,
+        "ball": "b1"
+       },
+       {
+        "who": "r13",
+        "to": [
+         45,
+         41
+        ],
+        "type": "lauf",
+        "delay": 1.2
+       }
+      ]
+     },
+     {
+      "label": "Bei sechs geschossen: Punkt",
+      "say": "Bei sechs ist er in der Schusszone und schießt. Das gibt einen Punkt für den Angreifer.",
+      "moves": [
+       {
+        "who": "T",
+        "type": "ruf",
+        "text": "Sechs!",
+        "delay": 0.3
+       },
+       {
+        "who": "n2",
+        "to": [
+         38,
+         43
+        ],
+        "type": "dribbling",
+        "delay": 0.3,
+        "ball": "b1"
+       },
+       {
+        "who": "b1",
+        "to": [
+         38,
+         53.6
+        ],
+        "type": "pass",
+        "after": true
+       },
+       {
+        "who": "r13",
+        "to": [
+         42,
+         46
+        ],
+        "type": "lauf",
+        "delay": 0.5
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}
