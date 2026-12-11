@@ -715,9 +715,6 @@ Geändert: 26 Einheiten (33 Tafeln, nur `dims`): UE-005 012 015 018 021 027 032 
 126 184 226 362 377 404 490. Alle zurückgelesen, 0 Abweichungen. Danach Prüfung über alle 554: keine Lücken-Stücke, keine zu
 dicht stehenden Zahlen mehr. Angesehen: 20 Tafeln in 2D, 10 in 3D (u. a. UE-045, 015, 033, 062, 098, 111, 120, 123, 404).
 
-Nebenbei gefunden (nicht geändert): In 39 sichtbaren Einheiten stehen Schritt-Texte wie „Die Acht spielt …“ im Bild, und in
-157 sichtbaren Einheiten sagt der Sprechtext „Spieler acht“. Beides verstößt gegen die Sprachregel. Bildtexte lassen sich
-ohne Ton ändern; der Sprechtext bräuchte neues Einsprechen – nur mit Normans OK.
 
 ## Athletik in den E-Plänen (11.12.2026)
 
@@ -730,3 +727,18 @@ Geprüft: Saisonplan E-Jugend (42 Trainings) und 8 Wochen Grundlagen (16 Trainin
   UE-052 „Spielaufbau 3 gegen 2“ (Wochenthema Zusammenspiel, U9-U11, eingesprochen, im Plan noch nicht verwendet).
   Zurückgelesen: richtig, andere Blöcke unverändert.
 - Sonst höchstens eine Übung mit Sprint-Anteil pro Training, meist im Üben-Block.
+
+## Bildtexte nach Sprachregel (11.12.2026)
+
+Norman: „kannst gerne machen“. Schritt-Überschriften im Bild (`label`) und Steigerungs-Texte (`versions.N.text`) ohne
+„die Acht“ und ohne „Spieler acht“ umgeschrieben: Positionsname nur, wo die Rolle echt ist (der Sechser, der Achter, der Neuner,
+der Zehner, Innen-/Außenverteidiger), sonst Rolle oder Ort („der Partner“, „der Nächste“, „der Verteidiger“, „Pass nach außen“).
+Ausnahmen mit Absicht: UE-020 „Zahlenkette“ (Spielidee sind die Nummern) heißt jetzt „Nummer 1 spielt auf Nummer 2“;
+UE-368 nennt die gerufene Zahl in Anführungszeichen („Trainer ruft „Drei““).
+Geändert: 242 Texte in 127 sichtbaren Einheiten (Runde 1: 116 Texte „Die Acht …“ in 47 Einheiten; Runde 2: 126 Texte
+„Spieler acht“ in 80 Einheiten). Alle zurückgelesen, 0 Abweichungen, keine anderen Felder geändert. Danach in allen sichtbaren
+Einheiten kein Bildtext mit „die Acht“ oder „Spieler acht“ mehr.
+Ton bleibt gültig: Die Aufnahmen hängen nur am Sprechtext (`say`), der ist unverändert (geprüft: `audio` aller 554 gleich).
+Nicht geändert: gesprochener Text („Spieler acht“ in 157 sichtbaren Einheiten, bräuchte neues Einsprechen) sowie
+Aufbau-Texte (`organisation`, 34 Einheiten), Beschreibungen (`description`, 7) und `progression` (1) mit „Spieler acht“ –
+nur mit Normans OK.
