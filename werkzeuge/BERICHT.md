@@ -700,3 +700,15 @@ Kein sauberer Platz (bleibt ohne): UE-029, 071 (zu schmale Streifen nebeneinande
 ohne Platz), 319, 444. UE-433 und 466: Maßlinie „45 × 65 m“ bzw. „55 × 65 m“ passt in der Reihenfolge nicht zur
 Zeichnung (breiter als hoch) – nicht angefasst, sollte jemand ansehen.
 Neue Einheiten bemaßen Zonen gleich mit (Regel in anleitung/START_E_SPIELFORMEN.md).
+
+## Athletik in den E-Plänen (11.12.2026)
+
+Frage Norman: Sind Athletik-Übungen in der E-Jugend noch doppelt drin?
+Geprüft: Saisonplan E-Jugend (42 Trainings) und 8 Wochen Grundlagen (16 Trainings), alle Blöcke.
+- Keine Übung kommt in einem Plan zweimal vor.
+- Es gibt keinen eigenen Athletik-Plan; Athletik steckt nur als Schwerpunkt (Schnelligkeit, Kondition, Koordination) in Übungen.
+- Ein Training hatte zwei Sprint-Übungen hintereinander: E-Saison W19 (Üben UE-141 Pendelsprints und Flanke,
+  Spielform 2 UE-142 Sprint um den Dummy, 2 gegen 2, beginnt mit einem Wettlauf). Spielform 2 getauscht gegen
+  UE-052 „Spielaufbau 3 gegen 2“ (Wochenthema Zusammenspiel, U9-U11, eingesprochen, im Plan noch nicht verwendet).
+  Zurückgelesen: richtig, andere Blöcke unverändert.
+- Sonst höchstens eine Übung mit Sprint-Anteil pro Training, meist im Üben-Block.
