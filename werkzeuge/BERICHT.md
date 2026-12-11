@@ -767,10 +767,12 @@ Umgeschrieben auf Rolle oder Position: 50 Aufbau-Sätze, 5 Beschreibungen, 3 Bil
 Hochgeladen nur die geänderten Listenplätze (`organisation.N`). Alle 554 zurückgelesen: 0 Abweichungen,
 kein sichtbarer Text mehr mit „Spieler + Zahl“, Ton (`audio`, `say_intro`) unverändert.
 
-Noch offen (nicht beauftragt): Bildtitel, die Spieler nur mit der Nummer nennen, z. B. „6 passt auf 7“ (UE-005 bis
-UE-015), „Zwei spielt auf Fünf“ (UE-018), „Zehn auf Acht“ (UE-017), „Pass zur Vier“ (UE-001), „Steil auf Acht“ (UE-171),
-„Neun kommt, Zehn geht“ (UE-352), „Zwei läuft an, Acht sichert“ (UE-314). Rund 60 Titel; Zähl- und Rufspiele
-(UE-020 Nummernfolge, UE-046, UE-335, UE-368) sind gewollt und bleiben.
+Bildtitel mit bloßen Nummern (Norman: „klar mach das“): 62 Titel und ein Fassungstext in 24 Einheiten umgeschrieben
+(UE-001 005 006 008 009 011 012 015 017 018 034 052 059 061 169 171 314 315 346 352 369 371 388 389), z. B.
+„6 passt auf 7“ → „Neon spielt den ersten Pass“, „Steil auf Acht“ → „Steil auf den Achter“, „Pass zur Vier“ → „Pass zur
+nächsten Gruppe“. Titel höchstens 47 Zeichen (bisher längster Titel 49). Zurückgelesen: 0 Abweichungen, Ton unverändert.
+Bewusst geblieben: Zähl- und Rufspiele (UE-020 Nummernfolge, UE-046, UE-335, UE-368, UE-397 „Trainer ruft zwölf“),
+Passzählen („Pass eins und zwei“), UE-260 „Acht oben“ (gemeint ist die Laufacht).
 
 runden.js für UE-525…535: weiter offen. Am 11.12.2026 erneut versucht, die Base44-Sandbox meldet wieder
 „out of integration credits“. Die Zeilen stehen oben im Abschnitt der neuen Spielformen.
