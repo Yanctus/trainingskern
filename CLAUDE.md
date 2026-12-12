@@ -82,7 +82,7 @@ Der Nutzer ist Norman (Vereinskern). Der App-Code liegt in Base44, nicht in dies
   kein Wettlauf, kein Duell nacheinander); 16 Übungen von Spielform auf Übungsform umgestellt. UE-497 heißt „Linie erobern zu zweit“
   (4 Sätze warten auf Neueinsprechen).
 - Neue Spielformen U9-U11 (11.12.2026): UE-525…UE-535 eingesprochen und sichtbar, in den Plänen eingebaut
-  (11 im Saisonplan E, 2 in „8 Wochen Grundlagen“). Offen: runden.js-Zeilen eintragen (App-Code, Liste in BERICHT.md).
+  (11 im Saisonplan E, 2 in „8 Wochen Grundlagen“). Rundenkarten in runden.js eingetragen (12.12.2026, Checkpoint 6b1cec58…).
   Nächster freier Code: UE-536.
 - Maßlinien (11.12.2026): eckige Felder zeigen Länge und Breite (96 Einheiten ergänzt; ohne Platz „100 × 65 m“ auf einer Linie).
   regeln.py meldet eine einzelne Maßlinie.

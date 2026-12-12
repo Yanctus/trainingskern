@@ -615,7 +615,7 @@ Annahmen, die Norman beim Einsprechen prüfen sollte:
 - UE-534 Hilf im Nachbarfeld: Ohne Schusszonen zählt ein Treffer von überall; nach einem Treffer dribbelt das andere Team im selben Feld an. field_size „2 Felder je 20 x 20 m“, Maßlinien 40 m / 20 m. Ein Sichtkegel in Fassung 2.
 - UE-535 Drei Teams, eine Ruhezone: Neuer Ball nach Treffer kommt vom Trainer in die Ruhezone. Ausball = Ballgewinn für das verteidigende Team. Holt sich der Angreifer den Ball vorher zurück, greift er weiter an. Fassung 2: wer länger als drei Sekunden bleibt, verliert den Ball an das Team dieser Seite.
 
-Zeilen für `src/lib/runden.js` (App-Code, noch nicht eingetragen, weil die Base44-Sandbox gerade kein Guthaben hat):
+Zeilen für `src/lib/runden.js` (App-Code; eingetragen am 12.12.2026, Checkpoint 6b1cec58ba33ddedeb3c2d26, wirkt nach Veröffentlichen in Base44):
 
 ```js
   "UE-525": { ablauf: "Alle Paare spielen gleichzeitig eins gegen eins, jeder nur gegen seinen Partner, Neon auf die Tore oben, Rot auf die Tore unten", punkte: "Jeder Treffer gibt einen Punkt, nach Tor oder Aus holt der andere sofort einen neuen Ball vom Rand", wechsel: "Nach einer Minute neuer Partner" },
@@ -774,5 +774,5 @@ nächsten Gruppe“. Titel höchstens 47 Zeichen (bisher längster Titel 49). Zu
 Bewusst geblieben: Zähl- und Rufspiele (UE-020 Nummernfolge, UE-046, UE-335, UE-368, UE-397 „Trainer ruft zwölf“),
 Passzählen („Pass eins und zwei“), UE-260 „Acht oben“ (gemeint ist die Laufacht).
 
-runden.js für UE-525…535: weiter offen. Am 11.12.2026 erneut versucht, die Base44-Sandbox meldet wieder
-„out of integration credits“. Die Zeilen stehen oben im Abschnitt der neuen Spielformen.
+runden.js für UE-525…535: erledigt am 12.12.2026. Alle 11 Zeilen eingetragen, eslint 0 Fehler, Build fehlerfrei,
+Font-Prüfung ohne Fund, Checkpoint 6b1cec58ba33ddedeb3c2d26 (Commit 55c23c0). Wirkt erst, wenn Norman in Base44 veröffentlicht.
