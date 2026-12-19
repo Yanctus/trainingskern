@@ -43,10 +43,11 @@ export function ComparePage() {
   const [sel, setSel] = useState<string | null>(null);
   const [adding, setAdding] = useState(false);
   const [buying, setBuying] = useState<Evaluation | null>(null);
+  const [applying, setApplying] = useState<Purchase | null>(null);
   const run = useRun();
   const purchase = useAct((v: { id: string; mode: 'simulate' | 'apply' }) => api(`/characters/${characterId}/candidates/${v.id}/purchase`, { body: { mode: v.mode } }), { onDone: () => setBuying(null) });
   const del = useAct((id: string) => api(`/candidates/${id}`, { method: 'DELETE' }));
-  const applySim = useAct((id: string) => api(`/purchases/${id}/apply`, { method: 'POST' }));
+  const applySim = useAct((id: string) => api(`/purchases/${id}/apply`, { method: 'POST' }), { onDone: () => setApplying(null) });
   const delPurchase = useAct((id: string) => api(`/purchases/${id}`, { method: 'DELETE' }));
   return (
     <Page title="Item-Vergleich" sub="Stelle Angebote deinem ausgerüsteten Item gegenüber: alle Wertänderungen, Anforderungen, Passung zum Ziel-Build und eine begründete Kaufempfehlung. „Kauf simulieren“ ändert deine Ausrüstung nicht."
@@ -58,7 +59,7 @@ export function ComparePage() {
         {(d) => {
           const ranked = d.ranking.map((id) => d.results.find((r) => r.candidateId === id)!).filter(Boolean);
           const current = ranked.find((r) => r.candidateId === sel) ?? ranked[0];
-          if (!ranked.length) return <Panel><Empty icon={<ShoppingCart />} title="Noch keine Kandidaten" action={<Button variant="primary" icon={<Plus />} onClick={() => setAdding(true)}>Kandidat hinzufügen</Button>}>Füge ein oder mehrere Angebote ein, um sie mit deiner Ausrüstung zu vergleichen.</Empty></Panel>;
+          if (!ranked.length) return <Panel title="Angebote im Vergleich"><Empty icon={<ShoppingCart />} title="Noch keine Kandidaten" action={<Button icon={<Plus />} onClick={() => setAdding(true)}>Kandidat hinzufügen</Button>}>Füge ein oder mehrere Angebote ein, um sie mit deiner Ausrüstung zu vergleichen.</Empty></Panel>;
           return (
             <>
               <Panel title={`Angebote im Vergleich (${ranked.length})`} flush tip="Sortiert nach Empfehlung, dann nach Punktwert. Der Punktwert misst den Abbau offener Bedarfe abzüglich neu gerissener Lücken – Schaden fließt nicht ein.">
@@ -66,13 +67,13 @@ export function ComparePage() {
                   <thead><tr><th>Kandidat</th><th>Slot</th><th>Empfehlung</th><th className="r">Punkte</th><th className="r">Preis</th><th>Wichtigste Änderungen</th><th><span className="sr-only">Aktionen</span></th></tr></thead>
                   <tbody>{ranked.map((r) => (
                     <tr key={r.candidateId} className={r.candidateId === current?.candidateId ? 'hl' : ''}>
-                      <td><button type="button" className="btn ghost sm" aria-pressed={r.candidateId === current?.candidateId} onClick={() => setSel(r.candidateId)}><span className={`en rarity-${r.candidate.rarity}`}>{itemTitle(r.candidate)}</span></button>{r.candidateId === d.bestId && <> <Badge tone="gold">bestes Angebot</Badge></>}{r.note && <div className="xs faint">{r.note}</div>}</td>
+                      <td><Button variant="ghost" size="sm" aria-pressed={r.candidateId === current?.candidateId} onClick={() => setSel(r.candidateId)}><span className={`en rarity-${r.candidate.rarity}`}>{itemTitle(r.candidate)}</span></Button>{r.candidateId === d.bestId && <> <Badge tone="gold">bestes Angebot</Badge></>}{r.note && <div className="xs faint">{r.note}</div>}</td>
                       <td className="nowrap">{r.slotLabel}</td>
                       <td><Badge tone={TONE[r.verdict.rating]}>{r.verdict.ratingLabel}</Badge></td>
                       <td className="r num">{fmt(r.verdict.score)}</td>
                       <td className="r num nowrap">{fmtPrice(r.price)}</td>
-                      <td><span className="chips">{[...r.deltas].sort((x, y) => Math.abs(y.delta) - Math.abs(x.delta)).slice(0, 4).map((x) => <span key={x.key} className="chip"><span className="en">{x.label}</span><Delta value={x.delta} higherIsBetter={x.higherIsBetter} /></span>)}</span></td>
-                      <td className="r"><Button size="sm" variant="ghost" iconOnly icon={<Trash2 />} onClick={() => run(del.mutateAsync(r.candidateId), 'Kandidat entfernt.')}>Kandidat entfernen</Button></td>
+                      <td><span className="chips">{[...r.deltas].sort((x, y) => Math.abs(y.delta) - Math.abs(x.delta)).slice(0, 4).map((x) => <span key={x.key} className="chip"><span className="en" lang="en">{x.label}</span><Delta value={x.delta} higherIsBetter={x.higherIsBetter} /></span>)}</span></td>
+                      <td className="r"><Button size="sm" variant="ghost" iconOnly icon={<Trash2 />} onClick={() => run(del.mutateAsync(r.candidateId), 'Kandidat gelöscht.')}>Kandidat löschen</Button></td>
                     </tr>
                   ))}</tbody>
                 </table></div>
@@ -91,18 +92,18 @@ export function ComparePage() {
           );
         }}
       </Query>
-      <Panel title="Simulierte Käufe" tip="Hier siehst du, was du probeweise „gekauft“ hast. Erst „Übernehmen“ ändert deine gespeicherte Ausrüstung.">
+      <Panel title="Simulierte Käufe" tip="Hier siehst du, was du probeweise „gekauft“ hast. Erst „Als gekauft anlegen“ ändert deine gespeicherte Ausrüstung.">
         <Query q={hist}>
           {(h) => {
             const sims = h.purchases.filter((p) => p.simulated && !p.applied);
             return sims.length ? (
               <ul className="list">{sims.map((p) => (
                 <li key={p.id} className="row between">
-                  <span><strong className="en">{p.itemName}</strong> <span className="xs faint">{p.slot ? boot.slots.find((s) => s.id === p.slot)?.label ?? p.slot : ''} · {fmtPrice(p.price)} · simuliert {fmtDate(p.createdAt)}</span></span>
-                  <span className="row tight"><Button size="sm" busy={applySim.isPending} onClick={() => run(applySim.mutateAsync(p.id), 'Kauf übernommen – Item ist jetzt ausgerüstet.')}>Übernehmen</Button><Button size="sm" variant="ghost" iconOnly icon={<Trash2 />} onClick={() => run(delPurchase.mutateAsync(p.id), 'Simulation gelöscht.')}>Simulation löschen</Button></span>
+                  <span><strong className="en" lang="en">{p.itemName}</strong> <span className="xs faint">{p.slot ? boot.slots.find((s) => s.id === p.slot)?.label ?? p.slot : ''} · {fmtPrice(p.price)} · simuliert {fmtDate(p.createdAt)}</span></span>
+                  <span className="row tight"><Button size="sm" onClick={() => setApplying(p)}>Als gekauft anlegen</Button><Button size="sm" variant="ghost" iconOnly icon={<Trash2 />} onClick={() => run(delPurchase.mutateAsync(p.id), 'Simulation gelöscht.')}>Simulation löschen</Button></span>
                 </li>
               ))}</ul>
-            ) : <p className="small muted">Keine simulierten Käufe.</p>;
+            ) : <Empty title="Keine simulierten Käufe">„Kauf simulieren“ legt hier einen Eintrag an, ohne deine Ausrüstung zu ändern.</Empty>;
           }}
         </Query>
       </Panel>
@@ -110,6 +111,9 @@ export function ComparePage() {
       <Confirm open={!!buying} onClose={() => setBuying(null)} title="Kauf übernehmen?" confirmLabel="Ausrüsten und in die Kaufhistorie eintragen" busy={purchase.isPending} onConfirm={() => buying && run(purchase.mutateAsync({ id: buying.candidateId!, mode: 'apply' }), 'Item ausgerüstet und Kauf eingetragen.')}>
         <p>„{buying ? itemTitle(buying.candidate) : ''}“ ersetzt das Item in {buying?.slotLabel}. Die App kauft nichts – bestätige nur, wenn du das Item im Spiel tatsächlich erworben hast.</p>
         {buying?.price && <p className="small muted">Eingetragener Preis: {fmtPrice(buying.price)}</p>}
+      </Confirm>
+      <Confirm open={!!applying} onClose={() => setApplying(null)} title="Als gekauft anlegen?" confirmLabel="Anlegen" busy={applySim.isPending} onConfirm={() => applying && run(applySim.mutateAsync(applying.id), 'Item angelegt.')}>
+        {applying && <p>„{applying.itemName}“ ersetzt das Item im Slot {boot.slots.find((s) => s.id === applying.slot)?.label ?? applying.slot ?? '–'}. Die App kauft nichts – sie übernimmt nur, was du im Spiel gekauft hast.</p>}
       </Confirm>
     </Page>
   );

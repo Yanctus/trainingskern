@@ -22,8 +22,8 @@ export function DiffView({ diff }: { diff: C.StateDiff }) {
               <strong>{c.slotLabel}:</strong>{' '}
               {c.type === 'added' && <>neu <span className="en up">{c.after?.name}</span></>}
               {c.type === 'removed' && <><span className="en down">{c.before?.name}</span> entfernt</>}
-              {c.type === 'replaced' && <><span className="en">{c.before?.name}</span> → <span className="en gold">{c.after?.name}</span></>}
-              {c.type === 'modified' && <><span className="en">{c.after?.name}</span> verändert</>}
+              {c.type === 'replaced' && <><span className="en" lang="en">{c.before?.name}</span> → <span className="en gold">{c.after?.name}</span></>}
+              {c.type === 'modified' && <><span className="en" lang="en">{c.after?.name}</span> verändert</>}
               {c.modChanges.length > 0 && <span className="muted en xs"> ({c.modChanges.slice(0, 4).map((m) => `${m.change === 'added' ? '+' : m.change === 'removed' ? '−' : '~'} ${m.text}`).join(' · ')}{c.modChanges.length > 4 ? ' …' : ''})</span>}
             </li>
           ))}
@@ -41,7 +41,7 @@ function ResultView({ r }: { r: ImportResult }) {
       <div className="row tight"><Badge tone="gold">Erkannt: {r.kindLabel}</Badge>{r.fetchedAt && <Badge>API-Stand: {fmtDate(r.fetchedAt)}{r.fromCache ? ' (Cache)' : ''}{r.stale ? ' · veraltet' : ''}</Badge>}</div>
       {r.message && <Note tone="warn">{r.message}</Note>}
       {r.warnings.map((w, i) => <Note key={i} tone="warn">{w}</Note>)}
-      {r.character && <p className="small">Charakter: <strong>{r.character.name}</strong> · Level {r.character.level} <span className="en">{r.character.ascendancy || r.character.className}</span> · {r.character.items.length} Items · {r.character.skills.length} Skills</p>}
+      {r.character && <p className="small">Charakter: <strong>{r.character.name}</strong> · Level {r.character.level} <span className="en" lang="en">{r.character.ascendancy || r.character.className}</span> · {r.character.items.length} Items · {r.character.skills.length} Skills</p>}
       {r.diff && <DiffView diff={r.diff} />}
       {r.items && r.items.length > 0 && !r.character && <div className="grid auto">{r.items.map((x, i) => <div className="panel" key={i}><div className="panel-body"><div className="item-slot">{x.slot ?? 'Slot unbestimmt'}</div><ItemSheet item={x.item} /></div></div>)}</div>}
     </div>

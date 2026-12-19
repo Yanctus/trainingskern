@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Send, Trash2 } from 'lucide-react';
 import { api, useAct, useCharQuery, type AiStatus, type ChatCard, type ChatMessage, type PendingAction } from './api.ts';
-import { Badge, Button, Delta, Meter, Note, Query, fmt, fmtDate, useRun } from './ui.tsx';
+import { Badge, Button, Confirm, Delta, Meter, Note, Query, currency, fmt, fmtDate, useRun } from './ui.tsx';
 import { EvaluationView, RecCard, TradeFilterView, VerdictBox } from './game.tsx';
 
 const SUGGESTIONS = ['Was sollte ich als Nächstes verbessern?', 'Warum fehlt mir Spirit?', 'Welche Support Gems fehlen?', 'Kann ich T15 laufen?', 'Was ist mein größtes defensives Problem?', 'Erstelle ein XP-Farming-Setup.', 'Welches Upgrade lohnt sich für maximal 20 Divine?', 'Vergleiche meine beiden Ringe.'];
@@ -32,19 +32,19 @@ function CardBody({ card, pendingIds }: { card: ChatCard; pendingIds: Set<string
   const d = card.data;
   switch (card.type) {
     case 'recommendations': return <div className="stack tight">{(d as any[]).map((r, i) => <RecCard key={r.id} rec={r} rank={i + 1} compact />)}{!d.length && <p className="muted">Keine offenen Empfehlungen.</p>}</div>;
-    case 'evaluation': return d ? <div className="stack tight"><VerdictBox v={d.verdict} /><div className="chips">{(d.deltas as any[]).slice(0, 8).map((x) => <span key={x.key} className="chip"><span className="en">{x.label}</span><Delta value={x.delta} higherIsBetter={x.higherIsBetter} /></span>)}</div></div> : null;
+    case 'evaluation': return d ? <div className="stack tight"><VerdictBox v={d.verdict} /><div className="chips">{(d.deltas as any[]).slice(0, 8).map((x) => <span key={x.key} className="chip"><span className="en" lang="en">{x.label}</span><Delta value={x.delta} higherIsBetter={x.higherIsBetter} /></span>)}</div></div> : null;
     case 'tradeFilter': return <TradeFilterView view={d} />;
     case 'pendingAction': return <PendingCard action={d.action} done={!pendingIds.has(d.action.id)} />;
     case 'overview': return (
       <div className="stack tight">
-        {(d.resistances as any[]).map((r) => <Meter key={r.key} label={r.label} value={r.total} target={r.cap} unit="%" tone={r.key.replace('Res', '')} />)}
+        {(d.resistances as any[]).map((r) => <Meter key={r.key} label={r.label} value={r.total} target={r.cap} unit=" %" tone={r.key.replace('Res', '')} />)}
         {d.spirit && <Meter label="Spirit" value={d.spirit.available} target={d.spirit.reserved} tone="spirit" />}
       </div>
     );
     case 'skills': return <ul className="bullets">{(d as any[]).slice(0, 8).map((i, n) => <li key={n}>{i.text}</li>)}{!d.length && <li>Keine offenen Punkte.</li>}</ul>;
-    case 'leveling': return <div className="stack tight"><p>Empfohlen: <strong className="en">Waystone Tier {d.recommendedTier}</strong> · {d.waystone.tabletSlots} Tablet-Slot(s)</p><ul className="bullets">{(d.tablets as any[]).map((t) => <li key={t.slot} className="en">{t.name}</li>)}</ul></div>;
+    case 'leveling': return <div className="stack tight"><p>Empfohlen: <strong className="en" lang="en">Waystone Tier {d.recommendedTier}</strong> · {d.waystone.tabletSlots} Tablet-Slot(s)</p><ul className="bullets">{(d.tablets as any[]).map((t) => <li key={t.slot} className="en" lang="en">{t.name}</li>)}</ul></div>;
     case 'farming': return <div className="stack tight"><p>{d.goal}</p><p className="small en">Waystones Tier {d.waystone.tierMin}–{d.waystone.tierMax} · {(d.tablets as any[]).map((t) => t.name).join(' · ')}</p></div>;
-    case 'budget': return <ul className="bullets">{(d.entries as any[]).filter((e) => e.included).map((e) => <li key={e.recommendationId}>{e.title} – bis <span className="num">{fmt(e.amount)}</span> {d.ref}</li>)}</ul>;
+    case 'budget': return <ul className="bullets">{(d.entries as any[]).filter((e) => e.included).map((e) => <li key={e.recommendationId}>{e.title} – bis <span className="num">{fmt(e.amount)}</span> {currency(d.ref)}</li>)}</ul>;
     default: return null;
   }
 }
@@ -70,7 +70,8 @@ export function ChatPanel({ characterId, seed, compact }: { characterId: string;
   const [text, setText] = useState('');
   const run = useRun();
   const send = useAct((t: string) => api(`/characters/${characterId}/chat`, { body: { text: t } }));
-  const clear = useAct(() => api(`/characters/${characterId}/chat`, { method: 'DELETE' }));
+  const [clearing, setClearing] = useState(false);
+  const clear = useAct(() => api(`/characters/${characterId}/chat`, { method: 'DELETE' }), { onDone: () => setClearing(false) });
   const logRef = useRef<HTMLUListElement>(null);
   const count = q.data?.messages.length ?? 0;
   useEffect(() => { logRef.current?.scrollTo({ top: logRef.current.scrollHeight }); }, [count, send.isPending]);
@@ -95,7 +96,7 @@ export function ChatPanel({ characterId, seed, compact }: { characterId: string;
                   <li className="stack tight">
                     <Note>{d.ai.configured && d.ai.enabled
                       ? <>Der Assistent nutzt die Claude API ({d.ai.model}). Zahlen stammen immer aus der Berechnungslogik der App – Claude erklärt und berät.</>
-                      : <>Ohne Claude-API-Schlüssel antwortet ein lokaler Regel-Assistent auf feste Fragetypen. Frei formulierte Fragen beantwortet der Assistent, sobald du unter <Link to="/einstellungen">Einstellungen</Link> einen Schlüssel hinterlegst.</>}
+                      : <>Ohne Claude-API-Schlüssel antwortet der lokale Assistent (Regeln) auf feste Fragetypen. Frei formulierte Fragen beantwortet der Assistent, sobald du unter <Link to="/einstellungen">Einstellungen</Link> einen Schlüssel hinterlegst.</>}
                     </Note>
                   </li>
                 )}
@@ -111,8 +112,11 @@ export function ChatPanel({ characterId, seed, compact }: { characterId: string;
         <label className="sr-only" htmlFor={`chat-input-${compact ? 'dock' : 'page'}`}>Frage an den Assistenten</label>
         <textarea id={`chat-input-${compact ? 'dock' : 'page'}`} className="textarea" rows={compact ? 2 : 3} value={text} placeholder="Frage stellen oder Item-Text einfügen …" onChange={(e) => setText(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); submit(text); } }} />
         <Button type="submit" variant="primary" iconOnly icon={<Send />} busy={send.isPending} disabled={!text.trim()}>Senden</Button>
-        {count > 0 && <Button variant="ghost" iconOnly icon={<Trash2 />} busy={clear.isPending} onClick={() => run(clear.mutateAsync(), 'Verlauf gelöscht.')}>Verlauf löschen</Button>}
+        {count > 0 && <Button variant="ghost" iconOnly icon={<Trash2 />} onClick={() => setClearing(true)}>Verlauf löschen</Button>}
       </form>
+      <Confirm open={clearing} title="Verlauf löschen?" confirmLabel="Verlauf löschen" danger busy={clear.isPending} onClose={() => setClearing(false)} onConfirm={() => run(clear.mutateAsync(), 'Verlauf gelöscht.')}>
+        <p>Alle Nachrichten dieses Charakters werden gelöscht. Offene Vorschläge des Assistenten verfallen dabei.</p>
+      </Confirm>
     </div>
   );
 }

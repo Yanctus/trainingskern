@@ -10,16 +10,22 @@ import { TOOLS, runTool, type Card } from './tools.ts';
 
 export const AI_SECRET = 'anthropic.apiKey';
 
+/**
+ * Zugang aus der Umgebung des Servers: API-Schlüssel bzw. Token als Variable oder – mit EXILE_CLAUDE_LOGIN=1 –
+ * die Anmeldung aus `ant auth login`, die das SDK ohne Argumente selbst findet.
+ */
+const envCredentials = () => Boolean(process.env.ANTHROPIC_API_KEY || process.env.ANTHROPIC_AUTH_TOKEN || process.env.ANTHROPIC_PROFILE || process.env.EXILE_CLAUDE_LOGIN === '1');
+
 export function aiStatus(): { configured: boolean; enabled: boolean; source: 'stored' | 'environment' | 'none'; model: string } {
   const s = R.getSettings();
-  const source = hasSecret(AI_SECRET) ? 'stored' : process.env.ANTHROPIC_API_KEY || process.env.ANTHROPIC_AUTH_TOKEN ? 'environment' : 'none';
+  const source = hasSecret(AI_SECRET) ? 'stored' : envCredentials() ? 'environment' : 'none';
   return { configured: source !== 'none', enabled: s.aiEnabled, source, model: s.aiModel };
 }
 
 function client(): Anthropic {
   const stored = getSecret(AI_SECRET);
   if (stored) return new Anthropic({ apiKey: stored });
-  if (process.env.ANTHROPIC_API_KEY || process.env.ANTHROPIC_AUTH_TOKEN) return new Anthropic();
+  if (envCredentials()) return new Anthropic();
   throw new HttpError(409, 'Kein Claude-API-Schlüssel hinterlegt.');
 }
 

@@ -55,7 +55,7 @@ export function OptimizerPage() {
           return (
             <>
               <div className="grid side">
-                <Panel title="Offene Bedarfe deines Charakters" tip="Daraus leitet der Optimizer die Gewichte ab: Was stärker fehlt, zählt mehr. Blocker (z. B. fehlender Spirit für einen Skill) haben Vorrang.">
+                <Panel title="Offene Bedarfe deines Charakters" tip="Daraus leitet der Gear-Optimizer die Gewichte ab: Was stärker fehlt, zählt mehr. Blocker (z. B. fehlender Spirit für einen Skill) haben Vorrang.">
                   {a.optimizer.needs.length ? (
                     <div className="table-wrap"><table className="table">
                       <thead><tr><th>Bedarf</th><th className="r">Lücke</th><th className="r">Gewicht</th><th>Warum</th></tr></thead>

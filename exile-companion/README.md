@@ -1,0 +1,150 @@
+# Exile Companion
+
+Persönlicher Build-, Gear-, Trading- und Endgame-Assistent für **Path of Exile 2**. Die App läuft lokal auf deinem Rechner, rechnet deterministisch mit deinen eigenen Daten und sagt offen, was exakt, was berechnet, was geschätzt und was unbekannt ist.
+
+Oberfläche auf Deutsch; Item-Namen, Skills, Modifikatoren und Trade-Filter bleiben englisch.
+
+> Kein offizielles Produkt von Grinding Gear Games. Die App automatisiert keine Spielaktionen, kauft nichts, greift nicht in den Spielclient oder dessen Speicher ein und nutzt keine undokumentierten privaten Schnittstellen.
+
+## Starten
+
+Voraussetzung: Node.js ab 22.13 (für das eingebaute `node:sqlite`).
+
+```bash
+npm install
+```
+
+```bash
+npm run build
+```
+
+```bash
+npm start
+```
+
+Danach im Browser `http://127.0.0.1:4317` öffnen. Ohne Charakter bietet die Startseite den **Demo-Modus** an – ein klar gekennzeichneter Beispielcharakter, mit dem sich jede Funktion ausprobieren lässt.
+
+Für die Entwicklung (Server mit Neustart bei Änderungen, Oberfläche auf Port 5173):
+
+```bash
+npm run dev
+```
+
+Prüfungen:
+
+```bash
+npm test
+```
+
+```bash
+npm run typecheck
+```
+
+### Umgebungsvariablen (alle optional)
+
+| Variable | Wirkung |
+|---|---|
+| `PORT` | Port des Servers (Standard 4317) |
+| `EXILE_HOST` | Adresse, an die der Server bindet (Standard `127.0.0.1`) |
+| `EXILE_DATA_DIR` | Ordner für Datenbank und Schlüsseldatei (Standard `apps/server/data`) |
+| `EXILE_SECRET_KEY` | 32 Byte, Base64 – ersetzt die lokal erzeugte Schlüsseldatei für gespeicherte Zugangsdaten |
+| `ANTHROPIC_API_KEY` | Zugang zur Claude API, falls kein Schlüssel in den Einstellungen hinterlegt ist |
+| `EXILE_CLAUDE_LOGIN=1` | Nutzt die Anmeldung aus `ant auth login` (siehe unten) |
+
+### KI-Assistent (optional)
+
+Ohne Zugang zur Claude API antwortet ein **lokaler, regelbasierter Assistent**: Er erkennt die gängigen Fragen („Was ist mein sinnvollstes Upgrade?“, „Warum fehlt mir Spirit?“, „Welche Items für 20 Divine?“ …) und antwortet direkt aus der Berechnungslogik. Mit Zugang formuliert Claude die Antworten und liest Screenshots aus; die Zahlen kommen weiterhin aus den Werkzeugen der App.
+
+Zugang einrichten – eine der drei Möglichkeiten:
+
+1. In der App unter **Einstellungen → KI-Assistent** einen API-Schlüssel hinterlegen (wird verschlüsselt gespeichert und nie wieder angezeigt).
+2. `ant auth login` ausführen und den Server mit `EXILE_CLAUDE_LOGIN=1 npm start` starten.
+3. `ANTHROPIC_API_KEY` in der Umgebung des Servers setzen.
+
+Mit Claude gehen deine Frage und die dafür nötigen Charakterdaten an die Claude API. Ohne Zugang verlässt nichts deinen Rechner.
+
+## Was die App kann
+
+| Bereich | Inhalt |
+|---|---|
+| Dashboard | Stammdaten, Werte mit Herkunftskennzeichen, fehlende Resistenzen/Attribute/Spirit, Top-3-Upgrades, Build-Fortschritt, To-do-Liste |
+| Mein Charakter | Import (Item-Text, Path-of-Building-Export, JSON der offiziellen API, App-Export, Datei), manuelle Eingabe, Screenshots, „Charakter aktualisieren“ mit Änderungserkennung |
+| Equipment | alle Slots inkl. Weapon Sets, Charms, Jewels, Flasks; Modifikator-Stufen, Auswirkung je Item, Tauschen, gespeicherte Stände |
+| Ziel-Build | PoB-Import, Link als Referenz, manuelle Ziel-Builds; Vergleich je Slot mit Übergangs-Hinweisen |
+| Gear-Optimizer | Bewertung nach offenem Bedarf statt nach Stufenhöhe; Grund, Priorität, Mindestverbesserung, Nachteile, Kosten-Obergrenze, Trade-Filter |
+| Trade-Suche | Freitext → Filter (AND/COUNT/gewichtet, Budget, Level, Base, Rarity, Corrupted); Suchprofile |
+| Item-Vergleich | aktuell gegen Kandidaten, mehrere Angebote, Kaufempfehlung, „Kauf simulieren“ |
+| Skills & Support Gems | Abgleich mit Ziel-Build, Spirit, Attribute, Weapon-Set-Zuordnung, To-dos |
+| Leveling / Farming | Waystone-Tier nach XP-Formel und Defensive, Tablets, Warnungen je Build, zehn Farming-Strategien, eigene Vorlagen |
+| Budget | Bestand, Kurse mit Quelle und Stand, Upgrade-Plan innerhalb des Budgets, Kaufhistorie |
+| KI-Assistent | Chat mit Zugriff auf die App-Werkzeuge; Änderungen an der Ausrüstung nur als Vorschlag mit Bestätigung |
+| Historie | jeder Stand mit erkannten Änderungen, Wiederherstellen |
+| Einstellungen | Trade-Link-Modus, KI, offizielle API, Datenquellen, Spielversion und Regeln, Demo |
+
+## Ehrlichkeit der Zahlen
+
+Jeder Wert trägt eine Herkunft:
+
+- **exakt** – aus dem Spiel, einem Import oder von dir eingetragen
+- **berechnet** – aus exakten Werten und den Modifikatoren deiner Items abgeleitet
+- **geschätzt** – beruht auf Annahmen (z. B. fehlende Multiplikatoren)
+- **unbekannt** – keine belastbare Grundlage; es wird nichts geraten
+
+Daraus folgt:
+
+- **Keine DPS-Werte.** Eine Schadenssimulation (Skills, Passivbaum, Gegnerwerte) ist nicht Teil der App. Offensive Verbesserungen erscheinen als Summen der betroffenen Modifikatoren.
+- **Keine erfundenen Preise.** Preise stammen von dir oder aus einer Quelle mit Zeitstempel. Die „Kosten-Obergrenze“ einer Empfehlung ist ein Limit für deine Suche, abgeleitet aus deinem Budget – keine Marktschätzung.
+- **Keine Live-Angebote.** Die App erstellt Filter; gesucht und gekauft wird von dir auf der offiziellen Handelsseite.
+- **Fortschritt als erfüllte Kriterien** („3 von 4“), nicht als Prozentzahl.
+
+## Datenquellen und ihr Prüfstand
+
+| Quelle | Nutzung | Prüfstand |
+|---|---|---|
+| Spieldaten aus [Path of Building (PoE2)](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2) | Modifikatoren mit Stufen, Basen, Gems, Trade-Stat-IDs; lokal eingebunden | aus dem Quellcode erzeugt, in Tests geprüft |
+| Manuell importierte Daten | Item-Text, PoB-Export, JSON, Screenshots, Handeingabe | immer verfügbar |
+| Offizielle Path-of-Exile-API (OAuth, PKCE) | Charakterliste und Charakterdaten | nach Dokumentation umgesetzt; **nicht live getestet** – setzt eine eigene, bei GGG registrierte Client-ID voraus |
+| poe.ninja Economy API | Wechselkurse der Währungen | standardmäßig aus; Abruf und Antwortformat der Currency-Übersicht am 19.12.2026 live geprüft; jede Antwort wird gegen ein Schema geprüft, sonst wird nichts übernommen |
+| Offizielle Handelsseite | Öffnen der Suchseite deiner Liga | vorbefüllte Links sind **nicht offiziell dokumentiert**, nicht live geprüft und deshalb standardmäßig aus; die Filter stehen immer zum Übertragen daneben |
+| Patch Notes / Regeln | Resistenz-Caps, Charm-Slots, Waystones, Tablets, XP-Formel | je Regel ein Beleg-Status: belegt, Drittquelle oder widersprüchlich; in den Einstellungen änderbar |
+| Claude API | Formulierung der Assistenten-Antworten, Screenshot-Auswertung | optional |
+
+Abrufe von Online-Quellen laufen über einen gemeinsamen Baustein mit Zwischenspeicher, Mindestabstand zwischen Anfragen, Auswertung der Rate-Limit-Header und verständlichen Fehlermeldungen. Fällt eine Quelle aus, arbeitet die App mit den lokalen Daten weiter.
+
+Spieldaten neu erzeugen (lädt den aktuellen Stand von Path of Building):
+
+```bash
+npm run gamedata:build
+```
+
+## Aufbau
+
+```
+packages/core       Berechnungslogik ohne Ein-/Ausgabe: Item-Parser, Werte, Vergleich, Optimizer,
+                    Trade-Filter, Budget, Fortschritt, Leveling, Farming, Importformate, Demo-Daten
+packages/gamedata   Spieldaten als JSON + Erzeugungsskript
+apps/server         Express-API auf 127.0.0.1, SQLite (node:sqlite), Dienste, Quell-Adapter,
+                    OAuth, verschlüsselte Zugangsdaten, Assistent (Claude oder lokale Regeln)
+apps/web            React-Oberfläche; spricht nur mit /api
+```
+
+Die KI ersetzt die Berechnungslogik nicht: Der Assistent ruft dieselben Funktionen auf wie die Oberfläche und erklärt deren Ergebnis. Die Werkzeug-Schleife läuft im eigenen Server, damit Charakterdaten lokal bleiben und Änderungen erst nach deiner Bestätigung gespeichert werden.
+
+### Gespeicherte Modelle
+
+Users, Characters, CharacterSnapshots, Builds, EquippedItems, ItemModifiers, Skills, SupportGems, PassiveTrees, UpgradeRecommendations, TradeSearchProfiles, FarmingStrategies, CurrencyBudgets, PurchaseHistory, GameVersions, DataSources – dazu Kandidaten für den Item-Vergleich, Kurse, Anhänge (Screenshots), Chatverlauf, offene Bestätigungen und ein Zwischenspeicher für Online-Abrufe.
+
+Daten sind nach Spielversion, Patch und Liga versioniert; Regeln lassen sich je Version ändern und zurücksetzen.
+
+### Sicherheit
+
+- Der Server bindet nur an `127.0.0.1` und prüft die Herkunft von Anfragen an `/api`.
+- API-Schlüssel und OAuth-Zugänge liegen mit AES-256-GCM verschlüsselt in der lokalen Datenbank; die Oberfläche erfährt nur, ob etwas hinterlegt ist.
+- Die Kontaktangabe für den User-Agent der offiziellen API trägst du selbst ein; sie wird nur dorthin gesendet.
+
+## Grenzen
+
+- Jewels, Charms und Flasks werden angezeigt und verwaltet, vom Optimizer aber nicht automatisch bewertet.
+- Der Passivbaum wird als Knotenliste und Notiz gespeichert, nicht simuliert.
+- Clear Speed und Schaden gehen als deine eigene Einschätzung in Leveling- und Farming-Empfehlungen ein.
+- Einige Endgame-Regeln (Waystone-Tier → Area Level, Tablet-Slots) stammen aus Drittquellen oder sind widersprüchlich belegt; sie sind in den Einstellungen so gekennzeichnet und dort korrigierbar.

@@ -1,5 +1,5 @@
 // Skills & Support Gems: Skills pflegen, gegen Ziel-Build und Anforderungen prüfen, konkrete To-do-Liste.
-import { useEffect, useState } from 'react';
+import { useEffect, useId, useState } from 'react';
 import { AlertTriangle, CircleAlert, Info, Plus, Save, Trash2 } from 'lucide-react';
 import type * as C from '@exile/core';
 import { api, useAct, useAnalysis, type Analysis } from '../api.ts';
@@ -12,13 +12,13 @@ const SEV = { critical: { tone: 'down' as const, label: 'Kritisch', icon: <Circl
 
 function GemField({ label, value, onChange, support }: { label: string; value: string; onChange: (v: string) => void; support: boolean }) {
   const [opts, setOpts] = useState<{ name: string }[]>([]);
-  const id = `gems-${support ? 's' : 'a'}`;
+  const id = useId();
   useEffect(() => {
     if (value.trim().length < 2) return;
     const t = setTimeout(() => api(`/gems?q=${encodeURIComponent(value)}&support=${support ? 1 : 0}`).then(setOpts, () => {}), 200);
     return () => clearTimeout(t);
   }, [value, support]);
-  return <><TextField label={label} value={value} onChange={onChange} list={`${id}-${label}`} /><datalist id={`${id}-${label}`}>{opts.map((o) => <option key={o.name} value={o.name} />)}</datalist></>;
+  return <><TextField label={label} value={value} onChange={onChange} list={id} /><datalist id={id}>{opts.map((o) => <option key={o.name} value={o.name} />)}</datalist></>;
 }
 
 function Editor({ a }: { a: Analysis }) {
@@ -30,7 +30,7 @@ function Editor({ a }: { a: Analysis }) {
   const run = useRun();
   const save = useAct(() => api(`/characters/${characterId}/skills`, { method: 'PUT', body: { skills: list.filter((s) => s.name.trim()).map((s) => ({ id: s.id, name: s.name.trim(), level: s.level, quality: s.quality, supportSlots: s.supportSlots, weaponSet: s.weaponSet, enabled: s.enabled, isMain: s.isMain, supports: s.supports.filter((n) => n.trim()).map((name) => ({ name: name.trim() })) })) } }), { onDone: () => setDirty(false) });
   return (
-    <Panel title="Deine Skills" actions={<>{dirty && <Badge tone="warn">Ungespeichert</Badge>}<Button size="sm" icon={<Plus />} onClick={() => { setList([...list, { id: `s${Date.now()}`, name: '', level: 1, quality: 0, supportSlots: 2, weaponSet: 'both', enabled: true, isMain: false, supports: [], spiritCost: 0, req: '' }]); setDirty(true); }}>Skill hinzufügen</Button><Button size="sm" variant="primary" icon={<Save />} busy={save.isPending} disabled={!dirty} onClick={() => run(save.mutateAsync(), 'Skills gespeichert.')}>Speichern</Button></>}>
+    <Panel title="Deine Skills" actions={<>{dirty && <Badge tone="warn">Ungespeicherte Änderungen</Badge>}<Button size="sm" icon={<Plus />} onClick={() => { setList([...list, { id: `s${Date.now()}`, name: '', level: 1, quality: 0, supportSlots: 2, weaponSet: 'both', enabled: true, isMain: false, supports: [], spiritCost: 0, req: '' }]); setDirty(true); }}>Skill hinzufügen</Button><Button size="sm" variant="primary" icon={<Save />} busy={save.isPending} disabled={!dirty} onClick={() => run(save.mutateAsync(), 'Skills gespeichert.')}>Speichern</Button></>}>
       <div className="stack">
         {list.map((s, i) => (
           <div className="panel" key={s.id}>
@@ -51,7 +51,7 @@ function Editor({ a }: { a: Analysis }) {
                 <Checkbox label="Haupt-Skill" checked={!!s.isMain} onChange={(isMain) => upd(i, { isMain })} />
                 <span className="grow" />
                 {s.spiritCost > 0 && <Badge tone="gold">Spirit {s.spiritCost}</Badge>}
-                {s.req && <Badge><span className="en">Requires {s.req}</span></Badge>}
+                {s.req && <Badge><span className="en" lang="en">Requires {s.req}</span></Badge>}
               </div>
             </div>
           </div>
@@ -76,12 +76,12 @@ export function SkillsPage() {
             <>
               <div className="grid side">
                 <Panel title="To-do-Liste" tip="Aus den Prüfungen unten abgeleitet, nach Dringlichkeit sortiert.">
-                  {todos.length ? <ol className="stack tight">{todos.map((t, i) => <li key={i} className="todo"><span className={`prio-dot ${t.severity === 'critical' ? 'critical' : 'high'}`} aria-hidden /><div><div className="small"><strong>{t.todo}</strong></div><div className="xs muted">{t.text}</div></div></li>)}</ol> : <Empty title="Alles erledigt">Keine offenen Punkte bei Skills und Support Gems.</Empty>}
+                  {todos.length ? <ul className="stack tight">{todos.map((t, i) => <li key={i} className="todo"><span className={`prio-dot ${t.severity === 'critical' ? 'critical' : 'high'}`} aria-hidden /><div className="grow"><div className="small"><strong>{t.todo}</strong></div><div className="xs muted">{t.text}</div></div></li>)}</ul> : <Empty title="Alles erledigt">Keine offenen Punkte bei Skills und Support Gems.</Empty>}
                 </Panel>
-                <Panel title="Spirit & Attribute">
+                <Panel title="Attribute & Spirit">
                   <div className="stack">
-                    <Meter label="Spirit" value={sp.available} target={sp.reserved} tone={sp.missing > 0 ? 'spirit' : undefined} right={sp.available == null ? 'unbekannt' : `${fmt(sp.available)} / ${fmt(sp.reserved)}`} foot={sp.skills.length ? <span className="en">{sp.skills.map((s) => `${s.name} ${s.cost}`).join(' + ')}</span> : 'Keine persistenten Skills aktiv.'} />
-                    {a.derived.attributes.map((x) => <Meter key={x.key} label={x.label} value={x.current} target={x.required} tone={x.missing > 0 ? 'gold' : undefined} foot={x.driver ? <>Höchste Anforderung: <span className="en">{x.driver}</span></> : 'Keine Anforderung.'} />)}
+                    <Meter label="Spirit" value={sp.available} target={sp.reserved} tone={sp.missing > 0 ? 'spirit' : undefined} right={sp.available == null ? 'unbekannt' : `${fmt(sp.available)} / ${fmt(sp.reserved)}`} foot={sp.skills.length ? <span className="en" lang="en">{sp.skills.map((s) => `${s.name} ${s.cost}`).join(' + ')}</span> : 'Keine persistenten Skills aktiv.'} />
+                    {a.derived.attributes.map((x) => <Meter key={x.key} label={x.label} value={x.current} target={x.required} tone={x.missing > 0 ? 'gold' : undefined} foot={x.driver ? <>Höchste Anforderung: <span className="en" lang="en">{x.driver}</span></> : 'Keine Anforderung.'} />)}
                   </div>
                 </Panel>
               </div>

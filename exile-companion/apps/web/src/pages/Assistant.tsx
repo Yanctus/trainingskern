@@ -18,8 +18,8 @@ export function AssistantPage() {
               <div><Badge tone={claude ? 'gold' : undefined}>{claude ? `Claude · ${ai.model}` : 'Lokaler Assistent (Regeln)'}</Badge></div>
               {claude
                 ? <p className="small muted">Deine Fragen und die dafür nötigen Charakterdaten gehen an die Claude API. Die Antworten stützen sich auf die Werkzeuge der App.</p>
-                : <p className="small muted">Ohne API-Schlüssel antwortet ein regelbasierter Assistent: Er erkennt die gängigen Fragen und antwortet direkt aus der Berechnungslogik. Freie Formulierungen versteht er nur begrenzt. {!ai.configured ? <>Einen Schlüssel hinterlegst du unter <Link to="/einstellungen">Einstellungen</Link>.</> : <>Der KI-Modus ist unter <Link to="/einstellungen">Einstellungen</Link> ausgeschaltet.</>}</p>}
-              <Note>Schlägt der Assistent eine Änderung an deinem Equipment vor, erscheint sie als Vorschlag mit „Übernehmen“ und „Verwerfen“. Ohne deine Bestätigung wird nichts gespeichert.</Note>
+                : <p className="small muted">Ohne API-Schlüssel antwortet der lokale Assistent (Regeln): Er erkennt die gängigen Fragen und antwortet direkt aus der Berechnungslogik. Freie Formulierungen versteht er nur begrenzt. {!ai.configured ? <>Einen Schlüssel hinterlegst du unter <Link to="/einstellungen">Einstellungen</Link>.</> : <>Der KI-Modus ist unter <Link to="/einstellungen">Einstellungen</Link> ausgeschaltet.</>}</p>}
+              <Note>Schlägt der Assistent eine Änderung an deiner Ausrüstung vor, erscheint sie als Vorschlag mit „Bestätigen und ausrüsten“ und „Verwerfen“. Ohne deine Bestätigung wird nichts gespeichert.</Note>
             </div>
           </Panel>
         </div>

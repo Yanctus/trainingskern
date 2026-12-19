@@ -1,4 +1,5 @@
 // API-Client: ein Ort für alle Aufrufe an den lokalen Server, plus die Hooks, die Seiten verwenden.
+import { useEffect, useState } from 'react';
 import { useMutation, useQuery, useQueryClient, type QueryKey } from '@tanstack/react-query';
 import type * as C from '@exile/core';
 
@@ -73,8 +74,23 @@ export const keys = {
 export const useBootstrap = () => useQuery({ queryKey: keys.bootstrap, queryFn: () => api<Bootstrap>('/bootstrap') });
 export const useAnalysis = (id: string) => useQuery({ queryKey: keys.analysis(id), queryFn: () => api<Analysis>(`/characters/${id}/analysis`) });
 /** Lädt Daten eines Charakters; wird nach jeder Änderung am Charakter automatisch erneuert. */
-export function useCharQuery<T>(id: string, name: string, fn: () => Promise<T>, extra: unknown[] = []) {
-  return useQuery({ queryKey: ['character', id, name, ...extra], queryFn: fn });
+export function useCharQuery<T>(id: string, name: string, fn: () => Promise<T>, extra: unknown[] = [], opts: { saves?: boolean } = {}) {
+  // Ändern sich nur die Parameter derselben Abfrage, bleibt das letzte Ergebnis stehen, bis das neue da ist:
+  // Eingabefelder auf der Seite behalten so Fokus und Inhalt.
+  return useQuery({ queryKey: ['character', id, name, ...extra], queryFn: fn,
+    // Abfragen, die ihre Parameter beim Charakter speichern (Ziel-Level, Einschätzung), werden nie aus dem Zwischenspeicher bedient:
+    // sonst bliebe nach dem Zurückwechseln auf einen früheren Wert der zuletzt gesendete gespeichert.
+    ...(opts.saves ? { staleTime: 0, gcTime: 0 } : {}),
+    placeholderData: (prev, prevQuery) => (prevQuery?.queryKey[1] === id && prevQuery.queryKey[2] === name ? prev : undefined) });
+}
+
+/** Gibt einen Wert erst weiter, wenn er sich kurz nicht geändert hat – so lösen Zwischenstände beim Tippen keine Anfrage aus. */
+export function useDebounced<T>(value: T, ms = 350): T {
+  const [v, setV] = useState(value);
+  const key = JSON.stringify(value);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  useEffect(() => { const t = setTimeout(() => setV(value), ms); return () => clearTimeout(t); }, [key, ms]);
+  return v;
 }
 
 /** Änderung mit Fehleranzeige; erneuert danach die Daten des Charakters (und auf Wunsch den Startzustand). */

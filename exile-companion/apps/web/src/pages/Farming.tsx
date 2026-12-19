@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import { Save, Trash2 } from 'lucide-react';
 import type * as C from '@exile/core';
-import { api, useAct, useCharQuery, type TradeView } from '../api.ts';
+import { api, useAct, useCharQuery, useDebounced, type TradeView } from '../api.ts';
 import { useApp } from '../App.tsx';
 import { Badge, Button, Empty, Note, Page, Panel, Query, Tabs, TextArea, TextField, fmt, fmtDate, useRun } from '../ui.tsx';
 import { TradeFilterView } from '../game.tsx';
@@ -27,7 +27,7 @@ function StrategyView({ s, saved }: { s: Strategy; saved?: Template }) {
             <div className="row tight">
               <Badge tone={s.meetsLevel ? 'up' : 'warn'}>Empfohlen ab Level {s.recommendedLevel}{s.meetsLevel ? '' : ' – noch nicht erreicht'}</Badge>
               <Badge>Schwierigkeit: {s.difficulty}</Badge>
-              <Badge tone="ice"><span className="en">Waystone Tier {s.waystone.tierMin}–{s.waystone.tierMax} · Area Level {s.waystone.areaLevel}</span></Badge>
+              <Badge tone="ice"><span className="en" lang="en">Waystone Tier {s.waystone.tierMin}–{s.waystone.tierMax} · Area Level {s.waystone.areaLevel}</span></Badge>
               <Badge>XP-Multiplikator jetzt: {fmt(Math.round(s.xpNow * 100))} %</Badge>
             </div>
             <p className="small muted">{s.levelReason} {s.difficultyWhy}</p>
@@ -46,7 +46,7 @@ function StrategyView({ s, saved }: { s: Strategy; saved?: Template }) {
         <Panel title="Risiken">
           <div className="stack tight">
             <ul className="bullets down">{s.risks.map((r, i) => <li key={i} className="small">{r}</li>)}</ul>
-            {s.warnings.length > 0 && <><div className="item-section-title">Für deinen Build riskante Waystone-Modifikatoren</div><ul className="bullets">{s.warnings.map((w, i) => <li key={i} className="small"><span className="en">{w.mod}</span> <span className="muted">– {w.why}</span></li>)}</ul></>}
+            {s.warnings.length > 0 && <><div className="item-section-title">Für deinen Build riskante Waystone-Modifikatoren</div><ul className="bullets">{s.warnings.map((w, i) => <li key={i} className="small"><span className="en" lang="en">{w.mod}</span> <span className="muted">– {w.why}</span></li>)}</ul></>}
           </div>
         </Panel>
         <Panel title="Atlas-Empfehlungen">
@@ -58,7 +58,7 @@ function StrategyView({ s, saved }: { s: Strategy; saved?: Template }) {
         <div className="stack loose">
           {s.tablets.map((t, i) => (
             <div key={t.slot} className="stack tight">
-              <div className="row tight"><Badge tone="ice">Slot {t.slot}</Badge><strong className="en">{t.name}</strong>{t.unlocked === false && <Badge tone="warn">laut deiner Angabe noch nicht freigeschaltet</Badge>}</div>
+              <div className="row tight"><Badge tone="ice">Slot {t.slot}</Badge><strong className="en" lang="en">{t.name}</strong>{t.unlocked === false && <Badge tone="warn">laut deiner Angabe noch nicht freigeschaltet</Badge>}</div>
               {s.links.tablets[i] && <TradeFilterView view={s.links.tablets[i]!} />}
             </div>
           ))}
@@ -79,7 +79,8 @@ export function FarmingPage() {
   const { characterId, character } = useApp();
   const [assessment, setAssessment] = useState<C.SelfAssessment>(character.assessment);
   const [tab, setTab] = useState('xp');
-  const q = useCharQuery(characterId, 'farming', () => api<Farming>(`/characters/${characterId}/farming`, { body: { assessment } }), [JSON.stringify(assessment)]);
+  const sent = useDebounced(assessment);
+  const q = useCharQuery(characterId, 'farming', () => api<Farming>(`/characters/${characterId}/farming`, { body: { assessment: sent } }), [JSON.stringify(sent)], { saves: true });
   const run = useRun();
   const del = useAct((id: string) => api(`/farming/templates/${id}`, { method: 'DELETE' }), { onDone: () => setTab('xp') });
   return (

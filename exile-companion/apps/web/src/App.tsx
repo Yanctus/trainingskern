@@ -74,6 +74,7 @@ export function App() {
   const [seed, setSeed] = useState<{ text: string; n: number } | null>(null);
   const nav = useNavigate();
   const loc = useLocation();
+  const onAssistantPage = loc.pathname === '/assistent';
   const run = useRun();
   const activate = useAct((id: string) => api(`/characters/${id}/activate`, { method: 'POST' }), { refresh: 'all' });
   const removeDemo = useAct(() => api('/demo', { method: 'DELETE' }), { refresh: 'all', onDone: () => nav('/') });
@@ -96,7 +97,7 @@ export function App() {
         ))}
         <div className="nav-foot">
           <div>Spieldaten: Patch {b.gameVersion.version}</div>
-          <div className="en">{b.gameVersion.league}</div>
+          <div className="en" lang="en">{b.gameVersion.league}</div>
           <div>App {b.appVersion} · läuft lokal</div>
         </div>
       </nav>
@@ -106,7 +107,7 @@ export function App() {
           <div className="demo-banner" role="status">
             <strong>Demo-Modus</strong>
             <span>„{character.name}“ ist ein Beispielcharakter mit erfundener Ausrüstung. Nichts davon stammt aus deinem Account.</span>
-            <Button size="sm" className="push" busy={removeDemo.isPending} onClick={() => run(removeDemo.mutateAsync(), 'Demo-Daten entfernt.')}>Demo beenden</Button>
+            <Button size="sm" className="push" busy={removeDemo.isPending} onClick={() => run(removeDemo.mutateAsync(), 'Demo-Daten entfernt.')}>Demo-Modus beenden</Button>
           </div>
         )}
         <header className="topbar">
@@ -119,7 +120,7 @@ export function App() {
               <Badge>{character.league || b.gameVersion.league}</Badge>
               <div className="grow" />
               <Button icon={<BookOpen />} variant="ghost" onClick={() => nav('/charakter?import=1')}>Importieren</Button>
-              <Button icon={dock ? <X /> : <MessageSquare />} variant={dock ? 'default' : 'primary'} aria-expanded={dock} onClick={() => setDock(!dock)}>{dock ? 'Assistent schließen' : 'Assistent fragen'}</Button>
+              {!onAssistantPage && <Button icon={<MessageSquare />} variant={dock ? 'default' : 'primary'} aria-expanded={dock} onClick={() => setDock(!dock)}>{dock ? 'Assistent ausblenden' : 'Assistent fragen'}</Button>}
             </>
           ) : <><span className="muted small">Noch kein Charakter angelegt</span><div className="grow" /></>}
         </header>
@@ -155,7 +156,7 @@ export function App() {
         </main>
       </div>
 
-      {dock && character && (
+      {dock && character && !onAssistantPage && (
         <aside className="dock" aria-label="KI-Assistent">
           <div className="dock-head">
             <Map size={16} className="gold" aria-hidden />

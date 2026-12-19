@@ -4,7 +4,7 @@ import { Save, Search, Trash2 } from 'lucide-react';
 import type * as C from '@exile/core';
 import { api, useAct, useAnalysis, useCharQuery, type Analysis, type Evaluation, type Snapshot, type TradeView } from '../api.ts';
 import { useApp } from '../App.tsx';
-import { Badge, Button, Confirm, Dialog, Empty, Note, Page, Panel, Query, Stale, Tabs, TextField, fmtDate, price as fmtPrice, useRun } from '../ui.tsx';
+import { Badge, Button, Confirm, Dialog, Empty, ErrorNote, Loading, Note, Page, Panel, Query, Stale, Tabs, TextField, fmtDate, price as fmtPrice, useRun } from '../ui.tsx';
 import { DeltaTable, EvaluationView, ItemCard, ItemInput, ItemSheet, PriceInput, TradeFilterView, draftFromItem, itemInputFilled, itemPayload, priceOf, type ItemInputValue, type PriceDraft } from '../game.tsx';
 
 const CATEGORY_OF = (slot: string) => slot.replace(/\d+$/, '').replace('offhand', 'focus');
@@ -28,6 +28,7 @@ function SlotDialog({ a, slot, label, onClose }: { a: Analysis; slot: string; la
   const annotate = useAct(() => api(`/characters/${characterId}/equipment/${slot}/annotation`, { method: 'PATCH', body: { purchasePrice: priceOf(pp), note: note.trim() || null, marketValue: priceOf(mv) && mvSource.trim() ? { ...priceOf(mv)!, source: mvSource.trim(), at: new Date().toISOString() } : null } }));
   const loadTrade = useAct(() => api<TradeView>(`/characters/${characterId}/trade/from-item`, { body: { slot } }), { refresh: 'none', onDone: setTrade });
   const impact = a.derived.itemImpact[slot] ?? [];
+  const mvMissingSource = priceOf(mv) != null && !mvSource.trim();
   return (
     <Dialog open onClose={onClose} title={label} wide>
       <Tabs label="Ansicht" value={tab} onChange={(t) => { setTab(t); if (t === 'trade' && !trade && item) run(loadTrade.mutateAsync()); }} tabs={[...(item ? [{ id: 'info' as const, label: 'Item & Auswirkung' }] : []), { id: 'swap' as const, label: item ? 'Tauschen' : 'Item eintragen' }, ...(item ? [{ id: 'trade' as const, label: 'Ähnliches Item suchen' }] : [])]} />
@@ -41,7 +42,7 @@ function SlotDialog({ a, slot, label, onClose }: { a: Analysis; slot: string; la
             </div>
           </div>
           <hr className="divider" />
-          <form className="stack" onSubmit={(e) => { e.preventDefault(); run(annotate.mutateAsync(), 'Angaben gespeichert.'); }}>
+          <form className="stack" onSubmit={(e) => { e.preventDefault(); if (!mvMissingSource) run(annotate.mutateAsync(), 'Angaben gespeichert.'); }}>
             <div className="grid c2">
               <div className="stack tight">
                 <PriceInput label="Kaufpreis" value={pp} onChange={setPp} />
@@ -49,14 +50,14 @@ function SlotDialog({ a, slot, label, onClose }: { a: Analysis; slot: string; la
               </div>
               <div className="stack tight">
                 <PriceInput label="Geschätzter Marktwert" value={mv} onChange={setMv} />
-                <TextField label="Quelle des Marktwerts" value={mvSource} onChange={setMvSource} placeholder="z. B. eigene Suche auf der Handelsseite" hint="Pflicht für den Marktwert – ohne Quelle wird keiner gespeichert. Die App schätzt Preise seltener Items nicht selbst." />
+                <TextField label="Quelle des Marktwerts" value={mvSource} onChange={setMvSource} placeholder="z. B. eigene Suche auf der Handelsseite" error={mvMissingSource ? 'Bitte die Quelle nennen – ohne Quelle wird kein Marktwert gespeichert.' : null} hint="Pflicht für den Marktwert – ohne Quelle wird keiner gespeichert. Die App schätzt Preise seltener Items nicht selbst." />
                 {item.marketValue && <span className="small">Gespeichert: {fmtPrice(item.marketValue)} <Stale at={item.marketValue.at} source={item.marketValue.source} /></span>}
               </div>
             </div>
             <div className="form-actions">
               <Button variant="danger" icon={<Trash2 />} onClick={() => setClearing(true)}>Slot leeren</Button>
               <Button onClick={() => { setInput({ mode: 'form', draft: draftFromItem(item) }); setSim(null); setTab('swap'); }}>Item bearbeiten</Button>
-              <Button type="submit" variant="primary" icon={<Save />} busy={annotate.isPending}>Angaben speichern</Button>
+              <Button type="submit" variant="primary" icon={<Save />} busy={annotate.isPending} disabled={mvMissingSource}>Angaben speichern</Button>
             </div>
           </form>
         </div>
@@ -71,7 +72,7 @@ function SlotDialog({ a, slot, label, onClose }: { a: Analysis; slot: string; la
           {sim && <EvaluationView e={sim} />}
         </div>
       )}
-      {tab === 'trade' && (trade ? <TradeFilterView view={trade} /> : <p className="muted small">Filter wird aus den Modifikatoren des Items gebaut …</p>)}
+      {tab === 'trade' && (trade ? <TradeFilterView view={trade} /> : loadTrade.isError ? <ErrorNote error={loadTrade.error} /> : <Loading label="Filter wird aus den Modifikatoren des Items gebaut …" />)}
       <Confirm open={clearing} onClose={() => setClearing(false)} title={`${label} leeren?`} confirmLabel="Slot leeren" danger busy={clear.isPending} onConfirm={() => run(clear.mutateAsync(), `${label} geleert.`)}>
         <p>Das Item wird aus dem Slot entfernt und die Charakterwerte werden entsprechend fortgeschrieben. Über die Historie kannst du den Stand wiederherstellen.</p>
       </Confirm>
@@ -87,6 +88,7 @@ function SavedSets() {
   const save = useAct(() => api(`/characters/${characterId}/equipment-sets`, { body: { label } }), { onDone: () => setLabel('') });
   const restore = useAct((id: string) => api(`/snapshots/${id}/restore`, { body: { mode: 'equipment' } }));
   const del = useAct((id: string) => api(`/snapshots/${id}`, { method: 'DELETE' }));
+  const [restoring, setRestoring] = useState<Snapshot | null>(null);
   return (
     <Panel title="Gespeicherte Ausrüstungsstände" tip="Halte den aktuellen Stand fest, bevor du etwas ausprobierst. Beim Wiederherstellen werden nur die Items zurückgetauscht; die Charakterwerte gehen rechnerisch mit.">
       <div className="stack">
@@ -102,13 +104,16 @@ function SavedSets() {
                 {sets.map((s) => (
                   <li key={s.id} className="row between">
                     <span><strong>{s.label}</strong> <span className="xs faint">{fmtDate(s.createdAt)}</span></span>
-                    <span className="row tight"><Button size="sm" busy={restore.isPending} onClick={() => run(restore.mutateAsync(s.id), 'Ausrüstung wiederhergestellt.')}>Wiederherstellen</Button><Button size="sm" variant="ghost" iconOnly icon={<Trash2 />} onClick={() => run(del.mutateAsync(s.id), 'Stand gelöscht.')}>Stand löschen</Button></span>
+                    <span className="row tight"><Button size="sm" onClick={() => setRestoring(s)}>Ausrüstung wiederherstellen</Button><Button size="sm" variant="ghost" iconOnly icon={<Trash2 />} onClick={() => run(del.mutateAsync(s.id), 'Stand gelöscht.')}>Stand löschen</Button></span>
                   </li>
                 ))}
               </ul>
-            ) : <p className="small muted">Noch keine Stände gespeichert. Jede Änderung landet zusätzlich automatisch in der Historie.</p>;
+            ) : <Empty title="Noch keine Stände gespeichert">Jede Änderung landet zusätzlich automatisch in der Historie.</Empty>;
           }}
         </Query>
+        <Confirm open={!!restoring} title="Ausrüstung wiederherstellen?" confirmLabel="Wiederherstellen" busy={restore.isPending} onClose={() => setRestoring(null)} onConfirm={async () => { await run(restore.mutateAsync(restoring!.id), 'Ausrüstung wiederhergestellt.'); setRestoring(null); }}>
+          {restoring && <p>Der Stand „{restoring.label}“ vom {fmtDate(restoring.createdAt)} ersetzt deine aktuelle Ausrüstung. Der jetzige Stand bleibt in der Historie erhalten.</p>}
+        </Confirm>
       </div>
     </Panel>
   );
@@ -144,10 +149,10 @@ export function EquipmentPage() {
             <>
               {!a.state.items.length && <Note>Noch keine Ausrüstung eingetragen. Klicke einen Slot an und füge das Item aus dem Spiel ein (Strg+C) – oder importiere alles auf einmal unter „Mein Charakter“.</Note>}
               {groups.map(([title, slots]) => <Panel key={title} title={title}><div className="slot-grid">{slots.map(card)}</div></Panel>)}
-              <Panel title="Runes" tip="Runen stecken in den Sockeln deiner Items. Bearbeitet werden sie am jeweiligen Item.">
+              <Panel title="Runes" tip="Runes stecken in den Rune Sockets deiner Items. Bearbeitet werden sie am jeweiligen Item.">
                 {runes.length ? (
-                  <ul className="bullets">{runes.map((r, i) => <li key={i}><span className="en">{r.text}</span> <span className="xs faint">in {label(r.slot)}</span></li>)}</ul>
-                ) : <Empty icon={<Search />} title="Keine Runen eingetragen">{sockets ? `${sockets} Rune Sockets sind auf deinen Items vorhanden.` : 'Auf deinen Items sind keine Rune Sockets hinterlegt.'}</Empty>}
+                  <ul className="bullets">{runes.map((r, i) => <li key={i}><span className="en" lang="en">{r.text}</span> <span className="xs faint">in {label(r.slot)}</span></li>)}</ul>
+                ) : <Empty icon={<Search />} title="Keine Runes eingetragen">{sockets ? `${sockets} Rune Sockets sind auf deinen Items vorhanden.` : 'Auf deinen Items sind keine Rune Sockets hinterlegt.'}</Empty>}
               </Panel>
               <SavedSets />
               {open && <SlotDialog key={open.slot} a={a} slot={open.slot} label={open.label} onClose={() => setOpen(null)} />}

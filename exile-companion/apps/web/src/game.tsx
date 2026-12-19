@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 import { ExternalLink, Lock, Plus, Trash2 } from 'lucide-react';
 import type * as C from '@exile/core';
 import { api, type Evaluation, type Rec, type TradeView } from './api.ts';
-import { Badge, Button, CopyButton, Delta, Field, Note, NumField, PRIORITY_LABEL, Prov, SelectField, Tabs, TextArea, TextField, Tip, fmt, price as fmtPrice, useRun } from './ui.tsx';
+import { Badge, Button, CopyButton, Delta, ErrorNote, Field, Loading, Note, NumField, PRIORITY_LABEL, Prov, SelectField, Tabs, TextArea, TextField, Tip, currency, fmt, price as fmtPrice, useRun } from './ui.tsx';
 
 export const RARITY_LABEL: Record<string, string> = { normal: 'Normal', magic: 'Magic', rare: 'Rare', unique: 'Unique' };
 const KIND_LABEL: Record<string, string> = { implicit: 'Implicit', rune: 'Rune', enchant: 'Enchant', explicit: '' };
@@ -107,7 +107,7 @@ export function DeltaTable({ deltas, empty = 'Keine berechenbaren Änderungen.' 
         <tbody>
           {deltas.map((d) => (
             <tr key={d.key}>
-              <td className="en">{d.label}</td>
+              <td className="en" lang="en">{d.label}</td>
               <td className="r num">{fmt(d.before)}</td>
               <td className="r num">{fmt(d.after)}</td>
               <td className="r"><Delta value={d.delta} higherIsBetter={d.higherIsBetter} /></td>
@@ -129,8 +129,8 @@ export function TradeFilterView({ view, onRelax, actions }: { view: TradeView; o
     <div className="filter">
       {view.sections.map((s) => (
         <div key={s.section} className={`filter-section${s.section === 'Hinweise' ? ' hints' : ''}`}>
-          <h4 className="en">{s.section}</h4>
-          <ul className="en">{s.lines.map((l, i) => <li key={i}>{l}</li>)}</ul>
+          <h3 className="en" lang="en">{s.section}</h3>
+          <ul className="en" lang="en">{s.lines.map((l, i) => <li key={i}>{l}</li>)}</ul>
         </div>
       ))}
       <div className="row tight">
@@ -143,32 +143,32 @@ export function TradeFilterView({ view, onRelax, actions }: { view: TradeView; o
       <Note tone={deep ? 'warn' : 'info'}>
         {deep
           ? <>Der Link befüllt die Suche vor ({view.link.method}). Dieses Link-Format ist nicht offiziell dokumentiert – prüfe die Filter auf der Seite und übertrage sie notfalls von Hand.</>
-          : <>Die Schaltfläche öffnet die Handelsseite deiner Liga. Die Filter überträgst du von Hand – ein vorbefüllter Link ist ausgeschaltet, weil es dafür kein offiziell dokumentiertes Format gibt (Einstellungen → Trade-Link).</>}
+          : <>Die Schaltfläche öffnet die Handelsseite deiner Liga. Die Filter überträgst du von Hand – ein vorbefüllter Link ist ausgeschaltet, weil es dafür kein offiziell dokumentiertes Format gibt (Einstellungen → Trade-Suche und Währung).</>}
         {' '}Die App ruft keine Angebote ab und kauft nichts.
-        {view.link.skipped.length > 0 && <> Ohne Stat-ID, nur manuell übertragbar: <span className="en">{view.link.skipped.map((s) => s.text).join(' · ')}</span>.</>}
+        {view.link.skipped.length > 0 && <> Ohne Stat-ID, nur manuell übertragbar: <span className="en" lang="en">{view.link.skipped.map((s) => s.text).join(' · ')}</span>.</>}
       </Note>
     </div>
   );
 }
 /** Baut die Anzeige eines Filters über den Server (ein Ort für Link-Modus und Beschriftung). */
 export function useTradeView(filter: C.TradeFilterSpec | null | undefined) {
-  const [view, setView] = useState<TradeView | null>(null);
+  const [state, setState] = useState<{ view: TradeView | null; error: unknown }>({ view: null, error: null });
   const key = filter ? JSON.stringify(filter) : '';
   useEffect(() => {
     let alive = true;
-    if (!filter) { setView(null); return; }
-    api<TradeView>('/trade/link', { body: { filter } }).then((v) => { if (alive) setView(v); }, () => { if (alive) setView(null); });
+    if (!filter) { setState({ view: null, error: null }); return; }
+    api<TradeView>('/trade/link', { body: { filter } }).then((view) => { if (alive) setState({ view, error: null }); }, (error) => { if (alive) setState({ view: null, error }); });
     return () => { alive = false; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [key]);
-  return view;
+  return state;
 }
 export function TradeFilterFor({ filter }: { filter: C.TradeFilterSpec }) {
-  const view = useTradeView(filter);
+  const { view, error } = useTradeView(filter);
   const run = useRun();
   const [relaxed, setRelaxed] = useState<TradeView | null>(null);
   const shown = relaxed ?? view;
-  if (!shown) return <p className="small muted">Filter wird vorbereitet …</p>;
+  if (!shown) return error ? <ErrorNote error={error} /> : <Loading label="Filter wird vorbereitet …" />;
   return <TradeFilterView view={shown} onRelax={async () => { const r = await run(api<TradeView>('/trade/relax', { body: { filter: shown.filter } })); if (r) setRelaxed(r); }} />;
 }
 
@@ -192,7 +192,7 @@ export function RecCard({ rec, rank, compact, actions, children }: { rec: Rec | 
       {rec.expected.length > 0 && (
         <div>
           <div className="item-section-title">Erwartete Mindestverbesserung</div>
-          <div className="chips">{rec.expected.slice(0, compact ? 4 : 12).map((d) => <span key={d.key} className="chip"><span className="en">{d.label}</span><Delta value={d.delta} higherIsBetter={d.higherIsBetter} /><Prov p={d.provenance} source={d.note} short /></span>)}</div>
+          <div className="chips">{rec.expected.slice(0, compact ? 4 : 12).map((d) => <span key={d.key} className="chip"><span className="en" lang="en">{d.label}</span><Delta value={d.delta} higherIsBetter={d.higherIsBetter} /><Prov p={d.provenance} source={d.note} short /></span>)}</div>
         </div>
       )}
       {!compact && (
@@ -201,11 +201,11 @@ export function RecCard({ rec, rank, compact, actions, children }: { rec: Rec | 
             <div className="item-section-title">Such-Profil</div>
             <div className="chips">{rec.profile.map((p) => <Tip key={p.template} text={<>{p.covers}<br />{p.tierNote}{p.essential ? <><br />Zwingend – bleibt auch bei gelockerter Suche Pflicht.</> : null}</>}><span className={`chip en${p.essential ? ' essential' : ''}`}>{p.text}</span></Tip>)}</div>
           </div>
-          {rec.sideEffects.length > 0 && <div><div className="item-section-title">Auswirkungen auf andere Werte</div><div className="chips">{rec.sideEffects.map((d) => <span key={d.key} className="chip"><span className="en">{d.label}</span><Delta value={d.delta} higherIsBetter={d.higherIsBetter} /></span>)}</div></div>}
+          {rec.sideEffects.length > 0 && <div><div className="item-section-title">Auswirkungen auf andere Werte</div><div className="chips">{rec.sideEffects.map((d) => <span key={d.key} className="chip"><span className="en" lang="en">{d.label}</span><Delta value={d.delta} higherIsBetter={d.higherIsBetter} /></span>)}</div></div>}
           {rec.downsides.length > 0 && <div><div className="item-section-title">Nachteile</div><ul className="bullets down">{rec.downsides.map((d, i) => <li key={i}>{d}</li>)}</ul></div>}
           {rec.stillOpen.length > 0 && <div><div className="item-section-title">Bleibt danach offen</div><ul className="bullets">{rec.stillOpen.map((d, i) => <li key={i}>{d}</li>)}</ul></div>}
           <div><div className="item-section-title">Nicht berechnet</div><ul className="bullets">{rec.unknowns.map((d, i) => <li key={i} className="muted">{d}</li>)}</ul></div>
-          <p className="small"><span className="label">Geschätzte Kosten: </span>{rec.cost.cap != null ? <>bis {fmt(rec.cost.cap)} {rec.cost.currency} <Prov p="estimated" source={rec.cost.basis} /></> : <span className="muted">unbekannt <Prov p="unknown" short /> – {rec.cost.note}</span>}</p>
+          <p className="small"><span className="label">Geschätzte Kosten: </span>{rec.cost.cap != null ? <>bis {fmt(rec.cost.cap)} {currency(rec.cost.currency)} <Prov p="estimated" source={rec.cost.basis} /></> : <span className="muted">unbekannt <Prov p="unknown" short /> – {rec.cost.note}</span>}</p>
         </>
       )}
       {children}
@@ -239,7 +239,7 @@ export function EvaluationView({ e, footer }: { e: Evaluation; footer?: ReactNod
         <div className="table-wrap">
           <table className="table">
             <thead><tr><th>Modifikator</th><th className="r">Aktuell</th><th className="r">Kandidat</th><th className="r">Differenz</th></tr></thead>
-            <tbody>{e.modDiff.map((m) => <tr key={m.template}><td className="en">{m.text}</td><td className="r num">{fmt(m.old)}</td><td className="r num">{fmt(m.new)}</td><td className="r">{m.delta != null ? <Delta value={m.delta} /> : '–'}</td></tr>)}</tbody>
+            <tbody>{e.modDiff.map((m) => <tr key={m.template}><td className="en" lang="en">{m.text}</td><td className="r num">{fmt(m.old)}</td><td className="r num">{fmt(m.new)}</td><td className="r">{m.delta != null ? <Delta value={m.delta} /> : '–'}</td></tr>)}</tbody>
           </table>
         </div>
       )}

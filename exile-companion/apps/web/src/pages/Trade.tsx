@@ -39,14 +39,14 @@ function FilterEditor({ filter, onChange }: { filter: C.TradeFilterSpec; onChang
       <div className="form-grid">
         <TextField label="League" value={filter.league} onChange={(league) => set({ league })} />
         <SelectField label="Listed" value={filter.status} onChange={(status) => set({ status })} options={[{ value: 'securable', label: 'Instant Buyout' }, { value: 'available', label: 'Instant Buyout & In Person' }, { value: 'online', label: 'In Person (Online)' }, { value: 'any', label: 'Any' }]} />
-        <TextField label="Item Category" value={filter.categoryLabel ?? ''} onChange={() => {}} hint="aus dem Suchwunsch übernommen" />
+        <TextField label="Item Category" value={filter.categoryLabel ?? ''} readOnly hint="aus dem Suchwunsch übernommen, hier nicht änderbar" />
         <TextField label="Base Type" value={filter.baseType ?? ''} onChange={(baseType) => set({ baseType: baseType || undefined })} />
         <SelectField label="Rarity" value={filter.rarity ?? ''} onChange={(r) => set({ rarity: (r || undefined) as C.TradeFilterSpec['rarity'] })} options={[{ value: '', label: 'Any' }, { value: 'nonunique', label: 'Any Non-Unique' }, { value: 'normal', label: 'Normal' }, { value: 'magic', label: 'Magic' }, { value: 'rare', label: 'Rare' }, { value: 'unique', label: 'Unique' }]} />
         <SelectField label="Corrupted" value={filter.corrupted == null ? '' : filter.corrupted ? 'yes' : 'no'} onChange={(v) => set({ corrupted: v === '' ? undefined : v === 'yes' })} options={[{ value: '', label: 'Any' }, { value: 'no', label: 'No' }, { value: 'yes', label: 'Yes' }]} />
         <NumField label="Item Level min." value={filter.itemLevel?.min ?? null} min={1} max={100} onChange={(v) => set({ itemLevel: range(filter.itemLevel, 'min', v) })} />
         <NumField label="Required Level max." value={filter.requiredLevel?.max ?? null} min={1} max={100} onChange={(v) => set({ requiredLevel: range(filter.requiredLevel, 'max', v) })} />
-        <NumField label="Preis max." value={filter.price?.max ?? null} min={0} onChange={(v) => set({ price: v == null ? undefined : { currency: filter.price?.currency ?? 'divine', max: v } })} />
-        <SelectField label="Währung" value={filter.price?.currency ?? 'divine'} onChange={(currency) => filter.price && set({ price: { ...filter.price, currency } })} options={[{ value: 'divine', label: 'Divine Orb' }, { value: 'exalted', label: 'Exalted Orb' }, { value: 'chaos', label: 'Chaos Orb' }]} />
+        <NumField label="Buyout Price max." value={filter.price?.max ?? null} min={0} onChange={(v) => set({ price: { currency: filter.price?.currency ?? 'divine', ...(v == null ? {} : { max: v }) } })} />
+        <SelectField label="Currency" value={filter.price?.currency ?? 'divine'} onChange={(currency) => set({ price: { ...(filter.price ?? {}), currency } })} options={[{ value: 'divine', label: 'Divine Orb' }, { value: 'exalted', label: 'Exalted Orb' }, { value: 'chaos', label: 'Chaos Orb' }]} />
       </div>
       {filter.groups.map((g, gi) => (
         <div className="panel" key={gi}>
@@ -62,7 +62,7 @@ function FilterEditor({ filter, onChange }: { filter: C.TradeFilterSpec; onChang
           <div className="panel-body stack tight">
             {g.filters.map((f, fi) => (
               <div className="row tight nowrap bottom" key={`${f.id ?? f.text}-${fi}`}>
-                <div className="grow small"><span className="en">{f.text}</span>{f.essential && <> <Badge tone="gold">zwingend</Badge></>}{!f.id && <> <Badge tone="warn">ohne Stat-ID – manuell eintragen</Badge></>}{f.reason && <div className="xs faint">{f.reason}</div>}</div>
+                <div className="grow small"><span className="en" lang="en">{f.text}</span>{f.essential && <> <Badge tone="gold">zwingend</Badge></>}{!f.id && <> <Badge tone="warn">ohne Stat-ID – manuell eintragen</Badge></>}{f.reason && <div className="xs faint">{f.reason}</div>}</div>
                 <div className="w-xs"><NumField label="min" value={f.min ?? null} onChange={(v) => setStat(gi, fi, { min: v ?? undefined })} /></div>
                 <div className="w-xs"><NumField label="max" value={f.max ?? null} onChange={(v) => setStat(gi, fi, { max: v ?? undefined })} /></div>
                 {g.type === 'weight' && <div className="w-xs"><NumField label="Gewicht" value={f.weight ?? null} onChange={(v) => setStat(gi, fi, { weight: v ?? undefined })} /></div>}
@@ -115,7 +115,7 @@ export function TradePage() {
         <div className="grid side">
           <Panel title="Vorbereiteter Filter" actions={<Button size="sm" aria-expanded={editing} onClick={() => setEditing(!editing)}>{editing ? 'Bearbeitung schließen' : 'Filter bearbeiten'}</Button>}>
             <div className="stack">
-              {editing && <><FilterEditor filter={view.filter} onChange={(f) => { setView({ ...view, filter: f }); rebuild.mutate(f); }} /><hr className="divider" /></>}
+              {editing && <><FilterEditor filter={view.filter} onChange={(f) => { setView({ ...view, filter: f }); run(rebuild.mutateAsync(f)); }} /><hr className="divider" /></>}
               <TradeFilterView view={view} onRelax={() => run(relax.mutateAsync(), 'Nicht zwingende Filter in eine COUNT-Gruppe verschoben.')} />
               <form className="row tight nowrap bottom" onSubmit={(e) => { e.preventDefault(); if (name.trim()) run(save.mutateAsync(), 'Suchprofil gespeichert.'); }}>
                 <div className="grow"><TextField label="Als Suchprofil speichern" value={name} onChange={setName} placeholder="Name des Profils" /></div>

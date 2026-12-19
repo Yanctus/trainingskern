@@ -5,7 +5,7 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { ExternalLink, KeyRound, Plus, RefreshCw, RotateCcw, Save, Trash2 } from 'lucide-react';
 import type * as C from '@exile/core';
 import { api, useAct, type Bootstrap, type DataSource, type GameVersion, type Settings } from '../api.ts';
-import { Badge, Button, Checkbox, Confirm, CopyButton, Note, NumField, Page, Panel, SelectField, TextField, currency, fmtDate, useRun } from '../ui.tsx';
+import { Badge, Button, Checkbox, Confirm, CopyButton, ErrorNote, Note, NumField, Page, Panel, SelectField, TextField, currency, fmtDate, useRun } from '../ui.tsx';
 import { VerifyBadge } from './Leveling.tsx';
 
 interface SettingsView { settings: Settings; redirectUri: string }
@@ -22,7 +22,7 @@ function TradeSettings({ s }: { s: Settings }) {
       <form className="stack" onSubmit={(e) => { e.preventDefault(); run(save.mutateAsync(), 'Einstellungen gespeichert.'); }}>
         <div className="form-grid wide">
           <SelectField label="Filter an die offizielle Handelsseite übergeben" value={mode} onChange={setMode} options={[{ value: 'none', label: 'Nicht übergeben – Seite öffnen, Filter von Hand eintragen (Standard)' }, { value: 'q-param', label: 'Als Link-Parameter „q“ (nicht verifiziert)' }, { value: 'path-gzip', label: 'Als komprimierter Pfad (nicht verifiziert)' }]} />
-          <TextField label="Referenzwährung" value={ref} onChange={setRef} list="ref-currencies" hint="In dieser Währung rechnet der Budget-Manager." />
+          <TextField label="Referenzwährung" value={ref} onChange={setRef} list="ref-currencies" hint="In dieser Währung rechnet die Seite „Budget“." />
           <datalist id="ref-currencies">{['divine', 'exalted', 'chaos'].map((c) => <option key={c} value={c}>{currency(c)}</option>)}</datalist>
         </div>
         <Note tone={mode === 'none' ? 'info' : 'warn'}>
@@ -54,7 +54,7 @@ function AiSettings({ boot }: { boot: Bootstrap }) {
         <form className="stack" onSubmit={(e) => { e.preventDefault(); run(save.mutateAsync(), 'KI-Einstellungen gespeichert.'); }}>
           <Checkbox label="Claude für den Assistenten und die Screenshot-Auswertung verwenden, wenn ein Zugang vorhanden ist" checked={enabled} onChange={setEnabled} />
           <div className="form-grid wide"><TextField label="Modell" value={model} onChange={setModel} hint="Modell-ID der Claude API, z. B. claude-opus-5-5" /></div>
-          <div className="form-actions"><Button type="submit" icon={<Save />} busy={save.isPending}>Speichern</Button></div>
+          <div className="form-actions"><Button type="submit" variant="primary" icon={<Save />} busy={save.isPending}>Speichern</Button></div>
         </form>
         <form className="stack" onSubmit={(e) => { e.preventDefault(); if (key.trim().length >= 20) run(saveKey.mutateAsync(), 'Schlüssel verschlüsselt gespeichert.'); }}>
           <div className="form-grid wide"><TextField label="API-Schlüssel der Claude API" type="password" value={key} onChange={setKey} placeholder={boot.aiKey.set ? 'Neuen Schlüssel eintragen, um den alten zu ersetzen' : 'sk-ant-…'} hint="Wird verschlüsselt in der lokalen Datenbank abgelegt und nie wieder angezeigt." /></div>
@@ -97,7 +97,7 @@ function PoeSettings({ boot, view }: { boot: Bootstrap; view: SettingsView | und
             {boot.poe.connected
               ? <Button variant="danger" busy={disconnect.isPending} onClick={() => run(disconnect.mutateAsync(), 'Verbindung getrennt, Zugangsdaten gelöscht.')}>Verbindung trennen</Button>
               : <Button icon={<ExternalLink />} busy={start.isPending} disabled={!ready} onClick={() => run(start.mutateAsync(), 'Anmeldung im neuen Tab geöffnet.')}>Mit Path of Exile verbinden</Button>}
-            <Button icon={<RefreshCw />} onClick={() => qc.invalidateQueries()}>Status aktualisieren</Button>
+            <Button icon={<RefreshCw />} onClick={() => run(qc.invalidateQueries(), 'Status aktualisiert.')}>Status aktualisieren</Button>
             <Button type="submit" variant="primary" icon={<Save />} busy={save.isPending}>Speichern</Button>
           </div>
           {!ready && !boot.poe.connected && <p className="xs faint">Zum Verbinden zuerst Client-ID und Kontakt speichern.</p>}
@@ -155,7 +155,7 @@ function RulesEditor({ gv, labels }: { gv: GameVersion; labels: Record<string, s
   const [reset, setReset] = useState(false);
   const run = useRun();
   const save = useAct(() => {
-    const stamp = `Von dir eingetragen am ${new Date().toLocaleDateString('de-DE')}`;
+    const stamp = `Von dir eingetragen am ${fmtDate(new Date().toISOString())}`;
     const notes = { ...rules.notes };
     for (const r of RULES) if (changed.has(r.key)) notes[r.note] = { status: 'confirmed', source: stamp };
     return api('/game-versions', { body: { id: gv.id, version: gv.version, patch: gv.patch ?? undefined, league: gv.league, rules: { ...rules, notes } } });
@@ -167,15 +167,15 @@ function RulesEditor({ gv, labels }: { gv: GameVersion; labels: Record<string, s
       <div className="form-grid">
         {RULES.map((r) => { const n = rules.notes[r.note]; return (
           <NumField key={r.key} label={r.label ?? labels[r.key] ?? r.key} step={r.step} value={r.get(rules)} onChange={(v) => { if (v == null) return; setRules(r.set(rules, v)); setChanged(new Set(changed).add(r.key)); }}
-            hint={<span className="row tight">{changed.has(r.key) ? <Badge tone="gold">geändert, noch nicht gespeichert</Badge> : <VerifyBadge status={n?.status ?? 'unverified'} source={n?.source} />}<span className="xs faint">{n?.source}</span></span>} />
+            hint={<span className="row tight">{changed.has(r.key) ? <Badge tone="warn">ungespeicherte Änderung</Badge> : <VerifyBadge status={n?.status ?? 'unverified'} source={n?.source} />}<span className="xs faint">{n?.source}</span></span>} />
         ); })}
       </div>
-      <p className="small muted"><strong>{labels['tablet.types'] ?? 'Tablet-Typen'}:</strong> <span className="en">{rules.tablet.types.map((t) => t.name).join(', ')}</span> <VerifyBadge status={rules.notes['tablet.types']?.status ?? 'unverified'} source={rules.notes['tablet.types']?.source} /></p>
+      <p className="small muted"><strong>{labels['tablet.types'] ?? 'Tablet-Typen'}:</strong> <span className="en" lang="en">{rules.tablet.types.map((t) => t.name).join(', ')}</span> <VerifyBadge status={rules.notes['tablet.types']?.status ?? 'unverified'} source={rules.notes['tablet.types']?.source} /></p>
       <div className="form-actions">
         <Button icon={<RotateCcw />} onClick={() => setReset(true)}>Auf Standard zurücksetzen</Button>
         <Button type="submit" variant="primary" icon={<Save />} busy={save.isPending} disabled={changed.size === 0}>Regeln speichern</Button>
       </div>
-      <Confirm open={reset} title="Regeln zurücksetzen?" confirmLabel="Zurücksetzen" busy={doReset.isPending} onClose={() => setReset(false)} onConfirm={() => run(doReset.mutateAsync(), 'Regeln auf den mitgelieferten Stand zurückgesetzt.')}>Alle Regeln dieser Spielversion werden auf die mitgelieferten Werte und Prüfstände zurückgesetzt. Deine eigenen Einträge gehen dabei verloren.</Confirm>
+      <Confirm open={reset} title="Regeln zurücksetzen?" confirmLabel="Zurücksetzen" danger busy={doReset.isPending} onClose={() => setReset(false)} onConfirm={() => run(doReset.mutateAsync(), 'Regeln auf den mitgelieferten Stand zurückgesetzt.')}><p>Alle Regeln dieser Spielversion werden auf die mitgelieferten Werte und Prüfstände zurückgesetzt. Deine eigenen Einträge gehen dabei verloren.</p></Confirm>
     </form>
   );
 }
@@ -226,8 +226,8 @@ function Demo({ boot }: { boot: Bootstrap }) {
         <p className="small muted">Der Demo-Charakter ist ein erfundenes Beispiel, mit dem du jede Funktion ausprobieren kannst. Er ist überall als Demo gekennzeichnet; seine Preise sind Beispielwerte, keine Marktdaten.</p>
         <div className="form-actions">
           {has
-            ? <Button variant="danger" icon={<Trash2 />} busy={remove.isPending} onClick={() => run(remove.mutateAsync(), 'Demo-Daten entfernt.')}>Demo-Daten entfernen</Button>
-            : <Button variant="primary" busy={load.isPending} onClick={() => run(load.mutateAsync(), 'Demo-Charakter geladen.')}>Demo-Charakter laden</Button>}
+            ? <Button variant="danger" icon={<Trash2 />} busy={remove.isPending} onClick={() => run(remove.mutateAsync(), 'Demo-Daten entfernt.')}>Demo-Modus beenden</Button>
+            : <Button variant="primary" busy={load.isPending} onClick={() => run(load.mutateAsync(), 'Demo-Charakter geladen.')}>Demo-Modus starten</Button>}
         </div>
       </div>
     </Panel>
@@ -239,6 +239,7 @@ export function SettingsPage({ boot }: { boot: Bootstrap }) {
   const s = boot.settings;
   return (
     <Page title="Einstellungen" sub={`Exile Companion ${boot.appVersion} · alle Daten liegen lokal auf diesem Rechner.`}>
+      <ErrorNote error={view.error} />
       <TradeSettings key={`t:${s.tradeLinkMode}:${s.referenceCurrency}`} s={s} />
       <AiSettings key={`a:${s.aiModel}:${s.aiEnabled}`} boot={boot} />
       <PoeSettings key={`p:${s.poeClientId}:${s.poeContact}`} boot={boot} view={view.data} />

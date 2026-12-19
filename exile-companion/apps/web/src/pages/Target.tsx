@@ -5,7 +5,7 @@ import { Check, Plus, Save, Trash2 } from 'lucide-react';
 import type * as C from '@exile/core';
 import { api, useAct, useAnalysis, type Analysis, type SlotComparison } from '../api.ts';
 import { useApp } from '../App.tsx';
-import { Badge, Button, Confirm, Dialog, Empty, Note, NumField, Page, Panel, Query, SelectField, Tabs, TextArea, TextField, fmt, fmtDate, useRun } from '../ui.tsx';
+import { Badge, Button, Confirm, Delta, Dialog, Empty, Note, NumField, Page, Panel, Prov, Query, SelectField, Tabs, TextArea, TextField, fmt, fmtDate, useRun } from '../ui.tsx';
 import { DeltaTable, LinkBtn, itemTitle } from '../game.tsx';
 import { ProgressList } from './Dashboard.tsx';
 import { ScreenshotUpload } from './Import.tsx';
@@ -25,14 +25,14 @@ function SlotRow({ c }: { c: SlotComparison }) {
       </div>
       <div className="grid c2 small">
         <div><span className="label">Aktuell: </span>{c.current ? <span className={`en rarity-${c.current.rarity}`}>{itemTitle(c.current)}</span> : <span className="muted">leer</span>}</div>
-        <div><span className="label">Ziel: </span>{c.target ? <span className="en">{c.target.name || c.target.baseType || 'Rare mit den Ziel-Modifikatoren'}</span> : <span className="muted">kein Ziel</span>}</div>
+        <div><span className="label">Ziel: </span>{c.target ? <span className="en" lang="en">{c.target.name || c.target.baseType || 'Rare mit den Ziel-Modifikatoren'}</span> : <span className="muted">kein Ziel</span>}</div>
       </div>
       {c.missingMods.length > 0 && <p className="small"><span className="label">Fehlende Modifikatoren: </span><span className="en down">{c.missingMods.map((m) => m.text).join(' · ')}</span></p>}
-      {c.deviating.length > 0 && <p className="small"><span className="label">Abweichende Werte: </span><span className="en">{c.deviating.map((m) => `${m.text} (aktuell ${fmt(m.current)}, Ziel ${fmt(m.target)})`).join(' · ')}</span></p>}
+      {c.deviating.length > 0 && <p className="small"><span className="label">Abweichende Werte: </span><span className="en" lang="en">{c.deviating.map((m) => `${m.text} (aktuell ${fmt(m.current)}, Ziel ${fmt(m.target)})`).join(' · ')}</span></p>}
       {c.fulfilled.length > 0 && <p className="small"><span className="label">Erfüllt: </span><span className="en up">{c.fulfilled.map((m) => m.text).join(' · ')}</span></p>}
       {c.improvements.length > 0 && <details className="small"><summary>Verbesserung mit dem Ziel-Item (Mindestwerte)</summary><DeltaTable deltas={c.improvements} /></details>}
       {c.transitionHint && <Note tone="warn">{c.transitionHint}</Note>}
-      {c.target && c.status !== 'match' && <p className="xs faint">Geschätzte Upgrade-Kosten: {c.cost}</p>}
+      {c.target && c.status !== 'match' && <p className="xs faint">Geschätzte Upgrade-Kosten: {c.cost} <Prov p="estimated" source="Obergrenze nach Priorität, kein Marktpreis" short /></p>}
     </li>
   );
 }
@@ -121,7 +121,7 @@ function ImportDialog({ onClose }: { onClose: () => void }) {
   const run = useRun();
   const imp = useAct(() => api(`/characters/${characterId}/builds/import`, { body: { content, name: name.trim() || undefined } }), { onDone: (r) => { setResult(r); if (r.buildId && !r.warnings.length) onClose(); } });
   return (
-    <Dialog open onClose={onClose} title="Ziel-Build importieren" footer={<><Button onClick={onClose}>{result?.buildId ? 'Schließen' : 'Abbrechen'}</Button><Button variant="primary" busy={imp.isPending} disabled={!content.trim() || !!result?.buildId} onClick={() => run(imp.mutateAsync())}>Importieren</Button></>}>
+    <Dialog open onClose={onClose} title="Ziel-Build importieren" footer={<><Button onClick={onClose}>{result?.buildId ? 'Fertig' : 'Abbrechen'}</Button><Button variant="primary" busy={imp.isPending} disabled={!content.trim() || !!result?.buildId} onClick={() => run(imp.mutateAsync())}>Importieren</Button></>}>
       <div className="stack">
         <TextField label="Name (optional)" value={name} onChange={setName} />
         <TextArea label="Path-of-Building-Code, PoB-XML oder Build-Link" mono rows={8} value={content} onChange={(v) => { setContent(v); setResult(null); }} hint="Links werden als Referenz gespeichert, aber nicht abgerufen. Für den Vergleich je Slot brauchst du den PoB-Code des Builds." />
@@ -185,8 +185,8 @@ export function TargetPage() {
                   <Panel title={`Aktiv: ${a.target.build.name}`}>
                     <div className="stack tight">
                       <div className="row tight">
-                        <Badge>{SOURCE[a.target.build.sourceType]}</Badge>
-                        {(a.target.build.ascendancy || a.target.build.className) && <Badge><span className="en">{a.target.build.ascendancy || a.target.build.className}</span></Badge>}
+                        <Badge>{SOURCE[a.target.build.sourceType] ?? a.target.build.sourceType}</Badge>
+                        {(a.target.build.ascendancy || a.target.build.className) && <Badge><span className="en" lang="en">{a.target.build.ascendancy || a.target.build.className}</span></Badge>}
                         {a.target.build.targetLevel && <Badge tone={a.state.level >= a.target.build.targetLevel ? 'up' : undefined}>Ziel-Level {a.target.build.targetLevel} (du: {a.state.level})</Badge>}
                       </div>
                       {a.target.build.sourceRef && <p className="small">Referenz: {/^https?:\/\//.test(a.target.build.sourceRef) ? <a href={a.target.build.sourceRef} target="_blank" rel="noreferrer noopener">{a.target.build.sourceRef}</a> : a.target.build.sourceRef}</p>}
@@ -194,7 +194,7 @@ export function TargetPage() {
                       <div className="item-section-title">Zielwerte</div>
                       <div className="table-wrap"><table className="table">
                         <thead><tr><th>Wert</th><th className="r">Aktuell</th><th className="r">Ziel</th><th className="r">Abstand</th></tr></thead>
-                        <tbody>{Object.entries(a.target.build.targetStats).map(([k, t]) => { const cur = a.state.stats[k as C.CoreStat]?.value ?? null; const gap = cur == null ? null : cur - (t as number); return <tr key={k}><td className="en">{labels[k] ?? k}</td><td className="r num">{fmt(cur)}</td><td className="r num">{fmt(t as number)}</td><td className={`r num ${gap == null ? 'faint' : gap >= 0 ? 'up' : 'down'}`}>{gap == null ? 'unbekannt' : gap >= 0 ? 'erreicht' : fmt(gap)}</td></tr>; })}</tbody>
+                        <tbody>{Object.entries(a.target.build.targetStats).map(([k, t]) => { const cur = a.state.stats[k as C.CoreStat]?.value ?? null; const gap = cur == null ? null : cur - (t as number); return <tr key={k}><td className="en" lang="en">{labels[k] ?? k}</td><td className="r num">{fmt(cur)}</td><td className="r num">{fmt(t as number)}</td><td className={`r num ${gap == null ? 'faint' : gap >= 0 ? 'up' : ''}`}>{gap == null ? 'unbekannt' : gap >= 0 ? 'erreicht' : <Delta value={gap} />}</td></tr>; })}</tbody>
                       </table></div>
                       {!Object.keys(a.target.build.targetStats).length && <p className="small muted">Keine Zielwerte hinterlegt.</p>}
                     </div>
@@ -206,7 +206,7 @@ export function TargetPage() {
                 </Panel>
                 <Panel title="Skills, Support Gems, Passive Tree und Ascendancy" actions={<LinkBtn to="/skills">Zu Skills & Support Gems</LinkBtn>}>
                   <div className="stack tight">
-                    {a.target.build.skills.length ? <ul className="bullets">{a.target.build.skills.map((s) => <li key={s.id}><strong className="en">{s.name}</strong> <span className="muted">Level {s.level}</span>{s.supports.length ? <span className="en small"> – {s.supports.map((g) => g.name).join(' · ')}</span> : null}</li>)}</ul> : <p className="small muted">Keine Skills im Ziel-Build hinterlegt.</p>}
+                    {a.target.build.skills.length ? <ul className="bullets">{a.target.build.skills.map((s) => <li key={s.id}><strong className="en" lang="en">{s.name}</strong> <span className="muted">Level {s.level}</span>{s.supports.length ? <span className="en small"> – {s.supports.map((g) => g.name).join(' · ')}</span> : null}</li>)}</ul> : <p className="small muted">Keine Skills im Ziel-Build hinterlegt.</p>}
                     <p className="small muted">{a.target.build.tree?.nodes?.length ? `Passive Tree: ${a.target.build.tree.nodes.length} Knoten gespeichert (aus dem Import). Ein Knoten-für-Knoten-Vergleich ist nicht Teil der App.` : 'Passive Tree: keine Knoten hinterlegt – Hinweise dazu stehen in den Notizen des Builds.'}</p>
                     {a.skillIssues.length > 0 && <p className="small">{a.skillIssues.filter((i) => i.severity !== 'info').length} offene Punkte bei Skills – Details unter <Link to="/skills">Skills & Support Gems</Link>.</p>}
                   </div>

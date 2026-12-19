@@ -86,13 +86,13 @@ export function registerDataSources(gamedataMeta: any) {
   S({ key: 'manual', name: 'Manuell importierte Daten', kind: 'lokal', status: 'ok', description: 'Item-Text aus dem Spiel, PoB-Exporte, JSON-Dateien, Screenshots und Handeingaben. Funktioniert ohne jede Online-Quelle.', verification: 'Immer verfügbar.' });
   S({ key: 'poe-api', name: 'Offizielle Path of Exile API (OAuth)', kind: 'online', docsUrl: 'https://www.pathofexile.com/developer/docs',
     description: 'Charakterliste und Charakterdaten (Ausrüstung, Skills, Passivknoten) nach Anmeldung mit deinem PoE-Konto. Benötigt eine eigene, bei Grinding Gear Games registrierte OAuth-Anwendung (Client-ID).',
-    verification: 'Endpunkte und OAuth-Ablauf (PKCE) stammen aus dem Quellcode von Path of Building PoE2. Nicht live geprüft – die Entwicklungsumgebung hatte keinen Zugriff.' });
+    verification: 'Endpunkte und OAuth-Ablauf (PKCE) stammen aus dem Quellcode von Path of Building PoE2. Nicht live geprüft – dafür ist eine eigene, bei GGG registrierte Client-ID nötig.' });
   S({ key: 'poe-ninja', name: 'poe.ninja Economy API', kind: 'online', docsUrl: 'https://poe.ninja/docs/api',
-    description: 'Wechselkurse der Currency für den Budget-Manager. Abruf höchstens alle 30 Minuten, Ergebnis wird zwischengespeichert. In den Einstellungen aktivierbar.',
-    verification: 'Endpunkt laut Dokumentation. Das Antwortschema wurde nicht live geprüft – jede Antwort wird validiert; passt sie nicht, werden keine Kurse übernommen.' });
+    description: 'Wechselkurse der Currency für die Seite „Budget“. Abruf höchstens alle 30 Minuten, Ergebnis wird zwischengespeichert. In den Einstellungen aktivierbar.',
+    verification: 'Abruf und Antwortformat der Currency-Übersicht wurden am 19.12.2026 für die Liga „Conquerors of Wraeclast“ live geprüft. Jede Antwort wird weiterhin validiert; passt sie nicht zum erwarteten Format, werden keine Kurse übernommen.' });
   S({ key: 'trade-site', name: 'Offizielle Handelsseite (Deep-Link)', kind: 'browser', status: 'ok', docsUrl: 'https://www.pathofexile.com/trade2',
     description: 'Die App ruft keine Angebote ab. Sie bereitet Filter vor und öffnet auf Wunsch die Handelsseite in deinem Browser.',
-    verification: 'Für vorbefüllte Links gibt es kein offiziell dokumentiertes Format. Zwei Formate aus Open-Source-Werkzeugen sind wählbar und standardmäßig ausgeschaltet; die Filter werden immer vollständig zum manuellen Übertragen angezeigt.' });
+    verification: 'Für vorbefüllte Links gibt es kein offiziell dokumentiertes Format; sie wurden nicht live geprüft. Zwei Formate aus Open-Source-Werkzeugen sind wählbar und standardmäßig ausgeschaltet; die Filter werden immer vollständig zum manuellen Übertragen angezeigt.' });
   S({ key: 'patch-notes', name: 'Offizielle Patch Notes', kind: 'manuell', status: 'ok', docsUrl: 'https://www.pathofexile.com/forum/view-forum/2212',
     description: 'Grundlage der versionsbezogenen Spielregeln (Resistenz-Caps, Charm-Slots, Tablets …). Die Regeln sind je Spielversion gespeichert und in den Einstellungen änderbar.',
     verification: 'Jede Regel trägt einen Beleg-Status: bestätigt, Drittquelle oder widersprüchlich.' });

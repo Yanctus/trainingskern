@@ -67,29 +67,29 @@ export function Button({ variant = 'default', size = 'md', icon, busy, iconOnly,
   );
 }
 
-export function Field({ label, hint, error, children }: { label: string; hint?: ReactNode; error?: string | null; children: (id: string, describedBy: string | undefined) => ReactNode }) {
+export function Field({ label, hint, error, children, srLabel }: { label: string; hint?: ReactNode; error?: string | null; srLabel?: boolean; children: (id: string, describedBy: string | undefined) => ReactNode }) {
   const id = useId();
   const descId = `${id}-d`;
   return (
     <div className="field">
-      <label htmlFor={id}>{label}</label>
+      <label htmlFor={id} className={srLabel ? 'sr-only' : undefined}>{label}</label>
       {children(id, hint || error ? descId : undefined)}
       {error ? <span className="error" id={descId} role="alert">{error}</span> : hint ? <span className="hint" id={descId}>{hint}</span> : null}
     </div>
   );
 }
-export function TextField({ label, value, onChange, hint, error, placeholder, type = 'text', required, list }: { label: string; value: string; onChange: (v: string) => void; hint?: ReactNode; error?: string | null; placeholder?: string; type?: string; required?: boolean; list?: string }) {
-  return <Field label={label} hint={hint} error={error}>{(id, d) => <input id={id} className="input" type={type} value={value} placeholder={placeholder} required={required} list={list} aria-describedby={d} aria-invalid={error ? true : undefined} onChange={(e) => onChange(e.target.value)} />}</Field>;
+export function TextField({ label, value, onChange, hint, error, placeholder, type = 'text', required, list, readOnly }: { label: string; value: string; onChange?: (v: string) => void; hint?: ReactNode; error?: string | null; placeholder?: string; type?: string; required?: boolean; list?: string; readOnly?: boolean }) {
+  return <Field label={label} hint={hint} error={error}>{(id, d) => <input id={id} className="input" type={type} value={value} placeholder={placeholder} required={required} list={list} readOnly={readOnly} aria-describedby={d} aria-invalid={error ? true : undefined} onChange={(e) => onChange?.(e.target.value)} />}</Field>;
 }
-export function NumField({ label, value, onChange, hint, error, min, max, step, placeholder }: { label: string; value: number | null | undefined; onChange: (v: number | null) => void; hint?: ReactNode; error?: string | null; min?: number; max?: number; step?: number; placeholder?: string }) {
+export function NumField({ label, value, onChange, hint, error, min, max, step, placeholder, srLabel }: { label: string; srLabel?: boolean; value: number | null | undefined; onChange: (v: number | null) => void; hint?: ReactNode; error?: string | null; min?: number; max?: number; step?: number; placeholder?: string }) {
   return (
-    <Field label={label} hint={hint} error={error}>
+    <Field label={label} hint={hint} error={error} srLabel={srLabel}>
       {(id, d) => <input id={id} className="input num" type="number" inputMode="decimal" value={value ?? ''} min={min} max={max} step={step ?? 'any'} placeholder={placeholder ?? '–'} aria-describedby={d} aria-invalid={error ? true : undefined} onChange={(e) => onChange(e.target.value === '' ? null : Number(e.target.value))} />}
     </Field>
   );
 }
-export function SelectField<T extends string>({ label, value, onChange, options, hint }: { label: string; value: T; onChange: (v: T) => void; options: { value: T; label: string }[]; hint?: ReactNode }) {
-  return <Field label={label} hint={hint}>{(id, d) => <select id={id} className="select" value={value} aria-describedby={d} onChange={(e) => onChange(e.target.value as T)}>{options.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}</select>}</Field>;
+export function SelectField<T extends string>({ label, value, onChange, options, hint, disabled }: { label: string; value: T; onChange: (v: T) => void; options: { value: T; label: string }[]; hint?: ReactNode; disabled?: boolean }) {
+  return <Field label={label} hint={hint}>{(id, d) => <select id={id} className="select" value={value} disabled={disabled} aria-describedby={d} onChange={(e) => onChange(e.target.value as T)}>{options.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}</select>}</Field>;
 }
 export function TextArea({ label, value, onChange, hint, error, placeholder, rows = 6, mono }: { label: string; value: string; onChange: (v: string) => void; hint?: ReactNode; error?: string | null; placeholder?: string; rows?: number; mono?: boolean }) {
   return <Field label={label} hint={hint} error={error}>{(id, d) => <textarea id={id} className={`textarea${mono ? ' mono' : ''}`} rows={rows} value={value} placeholder={placeholder} spellCheck={false} aria-describedby={d} aria-invalid={error ? true : undefined} onChange={(e) => onChange(e.target.value)} />}</Field>;
@@ -101,8 +101,8 @@ export { Check_ as Checkbox };
 
 export function Tabs<T extends string>({ tabs, value, onChange, label }: { tabs: { id: T; label: ReactNode }[]; value: T; onChange: (v: T) => void; label: string }) {
   return (
-    <div className="tabs" role="tablist" aria-label={label}>
-      {tabs.map((t) => <button key={t.id} role="tab" type="button" className="tab" aria-selected={value === t.id} onClick={() => onChange(t.id)}>{t.label}</button>)}
+    <div className="tabs" role="group" aria-label={label}>
+      {tabs.map((t) => <button key={t.id} type="button" className="tab" aria-pressed={value === t.id} onClick={() => onChange(t.id)}>{t.label}</button>)}
     </div>
   );
 }
@@ -196,7 +196,7 @@ export function Meter({ label, value, target, max, tone, right, foot, unit = '' 
   return (
     <div className={`meter ${value != null && !missing && !tone ? 'ok' : tone ?? ''}`}>
       <div className="meter-head">
-        <span className="en">{label}</span>
+        <span className="en" lang="en">{label}</span>
         <span className="num">{right ?? (value == null ? 'unbekannt' : `${fmt(value, unit)} / ${fmt(target, unit)}`)}</span>
       </div>
       <div className="meter-track" role="img" aria-label={value == null ? 'Wert unbekannt' : `${fmt(value, unit)} von ${fmt(target, unit)}`}>

@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, MessageSquare } from 'lucide-react';
 import { useAnalysis, type Analysis, type ProgressCat } from '../api.ts';
 import { useApp } from '../App.tsx';
-import { Badge, Button, Empty, Meter, Note, Page, Panel, Prov, Query, Stat, Tip, ago, fmt, fmtDate } from '../ui.tsx';
+import { Badge, Button, Empty, Meter, Note, Page, Panel, Prov, Query, Stat, Tip, ago, currency, fmt, fmtDate } from '../ui.tsx';
 import { LinkBtn, RecCard } from '../game.tsx';
 
 const RES_TONE: Record<string, string> = { fireRes: 'fire', coldRes: 'cold', lightningRes: 'lightning', chaosRes: 'chaos' };
@@ -15,7 +15,7 @@ export function ProgressList({ progress }: { progress: ProgressCat[] }) {
         <div className="progress-row" key={p.id}>
           <span>{p.label}</span>
           <Tip text={<>{p.criteria.map((c, i) => <span key={i}>{c.met === true ? '✓' : c.met === false ? '✗' : '?'} {c.label}: {c.detail}<br /></span>)}{!p.total && !p.unknown ? 'Keine prüfbaren Kriterien hinterlegt.' : null}</>}>
-            <span className="pips" aria-hidden>
+            <span className="pips" role="img" aria-label={p.total ? `${p.met} von ${p.total} Kriterien erfüllt` : 'Keine prüfbaren Kriterien'}>
               {p.criteria.map((c, i) => <span key={i} className={`pip ${c.met === true ? 'met' : c.met === false ? 'open' : 'unknown'}`} />)}
               {!p.criteria.length && <span className="xs faint">keine Kriterien</span>}
             </span>
@@ -32,7 +32,7 @@ export function ResistancePanel({ a }: { a: Analysis }) {
     <Panel title="Resistenzen" tip={`Cap ${a.gameVersion.rules.maxResistance} %. Schraffiert: fehlende Prozentpunkte bis zum Cap.`}>
       <div className="stack">
         {a.derived.resistances.map((r) => (
-          <Meter key={r.key} label={r.label} value={r.total} target={r.cap} max={Math.max(r.cap, r.total ?? 0)} unit="%" tone={RES_TONE[r.key]}
+          <Meter key={r.key} label={r.label} value={r.total} target={r.cap} max={Math.max(r.cap, r.total ?? 0)} unit=" %" tone={RES_TONE[r.key]}
             foot={r.total == null ? 'Wert unbekannt – im Charakterbogen eintragen.' : r.missing > 0 ? <span className="down">Es fehlen {fmt(r.missing)} Prozentpunkte bis zum Cap.</span> : r.overcap > 0 ? `${fmt(r.overcap)} Prozentpunkte über dem Cap (Reserve für Tausch).` : 'Genau am Cap.'} />
         ))}
       </div>
@@ -47,10 +47,10 @@ export function RequirementPanel({ a }: { a: Analysis }) {
       <div className="stack">
         {a.derived.attributes.map((x) => (
           <Meter key={x.key} label={x.label} value={x.current} target={x.required} tone={x.missing > 0 ? 'gold' : undefined}
-            foot={x.required === 0 ? 'Keine Anforderung.' : x.missing > 0 ? <span className="down">Es fehlen {fmt(x.missing)} für <span className="en">{x.driver}</span>.</span> : <>Erfüllt{x.driver ? <> – höchste Anforderung: <span className="en">{x.driver}</span></> : null}.</>} />
+            foot={x.required === 0 ? 'Keine Anforderung.' : x.missing > 0 ? <span className="down">Es fehlen {fmt(x.missing)} für <span className="en" lang="en">{x.driver}</span>.</span> : <>Erfüllt{x.driver ? <> – höchste Anforderung: <span className="en" lang="en">{x.driver}</span></> : null}.</>} />
         ))}
         <Meter label="Spirit" value={sp.available} target={sp.reserved} tone={sp.missing > 0 ? 'spirit' : undefined} right={sp.available == null ? 'unbekannt' : `${fmt(sp.available)} verfügbar / ${fmt(sp.reserved)} benötigt`}
-          foot={sp.missing > 0 ? <span className="down">Es fehlen {fmt(sp.missing)} Spirit: <span className="en">{sp.skills.map((s) => `${s.name} ${s.cost}`).join(' + ')}</span>.</span> : sp.reserved ? <>Reicht – <span className="en">{sp.skills.map((s) => `${s.name} ${s.cost}`).join(' + ')}</span>.</> : 'Keine persistenten Skills eingetragen.'} />
+          foot={sp.missing > 0 ? <span className="down">Es fehlen {fmt(sp.missing)} Spirit: <span className="en" lang="en">{sp.skills.map((s) => `${s.name} ${s.cost}`).join(' + ')}</span>.</span> : sp.reserved ? <>Reicht – <span className="en" lang="en">{sp.skills.map((s) => `${s.name} ${s.cost}`).join(' + ')}</span>.</> : 'Keine persistenten Skills eingetragen.'} />
       </div>
     </Panel>
   );
@@ -60,12 +60,13 @@ export function Dashboard() {
   const { characterId, openAssistant } = useApp();
   const q = useAnalysis(characterId);
   return (
+    <Page title="Dashboard" actions={<Button icon={<MessageSquare />} onClick={() => openAssistant('Was sollte ich als Nächstes verbessern?')}>Nächsten Schritt erklären lassen</Button>}>
     <Query q={q} label="Charakter wird ausgewertet …">
       {(a) => {
         const s = a.state.stats;
         const custom = (cat: string) => a.state.customStats.filter((c) => c.category === cat);
         return (
-          <Page title="Dashboard" actions={<Button icon={<MessageSquare />} onClick={() => openAssistant('Was sollte ich als Nächstes verbessern?')}>Nächsten Schritt erklären lassen</Button>}>
+          <>
             <Panel accent>
               <div className="row between top">
                 <div className="stack tight">
@@ -77,8 +78,8 @@ export function Dashboard() {
                     <Badge tone="gold">Liga: {a.league}</Badge>
                     <Badge>Aktiver Build: {a.target?.build.name ?? 'keiner hinterlegt'}</Badge>
                     <Badge>Ziel-Level: {a.meta.targetLevel ?? a.target?.build.targetLevel ?? 'nicht gesetzt'}</Badge>
-                    <Tip text={a.budget.total.unconverted.length ? `Ohne Kurs nicht umgerechnet: ${a.budget.total.unconverted.join(', ')}. Kurse unter Budget eintragen.` : 'Summe aller Währungen in der Referenzwährung.'}>
-                      <Badge tone="gold">Budget: {fmt(a.budget.total.total)} {a.budget.ref}{a.budget.total.unconverted.length ? ' + nicht Umgerechnetes' : ''}</Badge>
+                    <Tip text={a.budget.total.unconverted.length ? `Ohne Kurs nicht umgerechnet: ${a.budget.total.unconverted.map(currency).join(', ')}. Kurse unter Budget eintragen.` : 'Summe aller Währungen in der Referenzwährung.'}>
+                      <Badge tone="gold">Budget: {fmt(a.budget.total.total)} {currency(a.budget.ref)}{a.budget.total.unconverted.length ? ' + nicht Umgerechnetes' : ''}</Badge>
                     </Tip>
                   </div>
                 </div>
@@ -90,11 +91,11 @@ export function Dashboard() {
               </div>
             </Panel>
 
-            <section aria-label="Top-3-Upgrades" className="stack">
-              <div className="row between"><h2 className="panel-title">Die drei wichtigsten Upgrades</h2><Link to="/optimizer" className="small">Alle Empfehlungen <ArrowRight size={12} /></Link></div>
+            <section aria-labelledby="top3-title" className="stack">
+              <div className="row between"><h2 className="panel-title" id="top3-title">Die drei wichtigsten Upgrades</h2><Link to="/optimizer" className="small">Alle Empfehlungen <ArrowRight size={12} /></Link></div>
               {a.top3.length ? (
                 <div className="grid c3">{a.top3.map((r, i) => <RecCard key={r.id} rec={r} rank={i + 1} compact actions={<><LinkBtn to={`/optimizer?slot=${r.slot}`} primary>Details & Trade-Filter</LinkBtn></>} />)}</div>
-              ) : <Panel><Empty title="Keine offenen Empfehlungen">{a.state.items.length ? 'Der Optimizer findet aktuell kein Upgrade, das die Mindestschwelle erreicht.' : 'Trage zuerst deine Ausrüstung ein oder importiere deinen Charakter.'}</Empty></Panel>}
+              ) : <Panel><Empty title="Keine offenen Empfehlungen">{a.state.items.length ? 'Der Gear-Optimizer findet aktuell kein Upgrade, das die Mindestschwelle erreicht.' : 'Trage zuerst deine Ausrüstung ein oder importiere deinen Charakter.'}</Empty></Panel>}
             </section>
 
             <div className="grid split">
@@ -123,7 +124,7 @@ export function Dashboard() {
                     {custom('offense').map((c) => <Stat key={c.key} label={c.label} value={c.value} unit={c.unit ? ` ${c.unit}` : ''} prov={c.provenance} source={c.source} />)}
                     {a.derived.offense.map((o) => <Stat key={o.key} label={o.label} value={o.total} prov="calculated" source={`Summe auf der Ausrüstung: ${o.bySlot.map((b) => `${b.slotLabel} ${b.value}`).join(', ')}`} foot={<span className="xs faint">aus Items</span>} />)}
                   </div>
-                  <Note>DPS: unbekannt <Prov p="unknown" short /> – eine Schadenssimulation (Skills, Passivbaum, Gegnerwerte) ist nicht Teil der App. Trage Werte aus dem Spiel oder Path of Building im Charakterbogen ein, wenn du sie verfolgen willst.</Note>
+                  <Note>DPS: unbekannt <Prov p="unknown" short /> – eine Schadenssimulation (Skills, Passive Tree, Gegnerwerte) ist nicht Teil der App. Trage Werte aus dem Spiel oder Path of Building im Charakterbogen ein, wenn du sie verfolgen willst.</Note>
                 </div>
               </Panel>
               <Panel title="Defensive (weitere Werte)">
@@ -154,9 +155,10 @@ export function Dashboard() {
                 ) : <Empty title="Nichts offen">Aktuell gibt es keine offenen Punkte.</Empty>}
               </Panel>
             </div>
-          </Page>
+          </>
         );
       }}
     </Query>
+    </Page>
   );
 }

@@ -5,7 +5,7 @@ import { Download, Plus, Save, Trash2 } from 'lucide-react';
 import type * as C from '@exile/core';
 import { api, useAct, useAnalysis, useCharQuery, type Analysis } from '../api.ts';
 import { useApp } from '../App.tsx';
-import { Badge, Button, Confirm, Dialog, Note, NumField, Page, Panel, Prov, Query, SelectField, Tabs, TextArea, TextField, Tip, fmtDate, useRun } from '../ui.tsx';
+import { Badge, Button, Confirm, Dialog, Empty, Note, NumField, Page, Panel, Prov, Query, SelectField, Tabs, TextArea, TextField, Tip, fmtDate, useRun, useToast } from '../ui.tsx';
 import { ApiImport, ImportPanel, ScreenshotUpload } from './Import.tsx';
 import { NewCharacterForm } from './Welcome.tsx';
 
@@ -28,6 +28,7 @@ function SheetForm({ a }: { a: Analysis }) {
   const set = (patch: Partial<typeof f>) => { setF({ ...f, ...patch }); setDirty(true); };
   const run = useRun();
   const save = useAct(() => api(`/characters/${characterId}`, { method: 'PATCH', body: { sheet: { name: f.name, className: f.className, ascendancy: f.ascendancy, level: f.level ?? 1, league: f.league, stats: f.stats, multipliers: f.multipliers, customStats: f.customStats.filter((c) => c.label.trim()), tree: { ...(a.state.tree ?? { nodes: [] }), notes: f.treeNotes } } } }), { onDone: () => setDirty(false) });
+  const toast = useToast();
   const nameError = !f.name.trim() ? 'Bitte einen Namen eintragen.' : null;
   const applyExtraction = (x: any) => {
     if (!x?.stats) return;
@@ -35,7 +36,7 @@ function SheetForm({ a }: { a: Analysis }) {
     let n = 0;
     for (const k of STAT_ORDER) if (typeof x.stats[k] === 'number') { stats[k] = { value: x.stats[k], provenance: 'estimated' }; n++; }
     set({ stats, ...(typeof x.stats.level === 'number' ? { level: x.stats.level } : {}) });
-    run(Promise.resolve(), n ? `${n} Werte aus dem Screenshot eingetragen (als geschätzt markiert). Bitte prüfen und speichern.` : 'Im Screenshot wurden keine Charakterwerte erkannt.');
+    toast(n ? `${n} Werte aus dem Screenshot eingetragen (als geschätzt markiert). Bitte prüfen und speichern.` : 'Im Screenshot wurden keine Charakterwerte erkannt.', !n);
   };
   return (
     <form className="stack loose" onSubmit={(e) => { e.preventDefault(); if (!nameError) run(save.mutateAsync(), 'Charakter gespeichert. Der vorherige Stand liegt in der Historie.'); }}>
@@ -82,7 +83,7 @@ function SheetForm({ a }: { a: Analysis }) {
       <Panel title="Passive Tree" tip="Aus einem Path-of-Building-Import werden die gewählten Knoten übernommen. Eine Auswertung einzelner Knoten ist nicht Teil der App.">
         <div className="stack">
           <p className="small">{a.state.tree?.nodes?.length ? <><span className="num">{a.state.tree.nodes.length}</span> Knoten aus dem Import gespeichert{a.state.tree.treeVersion ? ` (Tree-Version ${a.state.tree.treeVersion})` : ''}.</> : 'Keine Knoten gespeichert – importiere einen Path-of-Building-Export, um den Baum zu hinterlegen.'}</p>
-          <TextArea label="Notizen zum Passivbaum" rows={3} value={f.treeNotes} onChange={(treeNotes) => set({ treeNotes })} placeholder="z. B. nächste Knoten, geplante Umskillung" />
+          <TextArea label="Notizen zum Passive Tree" rows={3} value={f.treeNotes} onChange={(treeNotes) => set({ treeNotes })} placeholder="z. B. nächste Knoten, geplante Umskillung" />
         </div>
       </Panel>
       <div className="form-actions">
@@ -113,7 +114,7 @@ function Attachments() {
             </li>
           ))}
         </ul>
-      ) : <p className="small muted">Noch keine Screenshots hochgeladen.</p>}
+      ) : <Empty title="Noch keine Screenshots hochgeladen">Screenshots bleiben als Referenz bei deinem Charakter gespeichert.</Empty>}
     </Query>
   );
 }

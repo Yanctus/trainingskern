@@ -15,7 +15,7 @@ export function NewCharacterForm({ boot, onDone }: { boot: Bootstrap; onDone?: (
   return (
     <form className="stack" onSubmit={(e) => { e.preventDefault(); setTouched(true); if (f.name.trim()) run(create.mutateAsync(), 'Charakter angelegt.'); }}>
       <div className="form-grid">
-        <TextField label="Name" value={f.name} onChange={(name) => setF({ ...f, name })} error={nameError} required />
+        <TextField label="Name" value={f.name} onChange={(name) => setF({ ...f, name })} error={nameError} />
         <SelectField label="Klasse" value={f.className} onChange={(className) => setF({ ...f, className, ascendancy: '' })} options={[{ value: '', label: '– wählen –' }, ...Object.keys(boot.classes).map((c) => ({ value: c, label: c }))]} />
         <SelectField label="Ascendancy" value={f.ascendancy} onChange={(ascendancy) => setF({ ...f, ascendancy })} options={[{ value: '', label: '– keine –' }, ...(boot.classes[f.className] ?? []).map((a) => ({ value: a, label: a }))]} />
         <NumField label="Level" value={f.level} min={1} max={100} onChange={(level) => setF({ ...f, level })} />
