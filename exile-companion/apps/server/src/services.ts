@@ -218,7 +218,7 @@ export function importContent(input: { content: string; mode: 'new' | 'update'; 
   const { kind, json } = detect(input.content);
   const base: ImportResult = { kind, kindLabel: KIND_LABEL[kind], warnings: [], applied: false };
   if (kind === 'unknown') {
-    return { ...base, message: 'Format nicht erkannt. Unterstützt werden: Path-of-Building-Code oder -XML, Item-Text aus dem Spiel (Strg+C), Charakter-JSON der offiziellen API und Exile-Companion-Exporte.' };
+    return { ...base, message: 'Format nicht erkannt. Unterstützt werden: Path-of-Building-Code oder -XML, Build-Links, Item-Text aus dem Spiel (Strg+C), Charakter-JSON der offiziellen API und Exile-Companion-Exporte.' };
   }
   if (kind === 'link') {
     return { ...base, message: `Diese Seite stellt keinen Path-of-Building-Code unter einer festen Adresse bereit und wird deshalb nicht abgerufen. Aufgelöst werden Build-Links von ${C.BUILD_LINK_SITES.join(', ')}. Bei Guide-Seiten wie Mobalytics: Kopiere dort den Path-of-Building-Code oder -Link und füge ihn hier ein. Als Referenz kannst du den Link im Ziel-Build hinterlegen.` };

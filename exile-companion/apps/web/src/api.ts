@@ -60,6 +60,8 @@ export interface Analysis {
   };
   target: { id: string; build: C.TargetBuild } | null; builds: { id: string; name: string; sourceType: string; updatedAt: string }[];
   comparison: SlotComparison[];
+  /** Nächste Punkte im Passive Tree je Etappe des Ziel-Builds; null ohne Ziel-Baum. */
+  passives: C.PassivePlan | null;
   optimizer: { needs: C.Need[]; recommendations: Rec[]; skipped: { slot: string; slotLabel: string; reason: string }[]; notes: string[]; scoring: string[] };
   top3: Rec[]; progress: ProgressCat[]; todos: Todo[]; skillIssues: C.SkillIssue[];
   budget: { holdings: C.CurrencyHolding[]; rates: C.CurrencyRate[]; ref: string; total: BudgetTotal; league: string };

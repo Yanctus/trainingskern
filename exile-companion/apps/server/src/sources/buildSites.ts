@@ -34,6 +34,8 @@ export async function fetchBuildCode(link: C.BuildLink): Promise<BuildCodeResult
   try {
     res = await fetch(link.rawUrl, { headers: { Accept: 'text/plain', 'User-Agent': `ExileCompanion/${APP_VERSION} (Build-Import)` }, signal: AbortSignal.timeout(15000), redirect: 'error' });
   } catch (e: any) {
+    // In der Browser-Ausgabe (Artifact) sind Abrufe fremder Seiten grundsätzlich gesperrt.
+    if (typeof (globalThis as { document?: unknown }).document !== 'undefined') return fail('Diese Browser-Ausgabe kann keine fremden Seiten abrufen – das geht nur in der lokalen Installation.');
     return fail(`${link.site} ist von hier nicht erreichbar (${e?.cause?.code ?? e?.name ?? 'Netzwerkfehler'}).`);
   }
   if (res.headers.get('cf-mitigated') || res.status === 403) return fail(`${link.site} hat den Abruf mit einer Bot-Prüfung beantwortet. Die App umgeht sie nicht.`);
