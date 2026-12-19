@@ -1,0 +1,288 @@
+import { describe, expect, it } from 'vitest';
+import { strFromU8, strToU8, zlibSync } from 'fflate';
+import { loadRawGameData } from '@exile/gamedata';
+import * as C from '../src/index.ts';
+
+const gd = new C.GameData(loadRawGameData());
+const rules = C.DEFAULT_RULES;
+const demo = () => C.buildDemoCharacter(gd, rules);
+const target = () => C.buildDemoTarget(gd, rules);
+
+describe('Item-Parser', () => {
+  const text = `Item Class: Gloves
+Rarity: Rare
+Tempest Clutch
+Grim Gloves
+--------
+Energy Shield: 118 (augmented)
+--------
+Requirements:
+Level: 65
+Int: 80
+--------
+Item Level: 75
+--------
++41 to maximum Energy Shield
++82 to maximum Life
++37% to Lightning Resistance
+--------
+Corrupted`;
+  it('liest Kopf, Anforderungen, Eigenschaften und Modifikatoren', () => {
+    const it = C.parseItemText(text, gd);
+    expect(it.name).toBe('Tempest Clutch');
+    expect(it.baseType).toBe('Grim Gloves');
+    expect(it.category).toBe('gloves');
+    expect(it.rarity).toBe('rare');
+    expect(it.itemLevel).toBe(75);
+    expect(it.requirements).toMatchObject({ level: 65, int: 80 });
+    expect(it.props.energyShield).toBe(118);
+    expect(it.corrupted).toBe(true);
+    expect(it.mods).toHaveLength(3);
+  });
+  it('erkennt Affix-Art, Stufe und Trade-ID aus den Spieldaten', () => {
+    const it = C.parseItemText(text, gd);
+    const life = it.mods.find((m) => m.template === '# to maximum Life')!;
+    expect(life.affix).toBe('prefix');
+    expect(life.tier!.rank).toBeGreaterThan(1);
+    expect(life.tier!.rank).toBeLessThanOrEqual(life.tier!.of);
+    expect(life.tradeHash).toBe('3299347043');
+    const res = it.mods.find((m) => m.template === '#% to Lightning Resistance')!;
+    expect(res.affix).toBe('suffix');
+    expect(res.values).toEqual([37]);
+  });
+  it('liest die erweiterte Kopie mit Tier-Kopfzeilen', () => {
+    const adv = `Item Class: Rings\nRarity: Rare\nStorm Loop\nTopaz Ring\n--------\nItem Level: 67\n--------\n{ Implicit Modifier }\n+28% to Lightning Resistance (implicit)\n--------\n{ Prefix Modifier "Stalwart" (Tier: 5) — Life }\n+41 to maximum Life\n{ Suffix Modifier "of the Kiln" (Tier: 5) }\n+25% to Fire Resistance`;
+    const it = C.parseItemText(adv, gd);
+    expect(it.mods.filter((m) => m.kind === 'implicit')).toHaveLength(1);
+    const life = it.mods.find((m) => m.template === '# to maximum Life')!;
+    expect(life.affix).toBe('prefix');
+    expect(life.tier?.ingame).toBe(5);
+  });
+  it('trennt mehrere eingefügte Items', () => {
+    expect(C.splitItemTexts(`${text}\n\n\n${text}`).length).toBe(2);
+    expect(C.looksLikeItemText(text)).toBe(true);
+    expect(C.looksLikeItemText('hallo')).toBe(false);
+  });
+});
+
+describe('Charakterwerte und Tausch-Simulation', () => {
+  it('berechnet fehlende Resistenzen, Überschuss und Spirit', () => {
+    const st = demo();
+    const res = Object.fromEntries(C.resistances(st, rules).map((r) => [r.key, r]));
+    expect(res.lightningRes!.missing).toBe(24);
+    expect(res.coldRes!.missing).toBe(7);
+    expect(res.fireRes!.overcap).toBe(16);
+    const sp = C.spiritInfo(st);
+    expect(sp.reserved).toBe(130);
+    expect(sp.missing).toBe(15);
+  });
+  it('simuliert einen Handschuh-Tausch additiv und verändert den Zustand nicht', () => {
+    const st = demo();
+    const cand = C.parseItemText(C.DEMO_CANDIDATE_TEXTS[0]!.text, gd);
+    const sim = C.simulateSwap(st, 'gloves', cand, rules);
+    const d = Object.fromEntries(sim.deltas.map((x) => [x.key, x]));
+    expect(d.lightningRes!.delta).toBe(37 - 18);
+    expect(d.lightningRes!.provenance).toBe('calculated');
+    expect(d.int!.delta).toBe(21 - 12);
+    expect(d.life!.delta).toBeGreaterThanOrEqual(82 - 45);
+    expect(sim.dps.provenance).toBe('unknown');
+    expect(st.items.find((i) => i.slot === 'gloves')!.name).toBe('Hollow Grasp');
+    expect(st.stats.lightningRes.value).toBe(51);
+    const applied = C.applySwap(st, 'gloves', cand, rules);
+    expect(applied.stats.lightningRes.value).toBe(70);
+    expect(applied.items.find((i) => i.slot === 'gloves')!.name).toBe('Tempest Clutch');
+  });
+  it('erkennt Änderungen zwischen zwei Ständen', () => {
+    const a = demo();
+    const b = C.applySwap(a, 'gloves', C.parseItemText(C.DEMO_CANDIDATE_TEXTS[0]!.text, gd), rules);
+    b.level = 73;
+    const diff = C.diffStates(a, b);
+    expect(diff.hasChanges).toBe(true);
+    expect(diff.levelChange).toEqual({ before: 72, after: 73 });
+    expect(diff.itemChanges.some((c) => c.slot === 'gloves')).toBe(true);
+    expect(C.diffStates(a, demo()).itemChanges).toHaveLength(0);
+  });
+});
+
+describe('Gear-Optimizer', () => {
+  it('gewichtet fehlende Lightning Resistance und fehlenden Spirit', () => {
+    const r = C.optimize({ state: demo(), target: target(), rules, gd });
+    const spirit = r.needs.find((n) => n.key === 'spirit')!;
+    expect(spirit.gap).toBe(15);
+    expect(spirit.blocker).toBe(true);
+    expect(r.needs.find((n) => n.key === 'lightningRes')!.gap).toBe(24);
+    expect(r.needs.some((n) => n.key === 'fireRes')).toBe(false);
+    const top = r.recommendations[0]!;
+    expect(top.priority).toBe('critical');
+    expect(top.profile.some((p) => p.template === '# to Spirit')).toBe(true);
+    const gloves = r.recommendations.find((x) => x.slot === 'gloves')!;
+    expect(gloves.profile.some((p) => p.template === '#% to Lightning Resistance' && p.essential)).toBe(true);
+  });
+  it('erfindet keine DPS- oder Preiswerte', () => {
+    const r = C.optimize({ state: demo(), target: target(), rules, gd });
+    for (const rec of r.recommendations) {
+      expect(rec.unknowns.join(' ')).toMatch(/DPS/);
+      expect(rec.cost.cap).toBeNull();
+      expect(rec.expected.every((d) => ['calculated', 'estimated', 'exact'].includes(d.provenance))).toBe(true);
+    }
+  });
+  it('empfiehlt ohne Lücke nichts', () => {
+    const st = demo();
+    for (const k of ['fireRes', 'coldRes', 'lightningRes'] as const) st.stats[k] = { value: 75, provenance: 'exact' };
+    st.stats.spirit = { value: 200, provenance: 'exact' };
+    const r = C.optimize({ state: st, rules, gd });
+    expect(r.recommendations.filter((x) => x.priority === 'critical')).toHaveLength(0);
+  });
+});
+
+describe('Trade-Filter', () => {
+  it('versteht Suchwünsche in natürlicher Sprache', () => {
+    const a = C.parseTradeRequest('Suche mir bessere Handschuhe für maximal 10 Divine.');
+    expect(a.category).toBe('gloves');
+    expect(a.maxPrice).toBe(10);
+    expect(a.currency).toBe('divine');
+    const b = C.parseTradeRequest('Ich brauche einen Ring mit Lightning Resistance und Cold Damage.');
+    expect(b.category).toBe('ring');
+    expect(b.wanted.map((w) => w.label).join(' ')).toMatch(/Lightning Resistance/);
+    const c = C.parseTradeRequest('Finde mir günstige Übergangsschuhe bis Level 75.');
+    expect(c.category).toBe('boots');
+    expect(c.maxRequiredLevel).toBe(75);
+    const d = C.parseTradeRequest('Suche mir Breach Tablets mit maximalem XP-Bonus.');
+    expect(d.category).toBe('tablet');
+    expect(d.tabletType).toBe('Breach');
+    expect(d.wanted.some((w) => /Experience/.test(w.template))).toBe(true);
+  });
+  it('baut eine gültige Abfrage mit AND- und COUNT-Gruppen, Preis und Level', () => {
+    const f = C.emptyFilter('Conquerors of Wraeclast');
+    f.category = 'armour.gloves';
+    f.price = { max: 10, currency: 'divine' };
+    f.requiredLevel = { max: 72 };
+    f.corrupted = false;
+    f.groups = [
+      { type: 'and', filters: [C.statFilter(gd, '#% to Lightning Resistance', { min: 30 })] },
+      { type: 'count', min: 1, filters: [C.statFilter(gd, '# to maximum Life', { min: 80 }), { text: 'Unbekannter Mod', min: 1 }] },
+    ];
+    const { query, skipped } = C.toTradeQuery(f);
+    expect(query.status.option).toBe('securable');
+    expect(query.stats[0].type).toBe('and');
+    expect(query.stats[0].filters[0]).toMatchObject({ id: 'explicit.stat_1671376347', value: { min: 30 } });
+    expect(query.stats[1]).toMatchObject({ type: 'count', value: { min: 1 } });
+    expect(query.filters.trade_filters.filters.price).toMatchObject({ option: 'divine', max: 10 });
+    expect(query.filters.req_filters.filters.lvl).toEqual({ max: 72 });
+    expect(query.filters.misc_filters.filters.corrupted.option).toBe('false');
+    expect(skipped).toHaveLength(1);
+    const link = C.buildTradeLink(f, 'q-param');
+    expect(link.plainUrl).toBe('https://www.pathofexile.com/trade2/search/poe2/Conquerors+of+Wraeclast');
+    expect(link.deepUrl!.startsWith(link.plainUrl + '?q=')).toBe(true);
+    expect(JSON.parse(decodeURIComponent(link.deepUrl!.split('?q=')[1]!)).query.stats).toHaveLength(2);
+    expect(C.buildTradeLink(f, 'none').deepUrl).toBeUndefined();
+    expect(C.describeFilter(f).length).toBeGreaterThan(1);
+  });
+  it('lockert Filter in eine COUNT-Gruppe', () => {
+    const r = C.optimize({ state: demo(), target: target(), rules, gd }).recommendations.find((x) => x.slot === 'gloves')!;
+    const relaxed = C.relaxFilter(r.tradeFilter);
+    expect(relaxed.groups.some((g) => g.type === 'count')).toBe(true);
+    expect(relaxed.groups.find((g) => g.type === 'and')!.filters.every((f) => f.essential)).toBe(true);
+  });
+  it('setzt einen Wunsch mit Budget in einen Filter um', () => {
+    const intent = C.parseTradeRequest('Suche mir bessere Handschuhe für maximal 10 Divine.');
+    const out = C.filterFromIntent(intent, { state: demo(), target: target(), rules, gd });
+    expect(out.filter.category).toBe('armour.gloves');
+    expect(out.filter.price).toMatchObject({ max: 10, currency: 'divine' });
+    expect(out.filter.groups[0]!.filters.length).toBeGreaterThan(0);
+  });
+});
+
+describe('Budget', () => {
+  it('rechnet Währungen nur mit hinterlegten Kursen um und verteilt auf mehrere Upgrades', () => {
+    const rates: C.CurrencyRate[] = [{ currency: 'exalted', value: 0.01, ref: 'divine', source: 'manuell', fetchedAt: '2026-12-19T00:00:00Z' }];
+    const total = C.budgetTotal(C.DEMO_BUDGET, rates, 'divine');
+    expect(total.total).toBeCloseTo(6 + 1.4, 5);
+    expect(total.unconverted).toEqual(['chaos']);
+    const recs = C.optimize({ state: demo(), target: target(), rules, gd }).recommendations;
+    const plan = C.planBudget(recs, total.total, 'divine');
+    expect(plan.entries.filter((e) => e.included).length).toBeGreaterThan(1);
+    const spent = plan.entries.filter((e) => e.included).reduce((s, e) => s + e.amount, 0);
+    expect(spent).toBeLessThanOrEqual(total.total + 1e-6);
+  });
+});
+
+describe('Path-of-Building-Import', () => {
+  it('liest einen Export-Code mit Werten, Items und Skills', () => {
+    const xml = `<?xml version="1.0" encoding="UTF-8"?><PathOfBuilding2><Build level="80" className="Sorceress" ascendClassName="Stormweaver" mainSocketGroup="1">
+<PlayerStat stat="Life" value="1500"/><PlayerStat stat="EnergyShield" value="3000"/><PlayerStat stat="Spirit" value="130"/><PlayerStat stat="Int" value="210"/>
+<PlayerStat stat="LightningResist" value="75"/><PlayerStat stat="LightningResistOverCap" value="12"/></Build>
+<Skills activeSkillSet="1"><SkillSet id="1"><Skill enabled="true"><Gem nameSpec="Arc" level="18" quality="0" enabled="true"/><Gem nameSpec="Controlled Destruction" level="1" quality="0" enabled="true"/></Skill></SkillSet></Skills>
+<Items activeItemSet="1"><Item id="1">Rarity: RARE
+Storm Loop
+Topaz Ring
+LevelReq: 16
+Implicits: 1
++28% to Lightning Resistance
++41 to maximum Life</Item><ItemSet id="1"><Slot name="Ring 1" itemId="1"/></ItemSet></Items>
+<Tree activeSpec="1"><Spec treeVersion="0_4" nodes="1,2,3"><URL>https://example.invalid/tree</URL></Spec></Tree></PathOfBuilding2>`;
+    const code = Buffer.from(zlibSync(strToU8(xml))).toString('base64').replace(/\+/g, '-').replace(/\//g, '_');
+    expect(C.looksLikePobCode(code)).toBe(true);
+    expect(strFromU8(strToU8(C.decodePobCode(code)))).toContain('PathOfBuilding2');
+    const imp = C.importPob(code, gd);
+    expect(imp.character.level).toBe(80);
+    expect(imp.character.ascendancy).toBe('Stormweaver');
+    expect(imp.character.stats.life.value).toBe(1500);
+    expect(imp.character.stats.lightningRes.value).toBe(87);
+    const ring = imp.character.items.find((i) => i.slot === 'ring1')!;
+    expect(ring.baseType).toBe('Topaz Ring');
+    expect(ring.mods.find((m) => m.kind === 'implicit')!.template).toBe('#% to Lightning Resistance');
+    expect(imp.character.skills[0]!.name).toBe('Arc');
+    expect(imp.character.skills[0]!.supports[0]!.name).toBe('Controlled Destruction');
+    expect(imp.character.tree!.nodes).toEqual([1, 2, 3]);
+  });
+});
+
+describe('Skills, Fortschritt, Leveling, Farming', () => {
+  it('findet fehlende Supports und Spirit-Probleme', () => {
+    const issues = C.analyzeSkills(demo(), target(), gd);
+    expect(issues.some((i) => i.kind === 'missing-support' && /Elemental Focus/.test(i.todo))).toBe(true);
+    expect(issues.some((i) => i.kind === 'spirit')).toBe(true);
+  });
+  it('leitet den Fortschritt aus zählbaren Kriterien ab', () => {
+    const cats = C.buildProgress(demo(), target(), rules, gd);
+    expect(cats).toHaveLength(10);
+    for (const c of cats) {
+      const known = c.criteria.filter((x) => x.met !== null);
+      expect(c.total).toBe(known.length);
+      expect(c.met).toBe(known.filter((x) => x.met).length);
+      expect(c).not.toHaveProperty('percent');
+    }
+    const todos = C.buildTodos(demo(), target(), C.optimize({ state: demo(), target: target(), rules, gd }).recommendations, rules, gd);
+    expect(todos.length).toBeGreaterThan(3);
+  });
+  it('rechnet den XP-Multiplikator nach der PoB-Formel', () => {
+    expect(C.xpMultiplier(72, 72, rules)).toBe(1);
+    expect(C.xpMultiplier(90, 70, rules)).toBeLessThan(0.1);
+    expect(C.xpMultiplier(95, 80, rules)).toBeCloseTo(Math.pow(100 / (100 + Math.pow(10.3, 2.5)), 1.5) * (1 / 1.1) * 0.935, 6);
+    expect(C.tabletSlotsFor(2, rules)).toBe(1);
+    expect(C.tabletSlotsFor(4, rules)).toBe(2);
+    expect(C.tabletSlotsFor(6, rules)).toBe(3);
+  });
+  it('erstellt einen Leveling-Plan mit Sicherheitsabschlag und echten Trade-IDs', () => {
+    const st = demo();
+    const endgame = C.buildProgress(st, target(), rules, gd).find((c) => c.id === 'endgame');
+    const plan = C.levelingPlan({ state: st, target: target(), rules, gd, targetLevel: 90, assessment: C.DEFAULT_ASSESSMENT, endgame });
+    expect(plan.recommendedTier).toBeLessThanOrEqual(plan.bestXpTier);
+    expect(plan.tierTable.filter((r) => r.recommended)).toHaveLength(1);
+    expect(plan.tablets.length).toBe(plan.waystone.tabletSlots);
+    expect(plan.tablets[0]!.wantedMods.find((m) => /Experience gain in Map/.test(m.text))!.id).toBe('explicit.stat_57434274');
+    expect(plan.warnings[0]!.severity).toBe('high');
+    expect(plan.waystone.filter.waystoneTier).toEqual({ min: plan.recommendedTier, max: plan.recommendedTier });
+  });
+  it('liefert alle zehn Farming-Strategien ohne erfundene Kosten', () => {
+    const s = C.farmingStrategies({ state: demo(), target: target(), rules, gd, assessment: C.DEFAULT_ASSESSMENT });
+    expect(s.map((x) => x.type)).toEqual(['xp', 'divine', 'currency', 'breach', 'abyss', 'delirium', 'ritual', 'expedition', 'boss', 'waystone']);
+    for (const x of s) {
+      expect(x.tablets.length).toBeGreaterThan(0);
+      expect(x.investment.cost).toMatch(/Nicht bezifferbar/);
+      expect(x.waystone.filter.category).toBe('map.waystone');
+    }
+    expect(s.find((x) => x.type === 'breach')!.tablets[0]!.mods.some((m) => /Breach/.test(m.text) && m.id)).toBe(true);
+  });
+});
