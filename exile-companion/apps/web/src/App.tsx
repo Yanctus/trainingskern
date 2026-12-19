@@ -191,7 +191,7 @@ export function App() {
   const commands: Command[] = character
     ? [
         { id: 'paste', group: 'Aktionen', label: 'Item einfügen und vergleichen', icon: <ClipboardPaste />, keywords: 'kandidat angebot strg v', run: () => nav('/vergleich', { state: { paste: '' } }) },
-        { id: 'import', group: 'Aktionen', label: 'Charakter aktualisieren', icon: <BookOpen />, keywords: 'importieren import json api screenshot verbinden konto', run: () => nav('/charakter?import=1') },
+        { id: 'import', group: 'Aktionen', label: 'Charakter aktualisieren', icon: <BookOpen />, keywords: 'importieren import json api screenshot verbinden konto poe.ninja poe ninja pob code', run: () => nav('/charakter?import=1') },
         { id: 'guide', group: 'Aktionen', label: 'Ziel-Build aus einem Guide übernehmen', icon: <BookOpenText />, keywords: 'guide build link mobalytics maxroll pob import', run: () => nav('/ziel-build', { state: { guide: true } }) },
         ...(onAssistantPage ? [] : [{ id: 'assistant', group: 'Aktionen', label: 'Assistent fragen', icon: <MessageSquare />, keywords: 'ki claude chat hilfe', run: () => openAssistant() }]),
         ...(character.isDemo ? [{ id: 'demo-off', group: 'Aktionen', label: 'Demo-Modus beenden', icon: <FlaskConical />, run: () => void endDemo() }] : []),
@@ -259,7 +259,7 @@ export function App() {
         {transport.local && !noteHidden && (
           <div className="demo-banner info" role="note">
             <strong>Browser-Ausgabe</strong>
-            <span className="grow">Deine Daten bleiben nur in diesem Browser<span className="hide-narrow">; die offizielle API und poe.ninja sind hier nicht erreichbar</span>.</span>
+            <span className="grow">Deine Daten bleiben nur in diesem Browser<span className="hide-narrow">; die offizielle API und die Kurse von poe.ninja sind hier nicht erreichbar</span>.</span>
             <Button size="sm" variant="ghost" iconOnly icon={<X />} onClick={hideNote}>Hinweis ausblenden</Button>
           </div>
         )}

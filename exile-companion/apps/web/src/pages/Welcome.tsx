@@ -53,7 +53,7 @@ export function Welcome({ boot }: { boot: Bootstrap }) {
         <div className="hero-art"><SkySigil /></div>
       </section>
       <ol className="journey" aria-label="So arbeitest du mit der App">
-        <li><span className="journey-no" aria-hidden>I</span><div><h2 className="journey-title">Charakter verbinden</h2><p className="small muted">Per Path of Building, mit kopierten Items aus dem Spiel oder über dein Konto bei der offiziellen API.</p></div></li>
+        <li><span className="journey-no" aria-hidden>I</span><div><h2 className="journey-title">Charakter verbinden</h2><p className="small muted">Mit dem Code von poe.ninja oder aus Path of Building, mit kopierten Items aus dem Spiel, per Datei oder über dein Konto bei der offiziellen API.</p></div></li>
         <li><span className="journey-no" aria-hidden>II</span><div><h2 className="journey-title">Ziel-Build aus einem Guide übernehmen</h2><p className="small muted">PoB-Code des Guides einfügen – oder Ausrüstung und Skills aus dem Guide kopieren, die App erkennt sie.</p></div></li>
         <li><span className="journey-no" aria-hidden>III</span><div><h2 className="journey-title">Lücken schließen</h2><p className="small muted">Das Sternbild deiner Ausrüstung zeigt, welcher Slot als Nächstes dran ist, samt vorbereitetem Trade-Filter.</p></div></li>
       </ol>
@@ -67,7 +67,7 @@ export function Welcome({ boot }: { boot: Bootstrap }) {
         <button type="button" className="choice" onClick={() => go('import')}>
           <span className="choice-icon"><Download aria-hidden /></span>
           <span className="choice-title">Eigenen Charakter verbinden</span>
-          <span className="choice-text">Über Path of Building, kopierte Items aus dem Spiel, eine Export-Datei oder dein Konto bei der offiziellen API.</span>
+          <span className="choice-text">Über den Code von poe.ninja oder aus Path of Building, kopierte Items aus dem Spiel, eine Export-Datei oder dein Konto bei der offiziellen API.</span>
           <span className="choice-go">Zum Verbinden <ArrowRight aria-hidden /></span>
         </button>
         <button type="button" className="choice" onClick={() => go('anlegen')}>

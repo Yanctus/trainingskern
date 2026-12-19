@@ -94,7 +94,7 @@ Mit Claude gehen deine Frage und die dafür nötigen Charakterdaten an die Claud
 
 Die App liest nichts aus dem Spiel aus. Unter **Mein Charakter → Verbinden & aktualisieren** (und auf der Startseite) gibt es vier Wege, jeweils mit Schritt-für-Schritt-Anleitung:
 
-1. **Path of Building** – Code aus „Import/Export Build“ einfügen: Ausrüstung, Skills, Werte und Passive Tree.
+1. **Code von poe.ninja** – den PoB-Code von deiner Charakterseite auf poe.ninja oder aus Path of Building („Import/Export Build“) einfügen: Ausrüstung, Skills, Werte und Passive Tree. poe.ninja wird dabei nicht abgerufen.
 2. **Items kopieren** – im Spiel `Strg`+`C` über einem Item, Text einfügen (mehrere Items durch Leerzeile getrennt).
 3. **Konto** – offizielle Path-of-Exile-API über OAuth. Dafür braucht es eine bei Grinding Gear Games registrierte Client-ID (Einstellungen → Offizielle API); nur in der lokalen Installation, nicht in der Browser-Ausgabe.
 4. **Datei** – App-Export oder Charakter-JSON der offiziellen API.
@@ -168,7 +168,7 @@ Die KI ersetzt die Berechnungslogik nicht: Der Assistent ruft dieselben Funktion
 Was dort anders ist:
 
 - Die Daten liegen nur im jeweiligen Browser (IndexedDB). Steht der Speicher nicht zur Verfügung, läuft die App im Arbeitsspeicher, bis das Fenster geschlossen wird.
-- Die offizielle API und poe.ninja sind nicht erreichbar; Kurse trägst du von Hand ein. Die Trade-Suche öffnet weiter nur die offizielle Seite.
+- Die offizielle API und die Kurse von poe.ninja sind nicht erreichbar; Kurse trägst du von Hand ein. Ein eingefügter Code von poe.ninja funktioniert auch hier. Die Trade-Suche öffnet weiter nur die offizielle Seite.
 - Es wird kein API-Schlüssel gespeichert. Bietet die einbettende Seite Claude an, fragt der Assistent Claude über das Konto des Betrachters – nach dessen Zustimmung und mit denselben Regeln und Werkzeugen. Sonst antwortet der lokale Assistent.
 - Der Export wird über die einbettende Seite als Datei gespeichert oder, wo das nicht geht, in die Zwischenablage kopiert.
 

@@ -100,7 +100,7 @@ export function ImportPanel({ boot, characterId, onDone, initial }: { boot: Boot
 
 type Way = 'pob' | 'items' | 'account' | 'file';
 const WAYS: { id: Way; label: string; steps: string[] }[] = [
-  { id: 'pob', label: 'Path of Building', steps: ['Öffne oder importiere deinen Charakter in Path of Building (PoE2) – oder nimm den PoB-Code von deiner Charakterseite auf poe.ninja.', 'In Path of Building erzeugst du den Code unter „Import/Export Build“. Kopiere ihn.', 'Füge den Code unten ein und klicke auf „Prüfen“ – oder drücke irgendwo in der App Strg+V. Übernommen werden Ausrüstung, Skills, Werte und Passive Tree.'] },
+  { id: 'pob', label: 'Code von poe.ninja', steps: ['Öffne deine Charakterseite auf poe.ninja und kopiere dort den PoB-Code. Oder erzeuge ihn in Path of Building (PoE2) unter „Import/Export Build“.', 'Füge den Code unten ein und klicke auf „Prüfen“ – oder drücke irgendwo in der App Strg+V.', 'Du siehst, was erkannt wurde und was sich ändern würde – übernommen werden Ausrüstung, Skills, Werte und Passive Tree. poe.ninja wird dabei nicht abgerufen.'] },
   { id: 'items', label: 'Items kopieren', steps: ['Halte im Spiel die Maus über ein Item und drücke Strg+C.', 'Füge den Text unten ein. Mehrere Items trennst du mit einer Leerzeile.', 'Nach „Prüfen“ siehst du je Item den erkannten Slot – erst dann wird gespeichert.'] },
   { id: 'account', label: 'Konto', steps: ['Die offizielle Path-of-Exile-API erlaubt den Zugriff nur über eine bei Grinding Gear Games registrierte Anwendung (OAuth).', 'Trage deine Client-ID unter Einstellungen → Offizielle API ein und melde dich dort bei Path of Exile an.', 'Danach lädst du hier deine Charaktere und aktualisierst sie mit einem Klick. Ein Passwort gibst du nie in der App ein.'] },
   { id: 'file', label: 'Datei', steps: ['Hast du einen Export dieser App oder ein Charakter-JSON der offiziellen API, wähle die Datei unten aus.', 'Das Format wird automatisch erkannt.', 'Nach „Prüfen“ siehst du, was sich gegenüber dem gespeicherten Stand ändern würde.'] },
@@ -119,7 +119,7 @@ export function ConnectWays({ boot, characterId, onDone, initial }: { boot: Boot
       <Tabs label="Weg, den Charakter zu verbinden" value={way} onChange={setWay} tabs={WAYS.map((x) => ({ id: x.id, label: x.label }))} />
       <ol className="howto">{w.steps.map((t, i) => <li key={i}><span className="step-mark" aria-hidden>{i + 1}</span><span>{t}</span></li>)}</ol>
       {way === 'account'
-        ? (transport.local ? <Note>In der Browser-Ausgabe ist die offizielle API nicht erreichbar. Nutze hier Path of Building oder kopierte Items; das Verbinden des Kontos gibt es in der lokalen Installation.</Note> : <ApiImport boot={boot} characterId={characterId} onDone={onDone} />)
+        ? (transport.local ? <Note>In der Browser-Ausgabe ist die offizielle API nicht erreichbar. Nutze hier den Code von poe.ninja, einen Code aus Path of Building oder kopierte Items; das Verbinden des Kontos gibt es in der lokalen Installation.</Note> : <ApiImport boot={boot} characterId={characterId} onDone={onDone} />)
         : <ImportPanel boot={boot} characterId={characterId} onDone={onDone} initial={initial} />}
     </div>
   );
