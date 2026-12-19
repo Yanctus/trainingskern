@@ -69,7 +69,7 @@ function TreeView({ a, tree }: { a: Analysis; tree: C.TreeData }) {
           </Panel>
           <Panel title="Stand" tip="Gezählt werden vergebene Punkte je Etappe des Ziel-Builds. Start-Knoten der Klasse und der Ascendancy zählen nicht mit.">
             <div className="stack">
-              {plan.stages.map((s) => <Meter key={s.title} label={s.title} value={s.allocated} target={s.total} tone={s.missing ? 'gold' : undefined} right={`${s.allocated} von ${s.total}`} foot={s.missing ? `${points(s.missing)} offen` : 'Alle Punkte vergeben.'} />)}
+              {plan.stages.map((s, i) => <Meter key={i} label={s.title} value={s.allocated} target={s.total} tone={s.missing ? 'gold' : undefined} foot={s.missing ? `${points(s.missing)} offen` : 'Alle Punkte vergeben.'} />)}
               <div className="row tight">
                 <Badge tone="gold">{points(plan.allocated)} vergeben</Badge>
                 {plan.extra.length > 0 && <Badge tone="warn">{plan.extra.length} nicht im Ziel-Build</Badge>}
@@ -81,7 +81,11 @@ function TreeView({ a, tree }: { a: Analysis; tree: C.TreeData }) {
           </Panel>
         </div>
       ) : (
-        <Note>{own.length ? 'Dein Ziel-Build enthält keinen Passive Tree. Übernimm einen Path-of-Building-Code oder Build-Link als Ziel-Build – dann zeigt die Seite, welche Punkte als Nächstes dran sind.' : 'Noch keine Punkte hinterlegt. Ein Path-of-Building-Code oder Build-Link bringt deine vergebenen Punkte und den Baum des Ziel-Builds mit.'} <LinkBtn to={own.length ? '/ziel-build' : '/charakter'}>{own.length ? 'Zum Ziel-Build' : 'Charakter verbinden'}</LinkBtn></Note>
+        <Panel title="Nächste Punkte">
+          <Empty title={a.target ? 'Ziel-Build ohne Passive Tree' : 'Noch kein Ziel-Build'} action={<LinkBtn to="/ziel-build" primary>Zum Ziel-Build</LinkBtn>}>
+            {a.target ? 'Dein Ziel-Build enthält keinen Passive Tree.' : 'Hinterlege einen Ziel-Build, damit die nächsten Punkte berechnet werden.'} Der Baum kommt mit einem Path-of-Building-Code oder Build-Link.{own.length ? '' : ' Auch deine vergebenen Punkte kommen so in die App – über „Charakter verbinden“.'}
+          </Empty>
+        </Panel>
       )}
       <Panel title="Baum" tip={`Alle Knoten des Hauptbaums${a.state.ascendancy ? ` und der Ascendancy ${a.state.ascendancy}` : ''} aus den Spieldaten (Baum-Version ${tree.version.replace('_', '.')}). Vereinfachte Darstellung: Verbindungen sind gerade Linien.${a.state.ascendancy ? ' Die Ascendancy liegt am äußeren Rand – zum Ansehen herauszoomen.' : ''}`} flush>
         <TreeMap tree={tree} marks={marks} className={a.state.className} ascendancy={a.state.ascendancy} focus={focus} label={mapLabel} />

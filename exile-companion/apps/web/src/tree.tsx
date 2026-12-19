@@ -33,6 +33,9 @@ export function TreeMap({ tree, marks, className, ascendancy, focus, label }: { 
   const [tip, setTip] = useState<TipState | null>(null);
   /** Bis zu diesem Zeitpunkt gilt Scrollen als eigener Sprung zur Karte und lässt den Hinweis stehen. */
   const quiet = useRef(0);
+  // Die Zeichnung liest die Markierungen über diese Referenz: Ein Etappenwechsel zeichnet neu, ohne den Ausschnitt zu verändern.
+  const marksRef = useRef(marks);
+  marksRef.current = marks;
   const api = useRef({ draw: () => {}, fit: () => {}, zoom: (_f: number, _at?: { x: number; y: number }) => {}, center: (_id: number) => {} });
 
   // Sichtbar sind der Hauptbaum und die Ascendancy des Charakters.
@@ -47,7 +50,7 @@ export function TreeMap({ tree, marks, className, ascendancy, focus, label }: { 
     return { nodes, byId, edges, starts };
   }, [tree, className, ascendancy]);
 
-  const stateOf = (id: number): NodeState => (marks.extra.has(id) ? 'extra' : marks.allocated.has(id) ? 'allocated' : marks.next.has(id) ? 'next' : marks.target.has(id) ? 'open' : 'rest');
+  const stateOf = (id: number): NodeState => { const m = marksRef.current; return m.extra.has(id) ? 'extra' : m.allocated.has(id) ? 'allocated' : m.next.has(id) ? 'next' : m.target.has(id) ? 'open' : 'rest'; };
   const nameOf = (n: C.TreeNode) => (n.kind === 'classStart' ? (n.classes ?? []).join(' / ') || 'Klassenstart' : n.name);
 
   // Zeichnen, Einpassen und Zoomen lesen immer den aktuellen Stand; die Ereignisse unten rufen sie über `api` auf.
@@ -70,6 +73,7 @@ export function TreeMap({ tree, marks, className, ascendancy, focus, label }: { 
       const X = (wx: number) => (wx - x) * k + w / 2;
       const Y = (wy: number) => (wy - y) * k + h / 2;
       const seen = (n: C.TreeNode, m = 80) => { const sx = X(n.x); const sy = Y(n.y); return sx > -m && sx < w + m && sy > -m && sy < h + m; };
+      const marks = marksRef.current;
       const taken = (id: number) => marks.allocated.has(id) || model.starts.has(id);
       const planned = (id: number) => taken(id) || marks.target.has(id);
       g.clearRect(0, 0, w, h);
@@ -115,13 +119,21 @@ export function TreeMap({ tree, marks, className, ascendancy, focus, label }: { 
       // Namen größerer Knoten, sobald nah genug herangezoomt ist.
       if (k >= 0.14) {
         g.font = font; g.textAlign = 'center'; g.textBaseline = 'top'; g.lineJoin = 'round';
-        for (const n of model.nodes) {
-          if (!seen(n) || (n.kind !== 'notable' && n.kind !== 'keystone')) continue;
-          const st = stateOf(n.id);
-          if (st === 'rest' && k < 0.26) continue;
-          const sx = X(n.x); const sy = Y(n.y) + radius(n, 2.2) + (st === 'next' ? 10 : 6);
-          g.globalAlpha = 1; g.strokeStyle = col.bg; g.lineWidth = 3; g.strokeText(n.name, sx, sy);
-          g.fillStyle = st === 'rest' ? col.faint : col.text; g.fillText(n.name, sx, sy);
+        // Hervorgehobene Knoten zuerst; ein Name, der einen schon gesetzten überdecken würde, entfällt.
+        const order: NodeState[] = ['next', 'open', 'allocated', 'extra', 'rest'];
+        const placed: [number, number, number, number][] = [];
+        for (const want of order) {
+          if (want === 'rest' && k < 0.26) continue;
+          for (const n of model.nodes) {
+            if (!seen(n) || (n.kind !== 'notable' && n.kind !== 'keystone') || stateOf(n.id) !== want) continue;
+            const sx = X(n.x); const sy = Y(n.y) + radius(n, 2.2) + (want === 'next' ? 10 : 6);
+            const half = g.measureText(n.name).width / 2 + 4;
+            const box: [number, number, number, number] = [sx - half, sy, sx + half, sy + fontPx + 4];
+            if (placed.some((b) => box[0] < b[2] && box[2] > b[0] && box[1] < b[3] && box[3] > b[1])) continue;
+            placed.push(box);
+            g.globalAlpha = 1; g.strokeStyle = col.bg; g.lineWidth = 3; g.strokeText(n.name, sx, sy);
+            g.fillStyle = want === 'rest' ? col.faint : col.text; g.fillText(n.name, sx, sy);
+          }
         }
       }
       g.globalAlpha = 1;
@@ -132,7 +144,7 @@ export function TreeMap({ tree, marks, className, ascendancy, focus, label }: { 
       const { w, h } = size.current;
       if (!w || !h) return;
       // Eingepasst wird der Hauptbaum; die Ascendancy liegt weit außen am Rand und bliebe sonst der Maßstab.
-      let pts = [...new Set([...marks.allocated, ...marks.target, ...model.starts])].map((id) => model.byId.get(id)).filter((n): n is C.TreeNode => !!n && !n.asc);
+      let pts = [...new Set([...marksRef.current.allocated, ...marksRef.current.target, ...model.starts])].map((id) => model.byId.get(id)).filter((n): n is C.TreeNode => !!n && !n.asc);
       if (pts.length < 2) pts = model.nodes.filter((n) => !n.asc);
       let minX = Infinity; let minY = Infinity; let maxX = -Infinity; let maxY = -Infinity;
       for (const n of pts) { minX = Math.min(minX, n.x); minY = Math.min(minY, n.y); maxX = Math.max(maxX, n.x); maxY = Math.max(maxY, n.y); }
@@ -180,7 +192,10 @@ export function TreeMap({ tree, marks, className, ascendancy, focus, label }: { 
     resize();
     return () => { ro.disconnect(); el.removeEventListener('wheel', onWheel); cancelAnimationFrame(raf); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [model, marks]);
+  }, [model]);
+
+  // Andere Markierungen (z. B. eine andere Etappe): neu zeichnen, Ausschnitt behalten, Hinweis schließen.
+  useEffect(() => { api.current.draw(); setTip(null); }, [marks]);
 
   useEffect(() => {
     if (!focus) return;
@@ -217,6 +232,7 @@ export function TreeMap({ tree, marks, className, ascendancy, focus, label }: { 
   const pointers = useRef(new Map<number, { x: number; y: number }>());
   const drag = useRef({ moved: 0, pinch: 0 });
   const onDown = (e: React.PointerEvent<HTMLCanvasElement>) => {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
     e.currentTarget.setPointerCapture(e.pointerId);
     pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
     drag.current.moved = 0;
@@ -249,6 +265,7 @@ export function TreeMap({ tree, marks, className, ascendancy, focus, label }: { 
     const t = hit(e.clientX, e.clientY);
     setTip(t ? { ...t, pinned: true } : null);
   };
+  const onCancel = (e: React.PointerEvent<HTMLCanvasElement>) => { pointers.current.delete(e.pointerId); drag.current.pinch = 0; };
   const onKey = (e: React.KeyboardEvent<HTMLCanvasElement>) => {
     const step = 80 / view.current.k;
     const move: Record<string, [number, number]> = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] };
@@ -272,12 +289,12 @@ export function TreeMap({ tree, marks, className, ascendancy, focus, label }: { 
   const st = node ? stateOf(node.id) : 'rest';
   return (
     <div className="tree-map" ref={wrap}>
-      <canvas ref={canvas} className="tree-canvas" role="img" tabIndex={0} aria-label={`${label} Pfeiltasten verschieben, Plus und Minus zoomen, 0 passt den Baum ein.`}
-        onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp} onPointerLeave={() => { if (!tip?.pinned) setTip(null); }} onDoubleClick={(e) => { const r = e.currentTarget.getBoundingClientRect(); api.current.zoom(1.6, { x: e.clientX - r.left, y: e.clientY - r.top }); setTip(null); }} onKeyDown={onKey} />
+      <canvas ref={canvas} className="tree-canvas" role="application" aria-roledescription="Karte" tabIndex={0} aria-label={`${label} Pfeiltasten verschieben, Plus und Minus zoomen, 0 passt den Baum ein.`}
+        onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onCancel} onPointerLeave={() => { if (!tip?.pinned) setTip(null); }} onDoubleClick={(e) => { const r = e.currentTarget.getBoundingClientRect(); api.current.zoom(1.6, { x: e.clientX - r.left, y: e.clientY - r.top }); setTip(null); }} onKeyDown={onKey} />
       <div className="tree-tools">
-        <Button size="sm" iconOnly icon={<Plus />} onClick={() => { api.current.zoom(1.4); setTip(null); }}>Hineinzoomen</Button>
-        <Button size="sm" iconOnly icon={<Minus />} onClick={() => { api.current.zoom(1 / 1.4); setTip(null); }}>Herauszoomen</Button>
-        <Button size="sm" iconOnly icon={<Maximize2 />} onClick={() => { api.current.fit(); setTip(null); }}>Baum einpassen</Button>
+        <Button size="sm" variant="ghost" iconOnly icon={<Plus />} onClick={() => { api.current.zoom(1.4); setTip(null); }}>Hineinzoomen</Button>
+        <Button size="sm" variant="ghost" iconOnly icon={<Minus />} onClick={() => { api.current.zoom(1 / 1.4); setTip(null); }}>Herauszoomen</Button>
+        <Button size="sm" variant="ghost" iconOnly icon={<Maximize2 />} onClick={() => { api.current.fit(); setTip(null); }}>Baum einpassen</Button>
       </div>
       {node && tip && (
         <span className={`tip-body tree-tip${tip.below ? ' below' : ''}`} role="status" style={{ left: tip.x, top: tip.y }}>
@@ -286,10 +303,12 @@ export function TreeMap({ tree, marks, className, ascendancy, focus, label }: { 
           {node.stats.slice(0, 6).map((s, i) => <span key={i} className="en" lang="en">{s}</span>)}
         </span>
       )}
-      <ul className="sky-legend tree-legend" aria-label="Legende">
-        {LEGEND.map((s) => <li key={s}><span className={`tree-key tree-key-${s}`} aria-hidden />{NODE_STATE_LABEL[s]}</li>)}
-        <li className="hide-narrow">Ziehen verschiebt · Strg + Mausrad zoomt</li>
-      </ul>
+      <div className="tree-legend">
+        <ul className="sky-legend" aria-label="Legende">
+          {LEGEND.map((s) => <li key={s}><span className={`tree-key tree-key-${s}`} aria-hidden />{NODE_STATE_LABEL[s]}</li>)}
+        </ul>
+        <p className="xs faint">Ziehen verschiebt die Karte. Strg + Mausrad oder zwei Finger zoomen.</p>
+      </div>
     </div>
   );
 }

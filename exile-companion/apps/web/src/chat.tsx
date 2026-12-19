@@ -41,7 +41,7 @@ function CardBody({ card, pendingIds }: { card: ChatCard; pendingIds: Set<string
         {d.spirit && <Meter label="Spirit" value={d.spirit.available} target={d.spirit.reserved} tone="spirit" />}
       </div>
     );
-    case 'passives': return <ul className="bullets">{(d.groups as any[]).map((g, n) => <li key={n}>{g.goal ? <><strong className="en" lang="en">{g.goal}</strong> <span className="muted">{g.points} {g.points === 1 ? 'Punkt' : 'Punkte'}</span></> : <span className="en" lang="en">{(g.path as string[]).join(', ')}</span>}</li>)}{!d.groups.length && <li>Keine offenen Punkte.</li>}</ul>;
+    case 'passives': return <ul className="bullets">{(d.groups as any[]).map((g, n) => <li key={n}>{g.goal ? <><strong className="en" lang="en">{g.goal}</strong> <span className="muted">{g.points} {g.points === 1 ? 'Punkt' : 'Punkte'}</span></> : <span className="en" lang="en">{(g.path as string[]).join(' · ')}</span>}</li>)}{!d.groups.length && <li>Keine offenen Punkte.</li>}</ul>;
     case 'skills': return <ul className="bullets">{(d as any[]).slice(0, 8).map((i, n) => <li key={n}>{i.text}</li>)}{!d.length && <li>Keine offenen Punkte.</li>}</ul>;
     case 'leveling': return <div className="stack tight"><p>Empfohlen: <strong className="en" lang="en">Waystone Tier {d.recommendedTier}</strong> · {d.waystone.tabletSlots} Tablet-Slot(s)</p><ul className="bullets">{(d.tablets as any[]).map((t) => <li key={t.slot} className="en" lang="en">{t.name}</li>)}</ul></div>;
     case 'farming': return <div className="stack tight"><p>{d.goal}</p><p className="small en">Waystones Tier {d.waystone.tierMin}–{d.waystone.tierMax} · {(d.tablets as any[]).map((t) => t.name).join(' · ')}</p></div>;

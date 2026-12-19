@@ -528,10 +528,10 @@ a.step:hover { border-color: var(--gold-dim); background: var(--gold-wash); text
 .tree-canvas { display: block; width: 100%; height: var(--tree-h); background: radial-gradient(circle at 50% 50%, var(--surface) 0%, var(--bg-sunken) 78%); cursor: grab; touch-action: none; }
 .tree-canvas:active { cursor: grabbing; }
 .tree-canvas:focus-visible { outline-offset: calc(var(--s-hair) * -1); }
-.tree-tools { position: absolute; top: var(--s3); right: var(--s3); display: flex; flex-direction: column; gap: var(--s1); }
+.tree-tools { position: absolute; top: var(--s3); right: var(--s3); display: flex; flex-direction: column; gap: var(--s1); padding: var(--s1); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r2); }
 .tree-tip { display: flex; flex-direction: column; gap: var(--s1); }
 .tree-tip-meta { color: var(--text-faint); }
-.tree-legend { padding: var(--s3) var(--s5); border-top: 1px solid var(--line); }
+.tree-legend { display: flex; flex-direction: column; align-items: center; gap: var(--s2); padding: var(--s3) var(--s5); border-top: 1px solid var(--line); text-align: center; }
 .tree-key { flex: none; width: var(--s3); height: var(--s3); border: var(--s-hair) solid transparent; border-radius: var(--r-full); }
 .tree-key-allocated { background: var(--gold); }
 .tree-key-next { background: var(--ice); box-shadow: 0 0 0 var(--s-hair) var(--bg-sunken), 0 0 0 var(--s1) var(--ice); }

@@ -6,6 +6,7 @@ import type * as C from '@exile/core';
 import { api, transport, useAct, useAnalysis, useAttachmentUrl, useCharQuery, type Analysis } from '../api.ts';
 import { useApp } from '../App.tsx';
 import { Badge, Button, Confirm, Dialog, Empty, Loading, Note, NumField, Page, Panel, Prov, Query, SelectField, Tabs, TextArea, TextField, Tip, fmtDate, useAsk, useRun, useToast } from '../ui.tsx';
+import { LinkBtn } from '../game.tsx';
 import { ConnectWays, ScreenshotUpload } from './Import.tsx';
 import { NewCharacterForm } from './Welcome.tsx';
 
@@ -80,7 +81,7 @@ function SheetForm({ a }: { a: Analysis }) {
           {!f.customStats.length && <p className="small muted">Noch keine eigenen Werte.</p>}
         </div>
       </Panel>
-      <Panel title="Passive Tree" tip="Aus einem Path-of-Building-Import werden die gewählten Knoten übernommen. Eine Auswertung einzelner Knoten ist nicht Teil der App.">
+      <Panel title="Passive Tree" tip="Aus einem Path-of-Building-Import werden die gewählten Knoten übernommen. Welche Punkte als Nächstes dran sind, zeigt die Seite Passive Tree." actions={<LinkBtn to="/passive-tree">Zum Passive Tree</LinkBtn>}>
         <div className="stack">
           <p className="small">{a.state.tree?.nodes?.length ? <><span className="num">{a.state.tree.nodes.length}</span> Knoten aus dem Import gespeichert{a.state.tree.treeVersion ? ` (Tree-Version ${a.state.tree.treeVersion})` : ''}.</> : 'Keine Knoten gespeichert – importiere einen Path-of-Building-Export, um den Baum zu hinterlegen.'}</p>
           <TextArea label="Notizen zum Passive Tree" rows={3} value={f.treeNotes} onChange={(treeNotes) => set({ treeNotes })} placeholder="z. B. nächste Knoten, geplante Umskillung" />

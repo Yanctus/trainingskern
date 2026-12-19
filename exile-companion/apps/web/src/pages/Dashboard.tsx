@@ -71,9 +71,9 @@ function CharacterPlate({ a }: { a: Analysis }) {
   const steps = [
     { label: 'Ausrüstung eintragen', to: '/equipment', done: a.state.items.length > 0 },
     { label: 'Ziel-Build hinterlegen', to: '/ziel-build', done: !!a.target },
-    { label: a.passives ? (openPoints ? `Passive Tree: ${openPoints} ${openPoints === 1 ? 'Punkt' : 'Punkte'} offen` : 'Passive Tree vergeben') : 'Passive Tree ansehen', to: '/passive-tree', done: !!a.passives && !openPoints },
-    { label: openSkills ? `Skills: ${openSkills} ${openSkills === 1 ? 'Punkt' : 'Punkte'} offen` : 'Skills & Support Gems geprüft', to: '/skills', done: a.state.skills.length > 0 && !openSkills },
-    { label: openRecs ? `Ausrüstung: ${openRecs} ${openRecs === 1 ? 'Upgrade' : 'Upgrades'} offen` : 'Ausrüstung ohne offene Upgrades', to: '/optimizer', done: a.state.items.length > 0 && !openRecs },
+    { label: a.passives ? (openPoints ? `Passive Tree: ${openPoints} ${openPoints === 1 ? 'Punkt' : 'Punkte'} offen` : 'Passive Tree vollständig') : 'Passive Tree ansehen', to: '/passive-tree', done: !!a.passives && !openPoints },
+    { label: !a.state.skills.length ? 'Skills eintragen' : openSkills ? `Skills: ${openSkills} ${openSkills === 1 ? 'Auffälligkeit' : 'Auffälligkeiten'}` : 'Skills ohne Auffälligkeiten', to: '/skills', done: a.state.skills.length > 0 && !openSkills },
+    { label: !a.state.items.length ? 'Upgrades prüfen' : openRecs ? `Ausrüstung: ${openRecs} ${openRecs === 1 ? 'Upgrade' : 'Upgrades'} offen` : 'Ausrüstung ohne offene Upgrades', to: '/optimizer', done: a.state.items.length > 0 && !openRecs },
     { label: 'Budget eintragen', to: '/budget', done: a.budget.total.total > 0 || a.budget.total.unconverted.length > 0 },
   ];
   const [guideHidden, setGuideHidden] = useState(() => { try { return localStorage.getItem(GUIDE_KEY) === '1'; } catch { return false; } });
