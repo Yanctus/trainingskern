@@ -40,7 +40,7 @@ export interface PassivePlan {
   treeVersion: string;
   /** Abschnitte des Ziel-Builds in der Reihenfolge des Builds. */
   stages: { title: string; total: number; allocated: number; missing: number }[];
-  /** Erster Abschnitt mit offenen Punkten; -1, wenn alle erfüllt sind. */
+  /** Abschnitt, für den `next` gilt: der gewählte, sonst der erste mit offenen Punkten; -1, wenn alle erfüllt sind. */
   stageIndex: number;
   /** Offene Punkte des aktuellen Abschnitts in einer vergebbaren Reihenfolge. */
   next: PlanStep[];
@@ -70,7 +70,7 @@ function startNodes(ix: TreeIndex, className?: string, ascendancy?: string): num
  * Vergleicht die vergebenen Punkte mit den Abschnitten des Ziel-Builds.
  * Reihenfolge: immer das nächstgelegene größere Ziel (Notable, Keystone, Jewel Socket) samt dem Weg dorthin; danach übrige Punkte.
  */
-export function passivePlan(ix: TreeIndex, current: number[], stages: PassiveStage[], who: { className?: string; ascendancy?: string } = {}): PassivePlan {
+export function passivePlan(ix: TreeIndex, current: number[], stages: PassiveStage[], who: { className?: string; ascendancy?: string; /** Abschnitt, für den die Reihenfolge berechnet wird (Standard: der erste mit offenen Punkten). */ stage?: number } = {}): PassivePlan {
   const known = (ids: number[]) => ids.filter((id) => ix.byId.has(id));
   const starts = startNodes(ix, who.className, who.ascendancy);
   const cur = new Set(known(current));
@@ -86,7 +86,7 @@ export function passivePlan(ix: TreeIndex, current: number[], stages: PassiveSta
     const got = target.filter((id) => cur.has(id)).length;
     return { title: s.title, total: target.length, allocated: got, missing: target.length - got };
   });
-  const stageIndex = stageInfo.findIndex((s) => s.missing > 0);
+  const stageIndex = who.stage != null && stageInfo[who.stage] ? who.stage : stageInfo.findIndex((s) => s.missing > 0);
   const last = stages.at(-1);
   const finalSet = new Set(last ? known(last.nodes) : []);
   const extra = last ? counted(cur).filter((id) => !finalSet.has(id)) : [];
@@ -134,3 +134,19 @@ export function passivePlan(ix: TreeIndex, current: number[], stages: PassiveSta
   if (unknown) notes.push(`${unknown} Knoten-IDs stehen nicht in den Baumdaten (Version ${ix.data.version}) – der Build stammt vermutlich aus einem anderen Patch.`);
   return { treeVersion: ix.data.version, stages: stageInfo, stageIndex, next, extra, allocated: counted(cur).length, unknown, notes };
 }
+
+/** Schritte, die zum selben größeren Knoten führen; ohne `goal`: lose Punkte (verbunden oder nicht). */
+export interface PlanGroup { goal?: PlanStep['goal']; connected: boolean; steps: PlanStep[] }
+
+/** Fasst aufeinanderfolgende Schritte mit demselben Ziel zusammen – die Reihenfolge bleibt erhalten. */
+export function groupSteps(next: PlanStep[]): PlanGroup[] {
+  const groups: PlanGroup[] = [];
+  for (const s of next) {
+    const last = groups.at(-1);
+    if (last && last.goal?.id === s.goal?.id && last.connected === s.connected) last.steps.push(s);
+    else groups.push({ goal: s.goal, connected: s.connected, steps: [s] });
+  }
+  return groups;
+}
+
+export const NODE_KIND_LABEL: Record<TreeNodeKind, string> = { small: 'Passive', notable: 'Notable', keystone: 'Keystone', jewel: 'Jewel Socket', attribute: 'Attribute', classStart: 'Klassenstart', ascStart: 'Ascendancy-Start' };

@@ -103,6 +103,20 @@ export function askLocal(characterId: string, text: string): AssistantReply {
     return done();
   }
 
+  // 3b) Passive Tree („Was skille ich als Nächstes?“) – vor den Skills, weil „skillen“ sonst dort landet
+  if (has(t, 'passiv', 'talent', 'skillbaum', 'tree', 'skille', 'baum')) {
+    const p = run.tool('get_passive_plan');
+    if (!p.available) parts.push(String(p.reason));
+    else if (!p.current_stage) parts.push('Alle Punkte deines Ziel-Builds sind vergeben.');
+    else {
+      parts.push(`Etappe „${p.current_stage}“: noch ${p.open_points_in_stage} ${p.open_points_in_stage === 1 ? 'Punkt' : 'Punkte'} offen. Als Nächstes:`);
+      parts.push(bullet((p.next_goals as Any[]).map((g) => g.goal ? `${g.goal} (${g.kind}) – ${g.points} ${g.points === 1 ? 'Punkt' : 'Punkte'}${g.points > 1 ? `: ${(g.path as string[]).join(' → ')}` : ''}` : `${g.points} ${g.points === 1 ? 'einzelner Punkt' : 'einzelne Punkte'}: ${(g.path as string[]).join(', ')}`)));
+      parts.push('Die Reihenfolge ist aus den Verbindungen im Baum berechnet, nicht aus dem Guide abgelesen.');
+      if ((p.notes as string[]).length) parts.push(bullet(p.notes as string[]));
+    }
+    return done();
+  }
+
   // 4) Support Gems / Skills
   if (has(t, 'support', 'gem', 'skill')) {
     const s = run.tool('get_skill_analysis');

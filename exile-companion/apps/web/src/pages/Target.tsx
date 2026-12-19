@@ -281,10 +281,10 @@ export function TargetPage() {
                 <Panel title="Vergleich je Slot" flush>
                   <ul className="list">{a.comparison.filter((c) => c.status !== 'no-target' || c.current).map((c) => <SlotRow key={c.slot} c={c} />)}</ul>
                 </Panel>
-                <Panel title="Skills, Support Gems, Passive Tree und Ascendancy" actions={<LinkBtn to="/skills">Zu Skills & Support Gems</LinkBtn>}>
+                <Panel title="Skills, Support Gems, Passive Tree und Ascendancy" actions={<><LinkBtn to="/skills">Zu Skills & Support Gems</LinkBtn><LinkBtn to="/passive-tree">Zum Passive Tree</LinkBtn></>}>
                   <div className="stack tight">
                     {a.target.build.skills.length ? <ul className="bullets">{a.target.build.skills.map((s) => <li key={s.id}><strong className="en" lang="en">{s.name}</strong> <span className="muted">Level {s.level}</span>{s.supports.length ? <span className="en small"> – {s.supports.map((g) => g.name).join(' · ')}</span> : null}</li>)}</ul> : <p className="small muted">Keine Skills im Ziel-Build hinterlegt.</p>}
-                    <p className="small muted">{a.target.build.tree?.nodes?.length ? `Passive Tree: ${a.target.build.tree.nodes.length} Knoten gespeichert (aus dem Import). Ein Knoten-für-Knoten-Vergleich ist nicht Teil der App.` : 'Passive Tree: keine Knoten hinterlegt – Hinweise dazu stehen in den Notizen des Builds.'}</p>
+                    <p className="small muted">{a.target.build.tree?.nodes?.length ? `Passive Tree: ${a.target.build.tree.nodes.length} Knoten gespeichert (aus dem Import)${a.passives ? ` – ${a.passives.stages.at(-1)!.allocated} von ${a.passives.stages.at(-1)!.total} Punkten vergeben` : ''}.` : 'Passive Tree: keine Knoten hinterlegt – Hinweise dazu stehen in den Notizen des Builds.'}</p>
                     {a.skillIssues.length > 0 && <p className="small">{a.skillIssues.filter((i) => i.severity !== 'info').length} offene Punkte bei Skills – Details unter <Link to="/skills">Skills & Support Gems</Link>.</p>}
                   </div>
                 </Panel>

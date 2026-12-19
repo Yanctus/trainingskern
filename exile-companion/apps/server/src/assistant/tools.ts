@@ -7,7 +7,7 @@ import type Anthropic from '@anthropic-ai/sdk';
 import * as R from '../repo.ts';
 import * as S from '../services.ts';
 
-export interface Card { type: 'recommendations' | 'evaluation' | 'tradeFilter' | 'leveling' | 'farming' | 'budget' | 'pendingAction' | 'skills' | 'overview'; title: string; data: any; link?: string }
+export interface Card { type: 'recommendations' | 'evaluation' | 'tradeFilter' | 'leveling' | 'farming' | 'budget' | 'pendingAction' | 'skills' | 'overview' | 'passives'; title: string; data: any; link?: string }
 export interface ToolOutcome { result: unknown; card?: Card }
 interface ToolDef { name: string; description: string; input_schema: Anthropic.Tool.InputSchema; run: (characterId: string, input: any) => ToolOutcome }
 
@@ -113,6 +113,20 @@ export const TOOLS: ToolDef[] = [
       return {
         result: { skills: a.state.skills.map((s) => ({ name: s.name, level: s.level, enabled: s.enabled, spirit: s.spiritCost, weapon_set: s.weaponSet, supports: s.supports.map((g) => g.name), support_slots: s.supportSlots })), spirit: a.derived.spirit, issues: a.skillIssues.map((i) => ({ kind: i.kind, skill: i.skill, severity: i.severity, problem: i.text, todo: i.todo })) },
         card: { type: 'skills', title: 'Skills & Support Gems', data: a.skillIssues, link: '/skills' },
+      };
+    },
+  },
+  {
+    name: 'get_passive_plan',
+    description: 'Passive Tree: vergleicht die vergebenen Punkte mit dem Ziel-Build (je Etappe) und liefert die nächsten Punkte in einer vergebbaren Reihenfolge. Die Reihenfolge ist aus den Verbindungen im Baum berechnet – sie stammt nicht aus dem Guide und bewertet keine Stärke.',
+    input_schema: { type: 'object', properties: {}, additionalProperties: false },
+    run: (id) => {
+      const p = S.analysis(id).passives;
+      if (!p) return { result: { available: false, reason: 'Kein Ziel-Build mit Passive Tree hinterlegt. Ein Path-of-Building-Code oder Build-Link bringt den Baum mit.' } };
+      const groups = C.groupSteps(p.next).slice(0, 6).map((g) => ({ goal: g.goal?.name ?? null, kind: g.goal ? C.NODE_KIND_LABEL[g.goal.kind] : null, connected: g.connected, points: g.steps.length, path: g.steps.map((s) => s.name), effect: g.steps.at(-1)?.stats ?? [] }));
+      return {
+        result: { available: true, tree_version: p.treeVersion, stages: p.stages, current_stage: p.stageIndex >= 0 ? p.stages[p.stageIndex]!.title : null, open_points_in_stage: p.next.length, next_goals: groups, points_not_in_target: p.extra.length, notes: p.notes, order_basis: 'Aus den Verbindungen im Baum berechnet; nicht aus dem Guide abgelesen und keine Bewertung der Stärke.' },
+        card: { type: 'passives', title: 'Nächste Punkte im Passive Tree', data: { stage: p.stageIndex >= 0 ? p.stages[p.stageIndex] : null, groups }, link: '/passive-tree' },
       };
     },
   },

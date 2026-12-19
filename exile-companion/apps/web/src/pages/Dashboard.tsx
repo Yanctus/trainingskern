@@ -1,4 +1,5 @@
 // Dashboard: Charakter auf einen Blick, Lücken bei Resistenzen/Attributen/Spirit, Top-3-Upgrades, Fortschritt, To-dos.
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Check, MessageSquare, RefreshCw } from 'lucide-react';
 import { useAnalysis, type Analysis, type ProgressCat } from '../api.ts';
@@ -7,6 +8,7 @@ import { Constellation } from '../sky.tsx';
 import { PRIORITY_LABEL, Badge, Button, Empty, Meter, Note, Orb, Page, Panel, Prov, Query, Stat, Tip, ago, currency, fmt, fmtDate } from '../ui.tsx';
 import { LinkBtn, RecCard } from '../game.tsx';
 
+const GUIDE_KEY = 'exile-companion:guide-hidden';
 const RES_TONE: Record<string, string> = { fireRes: 'fire', coldRes: 'cold', lightningRes: 'lightning', chaosRes: 'chaos' };
 
 export function ProgressList({ progress }: { progress: ProgressCat[] }) {
@@ -62,11 +64,20 @@ function CharacterPlate({ a }: { a: Analysis }) {
   const { openAssistant, boot } = useApp();
   const sum = (pick: (p: ProgressCat) => number) => a.progress.reduce((n, p) => n + pick(p), 0);
   const next = a.todos[0];
+  // Wegweiser: vom Verbinden des Charakters bis zum nächsten Upgrade – jede Zahl stammt aus der Auswertung.
+  const openPoints = a.passives && a.passives.stageIndex >= 0 ? a.passives.stages[a.passives.stageIndex]!.missing : 0;
+  const openSkills = a.skillIssues.filter((i) => i.severity !== 'info').length;
+  const openRecs = a.optimizer.recommendations.filter((r) => r.status === 'open').length;
   const steps = [
     { label: 'Ausrüstung eintragen', to: '/equipment', done: a.state.items.length > 0 },
     { label: 'Ziel-Build hinterlegen', to: '/ziel-build', done: !!a.target },
+    { label: a.passives ? (openPoints ? `Passive Tree: ${openPoints} ${openPoints === 1 ? 'Punkt' : 'Punkte'} offen` : 'Passive Tree vergeben') : 'Passive Tree ansehen', to: '/passive-tree', done: !!a.passives && !openPoints },
+    { label: openSkills ? `Skills: ${openSkills} ${openSkills === 1 ? 'Punkt' : 'Punkte'} offen` : 'Skills & Support Gems geprüft', to: '/skills', done: a.state.skills.length > 0 && !openSkills },
+    { label: openRecs ? `Ausrüstung: ${openRecs} ${openRecs === 1 ? 'Upgrade' : 'Upgrades'} offen` : 'Ausrüstung ohne offene Upgrades', to: '/optimizer', done: a.state.items.length > 0 && !openRecs },
     { label: 'Budget eintragen', to: '/budget', done: a.budget.total.total > 0 || a.budget.total.unconverted.length > 0 },
   ];
+  const [guideHidden, setGuideHidden] = useState(() => { try { return localStorage.getItem(GUIDE_KEY) === '1'; } catch { return false; } });
+  const toggleGuide = (hidden: boolean) => { setGuideHidden(hidden); try { if (hidden) localStorage.setItem(GUIDE_KEY, '1'); else localStorage.removeItem(GUIDE_KEY); } catch { /* ohne Speicher gilt die Wahl nur für diesen Besuch */ } };
   return (
     <>
       <section className="plate" aria-label="Charakter und nächster Schritt">
@@ -115,11 +126,16 @@ function CharacterPlate({ a }: { a: Analysis }) {
         <Constellation a={a} slots={boot.slots} />
       </section>
       {steps.some((x) => !x.done) && (
-        <nav className="steps" aria-label="Einrichtung">
-          {steps.map((x, i) => x.done
-            ? <span key={x.to} className="step done"><span className="step-mark"><Check aria-hidden /></span>{x.label}<span className="sr-only"> – erledigt</span></span>
-            : <Link key={x.to} className="step" to={x.to}><span className="step-mark">{i + 1}</span><span className="grow">{x.label}</span><ArrowRight aria-hidden /></Link>)}
-        </nav>
+        <>
+          {!guideHidden && (
+            <nav className="steps" aria-label="Wegweiser">
+              {steps.map((x, i) => x.done
+                ? <span key={x.to} className="step done"><span className="step-mark"><Check aria-hidden /></span>{x.label}<span className="sr-only"> – erledigt</span></span>
+                : <Link key={x.to} className="step" to={x.to}><span className="step-mark">{i + 1}</span><span className="grow">{x.label}</span><ArrowRight aria-hidden /></Link>)}
+            </nav>
+          )}
+          <div className="row"><span className="grow" /><Button size="sm" variant="ghost" onClick={() => toggleGuide(!guideHidden)}>{guideHidden ? 'Wegweiser einblenden' : 'Wegweiser ausblenden'}</Button></div>
+        </>
       )}
     </>
   );

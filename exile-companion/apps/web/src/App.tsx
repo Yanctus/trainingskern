@@ -17,6 +17,7 @@ import { OptimizerPage } from './pages/Optimizer.tsx';
 import { TradePage } from './pages/Trade.tsx';
 import { ComparePage } from './pages/Compare.tsx';
 import { SkillsPage } from './pages/Skills.tsx';
+import { TreePage } from './pages/Tree.tsx';
 import { LevelingPage } from './pages/Leveling.tsx';
 import { FarmingPage } from './pages/Farming.tsx';
 import { BudgetPage } from './pages/Budget.tsx';
@@ -279,6 +280,7 @@ export function App() {
                 <Route path="/trade" element={<TradePage />} />
                 <Route path="/vergleich" element={<ComparePage />} />
                 <Route path="/skills" element={<SkillsPage />} />
+                <Route path="/passive-tree" element={<TreePage />} />
                 <Route path="/leveling" element={<LevelingPage />} />
                 <Route path="/farming" element={<FarmingPage />} />
                 <Route path="/budget" element={<BudgetPage />} />

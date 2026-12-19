@@ -406,6 +406,11 @@ describe('Build-Links und echter Passive Tree', () => {
     const cls = ix.data.classes.find((c) => c.name === 'Sorceress')!;
     const have = new Set<number>([...C.DEMO_TREE.current, cls.start!, cls.ascendancies.find((a) => a.name === 'Stormweaver')!.start!]);
     for (const s of plan.next) { expect((ix.adj.get(s.id) ?? []).some((o) => have.has(o))).toBe(true); have.add(s.id); }
+    // Ein gewählter Abschnitt wird statt des ersten offenen geplant.
+    const end = C.passivePlan(ix, C.DEMO_TREE.current, stages, { ...who, stage: 1 });
+    expect(end.stageIndex).toBe(1);
+    expect(end.next.length).toBe(end.stages[1]!.missing);
+    expect(end.next.every((s) => s.connected)).toBe(true);
     // Nach dem ersten Abschnitt folgt der zweite.
     const later = C.passivePlan(ix, [...C.DEMO_TREE.current, ...C.DEMO_TREE.early], stages, who);
     expect(later.stageIndex).toBe(1);

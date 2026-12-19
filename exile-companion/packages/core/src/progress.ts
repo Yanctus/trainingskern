@@ -254,7 +254,7 @@ export function buildTodos(state: CharacterState, target: TargetBuild | undefine
   if (target?.tree?.nodes.length && state.tree?.nodes.length) {
     const have = new Set(state.tree.nodes);
     const missing = target.tree.nodes.filter((n) => !have.has(n)).length;
-    if (missing) todos.push({ id: 'tree', priority: 'low', area: 'tree', title: `${missing} ${missing === 1 ? 'Punkt' : 'Punkte'} im Passive Tree vergeben`, detail: 'Welche Punkte fehlen, zeigt der Vergleich mit dem Ziel-Build.', link: '/ziel-build' });
+    if (missing) todos.push({ id: 'tree', priority: 'low', area: 'tree', title: `${missing} ${missing === 1 ? 'Punkt' : 'Punkte'} im Passive Tree vergeben`, detail: 'Welche Punkte als Nächstes dran sind, zeigt die Seite Passive Tree.', link: '/passive-tree' });
   }
   const order = { critical: 0, high: 1, medium: 2, low: 3 } as const;
   return todos.sort((a, b) => order[a.priority] - order[b.priority]);

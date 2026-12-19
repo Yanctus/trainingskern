@@ -87,6 +87,8 @@ export const keys = {
 };
 
 export const useBootstrap = () => useQuery({ queryKey: keys.bootstrap, queryFn: () => api<Bootstrap>('/bootstrap') });
+/** Passive Tree der Spieldaten (Knoten, Verbindungen, Klassenstarts); ändert sich zur Laufzeit nicht. */
+export const useTree = () => useQuery({ queryKey: ['gamedata', 'tree'], queryFn: () => api<C.TreeData>('/gamedata/tree'), staleTime: Infinity, gcTime: Infinity });
 export const useAnalysis = (id: string) => useQuery({ queryKey: keys.analysis(id), queryFn: () => api<Analysis>(`/characters/${id}/analysis`) });
 /** Lädt Daten eines Charakters; wird nach jeder Änderung am Charakter automatisch erneuert. */
 export function useCharQuery<T>(id: string, name: string, fn: () => Promise<T>, extra: unknown[] = [], opts: { saves?: boolean } = {}) {

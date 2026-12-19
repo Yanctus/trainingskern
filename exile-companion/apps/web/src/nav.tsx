@@ -1,6 +1,6 @@
 // Seitenverzeichnis: eine Quelle für Navigation, Befehlssuche, Fußleiste und die Rubrik über dem Seitentitel.
 import type { ReactNode } from 'react';
-import { BarChart3, Bot, Coins, Crosshair, Gem, History, LayoutDashboard, Scale, Search, Settings as SettingsIcon, Shield, Sprout, Target, User } from 'lucide-react';
+import { BarChart3, Bot, Coins, Crosshair, Gem, History, LayoutDashboard, Scale, Search, Settings as SettingsIcon, Shield, Sprout, Target, User, Waypoints } from 'lucide-react';
 
 export interface NavItem { to: string; label: string; icon: ReactNode; keywords?: string }
 export const NAV: { label: string; items: NavItem[] }[] = [
@@ -10,6 +10,7 @@ export const NAV: { label: string; items: NavItem[] }[] = [
     { to: '/equipment', label: 'Equipment', icon: <Shield />, keywords: 'ausrüstung items gear slots' },
     { to: '/ziel-build', label: 'Ziel-Build', icon: <Target />, keywords: 'build guide pob' },
     { to: '/skills', label: 'Skills & Support Gems', icon: <Gem />, keywords: 'gems spirit' },
+    { to: '/passive-tree', label: 'Passive Tree', icon: <Waypoints />, keywords: 'talentbaum passivbaum skillbaum punkte skillen' },
   ] },
   { label: 'Optimieren', items: [
     { to: '/optimizer', label: 'Gear-Optimizer', icon: <Crosshair />, keywords: 'upgrade empfehlung' },

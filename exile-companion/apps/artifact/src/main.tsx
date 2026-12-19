@@ -14,7 +14,7 @@ import { App } from '../../web/src/App.tsx';
 import { ToastProvider } from '../../web/src/ui.tsx';
 
 // Im Artefakt ist nur ein einfacher #name als Adresse erlaubt: jede Seite bekommt einen.
-const VIEWS: Record<string, string> = { '/': 'dashboard', '/charakter': 'charakter', '/equipment': 'equipment', '/ziel-build': 'ziel-build', '/optimizer': 'optimizer', '/trade': 'trade', '/vergleich': 'vergleich', '/skills': 'skills', '/leveling': 'leveling', '/farming': 'farming', '/budget': 'budget', '/assistent': 'assistent', '/historie': 'historie', '/einstellungen': 'einstellungen' };
+const VIEWS: Record<string, string> = { '/': 'dashboard', '/charakter': 'charakter', '/equipment': 'equipment', '/ziel-build': 'ziel-build', '/optimizer': 'optimizer', '/trade': 'trade', '/vergleich': 'vergleich', '/skills': 'skills', '/passive-tree': 'passive-tree', '/leveling': 'leveling', '/farming': 'farming', '/budget': 'budget', '/assistent': 'assistent', '/historie': 'historie', '/einstellungen': 'einstellungen' };
 const pathOf = (hash: string) => Object.entries(VIEWS).find(([, name]) => `#${name}` === hash)?.[0];
 
 function HashSync() {

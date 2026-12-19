@@ -75,6 +75,7 @@ Mit Claude gehen deine Frage und die dafür nötigen Charakterdaten an die Claud
 | Trade-Suche | Freitext → Filter (AND/COUNT/gewichtet, Budget, Level, Base, Rarity, Corrupted); Suchprofile |
 | Item-Vergleich | aktuell gegen Kandidaten, mehrere Angebote, Kaufempfehlung, „Kauf simulieren“ |
 | Skills & Support Gems | Abgleich mit Ziel-Build, Spirit, Attribute, Weapon-Set-Zuordnung, To-dos |
+| Passive Tree | Karte des ganzen Baums (verschieben, zoomen), Punkte des Ziel-Builds je Etappe, nächste Punkte in vergebbarer Reihenfolge, Abweichungen |
 | Leveling / Farming | Waystone-Tier nach XP-Formel und Defensive, Tablets, Warnungen je Build, zehn Farming-Strategien, eigene Vorlagen |
 | Budget | Bestand, Kurse mit Quelle und Stand, Upgrade-Plan innerhalb des Budgets, Kaufhistorie |
 | KI-Assistent | Chat mit Zugriff auf die App-Werkzeuge; Änderungen an der Ausrüstung nur als Vorschlag mit Bestätigung |
@@ -123,6 +124,17 @@ Guide-Seiten ohne feste Code-Adresse (zum Beispiel Mobalytics) werden **nie abge
 3. **Screenshots** – optional mit Claude (falls eingerichtet): transkribiert nur, was im Material steht; Namen werden danach gegen die Spieldaten geprüft.
 
 Wege 2 und 3 öffnen einen **Entwurf** im Editor; gespeichert wird erst nach deiner Prüfung. Der Name wird aus dem Link vorgeschlagen.
+
+### Passive Tree: was skille ich als Nächstes?
+
+Die Seite **Passive Tree** vergleicht deine vergebenen Punkte mit dem Baum des Ziel-Builds und zeigt die offenen Punkte in einer Reihenfolge, in der sie sich vergeben lassen: immer der nächstgelegene größere Knoten (Notable, Keystone, Jewel Socket) samt dem Weg dorthin.
+
+- Die **Reihenfolge ist berechnet** (`packages/core/src/tree.ts`, aus den Verbindungen im Baum) – sie wird nicht aus dem Guide abgelesen und bewertet keine Stärke.
+- **Etappen** (z. B. je Levelbereich) gibt es nur, wenn der Path-of-Building-Export mehrere Bäume enthält; sonst gibt es eine Etappe „Ziel-Build“.
+- Punkte, die du vergeben hast, die im Ziel-Build aber fehlen, werden eigens aufgeführt. Knoten-IDs aus einem anderen Patch werden gezählt und benannt, nicht geraten.
+- Die Karte ist eine vereinfachte Darstellung (gerade Verbindungen); die Baumdaten stammen aus Path of Building (Baum-Version 1.0).
+
+Der **Wegweiser** auf dem Dashboard führt Einsteiger der Reihe nach durch: Ausrüstung eintragen → Ziel-Build hinterlegen → Passive Tree → Skills → Ausrüstung verbessern → Budget. Er lässt sich ausblenden.
 
 ## Ehrlichkeit der Zahlen
 
