@@ -7,6 +7,9 @@ import { getSecret, hasSecret } from '../crypto.ts';
 import * as R from '../repo.ts';
 import { HttpError } from '../services.ts';
 import { TOOLS, runTool, type Card } from './tools.ts';
+import { EXTRACTION_SCHEMA, EXTRACTION_SYSTEM, SYSTEM, type AiStatus, type AssistantReply, type ScreenshotExtraction } from './prompt.ts';
+
+export type { AiStatus, AssistantReply, ScreenshotExtraction };
 
 export const AI_SECRET = 'anthropic.apiKey';
 
@@ -16,7 +19,7 @@ export const AI_SECRET = 'anthropic.apiKey';
  */
 const envCredentials = () => Boolean(process.env.ANTHROPIC_API_KEY || process.env.ANTHROPIC_AUTH_TOKEN || process.env.ANTHROPIC_PROFILE || process.env.EXILE_CLAUDE_LOGIN === '1');
 
-export function aiStatus(): { configured: boolean; enabled: boolean; source: 'stored' | 'environment' | 'none'; model: string } {
+export function aiStatus(): AiStatus {
   const s = R.getSettings();
   const source = hasSecret(AI_SECRET) ? 'stored' : envCredentials() ? 'environment' : 'none';
   return { configured: source !== 'none', enabled: s.aiEnabled, source, model: s.aiModel };
@@ -29,24 +32,8 @@ function client(): Anthropic {
   throw new HttpError(409, 'Kein Claude-API-Schlüssel hinterlegt.');
 }
 
-const SYSTEM = `Du bist der Assistent von „Exile Companion“, einer App zur Build-, Gear-, Trade- und Endgame-Planung für Path of Exile 2.
-
-Deine Rolle: erklären und beraten. Die Berechnungslogik der App ist die einzige Quelle für Zahlen – du erreichst sie über die Werkzeuge.
-
-Regeln:
-- Rufe für jede Frage zum Charakter die passenden Werkzeuge auf, bevor du antwortest. Nenne nur Zahlen, die ein Werkzeug geliefert hat, und übernimm deren Kennzeichnung (berechnet, geschätzt, unbekannt).
-- Die App berechnet keinen Schaden. Nenne nie DPS-Werte oder prozentuale Schadensverbesserungen, auch nicht geschätzt; sag stattdessen, dass der Schaden nicht berechnet wird, und nenne die geänderten Modifikatoren.
-- Es gibt keine Live-Angebote und keine Marktpreise für seltene Items. Erfinde keine Preise, Angebote oder Verfügbarkeiten. Für Käufe bereitest du mit build_trade_search einen Filter vor; gesucht und gekauft wird vom Benutzer selbst auf der offiziellen Handelsseite.
-- Du änderst keine gespeicherte Ausrüstung. Wenn der Benutzer ein Item übernehmen will, nutze propose_equipment_change und weise darauf hin, dass er den Vorschlag in der App bestätigen muss.
-- Die App automatisiert keine Spielaktionen und greift nicht in den Spielclient ein. Lehne entsprechende Wünsche freundlich ab.
-- Spielregeln mit dem Status „Drittquelle“ oder „widersprüchlich“ gibst du mit diesem Vorbehalt weiter.
-- Wenn Daten fehlen (z. B. unbekannte Werte), sag, was fehlt und wo der Benutzer es in der App ergänzt.
-
-Stil: Antworte auf Deutsch, knapp und konkret, das Wichtigste zuerst. Item-Namen, Skill-Namen, Modifikatoren und Trade-Filter bleiben englisch, genau wie im Spiel. Die App zeigt die Ergebnisse der Werkzeuge zusätzlich als Karten unter deiner Antwort – wiederhole deshalb keine langen Listen, sondern ordne ein und begründe.`;
-
 const FALLBACK_MODELS = new Set(['claude-fable-5-2', 'claude-fable-5-1', 'claude-opus-5-5', 'claude-opus-5', 'claude-sonnet-5-5']);
 
-export interface AssistantReply { text: string; cards: Card[]; mode: 'claude' | 'local'; model?: string; toolCalls?: string[]; notice?: string }
 
 export async function askClaude(characterId: string, userText: string, history: R.ChatMessage[]): Promise<AssistantReply> {
   const settings = R.getSettings();
@@ -109,29 +96,6 @@ export function describeAiError(e: unknown): string {
 }
 
 // ------------------------------------------------------------------ Screenshot-Auswertung
-const STAT_KEYS = ['level', 'life', 'mana', 'energyShield', 'armour', 'evasion', 'spirit', 'str', 'dex', 'int', 'fireRes', 'coldRes', 'lightningRes', 'chaosRes'] as const;
-const EXTRACTION_SCHEMA = {
-  type: 'object',
-  properties: {
-    kind: { type: 'string', enum: ['item', 'character_sheet', 'skills', 'other'], description: 'Was der Screenshot zeigt' },
-    item_text: { type: ['string', 'null'], description: 'Falls ein Item-Tooltip zu sehen ist: das Item im Format der Spiel-Zwischenablage (Item Class, Rarity, Name, Basis, Abschnitte mit --------, Requirements, Item Level, Modifikatoren – implizite mit „(implicit)“). Nur sicher lesbare Zeilen.' },
-    stats: {
-      type: 'object',
-      description: 'Falls ein Charakterbogen zu sehen ist: die ablesbaren Werte, sonst null je Feld.',
-      properties: Object.fromEntries(STAT_KEYS.map((k) => [k, { type: ['number', 'null'] as const }])),
-      required: STAT_KEYS,
-      additionalProperties: false,
-    },
-    skills: { type: 'array', description: 'Falls Skills zu sehen sind', items: { type: 'object', properties: { name: { type: 'string' }, level: { type: ['number', 'null'] }, supports: { type: 'array', items: { type: 'string' } } }, required: ['name', 'level', 'supports'], additionalProperties: false } },
-    unreadable: { type: 'array', items: { type: 'string' }, description: 'Stellen, die nicht sicher lesbar waren' },
-    summary: { type: 'string', description: 'Ein Satz auf Deutsch: was erkannt wurde' },
-  },
-  required: ['kind', 'item_text', 'stats', 'skills', 'unreadable', 'summary'],
-  additionalProperties: false,
-} as const;
-
-export interface ScreenshotExtraction { kind: 'item' | 'character_sheet' | 'skills' | 'other'; item_text: string | null; stats: Record<string, number | null>; skills: { name: string; level: number | null; supports: string[] }[]; unreadable: string[]; summary: string }
-
 export async function extractScreenshot(data: Uint8Array, mime: string): Promise<{ extraction: ScreenshotExtraction; model: string }> {
   const media = (['image/png', 'image/jpeg', 'image/webp', 'image/gif'] as const).find((m) => m === mime);
   if (!media) throw new HttpError(415, 'Für die Auswertung werden PNG, JPEG, WebP oder GIF unterstützt.');
@@ -139,7 +103,7 @@ export async function extractScreenshot(data: Uint8Array, mime: string): Promise
     model: R.getSettings().aiModel,
     max_tokens: 16000,
     output_config: { effort: 'medium', format: jsonSchemaOutputFormat(EXTRACTION_SCHEMA) },
-    system: 'Du liest Screenshots aus Path of Exile 2 aus. Übertrage nur, was eindeutig lesbar ist, in englischer Originalschreibweise. Rate keine Zahlen: Unsicheres kommt in „unreadable“, nicht in die Werte. Resistenzen als ungedeckelten Gesamtwert, falls angezeigt, sonst den angezeigten Wert.',
+    system: EXTRACTION_SYSTEM,
     messages: [{ role: 'user', content: [{ type: 'image', source: { type: 'base64', media_type: media, data: Buffer.from(data).toString('base64') } }, { type: 'text', text: 'Lies diesen Screenshot aus.' }] }],
   });
   if (response.stop_reason === 'refusal' || !response.parsed_output) throw new HttpError(502, 'Der Screenshot konnte nicht ausgewertet werden.');

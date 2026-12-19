@@ -16,7 +16,8 @@
     "build": "npm run build -w @exile/web",
     "start": "npm run start -w @exile/server",
     "test": "vitest run",
-    "typecheck": "tsc --noEmit -p packages/core && tsc --noEmit -p apps/server && tsc --noEmit -p apps/web",
+    "build:artifact": "npm run build -w @exile/artifact",
+    "typecheck": "tsc --noEmit -p packages/core && tsc --noEmit -p apps/server && tsc --noEmit -p apps/web && tsc --noEmit -p apps/artifact",
     "gamedata:build": "node packages/gamedata/scripts/build.mjs"
   },
   "devDependencies": {

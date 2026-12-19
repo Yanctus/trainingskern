@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { ExternalLink, KeyRound, Plus, RefreshCw, RotateCcw, Save, Trash2 } from 'lucide-react';
 import type * as C from '@exile/core';
-import { api, useAct, type Bootstrap, type DataSource, type GameVersion, type Settings } from '../api.ts';
+import { api, transport, useAct, type Bootstrap, type DataSource, type GameVersion, type Settings } from '../api.ts';
 import { Badge, Button, Checkbox, Confirm, CopyButton, ErrorNote, Note, NumField, Page, Panel, SelectField, TextField, currency, fmtDate, useRun } from '../ui.tsx';
 import { VerifyBadge } from './Leveling.tsx';
 
@@ -44,26 +44,30 @@ function AiSettings({ boot }: { boot: Bootstrap }) {
   const saveKey = useAct(() => api('/secrets/anthropic', { method: 'PUT', body: { value: key.trim() } }), { refresh: 'all', onDone: () => setKey('') });
   const delKey = useAct(() => api('/secrets/anthropic', { method: 'DELETE' }), { refresh: 'all', onDone: () => setConfirmDel(false) });
   const ai = boot.ai;
+  // Browser-Ausgabe: kein Schlüssel, kein wählbares Modell – Claude kommt über das Konto des Betrachters.
+  const hosted = Boolean(transport.local);
   return (
     <Panel title="KI-Assistent">
       <div className="stack">
         <div className="row tight">
           <Badge tone={ai.configured && ai.enabled ? 'gold' : undefined}>{ai.configured && ai.enabled ? `Claude aktiv · ${ai.model}` : 'Lokaler Assistent (Regeln) aktiv'}</Badge>
-          <Badge tone={ai.configured ? 'up' : undefined}>{ai.source === 'stored' ? `Schlüssel hinterlegt${boot.aiKey.updatedAt ? ` am ${fmtDate(boot.aiKey.updatedAt)}` : ''}` : ai.source === 'environment' ? 'Zugang aus der Umgebung des Servers' : 'kein Schlüssel hinterlegt'}</Badge>
+          <Badge tone={ai.configured ? 'up' : undefined}>{ai.source === 'host' ? 'Zugang über dein Claude-Konto' : hosted ? 'Claude in dieser Ansicht nicht verfügbar' : ai.source === 'stored' ? `Schlüssel hinterlegt${boot.aiKey.updatedAt ? ` am ${fmtDate(boot.aiKey.updatedAt)}` : ''}` : ai.source === 'environment' ? 'Zugang aus der Umgebung des Servers' : 'kein Schlüssel hinterlegt'}</Badge>
         </div>
         <form className="stack" onSubmit={(e) => { e.preventDefault(); run(save.mutateAsync(), 'KI-Einstellungen gespeichert.'); }}>
           <Checkbox label="Claude für den Assistenten und die Screenshot-Auswertung verwenden, wenn ein Zugang vorhanden ist" checked={enabled} onChange={setEnabled} />
-          <div className="form-grid wide"><TextField label="Modell" value={model} onChange={setModel} hint="Modell-ID der Claude API, z. B. claude-opus-5-5" /></div>
+          {!hosted && <div className="form-grid wide"><TextField label="Modell" value={model} onChange={setModel} hint="Modell-ID der Claude API, z. B. claude-opus-5-5" /></div>}
           <div className="form-actions"><Button type="submit" variant="primary" icon={<Save />} busy={save.isPending}>Speichern</Button></div>
         </form>
-        <form className="stack" onSubmit={(e) => { e.preventDefault(); if (key.trim().length >= 20) run(saveKey.mutateAsync(), 'Schlüssel verschlüsselt gespeichert.'); }}>
+        {!hosted && <form className="stack" onSubmit={(e) => { e.preventDefault(); if (key.trim().length >= 20) run(saveKey.mutateAsync(), 'Schlüssel verschlüsselt gespeichert.'); }}>
           <div className="form-grid wide"><TextField label="API-Schlüssel der Claude API" type="password" value={key} onChange={setKey} placeholder={boot.aiKey.set ? 'Neuen Schlüssel eintragen, um den alten zu ersetzen' : 'sk-ant-…'} hint="Wird verschlüsselt in der lokalen Datenbank abgelegt und nie wieder angezeigt." /></div>
           <div className="form-actions">
             {boot.aiKey.set && <Button variant="danger" icon={<Trash2 />} onClick={() => setConfirmDel(true)}>Schlüssel löschen</Button>}
             <Button type="submit" icon={<KeyRound />} busy={saveKey.isPending} disabled={key.trim().length < 20}>Schlüssel speichern</Button>
           </div>
-        </form>
-        <Note>Mit Claude gehen deine Frage und die dafür nötigen Charakterdaten an die Claude API von Anthropic. Ohne Schlüssel bleibt alles lokal: Der regelbasierte Assistent beantwortet die gängigen Fragen direkt aus der Berechnungslogik. Screenshots kann nur Claude auslesen.</Note>
+        </form>}
+        <Note>{hosted
+          ? 'Mit Claude gehen deine Frage und die dafür nötigen Charakterdaten über dein Claude-Konto an Claude und zählen zu dessen Nutzung; vor dem ersten Mal wirst du um Zustimmung gebeten. Einen API-Schlüssel braucht und speichert diese Ausgabe nicht. Ohne Claude bleibt alles in diesem Browser: Der regelbasierte Assistent beantwortet die gängigen Fragen direkt aus der Berechnungslogik. Screenshots kann nur Claude auslesen.'
+          : 'Mit Claude gehen deine Frage und die dafür nötigen Charakterdaten an die Claude API von Anthropic. Ohne Schlüssel bleibt alles lokal: Der regelbasierte Assistent beantwortet die gängigen Fragen direkt aus der Berechnungslogik. Screenshots kann nur Claude auslesen.'}</Note>
       </div>
       <Confirm open={confirmDel} danger title="Schlüssel löschen?" confirmLabel="Löschen" busy={delKey.isPending} onClose={() => setConfirmDel(false)} onConfirm={() => run(delKey.mutateAsync(), 'Schlüssel gelöscht.')}>Der gespeicherte API-Schlüssel wird entfernt. Der Assistent arbeitet danach mit den lokalen Regeln weiter.</Confirm>
     </Panel>
@@ -238,7 +242,7 @@ export function SettingsPage({ boot }: { boot: Bootstrap }) {
   const view = useQuery({ queryKey: ['settings'], queryFn: () => api<SettingsView>('/settings') });
   const s = boot.settings;
   return (
-    <Page title="Einstellungen" sub={`Exile Companion ${boot.appVersion} · alle Daten liegen lokal auf diesem Rechner.`}>
+    <Page title="Einstellungen" sub={`Exile Companion ${boot.appVersion} · ${transport.local ? 'alle Daten liegen nur in diesem Browser.' : 'alle Daten liegen lokal auf diesem Rechner.'}`}>
       <ErrorNote error={view.error} />
       <TradeSettings key={`t:${s.tradeLinkMode}:${s.referenceCurrency}`} s={s} />
       <AiSettings key={`a:${s.aiModel}:${s.aiEnabled}`} boot={boot} />

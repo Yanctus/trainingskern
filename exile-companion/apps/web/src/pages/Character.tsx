@@ -3,9 +3,9 @@ import { useEffect, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { Download, Plus, Save, Trash2 } from 'lucide-react';
 import type * as C from '@exile/core';
-import { api, useAct, useAnalysis, useCharQuery, type Analysis } from '../api.ts';
+import { api, transport, useAct, useAnalysis, useAttachmentUrl, useCharQuery, type Analysis } from '../api.ts';
 import { useApp } from '../App.tsx';
-import { Badge, Button, Confirm, Dialog, Empty, Note, NumField, Page, Panel, Prov, Query, SelectField, Tabs, TextArea, TextField, Tip, fmtDate, useRun, useToast } from '../ui.tsx';
+import { Badge, Button, Confirm, Dialog, Empty, Loading, Note, NumField, Page, Panel, Prov, Query, SelectField, Tabs, TextArea, TextField, Tip, fmtDate, useRun, useToast } from '../ui.tsx';
 import { ApiImport, ImportPanel, ScreenshotUpload } from './Import.tsx';
 import { NewCharacterForm } from './Welcome.tsx';
 
@@ -36,7 +36,7 @@ function SheetForm({ a }: { a: Analysis }) {
     let n = 0;
     for (const k of STAT_ORDER) if (typeof x.stats[k] === 'number') { stats[k] = { value: x.stats[k], provenance: 'estimated' }; n++; }
     set({ stats, ...(typeof x.stats.level === 'number' ? { level: x.stats.level } : {}) });
-    toast(n ? `${n} Werte aus dem Screenshot eingetragen (als geschätzt markiert). Bitte prüfen und speichern.` : 'Im Screenshot wurden keine Charakterwerte erkannt.', !n);
+    toast(n ? `${n === 1 ? '1 Wert' : `${n} Werte`} aus dem Screenshot eingetragen (als geschätzt markiert). Bitte prüfen und speichern.` : 'Im Screenshot wurden keine Charakterwerte erkannt.', !n);
   };
   return (
     <form className="stack loose" onSubmit={(e) => { e.preventDefault(); if (!nameError) run(save.mutateAsync(), 'Charakter gespeichert. Der vorherige Stand liegt in der Historie.'); }}>
@@ -57,7 +57,7 @@ function SheetForm({ a }: { a: Analysis }) {
                 hint={<Prov p={f.stats[k]!.value == null ? 'unknown' : f.stats[k]!.provenance} source={a.state.stats[k].source} />} />
             ))}
           </div>
-          {!(boot.ai.configured && boot.ai.enabled) && <p className="xs faint">Screenshots werden ohne Claude-API-Schlüssel nur als Referenz gespeichert; mit Schlüssel liest die App die Werte aus und trägt sie hier als „geschätzt“ ein.</p>}
+          {!(boot.ai.configured && boot.ai.enabled) && <p className="xs faint">{transport.local ? 'Screenshots werden ohne Claude nur als Referenz gespeichert; mit Claude liest die App die Werte aus und trägt sie hier als „geschätzt“ ein.' : 'Screenshots werden ohne Claude-API-Schlüssel nur als Referenz gespeichert; mit Schlüssel liest die App die Werte aus und trägt sie hier als „geschätzt“ ein.'}</p>}
         </div>
       </Panel>
       <Panel title="Globale Multiplikatoren" tip="Summe aller „increased“-Boni aus Passivbaum und Ausrüstung. Damit rechnet die Tausch-Simulation flache Werte (z. B. +80 Life) korrekt hoch. Leer = unbekannt: Die Simulation zeigt dann nur den flachen Wert und markiert ihn als geschätzt.">
@@ -95,6 +95,13 @@ function SheetForm({ a }: { a: Analysis }) {
   );
 }
 
+function Thumb({ id, filename }: { id: string; filename: string }) {
+  const url = useAttachmentUrl(id);
+  if (!url) return <Loading label="Bild wird geladen …" />;
+  const img = <img src={url} alt={`Screenshot ${filename}`} className="thumb" />;
+  return transport.local ? img : <a href={url} target="_blank" rel="noreferrer">{img}</a>;
+}
+
 function Attachments() {
   const { characterId } = useApp();
   const q = useCharQuery(characterId, 'attachments', () => api<any[]>(`/characters/${characterId}/attachments`));
@@ -107,7 +114,7 @@ function Attachments() {
           {list.map((x) => (
             <li key={x.id} className="panel">
               <div className="panel-body stack tight">
-                <a href={`/api/attachments/${x.id}/data`} target="_blank" rel="noreferrer"><img src={`/api/attachments/${x.id}/data`} alt={`Screenshot ${x.filename}`} className="thumb" /></a>
+                <Thumb id={x.id} filename={x.filename} />
                 <div className="row between"><span className="small">{x.filename}</span><Button variant="ghost" size="sm" iconOnly icon={<Trash2 />} onClick={() => run(del.mutateAsync(x.id), 'Screenshot gelöscht.')}>Screenshot löschen</Button></div>
                 <span className="xs faint">{fmtDate(x.createdAt)} · {x.extraction ? <Tip text={x.extraction.summary}><span>ausgewertet</span></Tip> : 'als Referenz gespeichert'}</span>
               </div>
@@ -129,13 +136,23 @@ export function CharacterPage() {
   const [deleting, setDeleting] = useState(false);
   const nav = useNavigate();
   const run = useRun();
+  const toast = useToast();
   const del = useAct(() => api(`/characters/${characterId}`, { method: 'DELETE' }), { refresh: 'all', onDone: () => { setDeleting(false); nav('/'); } });
   const exportJson = async () => {
     const data = await run(api(`/characters/${characterId}/export`));
     if (!data) return;
-    const url = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }));
+    const json = JSON.stringify(data, null, 2);
+    const filename = `exile-companion-${character.name.replace(/[^\w-]+/g, '_')}.json`;
+    // Die Browser-Ausgabe darf selbst keine Downloads auslösen: Sie speichert über die einbettende Seite oder kopiert in die Zwischenablage.
+    if (transport.local) {
+      const saved = transport.save ? await transport.save(filename, json) : 'unavailable';
+      if (saved === 'saved') return toast('Export als JSON-Datei gespeichert.');
+      if (saved === 'declined') return;
+      return void navigator.clipboard.writeText(json).then(() => toast('Export als JSON in die Zwischenablage kopiert.'), () => toast('Der Export ließ sich weder speichern noch kopieren.', true));
+    }
+    const url = URL.createObjectURL(new Blob([json], { type: 'application/json' }));
     const el = document.createElement('a');
-    el.href = url; el.download = `exile-companion-${character.name.replace(/[^\w-]+/g, '_')}.json`; el.click();
+    el.href = url; el.download = filename; el.click();
     URL.revokeObjectURL(url);
   };
   return (
@@ -152,7 +169,7 @@ export function CharacterPage() {
         {tab === 'api' && <Panel title="Import über die offizielle Path of Exile API"><ApiImport boot={boot} characterId={characterId} /></Panel>}
         {tab === 'shots' && (
           <Panel title="Screenshots" actions={<ScreenshotUpload characterId={characterId} purpose="character" aiReady={false} />}>
-            <div className="stack"><Note>Screenshots dienen als Referenz. Die automatische Auswertung startest du im Reiter „Werte & Stammdaten“ (Charakterbogen) oder beim Eintragen eines Items – sie braucht einen Claude-API-Schlüssel, und ausgelesene Werte werden immer als geschätzt markiert.</Note><Attachments /></div>
+            <div className="stack"><Note>Screenshots dienen als Referenz. Die automatische Auswertung startest du im Reiter „Werte & Stammdaten“ (Charakterbogen) oder beim Eintragen eines Items – sie braucht {transport.local ? 'Claude' : 'einen Claude-API-Schlüssel'}, und ausgelesene Werte werden immer als geschätzt markiert.</Note><Attachments /></div>
           </Panel>
         )}
       </div>

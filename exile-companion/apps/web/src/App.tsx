@@ -2,7 +2,7 @@
 import { createContext, useContext, useState, type ReactNode } from 'react';
 import { NavLink, Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import { BarChart3, BookOpen, Bot, Coins, Crosshair, Gem, History, LayoutDashboard, Map, MessageSquare, Scale, Search, Settings as SettingsIcon, Shield, Sprout, Target, User, X } from 'lucide-react';
-import { api, useAct, useBootstrap, type Bootstrap, type CharacterMeta } from './api.ts';
+import { api, transport, useAct, useBootstrap, type Bootstrap, type CharacterMeta } from './api.ts';
 import { Badge, Button, Loading, ErrorNote, PageBoundary, useRun } from './ui.tsx';
 import { ChatPanel } from './chat.tsx';
 import { Welcome } from './pages/Welcome.tsx';
@@ -98,11 +98,17 @@ export function App() {
         <div className="nav-foot">
           <div>Spieldaten: Patch {b.gameVersion.version}</div>
           <div className="en" lang="en">{b.gameVersion.league}</div>
-          <div>App {b.appVersion} · läuft lokal</div>
+          <div>App {b.appVersion} · {transport.local ? 'läuft im Browser' : 'läuft lokal'}</div>
         </div>
       </nav>
 
       <div className="main">
+        {transport.local && (
+          <div className="demo-banner info" role="note">
+            <strong>Browser-Ausgabe</strong>
+            <span>Die App läuft vollständig in diesem Fenster. Deine Daten bleiben nur in diesem Browser; die offizielle API und poe.ninja sind hier nicht erreichbar.</span>
+          </div>
+        )}
         {character?.isDemo && (
           <div className="demo-banner" role="status">
             <strong>Demo-Modus</strong>

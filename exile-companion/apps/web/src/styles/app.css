@@ -55,6 +55,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .demo-banner { display: flex; align-items: center; gap: var(--s3); padding: var(--s2) var(--s6); background: var(--warn-wash); border-bottom: 1px solid color-mix(in srgb, var(--warn) 40%, transparent); color: var(--warn); font-size: var(--fs-sm); }
 .demo-banner strong { letter-spacing: 0.08em; text-transform: uppercase; font-size: var(--fs-xs); }
 .demo-banner span { color: var(--text); }
+.demo-banner.info { background: var(--surface-raised); border-bottom-color: var(--line); color: var(--ice); }
 .content { width: 100%; max-width: var(--content-max); margin: 0 auto; padding: var(--s6) var(--s6) var(--s12); animation: rise var(--t-med) var(--ease); }
 @keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 

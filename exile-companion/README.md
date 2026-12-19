@@ -126,9 +126,21 @@ packages/gamedata   Spieldaten als JSON + Erzeugungsskript
 apps/server         Express-API auf 127.0.0.1, SQLite (node:sqlite), Dienste, Quell-Adapter,
                     OAuth, verschlüsselte Zugangsdaten, Assistent (Claude oder lokale Regeln)
 apps/web            React-Oberfläche; spricht nur mit /api
+apps/artifact       Browser-Ausgabe: dieselbe Oberfläche und Server-Logik in einem Bündel, ohne Server
 ```
 
 Die KI ersetzt die Berechnungslogik nicht: Der Assistent ruft dieselben Funktionen auf wie die Oberfläche und erklärt deren Ergebnis. Die Werkzeug-Schleife läuft im eigenen Server, damit Charakterdaten lokal bleiben und Änderungen erst nach deiner Bestätigung gespeichert werden.
+
+### Browser-Ausgabe (ohne Server)
+
+`npm run build:artifact` baut nach `apps/artifact/dist` eine Fassung, die vollständig im Browser läuft – gedacht für Umgebungen, die nur eine Webseite zulassen (z. B. ein Artefakt auf claude.ai). Sie verwendet denselben Code wie die lokale Installation; nur die Node-Module sind ersetzt: SQLite läuft über sql.js, die Routen werden im selben Fenster aufgerufen statt über HTTP.
+
+Was dort anders ist:
+
+- Die Daten liegen nur im jeweiligen Browser (IndexedDB). Steht der Speicher nicht zur Verfügung, läuft die App im Arbeitsspeicher, bis das Fenster geschlossen wird.
+- Die offizielle API und poe.ninja sind nicht erreichbar; Kurse trägst du von Hand ein. Die Trade-Suche öffnet weiter nur die offizielle Seite.
+- Es wird kein API-Schlüssel gespeichert. Bietet die einbettende Seite Claude an, fragt der Assistent Claude über das Konto des Betrachters – nach dessen Zustimmung und mit denselben Regeln und Werkzeugen. Sonst antwortet der lokale Assistent.
+- Der Export wird über die einbettende Seite als Datei gespeichert oder, wo das nicht geht, in die Zwischenablage kopiert.
 
 ### Gespeicherte Modelle
 

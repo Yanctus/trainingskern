@@ -7,7 +7,19 @@ export class ApiError extends Error {
   constructor(public status: number, message: string) { super(message); }
 }
 
+/** Die Browser-Ausgabe (apps/artifact) beantwortet Aufrufe im selben Fenster statt über HTTP und trägt sich hier ein. */
+export const transport: {
+  local?: (method: string, path: string, body?: unknown) => Promise<{ status: number; data: any; type: string }>;
+  /** Bietet die einbettende Seite das Speichern von Dateien an, trägt sie es hier ein. `unavailable`: stattdessen kopieren. */
+  save?: (filename: string, text: string) => Promise<'saved' | 'declined' | 'unavailable'>;
+} = {};
+
 export async function api<T = any>(path: string, opts: { method?: string; body?: unknown } = {}): Promise<T> {
+  if (transport.local) {
+    const r = await transport.local(opts.method ?? (opts.body !== undefined ? 'POST' : 'GET'), path, opts.body);
+    if (r.status >= 400) throw new ApiError(r.status, r.data?.error ?? `Fehler ${r.status}`);
+    return r.data as T;
+  }
   let res: Response;
   try {
     res = await fetch(`/api${path}`, {
@@ -28,7 +40,8 @@ export interface Settings { tradeLinkMode: 'q-param' | 'path-gzip' | 'none'; ref
 export interface CharacterMeta { id: string; name: string; className: string; ascendancy: string; level: number; league: string; isDemo: boolean; origin: string; activeBuildId: string | null; targetLevel: number | null; assessment: C.SelfAssessment; apiName: string | null; createdAt: string; updatedAt: string }
 export interface DataSource { key: string; name: string; kind: string; description: string; verification: string; enabled: boolean; status: string; lastSuccessAt: string | null; lastCheckedAt: string | null; lastError: string | null; rateLimit: any; docsUrl: string | null }
 export interface GameVersion { id: string; version: string; patch: string | null; league: string; isActive: boolean; rules: C.GameRules; gamedata: any; updatedAt: string }
-export interface AiStatus { configured: boolean; enabled: boolean; source: 'stored' | 'environment' | 'none'; model: string }
+/** `host`: Claude kommt über die Seite, in der die Browser-Ausgabe läuft (Konto des Betrachters), nicht über einen API-Schlüssel. */
+export interface AiStatus { configured: boolean; enabled: boolean; source: 'stored' | 'environment' | 'host' | 'none'; model: string }
 export interface Bootstrap {
   appVersion: string; settings: Settings; characters: CharacterMeta[]; activeCharacterId: string | null; gameVersion: GameVersion; gameVersions: GameVersion[];
   gamedata: any; ai: AiStatus; aiKey: { set: boolean; updatedAt?: string }; poe: { connected: boolean; username?: string; expiresAt?: string }; dataSources: DataSource[];
@@ -82,6 +95,19 @@ export function useCharQuery<T>(id: string, name: string, fn: () => Promise<T>, 
     // sonst bliebe nach dem Zurückwechseln auf einen früheren Wert der zuletzt gesendete gespeichert.
     ...(opts.saves ? { staleTime: 0, gcTime: 0 } : {}),
     placeholderData: (prev, prevQuery) => (prevQuery?.queryKey[1] === id && prevQuery.queryKey[2] === name ? prev : undefined) });
+}
+
+/** Adresse eines gespeicherten Bildes. In der Browser-Ausgabe gibt es keine HTTP-Adresse: dort wird das Bild aus der Datenbank geholt. */
+export function useAttachmentUrl(id: string): string | undefined {
+  const [url, setUrl] = useState<string | undefined>(transport.local ? undefined : `/api/attachments/${id}/data`);
+  useEffect(() => {
+    if (!transport.local) return;
+    let alive = true;
+    let made: string | undefined;
+    transport.local('GET', `/attachments/${id}/data`).then((r) => { if (!alive || r.status >= 400) return; made = URL.createObjectURL(new Blob([r.data], { type: r.type })); setUrl(made); }, () => {});
+    return () => { alive = false; if (made) URL.revokeObjectURL(made); };
+  }, [id]);
+  return url;
 }
 
 /** Gibt einen Wert erst weiter, wenn er sich kurz nicht geändert hat – so lösen Zwischenstände beim Tippen keine Anfrage aus. */

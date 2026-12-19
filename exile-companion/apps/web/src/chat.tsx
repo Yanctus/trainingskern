@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Send, Trash2 } from 'lucide-react';
-import { api, useAct, useCharQuery, type AiStatus, type ChatCard, type ChatMessage, type PendingAction } from './api.ts';
+import { api, transport, useAct, useCharQuery, type AiStatus, type ChatCard, type ChatMessage, type PendingAction } from './api.ts';
 import { Badge, Button, Confirm, Delta, Meter, Note, Query, currency, fmt, fmtDate, useRun } from './ui.tsx';
 import { EvaluationView, RecCard, TradeFilterView, VerdictBox } from './game.tsx';
 
@@ -95,8 +95,12 @@ export function ChatPanel({ characterId, seed, compact }: { characterId: string;
                 {!d.messages.length && (
                   <li className="stack tight">
                     <Note>{d.ai.configured && d.ai.enabled
-                      ? <>Der Assistent nutzt die Claude API ({d.ai.model}). Zahlen stammen immer aus der Berechnungslogik der App – Claude erklärt und berät.</>
-                      : <>Ohne Claude-API-Schlüssel antwortet der lokale Assistent (Regeln) auf feste Fragetypen. Frei formulierte Fragen beantwortet der Assistent, sobald du unter <Link to="/einstellungen">Einstellungen</Link> einen Schlüssel hinterlegst.</>}
+                      ? d.ai.source === 'host'
+                        ? <>Der Assistent fragt Claude über dein Claude-Konto; vor der ersten Frage wirst du um Zustimmung gebeten. Zahlen stammen immer aus der Berechnungslogik der App – Claude erklärt und berät.</>
+                        : <>Der Assistent nutzt die Claude API ({d.ai.model}). Zahlen stammen immer aus der Berechnungslogik der App – Claude erklärt und berät.</>
+                      : transport.local
+                        ? <>Hier antwortet der lokale Assistent (Regeln) auf feste Fragetypen. {d.ai.configured ? <>Claude ist unter <Link to="/einstellungen">Einstellungen</Link> ausgeschaltet.</> : 'Claude steht in dieser Ansicht nicht zur Verfügung.'}</>
+                        : <>Ohne Claude-API-Schlüssel antwortet der lokale Assistent (Regeln) auf feste Fragetypen. Frei formulierte Fragen beantwortet der Assistent, sobald du unter <Link to="/einstellungen">Einstellungen</Link> einen Schlüssel hinterlegst.</>}
                     </Note>
                   </li>
                 )}
