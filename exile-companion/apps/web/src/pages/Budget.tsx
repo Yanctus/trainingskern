@@ -4,7 +4,7 @@ import { Plus, RefreshCw, Save, Trash2 } from 'lucide-react';
 import type * as C from '@exile/core';
 import { api, useAct, useCharQuery, useDebounced, type BudgetTotal, type DataSource } from '../api.ts';
 import { useApp } from '../App.tsx';
-import { Badge, Button, Checkbox, Empty, Note, Prov, NumField, Page, Panel, PRIORITY_LABEL, Query, Stale, Stat, TextField, currency, fmt, fmtDate, price, useRun, useToast } from '../ui.tsx';
+import { Badge, Button, Checkbox, Empty, Note, Prov, NumField, Page, Panel, PRIORITY_LABEL, Query, Stale, Stat, TextField, currency, fmt, fmtDate, price, useAsk, useRun, useToast } from '../ui.tsx';
 import { LinkBtn } from '../game.tsx';
 
 interface Budget { holdings: C.CurrencyHolding[]; rates: C.CurrencyRate[]; ref: string; total: BudgetTotal; league: string; plan: C.BudgetPlan; planned: number; ninja: { enabled: boolean; source: DataSource | null } }
@@ -45,6 +45,7 @@ function RatesPanel({ data }: { data: Budget }) {
   const [cur, setCur] = useState('');
   const [val, setVal] = useState<number | null>(null);
   const run = useRun();
+  const ask = useAsk();
   const toast = useToast();
   const save = useAct(() => api('/rates', { method: 'PUT', body: { league: data.league, currency: cur.trim(), ref: data.ref, value: val } }), { onDone: () => { setCur(''); setVal(null); } });
   const del = useAct((c: string) => api('/rates', { method: 'DELETE', body: { league: data.league, currency: c, ref: data.ref } }));
@@ -62,7 +63,7 @@ function RatesPanel({ data }: { data: Budget }) {
               <tr key={r.currency}>
                 <td className="en" lang="en">{currency(r.currency)}</td><td className="r num">{fmt(r2(r.value))} {currency(r.ref)}</td>
                 <td className="small">{r.source}</td><td><Stale at={r.fetchedAt} source={r.source} /></td>
-                <td className="r"><Button size="sm" variant="ghost" iconOnly icon={<Trash2 />} onClick={() => run(del.mutateAsync(r.currency), 'Kurs gelöscht.')}>Kurs löschen</Button></td>
+                <td className="r"><Button size="sm" variant="ghost" iconOnly icon={<Trash2 />} onClick={async () => { if (await ask({ title: 'Kurs löschen?', text: <p>Das lässt sich nicht rückgängig machen.</p>, confirmLabel: 'Löschen' })) run(del.mutateAsync(r.currency), 'Kurs gelöscht.'); }}>Kurs löschen</Button></td>
               </tr>
             ))}</tbody>
           </table></div>

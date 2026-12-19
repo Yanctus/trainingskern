@@ -4,7 +4,7 @@ import { Save, Trash2 } from 'lucide-react';
 import type * as C from '@exile/core';
 import { api, useAct, useCharQuery, useDebounced, type TradeView } from '../api.ts';
 import { useApp } from '../App.tsx';
-import { Badge, Button, Empty, Note, Page, Panel, Query, Tabs, TextArea, TextField, fmt, fmtDate, useRun } from '../ui.tsx';
+import { Badge, Button, Empty, Note, Page, Panel, Query, Tabs, TextArea, TextField, fmt, fmtDate, useAsk, useRun } from '../ui.tsx';
 import { TradeFilterView } from '../game.tsx';
 import { AssessmentForm, VerifyBadge } from './Leveling.tsx';
 
@@ -82,6 +82,7 @@ export function FarmingPage() {
   const sent = useDebounced(assessment);
   const q = useCharQuery(characterId, 'farming', () => api<Farming>(`/characters/${characterId}/farming`, { body: { assessment: sent } }), [JSON.stringify(sent)], { saves: true });
   const run = useRun();
+  const ask = useAsk();
   const del = useAct((id: string) => api(`/farming/templates/${id}`, { method: 'DELETE' }), { onDone: () => setTab('xp') });
   return (
     <Page title="Farming" sub="Strategien für Erfahrung, Währung und die Liga-Mechaniken – jeweils mit Setup, Risiken für deinen Build und vorbereiteten Trade-Filtern. Erträge pro Stunde nennt die App nicht: Dafür gibt es keine belastbare Datengrundlage.">
@@ -101,7 +102,7 @@ export function FarmingPage() {
                   <ul className="list">{d.templates.map((t) => (
                     <li key={t.id} className="row between">
                       <span><strong>{t.name}</strong> <span className="xs faint">{d.strategies.find((x) => x.type === t.type)?.name ?? t.type} · {fmtDate(t.updatedAt)}</span>{t.notes && <div className="xs muted">{t.notes}</div>}</span>
-                      <span className="row tight"><Button size="sm" onClick={() => { setTab(`tpl:${t.id}`); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>Öffnen</Button><Button size="sm" variant="ghost" iconOnly icon={<Trash2 />} onClick={() => run(del.mutateAsync(t.id), 'Vorlage gelöscht.')}>Vorlage löschen</Button></span>
+                      <span className="row tight"><Button size="sm" onClick={() => { setTab(`tpl:${t.id}`); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>Öffnen</Button><Button size="sm" variant="ghost" iconOnly icon={<Trash2 />} onClick={async () => { if (await ask({ title: 'Vorlage löschen?', text: <p>Das lässt sich nicht rückgängig machen.</p>, confirmLabel: 'Löschen' })) run(del.mutateAsync(t.id), 'Vorlage gelöscht.'); }}>Vorlage löschen</Button></span>
                     </li>
                   ))}</ul>
                 ) : <Empty title="Noch keine Vorlagen">Speichere ein Setup unter einer Strategie, um es hier wiederzufinden.</Empty>}

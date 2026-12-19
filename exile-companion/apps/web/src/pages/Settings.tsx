@@ -5,7 +5,7 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { ExternalLink, KeyRound, Plus, RefreshCw, RotateCcw, Save, Trash2 } from 'lucide-react';
 import type * as C from '@exile/core';
 import { api, transport, useAct, type Bootstrap, type DataSource, type GameVersion, type Settings } from '../api.ts';
-import { Badge, Button, Checkbox, Confirm, CopyButton, ErrorNote, Note, NumField, Page, Panel, SelectField, TextField, currency, fmtDate, useRun } from '../ui.tsx';
+import { Badge, Button, Checkbox, Confirm, CopyButton, ErrorNote, Note, NumField, Page, Panel, SelectField, TextField, currency, fmtDate, useAsk, useRun } from '../ui.tsx';
 import { VerifyBadge } from './Leveling.tsx';
 
 interface SettingsView { settings: Settings; redirectUri: string }
@@ -223,6 +223,7 @@ function Demo({ boot }: { boot: Bootstrap }) {
   const run = useRun();
   const has = boot.characters.some((c) => c.isDemo);
   const load = useAct(() => api('/demo/load', { body: {} }), { refresh: 'all' });
+  const ask = useAsk();
   const remove = useAct(() => api('/demo', { method: 'DELETE' }), { refresh: 'all' });
   return (
     <Panel title="Demo-Modus">
@@ -230,7 +231,7 @@ function Demo({ boot }: { boot: Bootstrap }) {
         <p className="small muted">Der Demo-Charakter ist ein erfundenes Beispiel, mit dem du jede Funktion ausprobieren kannst. Er ist überall als Demo gekennzeichnet; seine Preise sind Beispielwerte, keine Marktdaten.</p>
         <div className="form-actions">
           {has
-            ? <Button variant="danger" icon={<Trash2 />} busy={remove.isPending} onClick={() => run(remove.mutateAsync(), 'Demo-Daten entfernt.')}>Demo-Modus beenden</Button>
+            ? <Button variant="danger" icon={<Trash2 />} busy={remove.isPending} onClick={async () => { if (await ask({ title: 'Demo-Modus beenden?', text: <p>Der Beispielcharakter und alle Änderungen daran werden entfernt. Du kannst die Demo jederzeit neu laden.</p>, confirmLabel: 'Demo-Modus beenden' })) run(remove.mutateAsync(), 'Demo-Daten entfernt.'); }}>Demo-Modus beenden</Button>
             : <Button variant="primary" busy={load.isPending} onClick={() => run(load.mutateAsync(), 'Demo-Charakter geladen.')}>Demo-Modus starten</Button>}
         </div>
       </div>

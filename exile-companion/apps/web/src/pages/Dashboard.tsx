@@ -1,9 +1,9 @@
 // Dashboard: Charakter auf einen Blick, Lücken bei Resistenzen/Attributen/Spirit, Top-3-Upgrades, Fortschritt, To-dos.
 import { Link } from 'react-router-dom';
-import { ArrowRight, MessageSquare } from 'lucide-react';
+import { ArrowRight, Check, MessageSquare, RefreshCw } from 'lucide-react';
 import { useAnalysis, type Analysis, type ProgressCat } from '../api.ts';
-import { useApp } from '../App.tsx';
-import { Badge, Button, Empty, Meter, Note, Page, Panel, Prov, Query, Stat, Tip, ago, currency, fmt, fmtDate } from '../ui.tsx';
+import { Sigil, useApp } from '../App.tsx';
+import { PRIORITY_LABEL, Badge, Button, Empty, Meter, Note, Page, Panel, Prov, Query, Ring, Stat, Tip, ago, currency, fmt, fmtDate } from '../ui.tsx';
 import { LinkBtn, RecCard } from '../game.tsx';
 
 const RES_TONE: Record<string, string> = { fireRes: 'fire', coldRes: 'cold', lightningRes: 'lightning', chaosRes: 'chaos' };
@@ -56,40 +56,85 @@ export function RequirementPanel({ a }: { a: Analysis }) {
   );
 }
 
+/** Auftakt des Dashboards: wer du bist, wie weit der Build ist und was als Nächstes ansteht. */
+function CharacterPlate({ a }: { a: Analysis }) {
+  const { openAssistant } = useApp();
+  const sum = (pick: (p: ProgressCat) => number) => a.progress.reduce((n, p) => n + pick(p), 0);
+  const next = a.todos[0];
+  const steps = [
+    { label: 'Ausrüstung eintragen', to: '/equipment', done: a.state.items.length > 0 },
+    { label: 'Ziel-Build hinterlegen', to: '/ziel-build', done: !!a.target },
+    { label: 'Budget eintragen', to: '/budget', done: a.budget.total.total > 0 || a.budget.total.unconverted.length > 0 },
+  ];
+  return (
+    <>
+      <section className="plate" aria-label="Charakter und nächster Schritt">
+        <Sigil className="sigil" />
+        <div className="plate-main">
+          <Tip text={<>Gezählt werden die prüfbaren Kriterien deines Builds (Resistenzen, Anforderungen, Spirit, Ziel-Build je Slot).{sum((p) => p.unknown) ? <> {sum((p) => p.unknown)} weitere lassen sich mit den vorhandenen Daten nicht prüfen.</> : null} Details unter „Build-Fortschritt“.</>}>
+            <Ring met={sum((p) => p.met)} total={sum((p) => p.total)} unknown={sum((p) => p.unknown)} label="Kriterien erfüllt" />
+          </Tip>
+          <div className="plate-id">
+            <div className="eyebrow"><span className="en" lang="en">{a.league}</span> · {a.target ? <span className="en" lang="en">{a.target.build.name}</span> : 'kein Ziel-Build hinterlegt'}</div>
+            <div className="char-line">
+              <h2 className="char-name">{a.state.name}</h2>
+              <span className="char-class">Level {a.state.level} {a.state.ascendancy || a.state.className ? <span className="en" lang="en">{a.state.ascendancy || a.state.className}{a.state.ascendancy && a.state.className ? ` (${a.state.className})` : ''}</span> : 'Klasse nicht eingetragen'}</span>
+            </div>
+            <div className="row tight">
+              <Badge>Ziel-Level: {a.meta.targetLevel ?? a.target?.build.targetLevel ?? 'nicht gesetzt'}</Badge>
+              <Tip text={a.budget.total.unconverted.length ? `Ohne Kurs nicht umgerechnet: ${a.budget.total.unconverted.map(currency).join(', ')}. Kurse unter Budget eintragen.` : 'Summe aller Währungen in der Referenzwährung.'}>
+                <Badge tone="gold">Budget: {fmt(a.budget.total.total)} {currency(a.budget.ref)}{a.budget.total.unconverted.length ? ' + nicht Umgerechnetes' : ''}</Badge>
+              </Tip>
+            </div>
+            <div className="plate-meta">
+              <Tip text={a.lastChange ? `${a.lastChange.label} (${fmtDate(a.lastChange.createdAt)})` : 'Noch keine Änderung gespeichert.'}><span>Zuletzt aktualisiert {ago(a.meta.updatedAt)}</span></Tip>
+            </div>
+          </div>
+        </div>
+        <div className="next">
+          <div className="eyebrow">Nächster Schritt</div>
+          {next ? (
+            <>
+              <h2 className="next-title">{next.title}</h2>
+              <p className="next-text">{next.detail}</p>
+              <div className="row tight">
+                {next.link && <Link className="btn primary" to={next.link}>Jetzt angehen <ArrowRight aria-hidden /></Link>}
+                <Button icon={<MessageSquare />} onClick={() => openAssistant('Was sollte ich als Nächstes verbessern?')}>Erklären lassen</Button>
+                <Badge tone={next.priority === 'critical' ? 'down' : next.priority === 'high' ? 'gold' : undefined}>Priorität: {PRIORITY_LABEL[next.priority] ?? next.priority}</Badge>
+              </div>
+            </>
+          ) : (
+            <>
+              <h2 className="next-title">Nichts offen</h2>
+              <p className="next-text">Alle prüfbaren Kriterien sind erfüllt. Hinterlege einen anspruchsvolleren Ziel-Build oder vergleiche neue Angebote.</p>
+              <div className="row tight"><Link className="btn" to="/vergleich">Angebot vergleichen</Link></div>
+            </>
+          )}
+        </div>
+      </section>
+      {steps.some((x) => !x.done) && (
+        <nav className="steps" aria-label="Einrichtung">
+          {steps.map((x, i) => x.done
+            ? <span key={x.to} className="step done"><span className="step-mark"><Check aria-hidden /></span>{x.label}<span className="sr-only"> – erledigt</span></span>
+            : <Link key={x.to} className="step" to={x.to}><span className="step-mark">{i + 1}</span><span className="grow">{x.label}</span><ArrowRight aria-hidden /></Link>)}
+        </nav>
+      )}
+    </>
+  );
+}
+
 export function Dashboard() {
-  const { characterId, openAssistant } = useApp();
+  const { characterId } = useApp();
   const q = useAnalysis(characterId);
   return (
-    <Page title="Dashboard" actions={<Button icon={<MessageSquare />} onClick={() => openAssistant('Was sollte ich als Nächstes verbessern?')}>Nächsten Schritt erklären lassen</Button>}>
+    <Page title="Dashboard" actions={<Link className="btn only-compact" to="/charakter?import=1"><RefreshCw aria-hidden />Charakter aktualisieren</Link>}>
     <Query q={q} label="Charakter wird ausgewertet …">
       {(a) => {
         const s = a.state.stats;
         const custom = (cat: string) => a.state.customStats.filter((c) => c.category === cat);
         return (
           <>
-            <Panel accent>
-              <div className="row between top">
-                <div className="stack tight">
-                  <div className="char-line">
-                    <span className="char-name">{a.state.name}</span>
-                    <span className="en muted">Level {a.state.level} {a.state.ascendancy || a.state.className || 'Klasse nicht eingetragen'}{a.state.ascendancy && a.state.className ? ` (${a.state.className})` : ''}</span>
-                  </div>
-                  <div className="row tight">
-                    <Badge tone="gold">Liga: {a.league}</Badge>
-                    <Badge>Aktiver Build: {a.target?.build.name ?? 'keiner hinterlegt'}</Badge>
-                    <Badge>Ziel-Level: {a.meta.targetLevel ?? a.target?.build.targetLevel ?? 'nicht gesetzt'}</Badge>
-                    <Tip text={a.budget.total.unconverted.length ? `Ohne Kurs nicht umgerechnet: ${a.budget.total.unconverted.map(currency).join(', ')}. Kurse unter Budget eintragen.` : 'Summe aller Währungen in der Referenzwährung.'}>
-                      <Badge tone="gold">Budget: {fmt(a.budget.total.total)} {currency(a.budget.ref)}{a.budget.total.unconverted.length ? ' + nicht Umgerechnetes' : ''}</Badge>
-                    </Tip>
-                  </div>
-                </div>
-                <div className="stack tight text-right">
-                  <span className="xs faint">Letzte Aktualisierung</span>
-                  <Tip text={a.lastChange ? `${a.lastChange.label} (${fmtDate(a.lastChange.createdAt)})` : 'Noch keine Änderung gespeichert.'}><span className="small">{ago(a.meta.updatedAt)}</span></Tip>
-                  <LinkBtn to="/charakter?import=1">Charakter aktualisieren</LinkBtn>
-                </div>
-              </div>
-            </Panel>
+            <CharacterPlate a={a} />
 
             <section aria-labelledby="top3-title" className="stack">
               <div className="row between"><h2 className="panel-title" id="top3-title">Die drei wichtigsten Upgrades</h2><Link to="/optimizer" className="small">Alle Empfehlungen <ArrowRight size={12} /></Link></div>

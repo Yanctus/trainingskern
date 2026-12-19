@@ -41,7 +41,7 @@ export function ItemCard({ slotLabel, item, selected, onClick, extra }: { slotLa
   }
   const explicit = item.mods.filter((m) => m.kind === 'explicit');
   return (
-    <button type="button" className="item-card" aria-pressed={selected} onClick={onClick}>
+    <button type="button" className="item-card" data-rarity={item.rarity} aria-pressed={selected} onClick={onClick}>
       <span className="item-slot">{slotLabel}</span>
       <span>
         <span className={`item-name rarity-${item.rarity} en`}>{itemTitle(item)}</span>

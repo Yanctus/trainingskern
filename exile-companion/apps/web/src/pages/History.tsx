@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { RotateCcw, Trash2 } from 'lucide-react';
 import { api, useAct, useCharQuery, type Snapshot } from '../api.ts';
 import { useApp } from '../App.tsx';
-import { Badge, Button, Confirm, Empty, Page, Panel, Query, Segmented, fmtDate, price, useRun } from '../ui.tsx';
+import { Badge, Button, Confirm, Empty, Page, Panel, Query, Segmented, fmtDate, price, useAsk, useRun } from '../ui.tsx';
 import { LinkBtn } from '../game.tsx';
 import { DiffView } from './Import.tsx';
 
@@ -17,6 +17,7 @@ export function HistoryPage() {
   const [restore, setRestore] = useState<{ snap: Snapshot; mode: 'all' | 'equipment' } | null>(null);
   const [apply, setApply] = useState<Purchase | null>(null);
   const run = useRun();
+  const ask = useAsk();
   const doRestore = useAct(() => api(`/snapshots/${restore!.snap.id}/restore`, { body: { mode: restore!.mode } }), { onDone: () => setRestore(null) });
   const delSnap = useAct((id: string) => api(`/snapshots/${id}`, { method: 'DELETE' }));
   const doApply = useAct(() => api(`/purchases/${apply!.id}/apply`, { body: {} }), { onDone: () => setApply(null) });
@@ -42,7 +43,7 @@ export function HistoryPage() {
                       <div className="row tight">
                         <Button size="sm" icon={<RotateCcw />} onClick={() => setRestore({ snap: s, mode: 'equipment' })}>Ausrüstung wiederherstellen</Button>
                         <Button size="sm" onClick={() => setRestore({ snap: s, mode: 'all' })}>Ganzen Stand wiederherstellen</Button>
-                        <Button size="sm" variant="ghost" iconOnly icon={<Trash2 />} onClick={() => run(delSnap.mutateAsync(s.id), 'Stand gelöscht.')}>Stand löschen</Button>
+                        <Button size="sm" variant="ghost" iconOnly icon={<Trash2 />} onClick={async () => { if (await ask({ title: 'Stand löschen?', text: <p>Das lässt sich nicht rückgängig machen.</p>, confirmLabel: 'Löschen' })) run(delSnap.mutateAsync(s.id), 'Stand gelöscht.'); }}>Stand löschen</Button>
                       </div>
                     </li>
                   ))}</ol>
@@ -57,7 +58,7 @@ export function HistoryPage() {
                         <td className="small">{fmtDate(p.createdAt)}</td><td className="en" lang="en">{p.itemName}{p.note && <div className="xs muted">{p.note}</div>}</td><td className="small">{slotLabel(p.slot)}</td>
                         <td className="r num">{price(p.price)}</td>
                         <td><Badge tone={p.applied ? 'up' : 'warn'}>{p.applied ? 'gekauft und angelegt' : 'nur simuliert'}</Badge></td>
-                        <td className="r"><span className="row tight right">{!p.applied && <Button size="sm" onClick={() => setApply(p)}>Als gekauft anlegen</Button>}<Button size="sm" variant="ghost" iconOnly icon={<Trash2 />} onClick={() => run(delPurchase.mutateAsync(p.id), 'Eintrag gelöscht.')}>Eintrag löschen</Button></span></td>
+                        <td className="r"><span className="row tight right">{!p.applied && <Button size="sm" onClick={() => setApply(p)}>Als gekauft anlegen</Button>}<Button size="sm" variant="ghost" iconOnly icon={<Trash2 />} onClick={async () => { if (await ask({ title: 'Eintrag löschen?', text: <p>Das lässt sich nicht rückgängig machen.</p>, confirmLabel: 'Löschen' })) run(delPurchase.mutateAsync(p.id), 'Eintrag gelöscht.'); }}>Eintrag löschen</Button></span></td>
                       </tr>
                     ))}</tbody>
                   </table></div>

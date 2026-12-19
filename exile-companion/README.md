@@ -81,6 +81,14 @@ Mit Claude gehen deine Frage und die dafür nötigen Charakterdaten an die Claud
 | Historie | jeder Stand mit erkannten Änderungen, Wiederherstellen |
 | Einstellungen | Trade-Link-Modus, KI, offizielle API, Datenquellen, Spielversion und Regeln, Demo |
 
+### Bedienung
+
+- **Suchen und springen:** `Strg`+`K` (macOS `⌘`+`K`) oder das Suchfeld in der Navigation öffnet die Befehlssuche – Seiten, Aktionen, und eine Frage ohne Treffer geht direkt an den Assistenten.
+- **Item einfügen:** Im Spiel mit `Strg`+`C` kopieren und irgendwo in der App (außerhalb eines Eingabefelds) mit `Strg`+`V` einfügen – der Item-Vergleich öffnet sich mit dem Text.
+- **Nächster Schritt:** Das Dashboard nennt oben den dringendsten offenen Punkt mit einem Knopf dorthin; der Ring daneben zählt erfüllte prüfbare Kriterien (Anzahlen, keine Prozentwerte).
+- **Handy und schmale Fenster:** Fußleiste mit den vier wichtigsten Seiten, alles Weitere in der Schublade („Mehr“).
+- **Löschen:** Jede Löschaktion fragt vorher nach. In Dialogen löst die Eingabetaste die Hauptaktion aus.
+
 ## Ehrlichkeit der Zahlen
 
 Jeder Wert trägt eine Herkunft:

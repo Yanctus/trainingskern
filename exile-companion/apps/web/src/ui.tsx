@@ -1,7 +1,9 @@
 // Gemeinsame Bausteine der Oberfläche. Seiten setzen sich ausschließlich aus diesen Teilen zusammen.
-import { Component, createContext, useCallback, useContext, useEffect, useId, useRef, useState, type ButtonHTMLAttributes, type ReactNode } from 'react';
+import { Component, createContext, useCallback, useContext, useEffect, useId, useRef, useState, type ButtonHTMLAttributes, type KeyboardEvent, type ReactNode } from 'react';
 import { AlertTriangle, ArrowDown, ArrowUp, Calculator, Check, CircleHelp, Clock, Info, Minus, PencilLine, X, XCircle } from 'lucide-react';
+import { useLocation } from 'react-router-dom';
 import type { Provenance } from '@exile/core';
+import { groupOf } from './nav.tsx';
 
 // ---------------------------------------------------------------- Formatierung
 const nf = new Intl.NumberFormat('de-DE', { maximumFractionDigits: 2 });
@@ -26,16 +28,18 @@ export const errText = (e: unknown) => (e instanceof Error ? e.message : 'Unbeka
 // ---------------------------------------------------------------- Seite & Flächen
 export function Page({ title, sub, actions, children }: { title: string; sub?: ReactNode; actions?: ReactNode; children: ReactNode }) {
   useEffect(() => { document.title = `${title} · Exile Companion`; }, [title]);
+  const group = groupOf(useLocation().pathname);
   return (
     <>
       <header className="page-head">
         <div>
+          {group && <div className="eyebrow">{group}</div>}
           <h1 className="page-title">{title}</h1>
           {sub && <p className="page-sub">{sub}</p>}
         </div>
         {actions && <div className="page-actions">{actions}</div>}
       </header>
-      <div className="stack loose">{children}</div>
+      <div className="stack loose page-body">{children}</div>
     </>
   );
 }
@@ -209,6 +213,28 @@ export function Meter({ label, value, target, max, tone, right, foot, unit = '' 
   );
 }
 
+/** Ring für „x von y erfüllt“. Gezeigt werden Anzahlen, kein erfundener Prozentwert; nicht Prüfbares ist gestrichelt. */
+export function Ring({ met, total, unknown = 0, label }: { met: number; total: number; unknown?: number; label: string }) {
+  const r = 46;
+  const len = 2 * Math.PI * r;
+  const all = total + unknown;
+  const part = (n: number) => (all ? (n / all) * len : 0);
+  return (
+    <div className="ring" role="img" aria-label={`${met} von ${total} ${label}${unknown ? `, ${unknown} nicht prüfbar` : ''}`}>
+      <svg viewBox="0 0 100 100" aria-hidden>
+        <defs><linearGradient id="ring-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="var(--gold-bright)" /><stop offset="1" stopColor="var(--gold-deep)" /></linearGradient></defs>
+        <circle className="ring-track" cx="50" cy="50" r={r} />
+        {unknown > 0 && <circle className="ring-unknown" cx="50" cy="50" r={r} strokeDasharray={`${part(unknown)} ${len}`} strokeDashoffset={part(unknown) - len} />}
+        {met > 0 && <circle className="ring-fill" cx="50" cy="50" r={r} strokeDasharray={`${part(met)} ${len}`} style={{ ['--ring-len' as string]: `${part(met)}px` }} />}
+      </svg>
+      <div className="ring-center">
+        <span className="ring-value">{met}<small> / {total}</small></span>
+        <span className="item-section-title">{label}</span>
+      </div>
+    </div>
+  );
+}
+
 // ---------------------------------------------------------------- Dialog
 export function Dialog({ open, onClose, title, children, footer, wide }: { open: boolean; onClose: () => void; title: string; children: ReactNode; footer?: ReactNode; wide?: boolean }) {
   const ref = useRef<HTMLDialogElement>(null);
@@ -219,8 +245,15 @@ export function Dialog({ open, onClose, title, children, footer, wide }: { open:
     if (!open && el.open) el.close();
   }, [open]);
   if (!open) return null;
+  // Eingabetaste in einem einzeiligen Feld löst die Hauptaktion der Fußzeile aus (Formulare im Dialog senden selbst ab).
+  const onKey = (e: KeyboardEvent<HTMLDialogElement>) => {
+    const t = e.target as HTMLElement;
+    if (e.key !== 'Enter' || e.defaultPrevented || !(t instanceof HTMLInputElement) || t.type === 'checkbox' || t.type === 'file' || t.list || t.form) return;
+    const primary = ref.current?.querySelector<HTMLButtonElement>('.dialog-foot .btn.primary:not(:disabled)');
+    if (primary) { e.preventDefault(); primary.click(); }
+  };
   return (
-    <dialog ref={ref} className={`dialog${wide ? ' wide' : ''}`} onClose={onClose} onClick={(e) => { if (e.target === ref.current) onClose(); }} aria-label={title}>
+    <dialog ref={ref} className={`dialog${wide ? ' wide' : ''}`} onClose={onClose} onKeyDown={onKey} onClick={(e) => { if (e.target === ref.current) onClose(); }} aria-label={title}>
       <div className="dialog-head">
         <h2 className="dialog-title">{title}</h2>
         <Button variant="ghost" iconOnly icon={<X />} onClick={onClose}>Schließen</Button>
@@ -232,7 +265,7 @@ export function Dialog({ open, onClose, title, children, footer, wide }: { open:
 }
 export function Confirm({ open, title, children, confirmLabel, onConfirm, onClose, busy, danger }: { open: boolean; title: string; children: ReactNode; confirmLabel: string; onConfirm: () => void; onClose: () => void; busy?: boolean; danger?: boolean }) {
   return (
-    <Dialog open={open} onClose={onClose} title={title} footer={<><Button onClick={onClose}>Abbrechen</Button><Button variant={danger ? 'danger' : 'primary'} busy={busy} onClick={onConfirm}>{confirmLabel}</Button></>}>
+    <Dialog open={open} onClose={onClose} title={title} footer={<><Button onClick={onClose}>Abbrechen</Button><Button variant={danger ? 'danger' : 'primary'} busy={busy} autoFocus={!danger} onClick={onConfirm}>{confirmLabel}</Button></>}>
       <div className="stack">{children}</div>
     </Dialog>
   );
@@ -242,6 +275,10 @@ export function Confirm({ open, title, children, confirmLabel, onConfirm, onClos
 type Toast = { id: number; text: string; error?: boolean };
 const ToastCtx = createContext<(text: string, error?: boolean) => void>(() => {});
 export const useToast = () => useContext(ToastCtx);
+interface Question { title: string; text: ReactNode; confirmLabel: string }
+const AskCtx = createContext<(q: Question) => Promise<boolean>>(async () => true);
+/** Rückfrage vor einer Aktion, die sich nicht zurücknehmen lässt: `if (await ask({...})) …`. */
+export const useAsk = () => useContext(AskCtx);
 export function ToastProvider({ children }: { children: ReactNode }) {
   const [items, setItems] = useState<Toast[]>([]);
   const push = useCallback((text: string, error?: boolean) => {
@@ -249,9 +286,13 @@ export function ToastProvider({ children }: { children: ReactNode }) {
     setItems((x) => [...x.slice(-3), { id, text, error }]);
     setTimeout(() => setItems((x) => x.filter((t) => t.id !== id)), error ? 8000 : 4000);
   }, []);
+  const [asking, setAsking] = useState<(Question & { done: (ok: boolean) => void }) | null>(null);
+  const ask = useCallback((q: Question) => new Promise<boolean>((done) => setAsking({ ...q, done })), []);
+  const answer = (ok: boolean) => { asking?.done(ok); setAsking(null); };
   return (
     <ToastCtx.Provider value={push}>
-      {children}
+      <AskCtx.Provider value={ask}>{children}</AskCtx.Provider>
+      <Confirm open={!!asking} danger title={asking?.title ?? ''} confirmLabel={asking?.confirmLabel ?? ''} onClose={() => answer(false)} onConfirm={() => answer(true)}>{asking?.text}</Confirm>
       <div className="toasts" aria-live="polite">
         {items.map((t) => <div key={t.id} className={`toast${t.error ? ' error' : ''}`} role={t.error ? 'alert' : 'status'}>{t.error ? <XCircle size={16} className="down" /> : <Check size={16} className="up" />}<span>{t.text}</span></div>)}
       </div>

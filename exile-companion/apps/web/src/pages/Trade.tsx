@@ -4,7 +4,7 @@ import { Plus, Save, Search, Trash2 } from 'lucide-react';
 import type * as C from '@exile/core';
 import { api, useAct, useCharQuery, type TradeInterpretation, type TradeView } from '../api.ts';
 import { useApp } from '../App.tsx';
-import { Badge, Button, Checkbox, Empty, Note, NumField, Page, Panel, Query, SelectField, TextField, fmtDate, useRun } from '../ui.tsx';
+import { Badge, Button, Checkbox, Empty, Note, NumField, Page, Panel, Query, SelectField, TextField, fmtDate, useAsk, useRun } from '../ui.tsx';
 import { RecCard, TradeFilterView } from '../game.tsx';
 
 const EXAMPLES = ['Suche mir bessere Handschuhe für maximal 10 Divine.', 'Ich brauche einen Ring mit Lightning Resistance und Cold Damage.', 'Finde mir günstige Übergangsschuhe bis Level 75.', 'Suche mir Breach Tablets mit maximalem XP-Bonus.'];
@@ -93,6 +93,7 @@ export function TradePage() {
   const [editing, setEditing] = useState(false);
   const [name, setName] = useState('');
   const run = useRun();
+  const ask = useAsk();
   const profiles = useCharQuery(characterId, 'trade-profiles', () => api<Profile[]>('/trade/profiles'));
   const interpret = useAct((t: string) => api<TradeInterpretation>(`/characters/${characterId}/trade/interpret`, { body: { text: t } }), { refresh: 'none', onDone: (r, t) => { setResult(r); setView(r); setName(t.slice(0, 60)); setEditing(false); } });
   const rebuild = useAct((filter: C.TradeFilterSpec) => api<TradeView>('/trade/link', { body: { filter } }), { refresh: 'none', onDone: setView });
@@ -144,7 +145,7 @@ export function TradePage() {
                   <span><strong>{p.name}</strong> <span className="xs faint">{fmtDate(p.updatedAt)} · {p.filter.groups.reduce((n, g) => n + g.filters.length, 0)} Stat-Filter · Liga {p.filter.league}</span>{p.filter.league !== boot.gameVersion.league && <> <Badge tone="warn">andere Liga</Badge></>}</span>
                   <span className="row tight">
                     <Button size="sm" onClick={async () => { const v = await run(api<TradeView>('/trade/link', { body: { filter: p.filter } })); if (v) { setView(v); setResult({ ...v, intent: { raw: p.requestText ?? p.name, understood: [`Gespeichertes Profil: ${p.name}`], unknown: [] } as unknown as C.TradeIntent, explanation: [p.requestText ? `Ursprünglicher Wunsch: „${p.requestText}“` : 'Aus einer Empfehlung gespeichert.'], recommendation: null }); setName(p.name); window.scrollTo({ top: 0, behavior: 'smooth' }); } }}>Öffnen</Button>
-                    <Button size="sm" variant="ghost" iconOnly icon={<Trash2 />} onClick={() => run(del.mutateAsync(p.id), 'Suchprofil gelöscht.')}>Suchprofil löschen</Button>
+                    <Button size="sm" variant="ghost" iconOnly icon={<Trash2 />} onClick={async () => { if (await ask({ title: 'Suchprofil löschen?', text: <p>Das lässt sich nicht rückgängig machen.</p>, confirmLabel: 'Löschen' })) run(del.mutateAsync(p.id), 'Suchprofil gelöscht.'); }}>Suchprofil löschen</Button>
                   </span>
                 </li>
               ))}

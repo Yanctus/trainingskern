@@ -4,7 +4,7 @@ import { Save, Search, Trash2 } from 'lucide-react';
 import type * as C from '@exile/core';
 import { api, useAct, useAnalysis, useCharQuery, type Analysis, type Evaluation, type Snapshot, type TradeView } from '../api.ts';
 import { useApp } from '../App.tsx';
-import { Badge, Button, Confirm, Dialog, Empty, ErrorNote, Loading, Note, Page, Panel, Query, Stale, Tabs, TextField, fmtDate, price as fmtPrice, useRun } from '../ui.tsx';
+import { Badge, Button, Confirm, Dialog, Empty, ErrorNote, Loading, Note, Page, Panel, Query, Stale, Tabs, TextField, fmtDate, price as fmtPrice, useAsk, useRun } from '../ui.tsx';
 import { DeltaTable, EvaluationView, ItemCard, ItemInput, ItemSheet, PriceInput, TradeFilterView, draftFromItem, itemInputFilled, itemPayload, priceOf, type ItemInputValue, type PriceDraft } from '../game.tsx';
 
 const CATEGORY_OF = (slot: string) => slot.replace(/\d+$/, '').replace('offhand', 'focus');
@@ -85,6 +85,7 @@ function SavedSets() {
   const q = useCharQuery(characterId, 'history', () => api<{ snapshots: Snapshot[] }>(`/characters/${characterId}/history`));
   const [label, setLabel] = useState('');
   const run = useRun();
+  const ask = useAsk();
   const save = useAct(() => api(`/characters/${characterId}/equipment-sets`, { body: { label } }), { onDone: () => setLabel('') });
   const restore = useAct((id: string) => api(`/snapshots/${id}/restore`, { body: { mode: 'equipment' } }));
   const del = useAct((id: string) => api(`/snapshots/${id}`, { method: 'DELETE' }));
@@ -104,7 +105,7 @@ function SavedSets() {
                 {sets.map((s) => (
                   <li key={s.id} className="row between">
                     <span><strong>{s.label}</strong> <span className="xs faint">{fmtDate(s.createdAt)}</span></span>
-                    <span className="row tight"><Button size="sm" onClick={() => setRestoring(s)}>Ausrüstung wiederherstellen</Button><Button size="sm" variant="ghost" iconOnly icon={<Trash2 />} onClick={() => run(del.mutateAsync(s.id), 'Stand gelöscht.')}>Stand löschen</Button></span>
+                    <span className="row tight"><Button size="sm" onClick={() => setRestoring(s)}>Ausrüstung wiederherstellen</Button><Button size="sm" variant="ghost" iconOnly icon={<Trash2 />} onClick={async () => { if (await ask({ title: 'Stand löschen?', text: <p>Das lässt sich nicht rückgängig machen.</p>, confirmLabel: 'Löschen' })) run(del.mutateAsync(s.id), 'Stand gelöscht.'); }}>Stand löschen</Button></span>
                   </li>
                 ))}
               </ul>

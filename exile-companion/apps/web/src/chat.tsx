@@ -76,7 +76,10 @@ export function ChatPanel({ characterId, seed, compact }: { characterId: string;
   const count = q.data?.messages.length ?? 0;
   useEffect(() => { logRef.current?.scrollTo({ top: logRef.current.scrollHeight }); }, [count, send.isPending]);
   const lastSeed = useRef(0);
-  useEffect(() => { if (seed && seed.n !== lastSeed.current) { lastSeed.current = seed.n; setText(seed.text); } }, [seed]);
+  const inputRef = useRef<HTMLTextAreaElement>(null);
+  // In der Seitenleiste liegt der Fokus gleich im Feld; eine vorbereitete Frage wird eingetragen und mit Enter gesendet.
+  useEffect(() => { if (compact) inputRef.current?.focus(); }, [compact]);
+  useEffect(() => { if (seed && seed.n !== lastSeed.current) { lastSeed.current = seed.n; setText(seed.text); inputRef.current?.focus(); } }, [seed]);
   const submit = async (t: string) => {
     const v = t.trim();
     if (!v || send.isPending) return;
@@ -114,7 +117,7 @@ export function ChatPanel({ characterId, seed, compact }: { characterId: string;
       </Query>
       <form className="chat-form" onSubmit={(e) => { e.preventDefault(); submit(text); }}>
         <label className="sr-only" htmlFor={`chat-input-${compact ? 'dock' : 'page'}`}>Frage an den Assistenten</label>
-        <textarea id={`chat-input-${compact ? 'dock' : 'page'}`} className="textarea" rows={compact ? 2 : 3} value={text} placeholder="Frage stellen oder Item-Text einfügen …" onChange={(e) => setText(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); submit(text); } }} />
+        <textarea ref={inputRef} id={`chat-input-${compact ? 'dock' : 'page'}`} className="textarea" rows={compact ? 2 : 3} value={text} placeholder="Frage stellen oder Item-Text einfügen …" onChange={(e) => setText(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); submit(text); } }} />
         <Button type="submit" variant="primary" iconOnly icon={<Send />} busy={send.isPending} disabled={!text.trim()}>Senden</Button>
         {count > 0 && <Button variant="ghost" iconOnly icon={<Trash2 />} onClick={() => setClearing(true)}>Verlauf löschen</Button>}
       </form>

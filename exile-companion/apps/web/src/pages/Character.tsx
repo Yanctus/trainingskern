@@ -5,7 +5,7 @@ import { Download, Plus, Save, Trash2 } from 'lucide-react';
 import type * as C from '@exile/core';
 import { api, transport, useAct, useAnalysis, useAttachmentUrl, useCharQuery, type Analysis } from '../api.ts';
 import { useApp } from '../App.tsx';
-import { Badge, Button, Confirm, Dialog, Empty, Loading, Note, NumField, Page, Panel, Prov, Query, SelectField, Tabs, TextArea, TextField, Tip, fmtDate, useRun, useToast } from '../ui.tsx';
+import { Badge, Button, Confirm, Dialog, Empty, Loading, Note, NumField, Page, Panel, Prov, Query, SelectField, Tabs, TextArea, TextField, Tip, fmtDate, useAsk, useRun, useToast } from '../ui.tsx';
 import { ApiImport, ImportPanel, ScreenshotUpload } from './Import.tsx';
 import { NewCharacterForm } from './Welcome.tsx';
 
@@ -106,6 +106,7 @@ function Attachments() {
   const { characterId } = useApp();
   const q = useCharQuery(characterId, 'attachments', () => api<any[]>(`/characters/${characterId}/attachments`));
   const run = useRun();
+  const ask = useAsk();
   const del = useAct((id: string) => api(`/attachments/${id}`, { method: 'DELETE' }));
   return (
     <Query q={q}>
@@ -115,7 +116,7 @@ function Attachments() {
             <li key={x.id} className="panel">
               <div className="panel-body stack tight">
                 <Thumb id={x.id} filename={x.filename} />
-                <div className="row between"><span className="small">{x.filename}</span><Button variant="ghost" size="sm" iconOnly icon={<Trash2 />} onClick={() => run(del.mutateAsync(x.id), 'Screenshot gelöscht.')}>Screenshot löschen</Button></div>
+                <div className="row between"><span className="small">{x.filename}</span><Button variant="ghost" size="sm" iconOnly icon={<Trash2 />} onClick={async () => { if (await ask({ title: 'Screenshot löschen?', text: <p>Das lässt sich nicht rückgängig machen.</p>, confirmLabel: 'Löschen' })) run(del.mutateAsync(x.id), 'Screenshot gelöscht.'); }}>Screenshot löschen</Button></div>
                 <span className="xs faint">{fmtDate(x.createdAt)} · {x.extraction ? <Tip text={x.extraction.summary}><span>ausgewertet</span></Tip> : 'als Referenz gespeichert'}</span>
               </div>
             </li>
