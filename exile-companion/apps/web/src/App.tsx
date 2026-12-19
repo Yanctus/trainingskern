@@ -1,11 +1,12 @@
 // Gerüst der Anwendung: Navigation, Kopfzeile mit Charakterwahl, Demo-Hinweis, Befehlssuche, Assistenten-Leiste und Routen.
 import { createContext, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { NavLink, Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
-import { BookOpen, ClipboardPaste, CornerDownLeft, FlaskConical, Map, Menu, MessageSquare, Search, X } from 'lucide-react';
+import { BookOpen, BookOpenText, ClipboardPaste, CornerDownLeft, FlaskConical, Map, Menu, MessageSquare, Search, X } from 'lucide-react';
 import { api, transport, useAct, useBootstrap, type Bootstrap, type CharacterMeta } from './api.ts';
 import { Badge, Button, Empty, Loading, ErrorNote, PageBoundary, useAsk, useRun, useToast } from './ui.tsx';
 import { NAV, TABBAR } from './nav.tsx';
 import { ChatPanel } from './chat.tsx';
+import { Ambient, useNavIndicator, useSpotlight } from './fx.tsx';
 import { Welcome } from './pages/Welcome.tsx';
 import { Dashboard } from './pages/Dashboard.tsx';
 import { CharacterPage } from './pages/Character.tsx';
@@ -31,16 +32,6 @@ export function useApp(): AppCtx {
   return c;
 }
 
-/** Das Zeichen der App, auch als großes Wasserzeichen verwendbar. */
-export function Sigil({ className }: { className?: string }) {
-  return (
-    <svg className={className} viewBox="0 0 32 32" aria-hidden>
-      <path d="M16 2.5l11.5 13.5L16 29.5 4.5 16z" fill="none" stroke="currentColor" strokeWidth="1" />
-      <path d="M16 8l6.5 8-6.5 8-6.5-8z" fill="none" stroke="currentColor" strokeWidth="0.75" />
-      <path d="M4.5 16h23M16 2.5v27" stroke="currentColor" strokeWidth="0.4" />
-    </svg>
-  );
-}
 function Brand() {
   return (
     <div className="brand">
@@ -136,6 +127,11 @@ export function App() {
   // Seitenwechsel schließt die Schublade; Strg/⌘+K öffnet die Suche.
   useEffect(() => { setDrawer(false); }, [loc.pathname]);
   const navRef = useRef<HTMLElement>(null);
+  const activeClass = boot.data?.characters.find((c) => c.id === boot.data?.activeCharacterId)?.className ?? '';
+  // Die Klasse des aktiven Charakters färbt die Lichter der Seite (Werte in theme.css).
+  useEffect(() => { document.documentElement.dataset.aura = activeClass; }, [activeClass]);
+  useSpotlight();
+  useNavIndicator(navRef, `${loc.pathname}|${boot.data?.activeCharacterId ?? ''}|${boot.data ? 1 : 0}`);
   const drawerButton = useRef<HTMLElement | null>(null);
   // Offene Schublade: Fokus hinein, Esc schließt, danach zurück zum Auslöser; im breiten Fenster gibt es sie nicht.
   useEffect(() => {
@@ -187,7 +183,8 @@ export function App() {
   const commands: Command[] = character
     ? [
         { id: 'paste', group: 'Aktionen', label: 'Item einfügen und vergleichen', icon: <ClipboardPaste />, keywords: 'kandidat angebot strg v', run: () => nav('/vergleich', { state: { paste: '' } }) },
-        { id: 'import', group: 'Aktionen', label: 'Charakter aktualisieren', icon: <BookOpen />, keywords: 'importieren import json api screenshot', run: () => nav('/charakter?import=1') },
+        { id: 'import', group: 'Aktionen', label: 'Charakter aktualisieren', icon: <BookOpen />, keywords: 'importieren import json api screenshot verbinden konto', run: () => nav('/charakter?import=1') },
+        { id: 'guide', group: 'Aktionen', label: 'Ziel-Build aus einem Guide übernehmen', icon: <BookOpenText />, keywords: 'guide build link mobalytics maxroll pob import', run: () => nav('/ziel-build', { state: { guide: true } }) },
         ...(onAssistantPage ? [] : [{ id: 'assistant', group: 'Aktionen', label: 'Assistent fragen', icon: <MessageSquare />, keywords: 'ki claude chat hilfe', run: () => openAssistant() }]),
         ...(character.isDemo ? [{ id: 'demo-off', group: 'Aktionen', label: 'Demo-Modus beenden', icon: <FlaskConical />, run: () => void endDemo() }] : []),
         ...NAV.flatMap((g) => g.items.map((i) => ({ id: i.to, group: g.label, label: i.label, icon: i.icon, keywords: i.keywords, run: () => nav(i.to) }))),
@@ -200,7 +197,10 @@ export function App() {
 
   return (
     <div className={`shell${dock && character ? ' dock-open' : ''}${drawer ? ' nav-open' : ''}`}>
+      <Ambient />
+      <span className="grain" aria-hidden />
       <nav className="nav" aria-label="Hauptnavigation" ref={navRef}>
+        <span className="nav-ind" aria-hidden />
         <Brand />
         <button type="button" className="nav-search" onClick={() => { setDrawer(false); setPalette(true); }}>
           <Search aria-hidden /><span className="grow">Suchen …</span><span className="kbd">{SHORTCUT}</span>

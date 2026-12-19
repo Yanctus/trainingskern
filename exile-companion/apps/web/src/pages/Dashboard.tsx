@@ -2,8 +2,9 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, Check, MessageSquare, RefreshCw } from 'lucide-react';
 import { useAnalysis, type Analysis, type ProgressCat } from '../api.ts';
-import { Sigil, useApp } from '../App.tsx';
-import { PRIORITY_LABEL, Badge, Button, Empty, Meter, Note, Page, Panel, Prov, Query, Ring, Stat, Tip, ago, currency, fmt, fmtDate } from '../ui.tsx';
+import { useApp } from '../App.tsx';
+import { Constellation } from '../sky.tsx';
+import { PRIORITY_LABEL, Badge, Button, Empty, Meter, Note, Orb, Page, Panel, Prov, Query, Stat, Tip, ago, currency, fmt, fmtDate } from '../ui.tsx';
 import { LinkBtn, RecCard } from '../game.tsx';
 
 const RES_TONE: Record<string, string> = { fireRes: 'fire', coldRes: 'cold', lightningRes: 'lightning', chaosRes: 'chaos' };
@@ -56,9 +57,9 @@ export function RequirementPanel({ a }: { a: Analysis }) {
   );
 }
 
-/** Auftakt des Dashboards: wer du bist, wie weit der Build ist und was als Nächstes ansteht. */
+/** Auftakt des Dashboards: wer du bist, die Ausrüstung als Sternbild und der nächste Schritt. */
 function CharacterPlate({ a }: { a: Analysis }) {
-  const { openAssistant } = useApp();
+  const { openAssistant, boot } = useApp();
   const sum = (pick: (p: ProgressCat) => number) => a.progress.reduce((n, p) => n + pick(p), 0);
   const next = a.todos[0];
   const steps = [
@@ -69,48 +70,49 @@ function CharacterPlate({ a }: { a: Analysis }) {
   return (
     <>
       <section className="plate" aria-label="Charakter und nächster Schritt">
-        <Sigil className="sigil" />
+        <span className="numeral" aria-hidden>{a.state.level}</span>
         <div className="plate-main">
-          <Tip text={<>Gezählt werden die prüfbaren Kriterien deines Builds (Resistenzen, Anforderungen, Spirit, Ziel-Build je Slot).{sum((p) => p.unknown) ? <> {sum((p) => p.unknown)} weitere lassen sich mit den vorhandenen Daten nicht prüfen.</> : null} Details unter „Build-Fortschritt“.</>}>
-            <Ring met={sum((p) => p.met)} total={sum((p) => p.total)} unknown={sum((p) => p.unknown)} label="Kriterien erfüllt" />
-          </Tip>
           <div className="plate-id">
             <div className="eyebrow"><span className="en" lang="en">{a.league}</span> · {a.target ? <span className="en" lang="en">{a.target.build.name}</span> : 'kein Ziel-Build hinterlegt'}</div>
             <div className="char-line">
               <h2 className="char-name">{a.state.name}</h2>
               <span className="char-class">Level {a.state.level} {a.state.ascendancy || a.state.className ? <span className="en" lang="en">{a.state.ascendancy || a.state.className}{a.state.ascendancy && a.state.className ? ` (${a.state.className})` : ''}</span> : 'Klasse nicht eingetragen'}</span>
             </div>
-            <div className="row tight">
-              <Badge>Ziel-Level: {a.meta.targetLevel ?? a.target?.build.targetLevel ?? 'nicht gesetzt'}</Badge>
+            <div className="facts">
+              <Tip text={<>Gezählt werden die prüfbaren Kriterien deines Builds (Resistenzen, Anforderungen, Spirit, Ziel-Build je Slot) – der goldene Bogen um das Sternbild zeigt dieselbe Zahl.{sum((p) => p.unknown) ? <> {sum((p) => p.unknown)} weitere lassen sich mit den vorhandenen Daten nicht prüfen.</> : null} Details unter „Build-Fortschritt“.</>}>
+                <div className="fact"><span className="item-section-title">Kriterien erfüllt</span><span className="fact-value">{sum((p) => p.met)}<small> / {sum((p) => p.total)}</small></span></div>
+              </Tip>
+              <div className="fact"><span className="item-section-title">Ziel-Level</span><span className="fact-value">{a.meta.targetLevel ?? a.target?.build.targetLevel ?? <small>nicht gesetzt</small>}</span></div>
               <Tip text={a.budget.total.unconverted.length ? `Ohne Kurs nicht umgerechnet: ${a.budget.total.unconverted.map(currency).join(', ')}. Kurse unter Budget eintragen.` : 'Summe aller Währungen in der Referenzwährung.'}>
-                <Badge tone="gold">Budget: {fmt(a.budget.total.total)} {currency(a.budget.ref)}{a.budget.total.unconverted.length ? ' + nicht Umgerechnetes' : ''}</Badge>
+                <div className="fact"><span className="item-section-title">Budget</span><span className="fact-value">{fmt(a.budget.total.total)}<small> {currency(a.budget.ref)}{a.budget.total.unconverted.length ? ' + nicht Umgerechnetes' : ''}</small></span></div>
               </Tip>
             </div>
-            <div className="plate-meta">
-              <Tip text={a.lastChange ? `${a.lastChange.label} (${fmtDate(a.lastChange.createdAt)})` : 'Noch keine Änderung gespeichert.'}><span>Zuletzt aktualisiert {ago(a.meta.updatedAt)}</span></Tip>
-            </div>
+          </div>
+          <div className="next">
+            <div className="eyebrow">Nächster Schritt</div>
+            {next ? (
+              <>
+                <h2 className="next-title">{next.title}</h2>
+                <p className="next-text">{next.detail}</p>
+                <div className="row tight">
+                  {next.link && <Link className="btn primary" to={next.link}>Jetzt angehen <ArrowRight aria-hidden /></Link>}
+                  <Button icon={<MessageSquare />} onClick={() => openAssistant('Was sollte ich als Nächstes verbessern?')}>Erklären lassen</Button>
+                  <Badge tone={next.priority === 'critical' ? 'down' : next.priority === 'high' ? 'gold' : undefined}>Priorität: {PRIORITY_LABEL[next.priority] ?? next.priority}</Badge>
+                </div>
+              </>
+            ) : (
+              <>
+                <h2 className="next-title">Nichts offen</h2>
+                <p className="next-text">Alle prüfbaren Kriterien sind erfüllt. Hinterlege einen anspruchsvolleren Ziel-Build oder vergleiche neue Angebote.</p>
+                <div className="row tight"><Link className="btn" to="/vergleich">Angebot vergleichen</Link></div>
+              </>
+            )}
+          </div>
+          <div className="plate-meta">
+            <Tip text={a.lastChange ? `${a.lastChange.label} (${fmtDate(a.lastChange.createdAt)})` : 'Noch keine Änderung gespeichert.'}><span>Zuletzt aktualisiert {ago(a.meta.updatedAt)}</span></Tip>
           </div>
         </div>
-        <div className="next">
-          <div className="eyebrow">Nächster Schritt</div>
-          {next ? (
-            <>
-              <h2 className="next-title">{next.title}</h2>
-              <p className="next-text">{next.detail}</p>
-              <div className="row tight">
-                {next.link && <Link className="btn primary" to={next.link}>Jetzt angehen <ArrowRight aria-hidden /></Link>}
-                <Button icon={<MessageSquare />} onClick={() => openAssistant('Was sollte ich als Nächstes verbessern?')}>Erklären lassen</Button>
-                <Badge tone={next.priority === 'critical' ? 'down' : next.priority === 'high' ? 'gold' : undefined}>Priorität: {PRIORITY_LABEL[next.priority] ?? next.priority}</Badge>
-              </div>
-            </>
-          ) : (
-            <>
-              <h2 className="next-title">Nichts offen</h2>
-              <p className="next-text">Alle prüfbaren Kriterien sind erfüllt. Hinterlege einen anspruchsvolleren Ziel-Build oder vergleiche neue Angebote.</p>
-              <div className="row tight"><Link className="btn" to="/vergleich">Angebot vergleichen</Link></div>
-            </>
-          )}
-        </div>
+        <Constellation a={a} slots={boot.slots} />
       </section>
       {steps.some((x) => !x.done) && (
         <nav className="steps" aria-label="Einrichtung">
@@ -132,6 +134,7 @@ export function Dashboard() {
       {(a) => {
         const s = a.state.stats;
         const custom = (cat: string) => a.state.customStats.filter((c) => c.category === cat);
+        const goal = a.target?.build.targetStats ?? {};
         return (
           <>
             <CharacterPlate a={a} />
@@ -148,17 +151,21 @@ export function Dashboard() {
               <RequirementPanel a={a} />
             </div>
 
-            <Panel title="Aktuelle Werte" actions={<LinkBtn to="/charakter">Werte bearbeiten</LinkBtn>}>
+            <Panel title="Aktuelle Werte" tip="Die Kugeln zeigen deinen aktuellen Wert gemessen am Zielwert deines Ziel-Builds. Ohne Zielwert ist die Kugel voll, ohne bekannten Wert leer." actions={<LinkBtn to="/charakter">Werte bearbeiten</LinkBtn>}>
+              <div className="stack">
+              <div className="orbs">
+                <Orb label="Maximum Life" value={s.life.value} target={goal.life} prov={s.life.provenance} source={s.life.source} tone="life" />
+                <Orb label="Maximum Mana" value={s.mana.value} target={goal.mana} prov={s.mana.provenance} source={s.mana.source} tone="mana" />
+                <Orb label="Energy Shield" value={s.energyShield.value} target={goal.energyShield} prov={s.energyShield.provenance} source={s.energyShield.source} tone="es" />
+                <Orb label="Spirit" value={s.spirit.value} target={goal.spirit} prov={s.spirit.provenance} source={s.spirit.source} tone="spirit" />
+              </div>
               <div className="grid auto-sm">
-                <Stat label="Maximum Life" value={s.life.value} prov={s.life.provenance} source={s.life.source} tone="life" />
-                <Stat label="Maximum Mana" value={s.mana.value} prov={s.mana.provenance} source={s.mana.source} tone="mana" />
-                <Stat label="Energy Shield" value={s.energyShield.value} prov={s.energyShield.provenance} source={s.energyShield.source} tone="es" />
                 <Stat label="Armour" value={s.armour.value} prov={s.armour.provenance} source={s.armour.source} />
                 <Stat label="Evasion" value={s.evasion.value} prov={s.evasion.provenance} source={s.evasion.source} />
-                <Stat label="Spirit" value={s.spirit.value} prov={s.spirit.provenance} source={s.spirit.source} tone="spirit" />
                 <Stat label="Strength" value={s.str.value} prov={s.str.provenance} source={s.str.source} />
                 <Stat label="Dexterity" value={s.dex.value} prov={s.dex.provenance} source={s.dex.source} />
                 <Stat label="Intelligence" value={s.int.value} prov={s.int.provenance} source={s.int.source} />
+              </div>
               </div>
             </Panel>
 

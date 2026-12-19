@@ -4,9 +4,9 @@
 import * as R from '../../../server/src/repo.ts';
 import { HttpError } from '../../../server/src/services.ts';
 import { TOOLS, runTool, type Card } from '../../../server/src/assistant/tools.ts';
-import { EXTRACTION_SCHEMA, EXTRACTION_SYSTEM, STAT_KEYS, SYSTEM, type AiStatus, type AssistantReply, type ScreenshotExtraction } from '../../../server/src/assistant/prompt.ts';
+import { EXTRACTION_SCHEMA, EXTRACTION_SYSTEM, GUIDE_SCHEMA, GUIDE_STATS, GUIDE_SYSTEM, STAT_KEYS, SYSTEM, guideRequest, type AiStatus, type AssistantReply, type GuideExtraction, type GuideImage, type ScreenshotExtraction } from '../../../server/src/assistant/prompt.ts';
 
-export type { AiStatus, AssistantReply, ScreenshotExtraction };
+export type { AiStatus, AssistantReply, GuideExtraction, GuideImage, ScreenshotExtraction };
 export const AI_SECRET = 'anthropic.apiKey';
 
 interface Turn { role: 'user' | 'assistant'; content: string }
@@ -121,4 +121,31 @@ export async function extractScreenshot(data: Uint8Array, mime: string): Promise
   const prompt = `${EXTRACTION_SYSTEM}\n\nLies den angehängten Screenshot aus. Antworte nur mit einem JSON-Objekt, das diesem JSON-Schema entspricht (alle Felder angeben, keine weiteren):\n${JSON.stringify(EXTRACTION_SCHEMA)}`;
   const value = await sample.json(prompt, { images: [new Blob([data as BlobPart], { type: mime })], cache: false });
   return { extraction: normalize(value), model: MODEL };
+}
+
+// ------------------------------------------------------------------ Ziel-Build aus Guide-Material
+const text = (v: unknown): string | null => (typeof v === 'string' && v.trim() ? v.trim() : null);
+/** Wie bei Screenshots prüft hier kein Dienst das Schema: übernommen werden nur Felder im erwarteten Typ. */
+function normalizeGuide(v: unknown): GuideExtraction {
+  const o = (v && typeof v === 'object' ? v : {}) as Record<string, unknown>;
+  const stats = (o.target_stats && typeof o.target_stats === 'object' ? o.target_stats : {}) as Record<string, unknown>;
+  const list = (x: unknown) => (Array.isArray(x) ? x : []).filter((e): e is Record<string, unknown> => Boolean(e) && typeof e === 'object');
+  return {
+    name: text(o.name), class_name: text(o.class_name), ascendancy: text(o.ascendancy), target_level: num(o.target_level),
+    items: list(o.items).filter((i) => typeof i.slot === 'string').map((i) => ({ slot: String(i.slot), name: text(i.name), base_type: text(i.base_type), mods: strings(i.mods) })),
+    skills: list(o.skills).filter((s) => typeof s.name === 'string').map((s) => ({ name: String(s.name), level: num(s.level), supports: strings(s.supports) })),
+    target_stats: Object.fromEntries(GUIDE_STATS.map((k) => [k, num(stats[k])])),
+    notes: text(o.notes),
+    unreadable: strings(o.unreadable),
+  };
+}
+
+export async function extractGuide(material: string, images: GuideImage[]): Promise<{ extraction: GuideExtraction; model: string }> {
+  const sample = host.sample;
+  if (!sample) throw new HttpError(409, 'Claude ist in dieser Ansicht nicht verfügbar.');
+  if (images.length && !host.images) throw new HttpError(409, 'In dieser Ansicht können keine Bilder an Claude gesendet werden. Füge stattdessen den Text aus dem Guide ein.');
+  if (images.some((i) => !['image/png', 'image/jpeg', 'image/webp', 'image/gif'].includes(i.mime))) throw new HttpError(415, 'Für die Auswertung werden PNG, JPEG, WebP oder GIF unterstützt.');
+  const prompt = `${GUIDE_SYSTEM}\n\nAntworte nur mit einem JSON-Objekt, das diesem JSON-Schema entspricht (alle Felder angeben, keine weiteren):\n${JSON.stringify(GUIDE_SCHEMA)}\n\n${guideRequest(material)}`;
+  const value = await sample.json(prompt, { ...(images.length ? { images: images.map((i) => new Blob([i.data as BlobPart], { type: i.mime })) } : {}), cache: false });
+  return { extraction: normalizeGuide(value), model: MODEL };
 }

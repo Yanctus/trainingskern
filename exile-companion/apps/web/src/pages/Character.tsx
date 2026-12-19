@@ -6,7 +6,7 @@ import type * as C from '@exile/core';
 import { api, transport, useAct, useAnalysis, useAttachmentUrl, useCharQuery, type Analysis } from '../api.ts';
 import { useApp } from '../App.tsx';
 import { Badge, Button, Confirm, Dialog, Empty, Loading, Note, NumField, Page, Panel, Prov, Query, SelectField, Tabs, TextArea, TextField, Tip, fmtDate, useAsk, useRun, useToast } from '../ui.tsx';
-import { ApiImport, ImportPanel, ScreenshotUpload } from './Import.tsx';
+import { ConnectWays, ScreenshotUpload } from './Import.tsx';
 import { NewCharacterForm } from './Welcome.tsx';
 
 const STAT_ORDER: C.CoreStat[] = ['life', 'mana', 'energyShield', 'armour', 'evasion', 'spirit', 'str', 'dex', 'int', 'fireRes', 'coldRes', 'lightningRes', 'chaosRes'];
@@ -131,7 +131,7 @@ export function CharacterPage() {
   const { boot, characterId, character } = useApp();
   const q = useAnalysis(characterId);
   const [params, setParams] = useSearchParams();
-  const [tab, setTab] = useState<'sheet' | 'import' | 'api' | 'shots'>(params.get('import') ? 'import' : 'sheet');
+  const [tab, setTab] = useState<'sheet' | 'import' | 'shots'>(params.get('import') ? 'import' : 'sheet');
   useEffect(() => { if (params.get('import')) { setTab('import'); setParams({}, { replace: true }); } }, [params, setParams]);
   const [creating, setCreating] = useState(false);
   const [deleting, setDeleting] = useState(false);
@@ -160,14 +160,13 @@ export function CharacterPage() {
     <Page title="Mein Charakter" sub="Stammdaten und Werte pflegen, Importe prüfen und übernehmen. Jede Änderung wird als eigener Stand in der Historie abgelegt."
       actions={<><Button icon={<Download />} onClick={exportJson}>Export (JSON)</Button><Button icon={<Plus />} onClick={() => setCreating(true)}>Weiterer Charakter</Button><Button variant="danger" icon={<Trash2 />} onClick={() => setDeleting(true)}>Löschen</Button></>}>
       <div>
-        <Tabs label="Bereich" value={tab} onChange={setTab} tabs={[{ id: 'sheet', label: 'Werte & Stammdaten' }, { id: 'import', label: 'Importieren / aktualisieren' }, { id: 'api', label: 'Offizielle API' }, { id: 'shots', label: 'Screenshots' }]} />
+        <Tabs label="Bereich" value={tab} onChange={setTab} tabs={[{ id: 'sheet', label: 'Werte & Stammdaten' }, { id: 'import', label: 'Verbinden & aktualisieren' }, { id: 'shots', label: 'Screenshots' }]} />
         {tab === 'sheet' && <Query q={q}>{(a) => <SheetForm a={a} />}</Query>}
         {tab === 'import' && (
-          <Panel title="Charakter aktualisieren" tip="Der Import wird mit dem gespeicherten Stand verglichen. Erst nach „Änderungen übernehmen“ wird gespeichert.">
-            <ImportPanel boot={boot} characterId={characterId} />
+          <Panel title="So kommt dein Charakter in die App" tip="Der Import wird mit dem gespeicherten Stand verglichen. Erst nach „Änderungen übernehmen“ wird gespeichert.">
+            <ConnectWays boot={boot} characterId={characterId} />
           </Panel>
         )}
-        {tab === 'api' && <Panel title="Import über die offizielle Path of Exile API"><ApiImport boot={boot} characterId={characterId} /></Panel>}
         {tab === 'shots' && (
           <Panel title="Screenshots" actions={<ScreenshotUpload characterId={characterId} purpose="character" aiReady={false} />}>
             <div className="stack"><Note>Screenshots dienen als Referenz. Die automatische Auswertung startest du im Reiter „Werte & Stammdaten“ (Charakterbogen) oder beim Eintragen eines Items – sie braucht {transport.local ? 'Claude' : 'einen Claude-API-Schlüssel'}, und ausgelesene Werte werden immer als geschätzt markiert.</Note><Attachments /></div>

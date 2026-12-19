@@ -70,7 +70,7 @@ Mit Claude gehen deine Frage und die dafür nötigen Charakterdaten an die Claud
 | Dashboard | Stammdaten, Werte mit Herkunftskennzeichen, fehlende Resistenzen/Attribute/Spirit, Top-3-Upgrades, Build-Fortschritt, To-do-Liste |
 | Mein Charakter | Import (Item-Text, Path-of-Building-Export, JSON der offiziellen API, App-Export, Datei), manuelle Eingabe, Screenshots, „Charakter aktualisieren“ mit Änderungserkennung |
 | Equipment | alle Slots inkl. Weapon Sets, Charms, Jewels, Flasks; Modifikator-Stufen, Auswirkung je Item, Tauschen, gespeicherte Stände |
-| Ziel-Build | PoB-Import, Link als Referenz, manuelle Ziel-Builds; Vergleich je Slot mit Übergangs-Hinweisen |
+| Ziel-Build | „Aus Guide übernehmen“ (PoB-Code, kopierter Text, Screenshots), Link als Referenz, manuelle Ziel-Builds; Vergleich je Slot mit Übergangs-Hinweisen |
 | Gear-Optimizer | Bewertung nach offenem Bedarf statt nach Stufenhöhe; Grund, Priorität, Mindestverbesserung, Nachteile, Kosten-Obergrenze, Trade-Filter |
 | Trade-Suche | Freitext → Filter (AND/COUNT/gewichtet, Budget, Level, Base, Rarity, Corrupted); Suchprofile |
 | Item-Vergleich | aktuell gegen Kandidaten, mehrere Angebote, Kaufempfehlung, „Kauf simulieren“ |
@@ -85,9 +85,30 @@ Mit Claude gehen deine Frage und die dafür nötigen Charakterdaten an die Claud
 
 - **Suchen und springen:** `Strg`+`K` (macOS `⌘`+`K`) oder das Suchfeld in der Navigation öffnet die Befehlssuche – Seiten, Aktionen, und eine Frage ohne Treffer geht direkt an den Assistenten.
 - **Item einfügen:** Im Spiel mit `Strg`+`C` kopieren und irgendwo in der App (außerhalb eines Eingabefelds) mit `Strg`+`V` einfügen – der Item-Vergleich öffnet sich mit dem Text.
-- **Nächster Schritt:** Das Dashboard nennt oben den dringendsten offenen Punkt mit einem Knopf dorthin; der Ring daneben zählt erfüllte prüfbare Kriterien (Anzahlen, keine Prozentwerte).
+- **Nächster Schritt:** Das Dashboard nennt oben den dringendsten offenen Punkt mit einem Knopf dorthin; das Sternbild daneben zeigt jeden Ausrüstungs-Slot als Stern (Farbe = Zustand aus der Auswertung), der Bogen außen zählt erfüllte prüfbare Kriterien (Anzahlen, keine Prozentwerte).
 - **Handy und schmale Fenster:** Fußleiste mit den vier wichtigsten Seiten, alles Weitere in der Schublade („Mehr“).
 - **Löschen:** Jede Löschaktion fragt vorher nach. In Dialogen löst die Eingabetaste die Hauptaktion aus.
+
+### Charakter verbinden
+
+Die App liest nichts aus dem Spiel aus. Unter **Mein Charakter → Verbinden & aktualisieren** (und auf der Startseite) gibt es vier Wege, jeweils mit Schritt-für-Schritt-Anleitung:
+
+1. **Path of Building** – Code aus „Import/Export Build“ einfügen: Ausrüstung, Skills, Werte und Passive Tree.
+2. **Items kopieren** – im Spiel `Strg`+`C` über einem Item, Text einfügen (mehrere Items durch Leerzeile getrennt).
+3. **Konto** – offizielle Path-of-Exile-API über OAuth. Dafür braucht es eine bei Grinding Gear Games registrierte Client-ID (Einstellungen → Offizielle API); nur in der lokalen Installation, nicht in der Browser-Ausgabe.
+4. **Datei** – App-Export oder Charakter-JSON der offiziellen API.
+
+Vor dem Speichern zeigt „Prüfen“ immer, was sich ändern würde.
+
+### Ziel-Build aus einem Guide übernehmen
+
+Guide-Seiten (Mobalytics, Maxroll und andere) werden **nie abgerufen** – auch nicht, wenn ein Link eingetragen ist. Der Link bleibt als Referenz am Build; den Inhalt bringst du selbst mit (**Ziel-Build → Aus Guide übernehmen**):
+
+1. **PoB-Code aus dem Guide** – der genaueste Weg, wenn der Guide einen Path-of-Building-Export anbietet.
+2. **Text aus dem Guide** – kopierte Abschnitte zu Ausrüstung und Skills. Ein Regel-Parser (`packages/core/src/guide.ts`) gleicht jede Zeile mit den Spieldaten ab; nicht erkannte Zeilen werden unverändert aufgelistet und nicht geraten.
+3. **Screenshots** – optional mit Claude (falls eingerichtet): transkribiert nur, was im Material steht; Namen werden danach gegen die Spieldaten geprüft.
+
+Wege 2 und 3 öffnen einen **Entwurf** im Editor; gespeichert wird erst nach deiner Prüfung. Der Name wird aus dem Link vorgeschlagen.
 
 ## Ehrlichkeit der Zahlen
 

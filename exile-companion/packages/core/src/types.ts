@@ -252,7 +252,7 @@ export interface TargetItem {
 
 export interface TargetBuild {
   name: string;
-  sourceType: 'pob' | 'link' | 'manual' | 'screenshot';
+  sourceType: 'pob' | 'link' | 'manual' | 'screenshot' | 'guide';
   sourceRef?: string;
   className?: string;
   ascendancy?: string;

@@ -2,9 +2,10 @@
 import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { FileUp, ImageUp, RefreshCw } from 'lucide-react';
+import { transport } from '../api.ts';
 import type * as C from '@exile/core';
 import { api, useAct, type Bootstrap } from '../api.ts';
-import { Badge, Button, ErrorNote, Note, Panel, Segmented, TextArea, fmtDate, useRun } from '../ui.tsx';
+import { Badge, Button, ErrorNote, Note, Panel, Segmented, Tabs, TextArea, fmtDate, useRun } from '../ui.tsx';
 import { ItemSheet } from '../game.tsx';
 
 interface ImportResult { kind: string; kindLabel: string; warnings: string[]; character?: C.CharacterState; items?: { item: C.Item; slot?: string }[]; diff?: C.StateDiff; applied: boolean; characterId?: string; message?: string; fetchedAt?: string; fromCache?: boolean; stale?: boolean }
@@ -80,6 +81,32 @@ export function ImportPanel({ boot, characterId, onDone }: { boot: Bootstrap; ch
       </div>
       {!preview && content.trim() && <p className="xs faint">Erst prüfen: Du siehst, was erkannt wurde und was sich ändern würde, bevor etwas gespeichert wird.</p>}
       {preview && (preview.applied ? <Note tone="ok">Import übernommen. Der vorherige Stand bleibt in der Historie erhalten.</Note> : <ResultView r={preview} />)}
+    </div>
+  );
+}
+
+type Way = 'pob' | 'items' | 'account' | 'file';
+const WAYS: { id: Way; label: string; steps: string[] }[] = [
+  { id: 'pob', label: 'Path of Building', steps: ['Öffne oder importiere deinen Charakter in Path of Building (PoE2).', 'Erzeuge unter „Import/Export Build“ den Code und kopiere ihn.', 'Füge den Code unten ein und klicke auf „Prüfen“. Übernommen werden Ausrüstung, Skills, Werte und Passive Tree.'] },
+  { id: 'items', label: 'Items kopieren', steps: ['Halte im Spiel die Maus über ein Item und drücke Strg+C.', 'Füge den Text unten ein. Mehrere Items trennst du mit einer Leerzeile.', 'Nach „Prüfen“ siehst du je Item den erkannten Slot – erst dann wird gespeichert.'] },
+  { id: 'account', label: 'Konto', steps: ['Die offizielle Path-of-Exile-API erlaubt den Zugriff nur über eine bei Grinding Gear Games registrierte Anwendung (OAuth).', 'Trage deine Client-ID unter Einstellungen → Offizielle API ein und melde dich dort bei Path of Exile an.', 'Danach lädst du hier deine Charaktere und aktualisierst sie mit einem Klick. Ein Passwort gibst du nie in der App ein.'] },
+  { id: 'file', label: 'Datei', steps: ['Hast du einen Export dieser App oder ein Charakter-JSON der offiziellen API, wähle die Datei unten aus.', 'Das Format wird automatisch erkannt.', 'Nach „Prüfen“ siehst du, was sich gegenüber dem gespeicherten Stand ändern würde.'] },
+];
+
+/**
+ * „So kommt dein Charakter in die App“: vier Wege, jeder mit seinen Schritten und dem passenden Eingabefeld.
+ * Die App liest nichts aus dem Spiel aus und ruft keine fremden Seiten ab – der Charakter kommt über einen dieser Wege.
+ */
+export function ConnectWays({ boot, characterId, onDone }: { boot: Bootstrap; characterId?: string; onDone?: (characterId: string) => void }) {
+  const [way, setWay] = useState<Way>(boot.poe.connected ? 'account' : 'pob');
+  const w = WAYS.find((x) => x.id === way)!;
+  return (
+    <div className="stack">
+      <Tabs label="Weg, den Charakter zu verbinden" value={way} onChange={setWay} tabs={WAYS.map((x) => ({ id: x.id, label: x.label }))} />
+      <ol className="howto">{w.steps.map((t, i) => <li key={i}><span className="step-mark" aria-hidden>{i + 1}</span><span>{t}</span></li>)}</ol>
+      {way === 'account'
+        ? (transport.local ? <Note>In der Browser-Ausgabe ist die offizielle API nicht erreichbar. Nutze hier Path of Building oder kopierte Items; das Verbinden des Kontos gibt es in der lokalen Installation.</Note> : <ApiImport boot={boot} characterId={characterId} onDone={onDone} />)
+        : <ImportPanel boot={boot} characterId={characterId} onDone={onDone} />}
     </div>
   );
 }

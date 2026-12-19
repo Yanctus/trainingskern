@@ -286,3 +286,40 @@ describe('Skills, Fortschritt, Leveling, Farming', () => {
     expect(s.find((x) => x.type === 'breach')!.tablets[0]!.mods.some((m) => /Breach/.test(m.text) && m.id)).toBe(true);
   });
 });
+
+describe('Ziel-Build aus Guide-Text', () => {
+  const text = `Stormweaver Arc – Endgame
+Helmet
+Skycrown Tiara
++90 to maximum Life
++35% to Lightning Resistance
+Ring: Dream Fragments
+Ring
++30% to Cold Resistance
+Arc - Elemental Focus - Controlled Destruction
+Maximum Life: 2,400
+Spirit: 130
+Play it fast and stay mobile.`;
+  it('erkennt Slots, Items, Modifikatoren, Skills und Zielwerte anhand der Spieldaten', () => {
+    const d = C.draftBuildFromGuideText(text, gd, { sourceRef: 'https://example.com/guide' });
+    expect(d.build.sourceType).toBe('guide');
+    expect(d.build.sourceRef).toBe('https://example.com/guide');
+    expect(d.build.ascendancy).toBe('Stormweaver');
+    expect(d.build.className).toBe('Sorceress');
+    const helmet = d.build.items.find((i) => i.slot === 'helmet')!;
+    expect(helmet.baseType).toBe('Skycrown Tiara');
+    expect(helmet.mods.map((m) => m.template)).toEqual(['# to maximum Life', '#% to Lightning Resistance']);
+    expect(d.build.items.find((i) => i.slot === 'ring1')?.name).toBe('Dream Fragments');
+    expect(d.build.items.find((i) => i.slot === 'ring2')?.mods).toHaveLength(1);
+    expect(d.build.skills).toHaveLength(1);
+    expect(d.build.skills[0]!.name).toBe('Arc');
+    expect(d.build.skills[0]!.supports.map((s) => s.name)).toEqual(['Elemental Focus', 'Controlled Destruction']);
+    expect(d.build.targetStats).toMatchObject({ life: 2400, spirit: 130 });
+    expect(d.recognized).toMatchObject({ items: 2, mods: 3, skills: 1, supports: 2, stats: 2 });
+  });
+  it('gibt nicht zuordenbare Zeilen unverändert zurück statt zu raten', () => {
+    const d = C.draftBuildFromGuideText(text, gd);
+    expect(d.unrecognized).toContain('Play it fast and stay mobile.');
+    expect(d.build.items.every((i) => i.mods.every((m) => m.text !== 'Play it fast and stay mobile.'))).toBe(true);
+  });
+});

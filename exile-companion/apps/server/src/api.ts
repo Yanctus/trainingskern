@@ -10,7 +10,7 @@ import { setSecret, deleteSecret, secretInfo } from './crypto.ts';
 import * as poe from './sources/poeApi.ts';
 import { refreshRates } from './sources/ninja.ts';
 import { APP_VERSION } from './sources/http.ts';
-import { AI_SECRET, aiStatus, describeAiError, extractScreenshot } from './assistant/claude.ts';
+import { AI_SECRET, aiStatus, describeAiError, extractGuide, extractScreenshot } from './assistant/claude.ts';
 import { chat } from './assistant/chat.ts';
 
 // Deutsche Texte für die häufigsten Prüf-Fehler
@@ -232,8 +232,34 @@ export function createApi(port: number): Router {
     return { buildId };
   }));
   r.post('/characters/:id/builds/import', h((req) => {
-    const b = body(z.object({ content: z.string().min(1).max(4_000_000), name: z.string().max(120).optional() }), req);
-    return S.importTargetBuild(charId(req), b.content, b.name);
+    const b = body(z.object({ content: z.string().min(1).max(4_000_000), name: z.string().max(120).optional(), sourceRef: z.string().max(500).optional() }), req);
+    return S.importTargetBuild(charId(req), b.content, b.name, b.sourceRef);
+  }));
+  // Entwurf aus Guide-Material, das der Benutzer selbst kopiert hat. Die Guide-Seite wird nie abgerufen; gespeichert wird erst im Editor.
+  r.post('/characters/:id/builds/draft', h(async (req) => {
+    charId(req);
+    const b = body(z.object({
+      text: z.string().max(60_000).default(''), name: z.string().max(120).optional(), sourceRef: z.string().max(500).optional(), useAi: z.boolean().default(false),
+      images: z.array(z.object({ mime: z.string().max(40), dataBase64: z.string().max(11_200_000) })).max(3).default([]),
+    }), req);
+    const opts = { name: b.name, sourceRef: b.sourceRef };
+    if (!b.useAi) {
+      if (!b.text.trim()) throw new HttpError(400, 'Füge zuerst Text aus dem Guide ein.');
+      return S.draftBuildFromText(b.text, opts);
+    }
+    if (!b.text.trim() && !b.images.length) throw new HttpError(400, 'Füge Text aus dem Guide ein oder wähle Screenshots.');
+    const ai = aiStatus();
+    if (!ai.configured || !ai.enabled) throw new HttpError(409, 'Claude ist nicht eingerichtet. Ohne Claude erkennt die App eingefügten Text nach festen Regeln.');
+    try {
+      const { extraction, model } = await extractGuide(b.text, b.images.map((i) => ({ mime: i.mime, data: new Uint8Array(Buffer.from(i.dataBase64, 'base64')) })));
+      R.markDataSource('anthropic', { ok: true });
+      return S.draftBuildFromExtraction(extraction, { ...opts, model });
+    } catch (e) {
+      if (e instanceof HttpError) throw e;
+      const msg = describeAiError(e);
+      R.markDataSource('anthropic', { ok: false, error: msg });
+      throw new HttpError(502, msg);
+    }
   }));
   r.post('/characters/:id/builds/from-current', h((req) => {
     const cid = charId(req);

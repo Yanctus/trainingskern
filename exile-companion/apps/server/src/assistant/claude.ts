@@ -7,9 +7,9 @@ import { getSecret, hasSecret } from '../crypto.ts';
 import * as R from '../repo.ts';
 import { HttpError } from '../services.ts';
 import { TOOLS, runTool, type Card } from './tools.ts';
-import { EXTRACTION_SCHEMA, EXTRACTION_SYSTEM, SYSTEM, type AiStatus, type AssistantReply, type ScreenshotExtraction } from './prompt.ts';
+import { EXTRACTION_SCHEMA, EXTRACTION_SYSTEM, GUIDE_SCHEMA, GUIDE_SYSTEM, SYSTEM, guideRequest, type AiStatus, type AssistantReply, type GuideExtraction, type GuideImage, type ScreenshotExtraction } from './prompt.ts';
 
-export type { AiStatus, AssistantReply, ScreenshotExtraction };
+export type { AiStatus, AssistantReply, GuideExtraction, GuideImage, ScreenshotExtraction };
 
 export const AI_SECRET = 'anthropic.apiKey';
 
@@ -108,4 +108,24 @@ export async function extractScreenshot(data: Uint8Array, mime: string): Promise
   });
   if (response.stop_reason === 'refusal' || !response.parsed_output) throw new HttpError(502, 'Der Screenshot konnte nicht ausgewertet werden.');
   return { extraction: response.parsed_output as unknown as ScreenshotExtraction, model: response.model };
+}
+
+// ------------------------------------------------------------------ Ziel-Build aus Guide-Material
+const IMAGE_TYPES = ['image/png', 'image/jpeg', 'image/webp', 'image/gif'] as const;
+/** Liest Text und Screenshots, die der Benutzer selbst aus einem Guide kopiert hat. Die App ruft die Guide-Seite nicht ab. */
+export async function extractGuide(text: string, images: GuideImage[]): Promise<{ extraction: GuideExtraction; model: string }> {
+  const blocks: Anthropic.ContentBlockParam[] = images.map((img) => {
+    const media = IMAGE_TYPES.find((m) => m === img.mime);
+    if (!media) throw new HttpError(415, 'Für die Auswertung werden PNG, JPEG, WebP oder GIF unterstützt.');
+    return { type: 'image', source: { type: 'base64', media_type: media, data: Buffer.from(img.data).toString('base64') } };
+  });
+  const response = await client().messages.parse({
+    model: R.getSettings().aiModel,
+    max_tokens: 16000,
+    output_config: { effort: 'medium', format: jsonSchemaOutputFormat(GUIDE_SCHEMA) },
+    system: GUIDE_SYSTEM,
+    messages: [{ role: 'user', content: [...blocks, { type: 'text', text: guideRequest(text) }] }],
+  });
+  if (response.stop_reason === 'refusal' || !response.parsed_output) throw new HttpError(502, 'Das Material konnte nicht ausgewertet werden.');
+  return { extraction: response.parsed_output as unknown as GuideExtraction, model: response.model };
 }

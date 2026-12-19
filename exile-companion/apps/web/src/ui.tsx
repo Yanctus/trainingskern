@@ -4,6 +4,7 @@ import { AlertTriangle, ArrowDown, ArrowUp, Calculator, Check, CircleHelp, Clock
 import { useLocation } from 'react-router-dom';
 import type { Provenance } from '@exile/core';
 import { groupOf } from './nav.tsx';
+import { useCountUp } from './fx.tsx';
 
 // ---------------------------------------------------------------- Formatierung
 const nf = new Intl.NumberFormat('de-DE', { maximumFractionDigits: 2 });
@@ -35,6 +36,7 @@ export function Page({ title, sub, actions, children }: { title: string; sub?: R
         <div>
           {group && <div className="eyebrow">{group}</div>}
           <h1 className="page-title">{title}</h1>
+          <span className="rule" aria-hidden />
           {sub && <p className="page-sub">{sub}</p>}
         </div>
         {actions && <div className="page-actions">{actions}</div>}
@@ -213,23 +215,43 @@ export function Meter({ label, value, target, max, tone, right, foot, unit = '' 
   );
 }
 
-/** Ring für „x von y erfüllt“. Gezeigt werden Anzahlen, kein erfundener Prozentwert; nicht Prüfbares ist gestrichelt. */
-export function Ring({ met, total, unknown = 0, label }: { met: number; total: number; unknown?: number; label: string }) {
-  const r = 46;
-  const len = 2 * Math.PI * r;
-  const all = total + unknown;
-  const part = (n: number) => (all ? (n / all) * len : 0);
+/**
+ * Kugel für einen Vorrat (Life, Mana, Energy Shield, Spirit). Der Füllstand zeigt den aktuellen Wert gemessen am Zielwert
+ * des Ziel-Builds; ohne Zielwert ist die Kugel voll und sagt das dazu, ohne bekannten Wert bleibt sie leer. Kein Anteil wird geraten.
+ */
+export function Orb({ label, value, target, tone, prov, source }: { label: string; value: number | null | undefined; target?: number | null; tone: 'life' | 'mana' | 'es' | 'spirit'; prov?: Provenance; source?: string }) {
+  const id = useId();
+  const shown = useCountUp(value);
+  const known = value != null;
+  const hasTarget = known && target != null && target > 0;
+  const fill = !known ? 0 : hasTarget ? Math.min(1, Math.max(0, value / target!)) : 1;
+  const missing = hasTarget ? Math.max(0, target! - value) : 0;
+  const level = 100 - fill * 100;
+  const foot = !known ? <span>Wert unbekannt</span> : !hasTarget ? <span>kein Zielwert hinterlegt</span> : missing > 0 ? <><span>Ziel {fmt(target)}</span><span className="down">es fehlen {fmt(missing)}</span></> : <span>Ziel {fmt(target)} erreicht</span>;
   return (
-    <div className="ring" role="img" aria-label={`${met} von ${total} ${label}${unknown ? `, ${unknown} nicht prüfbar` : ''}`}>
-      <svg viewBox="0 0 100 100" aria-hidden>
-        <defs><linearGradient id="ring-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="var(--gold-bright)" /><stop offset="1" stopColor="var(--gold-deep)" /></linearGradient></defs>
-        <circle className="ring-track" cx="50" cy="50" r={r} />
-        {unknown > 0 && <circle className="ring-unknown" cx="50" cy="50" r={r} strokeDasharray={`${part(unknown)} ${len}`} strokeDashoffset={part(unknown) - len} />}
-        {met > 0 && <circle className="ring-fill" cx="50" cy="50" r={r} strokeDasharray={`${part(met)} ${len}`} style={{ ['--ring-len' as string]: `${part(met)}px` }} />}
+    <div className={`orb ${tone}${known ? '' : ' unknown'}`}>
+      <svg className="orb-glass" viewBox="0 0 100 100" role="img" aria-label={!known ? `${label}: unbekannt` : hasTarget ? `${label}: ${fmt(value)} von ${fmt(target)} Zielwert` : `${label}: ${fmt(value)}, kein Zielwert hinterlegt`}>
+        <defs>
+          <clipPath id={id}><circle cx="50" cy="50" r="46" /></clipPath>
+          <radialGradient id={`${id}s`} cx="0.36" cy="0.3" r="0.8"><stop offset="0.35" stopColor="var(--glass-shade)" stopOpacity="0" /><stop offset="1" stopColor="var(--glass-shade)" /></radialGradient>
+        </defs>
+        <circle className="orb-back" cx="50" cy="50" r="46" />
+        {known && (
+          <g clipPath={`url(#${id})`}>
+            <g className="orb-level" style={{ transform: `translateY(${level}%)` }}>
+              <path className="orb-wave back" d="M-100 4 Q-75 -4 -50 4 T0 4 T50 4 T100 4 T150 4 T200 4 V120 H-100Z" />
+              <path className="orb-wave" d="M-100 4 Q-75 10 -50 4 T0 4 T50 4 T100 4 T150 4 T200 4 V120 H-100Z" />
+            </g>
+          </g>
+        )}
+        <circle cx="50" cy="50" r="46" fill={`url(#${id}s)`} />
+        <circle className="orb-rim" cx="50" cy="50" r="46" />
+        <ellipse className="orb-shine" cx="34" cy="26" rx="13" ry="6" transform="rotate(-32 34 26)" />
       </svg>
-      <div className="ring-center">
-        <span className="ring-value">{met}<small> / {total}</small></span>
-        <span className="item-section-title">{label}</span>
+      <div className="orb-text">
+        <span className="stat-label en" lang="en">{label}</span>
+        {known ? <span className="stat-value">{fmt(shown ?? value)}</span> : <span className="stat-value unknown">unbekannt</span>}
+        <span className="orb-foot">{foot}{prov && <Prov p={known ? prov : 'unknown'} source={source} short />}</span>
       </div>
     </div>
   );

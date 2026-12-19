@@ -279,7 +279,7 @@ function finish(result: ImportResult, input: { mode: 'new' | 'update'; character
 }
 
 // ------------------------------------------------------------------ Ziel-Builds
-export function importTargetBuild(characterId: string, content: string, name?: string): { buildId?: string; warnings: string[]; message?: string } {
+export function importTargetBuild(characterId: string, content: string, name?: string, sourceRef?: string): { buildId?: string; warnings: string[]; message?: string } {
   const { kind, json } = detect(content);
   const c = ctx(characterId);
   if (kind === 'link') {
@@ -296,10 +296,57 @@ export function importTargetBuild(characterId: string, content: string, name?: s
     if (json.build) { const id = R.saveBuild(undefined, characterId, { ...json.build, name: name || json.build.name }); R.patchCharacterMeta(characterId, { activeBuildId: id }); return { buildId: id, warnings }; }
     ch = json.character;
   } else return { warnings, message: 'Format nicht erkannt. Für Ziel-Builds werden Path-of-Building-Code/-XML, Charakter-JSON und Links (als Referenz) unterstützt.' };
-  const b = C.characterToTargetBuild(ch, name || `${ch.ascendancy || ch.className || 'Build'} – Ziel (Level ${ch.level})`, kind === 'pob' ? 'pob' : 'manual', kind === 'pob' ? 'PoB-Export' : undefined);
+  const b = C.characterToTargetBuild(ch, name || `${ch.ascendancy || ch.className || 'Build'} – Ziel (Level ${ch.level})`, kind === 'pob' ? 'pob' : 'manual', sourceRef?.trim() || (kind === 'pob' ? 'PoB-Export' : undefined));
   const id = R.saveBuild(undefined, characterId, b);
   R.patchCharacterMeta(characterId, { activeBuildId: id });
   return { buildId: id, warnings };
+}
+
+// ------------------------------------------------------------------ Ziel-Build aus Guide-Material (Entwurf, wird nicht gespeichert)
+export interface BuildDraft { build: TargetBuild; method: 'rules' | 'claude'; model?: string; recognized: C.GuideDraft['recognized']; unrecognized: string[]; warnings: string[] }
+
+/** Regelwerk: erkennt Slots, Items, Modifikatoren und Gems im eingefügten Text anhand der Spieldaten. */
+export function draftBuildFromText(text: string, opts: { name?: string; sourceRef?: string }): BuildDraft {
+  const d = C.draftBuildFromGuideText(text, gd, opts);
+  return { ...d, build: normalizeBuild(d.build), method: 'rules', warnings: [] };
+}
+
+/** Prüft eine Auswertung durch Claude gegen die Spieldaten: Unbekannte Namen bleiben stehen, werden aber benannt. */
+export function draftBuildFromExtraction(x: { name: string | null; class_name: string | null; ascendancy: string | null; target_level: number | null; items: { slot: string; name: string | null; base_type: string | null; mods: string[] }[]; skills: { name: string; level: number | null; supports: string[] }[]; target_stats: Record<string, number | null>; notes: string | null; unreadable: string[] }, opts: { name?: string; sourceRef?: string; model?: string }): BuildDraft {
+  const warnings: string[] = [];
+  const unknown: string[] = [];
+  const slotOk = (s: string): s is SlotId => (C.EQUIP_SLOTS as readonly string[]).includes(s) || /^charm[1-3]$/.test(s);
+  const bySlot = new Map<SlotId, C.TargetItem>();
+  for (const it of x.items) {
+    if (!slotOk(it.slot) || bySlot.has(it.slot)) continue;
+    const unique = it.name ? gd.findUnique(it.name) : undefined;
+    const base = gd.findBase(unique?.base ?? it.base_type ?? undefined);
+    if (it.name && !unique) unknown.push(it.name);
+    if (it.base_type && !base) unknown.push(it.base_type);
+    bySlot.set(it.slot, { slot: it.slot, name: unique?.name ?? it.name ?? undefined, baseType: unique?.base ?? base?.name ?? it.base_type ?? undefined, rarity: unique ? 'unique' : undefined, requiredLevel: unique?.req, mods: it.mods.filter((m) => m.trim()).slice(0, 12).map((text) => ({ text: text.trim(), template: text.trim() })) });
+  }
+  const skills = x.skills.slice(0, 16).map((s) => {
+    const gem = gd.findGem(s.name);
+    if (!gem) unknown.push(s.name);
+    const supports = s.supports.slice(0, 6).map((n) => { const g = gd.findGem(n); if (!g) unknown.push(n); return { name: g?.name ?? n }; });
+    return C.newSkill(gem?.name ?? s.name, { level: s.level ? Math.min(40, Math.max(1, Math.round(s.level))) : 20, supportSlots: 5, supports });
+  });
+  const classOf = (asc: string | null) => Object.entries(C.CLASSES).find(([, list]) => list.some((a) => a.toLowerCase() === asc?.toLowerCase()));
+  const cls = classOf(x.ascendancy);
+  const className = cls?.[0] ?? Object.keys(C.CLASSES).find((c) => c.toLowerCase() === x.class_name?.toLowerCase()) ?? undefined;
+  const ascendancy = cls?.[1].find((a) => a.toLowerCase() === x.ascendancy?.toLowerCase());
+  const targetStats = Object.fromEntries(C.CORE_STATS.map((k) => [k, x.target_stats[k]] as const).filter(([, v]) => typeof v === 'number' && Number.isFinite(v) && (v as number) >= 0));
+  if (unknown.length) warnings.push(`Nicht in den Spieldaten gefunden (Schreibweise prüfen): ${[...new Set(unknown)].slice(0, 12).join(', ')}.`);
+  const build = normalizeBuild({
+    name: opts.name?.trim() || x.name?.trim() || `${ascendancy ?? className ?? 'Build'} – Ziel aus Guide`, sourceType: 'guide', sourceRef: opts.sourceRef?.trim() || undefined,
+    className, ascendancy, targetLevel: x.target_level && x.target_level >= 1 && x.target_level <= 100 ? Math.round(x.target_level) : undefined,
+    targetStats, items: [...bySlot.values()].filter((i) => i.name || i.baseType || i.mods.length), skills,
+    notes: [x.notes?.trim(), 'Entwurf: von Claude aus Guide-Material gelesen, das du selbst eingefügt hast. Alle Angaben sind nicht geprüft.'].filter(Boolean).join('\n\n'),
+  });
+  return {
+    build, method: 'claude', model: opts.model, warnings, unrecognized: x.unreadable.slice(0, 60),
+    recognized: { items: build.items.length, mods: build.items.reduce((n, i) => n + i.mods.length, 0), skills: build.skills.length, supports: build.skills.reduce((n, s) => n + s.supports.length, 0), stats: Object.keys(build.targetStats).length },
+  };
 }
 
 export function normalizeBuild(b: TargetBuild): TargetBuild {
