@@ -4,14 +4,19 @@
   "version": "0.1.0",
   "description": "Exile Companion – persönlicher Build-, Gear-, Trading- und Endgame-Assistent für Path of Exile 2",
   "type": "module",
-  "engines": { "node": ">=22.13" },
-  "workspaces": ["packages/*", "apps/*"],
+  "engines": {
+    "node": ">=22.13"
+  },
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
   "scripts": {
     "dev": "concurrently -n server,web -c yellow,cyan \"npm run dev -w @exile/server\" \"npm run dev -w @exile/web\"",
     "build": "npm run build -w @exile/web",
     "start": "npm run start -w @exile/server",
     "test": "vitest run",
-    "typecheck": "tsc -b --pretty",
+    "typecheck": "tsc --noEmit -p packages/core && tsc --noEmit -p apps/server && tsc --noEmit -p apps/web",
     "gamedata:build": "node packages/gamedata/scripts/build.mjs"
   },
   "devDependencies": {

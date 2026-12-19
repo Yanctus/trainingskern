@@ -15,6 +15,8 @@ import {
   type CharacterState, type GameRules, type Item, type ItemCategory, type ItemMod, type Provenance, type SlotId, type TargetBuild, type TargetItem,
 } from './types.ts';
 
+const de = (n: number) => (Math.round(n * 100) / 100).toLocaleString('de-DE');
+
 /** Bewertungsmodell – bewusst einfach, offen einsehbar und in der Oberfläche erklärt. */
 export const SCORING = {
   spiritPerPoint: 3,
@@ -36,15 +38,15 @@ export const SCORING = {
 };
 
 export const SCORING_EXPLANATION: string[] = [
-  `Fehlender Spirit für aktive/geplante Skills: ${SCORING.spiritPerPoint} Punkte je Punkt (Blocker).`,
-  `Fehlende Attribute für Ausrüstung/Skills: ${SCORING.attributePerPoint} Punkte je Punkt (Blocker).`,
-  `Elementar-Resistenz unter dem Cap: ${SCORING.elementalResPerPoint} Punkte je fehlendem Prozentpunkt.`,
-  `Chaos Resistance unter dem Zielwert des Ziel-Builds: ${SCORING.chaosResPerPoint} Punkte je Prozentpunkt.`,
+  `Fehlender Spirit für aktive/geplante Skills: ${de(SCORING.spiritPerPoint)} Punkte je Punkt (Blocker).`,
+  `Fehlende Attribute für Ausrüstung/Skills: ${de(SCORING.attributePerPoint)} Punkte je Punkt (Blocker).`,
+  `Elementar-Resistenz unter dem Cap: ${de(SCORING.elementalResPerPoint)} Punkte je fehlendem Prozentpunkt.`,
+  `Chaos Resistance unter dem Zielwert des Ziel-Builds: ${de(SCORING.chaosResPerPoint)} Punkte je Prozentpunkt.`,
   `Abstand zu Zielwerten (Life/Energy Shield je ${SCORING.poolShortfall.life}, Armour/Evasion je ${SCORING.poolShortfall.armour}, Mana ${SCORING.poolShortfall.mana} Punkte bei vollem Fehlbetrag, anteilig).`,
-  `Fehlender Modifikator des Ziel-Items im Slot: bis ${SCORING.targetModMissing} Punkte.`,
-  `Leerer Slot: ${SCORING.emptySlot} Punkte zusätzlich.`,
+  `Fehlender Modifikator des Ziel-Items im Slot: bis ${de(SCORING.targetModMissing)} Punkte.`,
+  `Leerer Slot: ${de(SCORING.emptySlot)} Punkte zusätzlich.`,
   'Vom Ergebnis wird abgezogen, was das aktuelle Item zu denselben Bedarfen bereits beiträgt.',
-  `Priorität: „Kritisch“ wenn ein Blocker gelöst wird, „Hoch“ ab ${SCORING.priorityHigh}, „Mittel“ ab ${SCORING.priorityMedium} Punkten, sonst „Niedrig“.`,
+  `Priorität: „Kritisch“ wenn ein Blocker gelöst wird, „Hoch“ ab ${de(SCORING.priorityHigh)}, „Mittel“ ab ${de(SCORING.priorityMedium)} Punkten, sonst „Niedrig“.`,
   'Schaden (DPS) wird nicht geschätzt. Offensive Verbesserungen entstehen nur aus Modifikatoren des Ziel-Builds.',
 ];
 
@@ -339,7 +341,7 @@ function recommendSlot(input: OptimizerInput, slot: SlotId, fallbackCategory: It
     const pts = covered * n.pointsPerUnit;
     newPoints += pts;
     if (n.category !== 'retention') {
-      breakdown.push({ label: n.label, points: Math.round(pts * 10) / 10, detail: `deckt ${Math.round(Math.min(covered, n.gap) * 10) / 10}${n.unit} von ${n.gap >= 9999 ? 'gewünscht' : `${Math.round(n.gap * 10) / 10}${n.unit}`} · ${n.reason}` });
+      breakdown.push({ label: n.label, points: Math.round(pts * 10) / 10, detail: `deckt ${de(Math.min(covered, n.gap))}${n.unit} von ${n.gap >= 9999 ? 'gewünscht' : `${de(n.gap)}${n.unit}`} · ${n.reason}` });
     }
   }
   // Lokale Defensivwerte: über Equipment-Filter „mindestens 15 % mehr als bisher“
@@ -370,7 +372,7 @@ function recommendSlot(input: OptimizerInput, slot: SlotId, fallbackCategory: It
   score = Math.round(score * 10) / 10;
 
   if (!picks.length && !intent) return { skipped: category === 'weapon' ? 'Für Waffen gibt es ohne Ziel-Build keine belastbare Empfehlung: Der Schaden ist nicht berechenbar.' : 'Kein offener Bedarf, den dieser Slot decken könnte.' };
-  if (score < SCORING.minScore && !intent) return { skipped: `Das aktuelle Item deckt die offenen Bedarfe bereits ähnlich gut (Differenz ${score} Punkte).` };
+  if (score < SCORING.minScore && !intent) return { skipped: `Das aktuelle Item deckt die offenen Bedarfe bereits ähnlich gut (Differenz ${de(score)} Punkte).` };
 
   const hyp = hypotheticalItem(slot, category, current, picks, baseType);
   const sim = simulateSwap(state, slot, hyp, rules);

@@ -48,7 +48,7 @@ const zDraft = z.object({
   name: z.string().max(120).optional(), baseType: z.string().max(120).optional(), category: z.string().max(24).optional(), rarity: z.enum(['normal', 'magic', 'rare', 'unique']).optional(),
   itemLevel: zNum.int().min(1).max(100).nullish(), quality: zNum.min(0).max(40).nullish(), corrupted: z.boolean().optional(), sockets: zNum.int().min(0).max(6).nullish(),
   runes: z.array(z.string().max(80)).max(6).optional(), requirements: z.record(zNum).optional(), props: z.record(z.any()).optional(),
-  mods: z.array(z.object({ kind: z.enum(['implicit', 'explicit', 'rune', 'enchant', 'crafted', 'desecrated', 'fractured']).optional(), text: z.string().max(240) })).max(40).optional(),
+  mods: z.array(z.object({ kind: z.enum(['implicit', 'explicit', 'rune', 'enchant']).optional(), text: z.string().max(240) })).max(40).optional(),
   purchasePrice: zPrice.nullish(), note: z.string().max(500).nullish(),
 });
 const zItemInput = z.object({ text: z.string().max(20_000).optional(), draft: zDraft.optional(), item: z.any().optional() });
@@ -100,7 +100,7 @@ export function createApi(port: number): Router {
     const b = body(z.object({
       sheet: z.object({
         name: z.string().trim().min(1).max(60), className: z.string().max(40), ascendancy: z.string().max(40), level: zNum.int().min(1).max(100), league: z.string().max(60),
-        stats: z.record(zStat), customStats: z.array(z.object({ id: z.string().max(40), label: z.string().max(80), value: zNum, unit: z.string().max(12).optional(), group: z.enum(['offense', 'defense']) })).max(40),
+        stats: z.record(zStat), customStats: z.array(z.object({ key: z.string().max(40), label: z.string().trim().min(1).max(80), value: zNum, unit: z.string().max(12).optional(), category: z.enum(['offense', 'defense']), provenance: z.enum(['exact', 'calculated', 'estimated', 'unknown']).default('exact'), source: z.string().max(80).optional() })).max(40),
         multipliers: z.record(zNum.nullable()), tree: z.any(),
       }).partial().optional(),
       activeBuildId: z.string().nullable().optional(), targetLevel: zNum.int().min(1).max(100).nullable().optional(), assessment: zAssessment.optional(),
@@ -368,7 +368,9 @@ export function createApi(port: number): Router {
     need(R.getDataSource(key), 'Datenquelle');
     const enabled = body(z.object({ enabled: z.boolean() }), req).enabled;
     R.setDataSourceEnabled(key, enabled);
+    if (!['poe-api', 'poe-ninja', 'anthropic'].includes(key)) throw new HttpError(400, 'Diese Quelle ist lokal und lässt sich nicht abschalten.');
     if (key === 'poe-ninja') R.saveSettings({ ninjaEnabled: enabled });
+    if (key === 'anthropic') R.saveSettings({ aiEnabled: enabled });
     return R.listDataSources();
   }));
   r.get('/game-versions', h(() => R.listGameVersions()));

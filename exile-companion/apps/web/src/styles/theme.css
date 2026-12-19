@@ -1,0 +1,99 @@
+/* Theme: der einzige Ort für gemeinsame Werte. Seiten und Komponenten verwenden nur diese Variablen. */
+:root {
+  /* Flächen – dunkles Anthrazit */
+  --bg: #111216;
+  --bg-sunken: #0c0d10;
+  --surface: #181a1f;
+  --surface-raised: #1f2228;
+  --surface-hover: #262a31;
+  --line: #2b2e36;
+  --line-strong: #3c414b;
+
+  /* Text */
+  --text: #ece8de;
+  --text-muted: #a8a59c;
+  --text-faint: #7a7872;
+
+  /* Akzente */
+  --gold: #c8a45a;
+  --gold-bright: #e3c383;
+  --gold-dim: #8a7444;
+  --gold-wash: rgb(200 164 90 / 0.1);
+  --ice: #8ccbe8;
+  --ice-dim: #4f8fae;
+  --ice-wash: rgb(140 203 232 / 0.1);
+
+  /* Bedeutung */
+  --up: #63c890;
+  --up-wash: rgb(99 200 144 / 0.12);
+  --down: #e5726f;
+  --down-wash: rgb(229 114 111 / 0.12);
+  --warn: #e2ab55;
+  --warn-wash: rgb(226 171 85 / 0.12);
+
+  /* Spielbegriffe */
+  --fire: #e98a5c;
+  --cold: var(--ice);
+  --lightning: #e8d266;
+  --chaos: #b888e2;
+  --life: #d9606a;
+  --mana: #6f8fe6;
+  --es: var(--ice);
+  --spirit: #d7c9a0;
+  --rarity-normal: #c9c7c0;
+  --rarity-magic: #8fa3f2;
+  --rarity-rare: #ecd876;
+  --rarity-unique: #d98a4a;
+
+  /* Abstände – Basis 4 */
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 20px;
+  --s6: 24px;
+  --s8: 32px;
+  --s10: 40px;
+  --s12: 48px;
+
+  /* Radien, Linien, Schatten */
+  --r1: 4px;
+  --r2: 8px;
+  --r3: 12px;
+  --r-full: 999px;
+  --shadow-1: 0 1px 0 rgb(255 255 255 / 0.03) inset, 0 1px 2px rgb(0 0 0 / 0.4);
+  --shadow-2: 0 12px 32px rgb(0 0 0 / 0.5);
+  --ring: 0 0 0 2px var(--bg), 0 0 0 4px var(--gold);
+
+  /* Schrift */
+  --font-display: 'Fraunces Variable', 'Iowan Old Style', Georgia, serif;
+  --font-text: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, 'SF Mono', Menlo, monospace;
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.8125rem;
+  --fs-md: 0.9375rem;
+  --fs-lg: 1.125rem;
+  --fs-xl: 1.5rem;
+  --fs-2xl: 2rem;
+  --lh-tight: 1.2;
+  --lh-text: 1.5;
+
+  /* Maße */
+  --nav-w: 232px;
+  --dock-w: 400px;
+  --content-max: 1360px;
+  --control-h: 36px;
+  --w-xs: 88px;
+  --w-sm: 120px;
+  --w-md: 152px;
+  --w-lg: 220px;
+  --w-xl: 320px;
+  --scroll-sm: 240px;
+  --chat-page-h: calc(100vh - 220px);
+  --bp-compact: 1100px;
+
+  /* Bewegung */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --t-fast: 120ms;
+  --t-med: 220ms;
+}

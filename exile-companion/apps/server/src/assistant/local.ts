@@ -93,6 +93,12 @@ export function askLocal(characterId: string, text: string): AssistantReply {
     if (sp.missing > 0) {
       const rec = (run.tool('get_recommendations', { limit: 8 }).recommendations as Any[]).filter((r) => r.search_profile.some((p: string) => /spirit/i.test(p)));
       if (rec.length) parts.push(`Passende Upgrades aus dem Optimizer:\n${recLines(rec.slice(0, 2))}`);
+      // Die Karte zeigt nur, was die Antwort nennt – nicht alle offenen Empfehlungen.
+      const card = run.cards.find((c) => c.type === 'recommendations');
+      if (card) {
+        card.data = (card.data as Any[]).filter((r) => (r.profile as Any[]).some((p) => /spirit/i.test(String(p.text)))).slice(0, 2);
+        if (!(card.data as Any[]).length) run.cards = run.cards.filter((c) => c !== card);
+      }
     }
     return done();
   }

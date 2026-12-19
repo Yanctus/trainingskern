@@ -245,12 +245,12 @@ export function buildTodos(state: CharacterState, target: TargetBuild | undefine
     todos.push({ id: `skill-${todos.length}`, priority: i.severity === 'critical' ? 'critical' : i.severity === 'warning' ? 'medium' : 'low', area: 'skills', title: i.todo, detail: i.text, link: '/skills' });
   }
   const unknown = (['life', 'fireRes', 'coldRes', 'lightningRes', 'spirit', 'str', 'dex', 'int'] as const).filter((k) => state.stats[k]?.value === null || state.stats[k]?.value === undefined);
-  if (unknown.length) todos.push({ id: 'data-stats', priority: 'high', area: 'data', title: 'Charakterwerte ergänzen', detail: `Unbekannt: ${unknown.map((k) => STAT_LABELS[k]).join(', ')}. Ohne diese Werte bleiben Empfehlungen unvollständig.`, link: '/character' });
-  if (!target) todos.push({ id: 'data-target', priority: 'medium', area: 'data', title: 'Ziel-Build hinterlegen', detail: 'Mit einem Ziel-Build werden Ausrüstung, Skills und Passivbaum gezielt verglichen.', link: '/target' });
+  if (unknown.length) todos.push({ id: 'data-stats', priority: 'high', area: 'data', title: 'Charakterwerte ergänzen', detail: `Unbekannt: ${unknown.map((k) => STAT_LABELS[k]).join(', ')}. Ohne diese Werte bleiben Empfehlungen unvollständig.`, link: '/charakter' });
+  if (!target) todos.push({ id: 'data-target', priority: 'medium', area: 'data', title: 'Ziel-Build hinterlegen', detail: 'Mit einem Ziel-Build werden Ausrüstung, Skills und Passivbaum gezielt verglichen.', link: '/ziel-build' });
   if (target?.tree?.nodes.length && state.tree?.nodes.length) {
     const have = new Set(state.tree.nodes);
     const missing = target.tree.nodes.filter((n) => !have.has(n)).length;
-    if (missing) todos.push({ id: 'tree', priority: 'low', area: 'tree', title: `${missing} Knoten des Ziel-Passivbaums vergeben`, detail: 'Die Reihenfolge wird nicht bewertet.', link: '/target' });
+    if (missing) todos.push({ id: 'tree', priority: 'low', area: 'tree', title: `${missing} Knoten des Ziel-Passivbaums vergeben`, detail: 'Die Reihenfolge wird nicht bewertet.', link: '/ziel-build' });
   }
   const order = { critical: 0, high: 1, medium: 2, low: 3 } as const;
   return todos.sort((a, b) => order[a.priority] - order[b.priority]);

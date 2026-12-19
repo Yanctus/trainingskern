@@ -38,7 +38,7 @@ export const TOOLS: ToolDef[] = [
           resistances: a.derived.resistances.map((r) => ({ name: r.label, total: r.total, cap: r.cap, missing_to_cap: r.missing, overcap: r.overcap })),
           attributes: a.derived.attributes.map((x) => ({ name: x.label, current: x.current, required: x.required, missing: x.missing, highest_requirement_from: x.driver })),
           spirit: a.derived.spirit,
-          open_needs: a.optimizer.needs.map((n) => ({ what: n.label, gap: `${Math.round(n.gap * 10) / 10}${n.unit}`, blocker: n.blocker, why: n.reason })),
+          open_needs: a.optimizer.needs.map((n) => ({ what: n.label, gap: `${(Math.round(n.gap * 10) / 10).toLocaleString('de-DE')}${n.unit}`, blocker: n.blocker, why: n.reason })),
           progress: a.progress.map((p) => ({ category: p.label, met: p.met, of: p.total, not_evaluable: p.unknown, open: p.criteria.filter((c) => c.met === false).map((c) => `${c.label}: ${c.detail}`) })),
           damage: 'DPS wird von der App nicht berechnet.',
         },

@@ -50,7 +50,7 @@ export async function fetchJson<T = unknown>(sourceKey: string, url: string, opt
   const fallback = (reason: string, status: number): Fetched<T> => {
     R.markDataSource(sourceKey, { ok: false, error: reason, status: status === 429 ? 'rate-limited' : 'error', rateLimit: l.lastHeaders });
     if (cached) return { data: cached.value, fetchedAt: cached.fetchedAt, fromCache: true, stale: true, note: `${reason} – gezeigt wird der zwischengespeicherte Stand.` };
-    throw new HttpError(status, reason);
+    throw new HttpError(status, `${src?.name ?? 'Die Datenquelle'}: ${reason}. Es wurden keine Daten übernommen.`);
   };
   const wait = Math.max(l.blockedUntil - Date.now(), l.lastRequest + l.minIntervalMs - Date.now());
   if (wait > 0) {
@@ -62,7 +62,7 @@ export async function fetchJson<T = unknown>(sourceKey: string, url: string, opt
   try {
     res = await fetch(url, { method: opts.method ?? 'GET', headers: { Accept: 'application/json', ...(opts.headers ?? {}) }, body: opts.body, signal: AbortSignal.timeout(15000), redirect: 'error' });
   } catch (e: any) {
-    return fallback(`Nicht erreichbar (${e?.cause?.code ?? e?.name ?? 'Netzwerkfehler'})`, 502);
+    return fallback(`nicht erreichbar (${e?.cause?.code ?? e?.name ?? 'Netzwerkfehler'})`, 502);
   }
   readRateHeaders(res.headers, l);
   if (res.status === 429) return fallback('Rate-Limit der Quelle erreicht', 429);

@@ -204,7 +204,9 @@ export function addSnapshot(characterId: string, kind: string, label: string, st
 }
 export const listSnapshots = (characterId: string, kind?: string): SnapshotRow[] =>
   all(`SELECT id, character_id, created_at, kind, label, source, summary_json, diff_json FROM character_snapshots WHERE character_id = ? ${kind ? 'AND kind = ?' : ''} ORDER BY created_at DESC, rowid DESC`, ...(kind ? [characterId, kind] : [characterId]))
-    .map((r) => ({ id: r.id, characterId: r.character_id, createdAt: r.created_at, kind: r.kind, label: r.label, source: r.source, summary: P(r.summary_json, []), diff: P(r.diff_json, null) }));
+    .map((r) => ({ id: r.id, characterId: r.character_id, createdAt: r.created_at, kind: r.kind, label: r.label, source: r.source, summary: summaryLines(P(r.summary_json, [])), diff: P(r.diff_json, null) }));
+/** Die Zusammenfassung eines Vergleichs ist ein Satz; ältere Einträge können bereits eine Liste sein. */
+const summaryLines = (v: unknown): string[] => (Array.isArray(v) ? v.map(String) : typeof v === 'string' && v.trim() ? [v] : []);
 export function getSnapshotState(id: string): { characterId: string; label: string; state: CharacterState } | undefined {
   const r = get('SELECT character_id, label, state_json FROM character_snapshots WHERE id = ?', id);
   return r ? { characterId: r.character_id, label: r.label, state: P(r.state_json, undefined as any) } : undefined;
@@ -364,8 +366,10 @@ export const resolvePendingAction = (id: string, status: 'confirmed' | 'rejected
 // ------------------------------------------------------------------ Datenquellen
 export interface DataSourceRow { key: string; name: string; kind: string; description: string; verification: string; enabled: boolean; status: string; lastSuccessAt: string | null; lastCheckedAt: string | null; lastError: string | null; rateLimit: any; docsUrl: string | null }
 const dsRow = (r: any): DataSourceRow => ({ key: r.key, name: r.name, kind: r.kind, description: r.description, verification: r.verification, enabled: !!r.enabled, status: r.status, lastSuccessAt: r.last_success_at, lastCheckedAt: r.last_checked_at, lastError: r.last_error, rateLimit: P(r.rate_limit_json, null), docsUrl: r.docs_url });
-export const listDataSources = () => all('SELECT * FROM data_sources ORDER BY rowid').map(dsRow);
-export const getDataSource = (key: string) => { const r = get('SELECT * FROM data_sources WHERE key = ?', key); return r ? dsRow(r) : undefined; };
+/** Zwei Quellen werden über die Einstellungen geschaltet – dort liegt die Wahrheit, nicht in der Tabelle. */
+const withSettings = (d: DataSourceRow): DataSourceRow => (d.key === 'poe-ninja' ? { ...d, enabled: getSettings().ninjaEnabled } : d.key === 'anthropic' ? { ...d, enabled: getSettings().aiEnabled } : d);
+export const listDataSources = () => all('SELECT * FROM data_sources ORDER BY rowid').map(dsRow).map(withSettings);
+export const getDataSource = (key: string) => { const r = get('SELECT * FROM data_sources WHERE key = ?', key); return r ? withSettings(dsRow(r)) : undefined; };
 export function upsertDataSource(d: { key: string; name: string; kind: string; description: string; verification: string; docsUrl?: string; status?: string }) {
   run(`INSERT INTO data_sources(key, name, kind, description, verification, docs_url, status) VALUES(?,?,?,?,?,?,?)
        ON CONFLICT(key) DO UPDATE SET name=excluded.name, kind=excluded.kind, description=excluded.description, verification=excluded.verification, docs_url=excluded.docs_url`,

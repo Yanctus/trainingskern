@@ -1,0 +1,29 @@
+// KI-Assistent als ganze Seite: Gespräch, Beispiel-Fragen, Status und offene Bestätigungen.
+import { Link } from 'react-router-dom';
+import { useApp } from '../App.tsx';
+import { ChatPanel } from '../chat.tsx';
+import { Badge, Note, Page, Panel } from '../ui.tsx';
+
+export function AssistantPage() {
+  const { characterId, boot } = useApp();
+  const ai = boot.ai;
+  const claude = ai.configured && ai.enabled;
+  return (
+    <Page title="KI-Assistent" sub="Fragen zu deinem Charakter, beantwortet aus deinen gespeicherten Daten. Zahlen kommen aus der Berechnungslogik der App – der Assistent erklärt und berät, er rechnet nicht selbst.">
+      <div className="grid side">
+        <Panel flush><ChatPanel characterId={characterId} /></Panel>
+        <div className="stack">
+          <Panel title="Modus">
+            <div className="stack tight">
+              <div><Badge tone={claude ? 'gold' : undefined}>{claude ? `Claude · ${ai.model}` : 'Lokaler Assistent (Regeln)'}</Badge></div>
+              {claude
+                ? <p className="small muted">Deine Fragen und die dafür nötigen Charakterdaten gehen an die Claude API. Die Antworten stützen sich auf die Werkzeuge der App.</p>
+                : <p className="small muted">Ohne API-Schlüssel antwortet ein regelbasierter Assistent: Er erkennt die gängigen Fragen und antwortet direkt aus der Berechnungslogik. Freie Formulierungen versteht er nur begrenzt. {!ai.configured ? <>Einen Schlüssel hinterlegst du unter <Link to="/einstellungen">Einstellungen</Link>.</> : <>Der KI-Modus ist unter <Link to="/einstellungen">Einstellungen</Link> ausgeschaltet.</>}</p>}
+              <Note>Schlägt der Assistent eine Änderung an deinem Equipment vor, erscheint sie als Vorschlag mit „Übernehmen“ und „Verwerfen“. Ohne deine Bestätigung wird nichts gespeichert.</Note>
+            </div>
+          </Panel>
+        </div>
+      </div>
+    </Page>
+  );
+}

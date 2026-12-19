@@ -2,6 +2,7 @@
 // auf den Build zugeschnittene Warnungen. Alle Regelwerte kommen aus den versionsbezogenen GameRules.
 import type { GameData } from './gamedata.ts';
 import type { ProgressCategory } from './progress.ts';
+import { RULE_LABELS } from './rules.ts';
 import { resistances } from './stats.ts';
 import { emptyFilter, tradeCategory, type TradeFilterSpec, type TradeStatFilter } from './trade.ts';
 import type { CharacterState, GameRules, TargetBuild, Verification } from './types.ts';
@@ -85,7 +86,7 @@ export function tabletFilter(gd: GameData, league: string, typeId: string, typeN
   const cat = tradeCategory('tablet');
   filter.category = cat.option;
   filter.categoryLabel = cat.label;
-  const wanted = [...(TABLET_MODS[typeId] ?? []), ...extraTexts, ...common].map((t) => mapStat(gd, t));
+  const wanted = [...new Set([...(TABLET_MODS[typeId] ?? []), ...extraTexts, ...common])].map((t) => mapStat(gd, t));
   filter.groups = [{ type: 'count', min: 1, label: 'mindestens einer dieser Modifikatoren', filters: wanted }];
   filter.notes.push(`Tablet-Typ „${typeName}“ auf der Handelsseite im Feld „Item Base“ wählen – die Basisbezeichnung wird hier nicht geraten.`);
   filter.notes.push('Für mehr passende Modifikatoren die COUNT-Mindestanzahl erhöhen.');
@@ -177,6 +178,13 @@ export function levelingPlan(input: {
   if (a.clearSpeed === 'slow' && step < 2) { step += 1; tierReasons.push('−1 Tier: Clear Speed als langsam eingestuft – schnellere Maps bringen mehr XP pro Stunde als zähe.'); }
   const recommendedTier = Math.max(rules.waystone.minTier, bestXpTier - step);
   if (xpMultiplier(state.level, areaLevelOfTier(recommendedTier, rules), rules) < 0.9) tierReasons.push(`Achtung: In Tier ${recommendedTier} liegt dein XP-Multiplikator bereits bei ${Math.round(xpMultiplier(state.level, areaLevelOfTier(recommendedTier, rules), rules) * 100)} % – Defensive verbessern lohnt mehr als weiter in niedrigen Tiers zu leveln.`);
+  {
+    // Ab welchem Level verliert der empfohlene Tier spürbar XP? Dann ist ein Wechsel nach oben fällig.
+    const area = areaLevelOfTier(recommendedTier, rules);
+    let dropAt: number | null = null;
+    for (let l = state.level + 1; l <= targetLevel; l++) if (xpMultiplier(l, area, rules) < 0.95) { dropAt = l; break; }
+    if (dropAt !== null && recommendedTier < rules.waystone.maxTier) tierReasons.push(`Die Empfehlung gilt für dein jetziges Level. Ab Level ${dropAt} fällt der XP-Multiplikator in Tier ${recommendedTier} unter 95 % – spätestens dann einen Tier höher gehen (Spalte „XP am Ziel“ zeigt den Verlauf bis Level ${targetLevel}).`);
+  }
   tierReasons.push(`Ein Tod kostet im Endgame ${rules.deathXpLossPercent} % des Levelbalkens${targetLevel >= 90 ? ' – ab Level 90 ist das mehr wert als ein höherer Tier' : ''}.`);
   for (const r of table) r.recommended = r.tier === recommendedTier;
 
@@ -208,8 +216,8 @@ export function levelingPlan(input: {
     'Die Grund-XP je Monster nach Area Level ist nicht hinterlegt. Die Empfehlung wählt deshalb den höchsten Tier ohne XP-Abzug und zieht davon einen Sicherheitsabschlag ab.',
     `Tablets haben laut Drittquellen ${rules.tablet.usesDefault} Nutzungen.`,
   ];
-  if (!a.irradiatedUnlocked) notes.push('Irradiated Tablets sind als „nicht freigeschaltet“ markiert (Atlas-Knoten). In den Einstellungen des Leveling-Assistenten änderbar.');
-  if (tabletSlots < 3) notes.push(`Mit ${modCount <= 2 ? 'bis zu 2' : '3–5'} Waystone-Modifikatoren stehen ${tabletSlots} Tablet-Slot(s) zur Verfügung. Für 3 Slots sind 6 Modifikatoren nötig – erst sinnvoll, wenn die Defensive steht.`);
+  if (!a.irradiatedUnlocked) notes.push('Irradiated Tablets sind als „nicht freigeschaltet“ markiert (Atlas-Knoten). Oben unter „Deine Einschätzung“ änderbar.');
+  if (tabletSlots < 3) notes.push(`Mit ${modCount <= 2 ? 'bis zu 2' : '3–5'} Waystone-Modifikatoren ${tabletSlots === 1 ? 'steht 1 Tablet-Slot' : `stehen ${tabletSlots} Tablet-Slots`} zur Verfügung. Für 3 Slots sind 6 Modifikatoren nötig – erst sinnvoll, wenn die Defensive steht.`);
 
   return {
     currentLevel: state.level, targetLevel, tierTable: table, recommendedTier, bestXpTier, tierReasons,
@@ -225,6 +233,6 @@ export function levelingPlan(input: {
     atlas: ATLAS_HINTS.filter((h) => h.tags.some((t) => ['xp', 'general', 'mechanic'].includes(t))).map(({ tags: _t, ...h }) => h),
     warnings: waystoneWarnings(state, input.target, rules, gd, a),
     notes,
-    ruleStatus: ['waystone.areaLevelOffset', 'waystone.maxTier', 'tablet.slotsByWaystoneMods', 'tablet.usesDefault', 'xp', 'deathXpLossPercent'].map((k) => ({ label: k, status: rules.notes[k]?.status ?? 'unknown', source: rules.notes[k]?.source ?? '' })),
+    ruleStatus: ['waystone.areaLevelOffset', 'waystone.maxTier', 'tablet.slotsByWaystoneMods', 'tablet.usesDefault', 'xp', 'deathXpLossPercent'].map((k) => ({ label: RULE_LABELS[k] ?? k, status: rules.notes[k]?.status ?? 'unknown', source: rules.notes[k]?.source ?? '' })),
   };
 }

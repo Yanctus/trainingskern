@@ -6,6 +6,8 @@ import { compareWithTarget } from './progress.ts';
 import { simulateSwap, type SwapResult } from './stats.ts';
 import type { CharacterState, GameRules, Item, Price, SlotId, TargetBuild } from './types.ts';
 
+const de = (n: number) => (Math.round(n * 10) / 10).toLocaleString('de-DE');
+
 export interface Verdict {
   rating: 'recommended' | 'conditional' | 'neutral' | 'not-recommended' | 'blocked';
   ratingLabel: string;
@@ -79,7 +81,7 @@ export function evaluateCandidate(
     if (opts.budgetTotal != null && opts.priceInRef != null) {
       overBudget = opts.priceInRef > opts.budgetTotal;
       priceNote += overBudget ? ` Übersteigt dein Budget (${opts.budgetTotal} ${opts.budgetRef}).` : ` Im Budget (${Math.round((opts.priceInRef / Math.max(opts.budgetTotal, 1e-9)) * 100)} % von ${opts.budgetTotal} ${opts.budgetRef}).`;
-      if (score > 0 && opts.priceInRef > 0) priceNote += ` ${Math.round((score / opts.priceInRef) * 10) / 10} Bewertungspunkte je ${opts.budgetRef}.`;
+      if (score > 0 && opts.priceInRef > 0) priceNote += ` ${de(score / opts.priceInRef)} Bewertungspunkte je ${opts.budgetRef}.`;
     } else if (opts.budgetTotal != null) priceNote += ' Kein Kurs für diese Währung hinterlegt – Abgleich mit dem Budget nicht möglich.';
   }
 
@@ -90,10 +92,10 @@ export function evaluateCandidate(
     headline = `Erst ab Level ${candidate.requirements.level} tragbar (du bist Level ${state.level}).`;
   } else if (newlyFailed.length) {
     rating = score > SCORING.minScore ? 'conditional' : 'not-recommended';
-    headline = rating === 'conditional' ? `Verbessert deinen Bedarf um ${score} Punkte, reißt aber eine neue Lücke: ${newlyFailed.map((r) => r.label).join(', ')}.` : `Reißt eine neue Lücke (${newlyFailed.map((r) => r.label).join(', ')}) ohne ausreichenden Gegenwert.`;
+    headline = rating === 'conditional' ? `Verbessert deinen Bedarf um ${de(score)} Punkte, reißt aber eine neue Lücke: ${newlyFailed.map((r) => r.label).join(', ')}.` : `Reißt eine neue Lücke (${newlyFailed.map((r) => r.label).join(', ')}) ohne ausreichenden Gegenwert.`;
   } else if (score >= SCORING.minScore) {
     rating = overBudget ? 'conditional' : 'recommended';
-    headline = overBudget ? `Klare Verbesserung (${score} Punkte), liegt aber über deinem Budget.` : `Klare Verbesserung: baut ${score} Punkte offenen Bedarf ab.`;
+    headline = overBudget ? `Klare Verbesserung (${de(score)} Punkte), liegt aber über deinem Budget.` : `Klare Verbesserung: baut ${de(score)} Punkte offenen Bedarf ab.`;
   } else if (score <= -SCORING.minScore) {
     rating = 'not-recommended';
     headline = `Verschlechterung: ${Math.abs(score)} Punkte zusätzlicher Bedarf.`;
