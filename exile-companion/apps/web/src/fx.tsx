@@ -25,7 +25,7 @@ export function Ambient() {
       canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
       g.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
-    const tint = () => { const cs = getComputedStyle(document.documentElement); colors = [cs.getPropertyValue('--ember').trim() || '#fff', cs.getPropertyValue('--ember-2').trim() || '#fff']; };
+    const tint = () => { const cs = getComputedStyle(document.documentElement); colors = [cs.getPropertyValue('--ember').trim(), cs.getPropertyValue('--ember-2').trim()]; };
     let last = performance.now();
     const draw = (now: number) => {
       const dt = Math.min(0.05, (now - last) / 1000);

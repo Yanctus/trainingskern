@@ -85,6 +85,7 @@ Mit Claude gehen deine Frage und die dafür nötigen Charakterdaten an die Claud
 
 - **Suchen und springen:** `Strg`+`K` (macOS `⌘`+`K`) oder das Suchfeld in der Navigation öffnet die Befehlssuche – Seiten, Aktionen, und eine Frage ohne Treffer geht direkt an den Assistenten.
 - **Item einfügen:** Im Spiel mit `Strg`+`C` kopieren und irgendwo in der App (außerhalb eines Eingabefelds) mit `Strg`+`V` einfügen – der Item-Vergleich öffnet sich mit dem Text.
+- **Charakter aktualisieren per Einfügen:** Einen Path-of-Building-Code (aus Path of Building oder von deiner Charakterseite auf poe.ninja) irgendwo in der App mit `Strg`+`V` einfügen – die Änderungsprüfung öffnet sich; gespeichert wird erst nach „Änderungen übernehmen“.
 - **Nächster Schritt:** Das Dashboard nennt oben den dringendsten offenen Punkt mit einem Knopf dorthin; das Sternbild daneben zeigt jeden Ausrüstungs-Slot als Stern (Farbe = Zustand aus der Auswertung), der Bogen außen zählt erfüllte prüfbare Kriterien (Anzahlen, keine Prozentwerte).
 - **Handy und schmale Fenster:** Fußleiste mit den vier wichtigsten Seiten, alles Weitere in der Schublade („Mehr“).
 - **Löschen:** Jede Löschaktion fragt vorher nach. In Dialogen löst die Eingabetaste die Hauptaktion aus.

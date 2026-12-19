@@ -108,7 +108,7 @@ export function Constellation({ a, slots }: { a: Analysis; slots: { id: string; 
         <div className="sky-card" aria-live="polite">
           <div className="row tight between">
             <span className="item-slot">{shown.label}</span>
-            <span className={`sky-state ${shown.state}`}><span className={`star sm ${shown.state} flat`} aria-hidden />{STATE_LABEL[shown.state]}</span>
+            <span className="sky-state"><span className={`star sm ${shown.state} flat`} aria-hidden />{STATE_LABEL[shown.state]}</span>
           </div>
           <div className={`item-name en${shown.rarity ? ` rarity-${shown.rarity}` : ' faint'}`} lang="en">{shown.name ?? '–'}</div>
           <p className="small muted">{shown.text}</p>

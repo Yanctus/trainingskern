@@ -103,6 +103,8 @@ function Palette({ commands, onClose, onAsk }: { commands: Command[]; onClose: (
 
 /** Erkennt den Text, den das Spiel bei Strg+C auf einem Item in die Zwischenablage legt. */
 const looksLikeItem = (text: string) => /^(Item Class|Rarity|Gegenstandsklasse|Seltenheit):/m.test(text) && text.includes('--------');
+/** Path-of-Building-Code (zlib, Base64 – beginnt mit „eJ“/„eN“) oder PoB-XML. */
+const looksLikePob = (text: string) => { const t = text.trim(); return /^e[JN][A-Za-z0-9_\-+/=\s]{300,}$/.test(t) || /^<\?xml[^>]*>\s*<PathOfBuilding|^<PathOfBuilding/.test(t); };
 const NOTE_KEY = 'exile-companion:browser-note';
 const noteSeen = () => { try { return localStorage.getItem(NOTE_KEY) === '1'; } catch { return false; } };
 
@@ -150,14 +152,20 @@ export function App() {
     addEventListener('keydown', onKey);
     return () => removeEventListener('keydown', onKey);
   }, []);
-  // Ein im Spiel kopiertes Item lässt sich überall einfügen (außer in Eingabefeldern) und landet im Item-Vergleich.
+  // Ein im Spiel kopiertes Item lässt sich überall einfügen (außer in Eingabefeldern) und landet im Item-Vergleich;
+  // ein Path-of-Building-Code öffnet die Änderungsprüfung des Charakters (ohne Charakter: das Anlegen auf der Startseite).
   useEffect(() => {
-    if (!hasCharacter) return;
     const onPaste = (e: ClipboardEvent) => {
       const t = e.target as HTMLElement | null;
       if (t && (t.closest('input, textarea, select, [contenteditable="true"]') || t.closest('dialog'))) return;
       const text = e.clipboardData?.getData('text') ?? '';
-      if (!looksLikeItem(text)) return;
+      if (looksLikePob(text)) {
+        e.preventDefault();
+        nav(hasCharacter ? '/charakter' : '/', { state: { importText: text.trim() } });
+        toast(hasCharacter ? 'Path-of-Building-Code erkannt – prüfe die Änderungen, dann übernehmen.' : 'Path-of-Building-Code erkannt – prüfe das Ergebnis, dann den Charakter anlegen.');
+        return;
+      }
+      if (!hasCharacter || !looksLikeItem(text)) return;
       e.preventDefault();
       nav('/vergleich', { state: { paste: text } });
       toast('Item erkannt – prüfe Slot und Preis, dann zum Vergleich hinzufügen.');
@@ -198,7 +206,6 @@ export function App() {
   return (
     <div className={`shell${dock && character ? ' dock-open' : ''}${drawer ? ' nav-open' : ''}`}>
       <Ambient />
-      <span className="grain" aria-hidden />
       <nav className="nav" aria-label="Hauptnavigation" ref={navRef}>
         <span className="nav-ind" aria-hidden />
         <Brand />

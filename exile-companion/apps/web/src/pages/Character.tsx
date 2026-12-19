@@ -1,6 +1,6 @@
 // Mein Charakter: Stammdaten und Werte pflegen, importieren/aktualisieren, Screenshots, Export, weitere Charaktere.
 import { useEffect, useState } from 'react';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { Download, Plus, Save, Trash2 } from 'lucide-react';
 import type * as C from '@exile/core';
 import { api, transport, useAct, useAnalysis, useAttachmentUrl, useCharQuery, type Analysis } from '../api.ts';
@@ -133,6 +133,11 @@ export function CharacterPage() {
   const [params, setParams] = useSearchParams();
   const [tab, setTab] = useState<'sheet' | 'import' | 'shots'>(params.get('import') ? 'import' : 'sheet');
   useEffect(() => { if (params.get('import')) { setTab('import'); setParams({}, { replace: true }); } }, [params, setParams]);
+  // Ein irgendwo in der App eingefügter PoB-Code kommt hier an und öffnet die Änderungsprüfung.
+  const loc = useLocation();
+  const handedText = (loc.state as { importText?: string } | null)?.importText;
+  const handed = handedText ? { text: handedText, n: loc.key } : undefined;
+  useEffect(() => { if (handedText) setTab('import'); }, [handedText, loc.key]);
   const [creating, setCreating] = useState(false);
   const [deleting, setDeleting] = useState(false);
   const nav = useNavigate();
@@ -163,8 +168,8 @@ export function CharacterPage() {
         <Tabs label="Bereich" value={tab} onChange={setTab} tabs={[{ id: 'sheet', label: 'Werte & Stammdaten' }, { id: 'import', label: 'Verbinden & aktualisieren' }, { id: 'shots', label: 'Screenshots' }]} />
         {tab === 'sheet' && <Query q={q}>{(a) => <SheetForm a={a} />}</Query>}
         {tab === 'import' && (
-          <Panel title="So kommt dein Charakter in die App" tip="Der Import wird mit dem gespeicherten Stand verglichen. Erst nach „Änderungen übernehmen“ wird gespeichert.">
-            <ConnectWays boot={boot} characterId={characterId} />
+          <Panel title="So kommt dein Charakter in die App" tip="Was du hier einfügst oder lädst, wird mit dem gespeicherten Stand verglichen. Erst nach „Änderungen übernehmen“ wird gespeichert.">
+            <ConnectWays boot={boot} characterId={characterId} initial={handed} />
           </Panel>
         )}
         {tab === 'shots' && (

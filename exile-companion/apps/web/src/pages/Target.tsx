@@ -163,7 +163,7 @@ function GuideDialog({ aiReady, onClose, onDraft }: { aiReady: boolean; onClose:
   const steps: Record<GuideWay, string[]> = {
     pob: ['Suche im Guide nach einem Knopf oder Link wie „Path of Building“, „PoB“ oder „Export“.', 'Kopiere den Code (eine lange Zeichenkette) oder den PoB-Link-Inhalt.', 'Füge ihn unten ein. Das ist der genaueste Weg: Items, Skills, Werte und Passive Tree kommen vollständig mit. „Importieren“ speichert den Ziel-Build sofort und macht ihn zum aktiven Ziel.'],
     text: ['Markiere im Guide die Abschnitte zu Ausrüstung und Skills und kopiere sie (Strg+C).', 'Füge den Text unten ein – am besten eine Zeile je Slot, Item, Modifikator oder Skill.', 'Die App gleicht jede Zeile mit den Spieldaten ab und öffnet einen Entwurf, den du prüfst und speicherst.'],
-    shots: ['Mache Bildschirmfotos der Guide-Abschnitte zu Ausrüstung und Skills (höchstens drei Bilder).', 'Claude liest sie aus; die App prüft alle Namen gegen die Spieldaten.', 'Du erhältst einen Entwurf, den du prüfst und speicherst. Nichts wird ungeprüft übernommen.'],
+    shots: ['Mache Screenshots der Guide-Abschnitte zu Ausrüstung und Skills (höchstens drei Bilder).', 'Claude liest sie aus; die App prüft alle Namen gegen die Spieldaten.', 'Du erhältst einen Entwurf, den du prüfst und speicherst. Nichts wird ungeprüft übernommen.'],
   };
   const busy = imp.isPending || draft.isPending;
   return (

@@ -1,5 +1,5 @@
 // Import: Text/Datei einfügen, prüfen (mit erkannter Änderung), dann übernehmen. Dazu offizielle API und Screenshots.
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { FileUp, ImageUp, RefreshCw } from 'lucide-react';
 import { transport } from '../api.ts';
@@ -49,19 +49,32 @@ function ResultView({ r }: { r: ImportResult }) {
   );
 }
 
-export function ImportPanel({ boot, characterId, onDone }: { boot: Bootstrap; characterId?: string; onDone?: (characterId: string) => void }) {
+/** Übergebener Text (z. B. ein irgendwo in der App eingefügter PoB-Code); `n` unterscheidet zwei Übergaben. */
+export interface Handover { text: string; n: string }
+
+export function ImportPanel({ boot, characterId, onDone, initial }: { boot: Bootstrap; characterId?: string; onDone?: (characterId: string) => void; initial?: Handover }) {
   const [content, setContent] = useState('');
   const [mode, setMode] = useState<'new' | 'update'>(characterId ? 'update' : 'new');
   const [preview, setPreview] = useState<ImportResult | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
   const run = useRun();
-  const check = useAct((dryRun: boolean) => api<ImportResult>('/import', { body: { content, mode, characterId: mode === 'update' ? characterId : undefined, dryRun } }), { refresh: 'all' });
-  const submit = async (dryRun: boolean) => {
-    const r = await run(check.mutateAsync(dryRun));
+  const check = useAct((a: { dryRun: boolean; text?: string }) => api<ImportResult>('/import', { body: { content: a.text ?? content, mode, characterId: mode === 'update' ? characterId : undefined, dryRun: a.dryRun } }), { refresh: 'all' });
+  const submit = async (dryRun: boolean, text?: string) => {
+    const r = await run(check.mutateAsync({ dryRun, text }));
     if (!r) return;
     setPreview(r);
     if (r.applied && r.characterId) { setContent(''); onDone?.(r.characterId); }
   };
+  // Ein übergebener Text wird eingetragen und sofort geprüft (nur Prüfung – gespeichert wird erst nach „übernehmen“).
+  const handed = useRef('');
+  useEffect(() => {
+    if (!initial?.text || handed.current === initial.n) return;
+    handed.current = initial.n;
+    setContent(initial.text);
+    setPreview(null);
+    void submit(true, initial.text);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [initial?.n]);
   const readFile = async (f: File | undefined) => {
     if (!f) return;
     if (f.size > 4_000_000) return void run(Promise.reject(new Error('Die Datei ist größer als 4 MB.')));
@@ -87,7 +100,7 @@ export function ImportPanel({ boot, characterId, onDone }: { boot: Bootstrap; ch
 
 type Way = 'pob' | 'items' | 'account' | 'file';
 const WAYS: { id: Way; label: string; steps: string[] }[] = [
-  { id: 'pob', label: 'Path of Building', steps: ['Öffne oder importiere deinen Charakter in Path of Building (PoE2).', 'Erzeuge unter „Import/Export Build“ den Code und kopiere ihn.', 'Füge den Code unten ein und klicke auf „Prüfen“. Übernommen werden Ausrüstung, Skills, Werte und Passive Tree.'] },
+  { id: 'pob', label: 'Path of Building', steps: ['Öffne oder importiere deinen Charakter in Path of Building (PoE2) – oder nimm den PoB-Code von deiner Charakterseite auf poe.ninja.', 'In Path of Building erzeugst du den Code unter „Import/Export Build“. Kopiere ihn.', 'Füge den Code unten ein und klicke auf „Prüfen“ – oder drücke irgendwo in der App Strg+V. Übernommen werden Ausrüstung, Skills, Werte und Passive Tree.'] },
   { id: 'items', label: 'Items kopieren', steps: ['Halte im Spiel die Maus über ein Item und drücke Strg+C.', 'Füge den Text unten ein. Mehrere Items trennst du mit einer Leerzeile.', 'Nach „Prüfen“ siehst du je Item den erkannten Slot – erst dann wird gespeichert.'] },
   { id: 'account', label: 'Konto', steps: ['Die offizielle Path-of-Exile-API erlaubt den Zugriff nur über eine bei Grinding Gear Games registrierte Anwendung (OAuth).', 'Trage deine Client-ID unter Einstellungen → Offizielle API ein und melde dich dort bei Path of Exile an.', 'Danach lädst du hier deine Charaktere und aktualisierst sie mit einem Klick. Ein Passwort gibst du nie in der App ein.'] },
   { id: 'file', label: 'Datei', steps: ['Hast du einen Export dieser App oder ein Charakter-JSON der offiziellen API, wähle die Datei unten aus.', 'Das Format wird automatisch erkannt.', 'Nach „Prüfen“ siehst du, was sich gegenüber dem gespeicherten Stand ändern würde.'] },
@@ -97,8 +110,9 @@ const WAYS: { id: Way; label: string; steps: string[] }[] = [
  * „So kommt dein Charakter in die App“: vier Wege, jeder mit seinen Schritten und dem passenden Eingabefeld.
  * Die App liest nichts aus dem Spiel aus und ruft keine fremden Seiten ab – der Charakter kommt über einen dieser Wege.
  */
-export function ConnectWays({ boot, characterId, onDone }: { boot: Bootstrap; characterId?: string; onDone?: (characterId: string) => void }) {
-  const [way, setWay] = useState<Way>(boot.poe.connected ? 'account' : 'pob');
+export function ConnectWays({ boot, characterId, onDone, initial }: { boot: Bootstrap; characterId?: string; onDone?: (characterId: string) => void; initial?: Handover }) {
+  const [way, setWay] = useState<Way>(initial ? 'pob' : boot.poe.connected ? 'account' : 'pob');
+  useEffect(() => { if (initial) setWay('pob'); }, [initial?.n]); // eslint-disable-line react-hooks/exhaustive-deps
   const w = WAYS.find((x) => x.id === way)!;
   return (
     <div className="stack">
@@ -106,7 +120,7 @@ export function ConnectWays({ boot, characterId, onDone }: { boot: Bootstrap; ch
       <ol className="howto">{w.steps.map((t, i) => <li key={i}><span className="step-mark" aria-hidden>{i + 1}</span><span>{t}</span></li>)}</ol>
       {way === 'account'
         ? (transport.local ? <Note>In der Browser-Ausgabe ist die offizielle API nicht erreichbar. Nutze hier Path of Building oder kopierte Items; das Verbinden des Kontos gibt es in der lokalen Installation.</Note> : <ApiImport boot={boot} characterId={characterId} onDone={onDone} />)
-        : <ImportPanel boot={boot} characterId={characterId} onDone={onDone} />}
+        : <ImportPanel boot={boot} characterId={characterId} onDone={onDone} initial={initial} />}
     </div>
   );
 }

@@ -1,6 +1,6 @@
 // Startseite ohne Charakter: Demo laden, importieren oder von Hand anlegen.
 import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { ArrowRight, Download, FlaskConical, UserPlus } from 'lucide-react';
 import { api, useAct, type Bootstrap } from '../api.ts';
 import { Button, Panel, SelectField, NumField, TextField, useRun } from '../ui.tsx';
@@ -32,6 +32,11 @@ export function Welcome({ boot }: { boot: Bootstrap }) {
   const demo = useAct(() => api('/demo/load', { method: 'POST' }), { refresh: 'all', onDone: () => nav('/') });
   useEffect(() => { document.title = 'Exile Companion'; }, []);
   const go = (id: string) => { const el = document.getElementById(id); el?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); el?.querySelector<HTMLElement>('input, textarea, select, button')?.focus({ preventScroll: true }); };
+  // Ein vor dem ersten Charakter eingefügter PoB-Code landet im Verbinden-Bereich und wird dort geprüft.
+  const loc = useLocation();
+  const handedText = (loc.state as { importText?: string } | null)?.importText;
+  const handed = handedText ? { text: handedText, n: loc.key } : undefined;
+  useEffect(() => { if (handedText) go('import'); }, [handedText, loc.key]); // eslint-disable-line react-hooks/exhaustive-deps
   return (
     <div className="stack loose page-body">
       <section className="hero">
@@ -73,7 +78,7 @@ export function Welcome({ boot }: { boot: Bootstrap }) {
         </button>
       </div>
       <div className="grid split">
-        <div id="import"><Panel title="So kommt dein Charakter in die App"><ConnectWays boot={boot} onDone={() => nav('/')} /></Panel></div>
+        <div id="import"><Panel title="So kommt dein Charakter in die App"><ConnectWays boot={boot} onDone={() => nav('/')} initial={handed} /></Panel></div>
         <div id="anlegen"><Panel title="Von Hand anlegen"><NewCharacterForm boot={boot} onDone={() => nav('/charakter')} /></Panel></div>
       </div>
     </div>
