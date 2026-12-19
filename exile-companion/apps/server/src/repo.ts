@@ -137,12 +137,12 @@ function loadSkills(ownerType: 'character' | 'build', ownerId: string): SkillSet
 function deleteSkills(ownerType: string, ownerId: string) { run('DELETE FROM skills WHERE owner_type = ? AND owner_id = ?', ownerType, ownerId); }
 function saveTree(ownerType: string, ownerId: string, tree: PassiveTree | undefined) {
   run('DELETE FROM passive_trees WHERE owner_type = ? AND owner_id = ?', ownerType, ownerId);
-  if (tree) run('INSERT INTO passive_trees(owner_type, owner_id, tree_version, class_id, ascendancy, nodes_json, url, notes) VALUES(?,?,?,?,?,?,?,?)', ownerType, ownerId, tree.treeVersion ?? null, tree.classId ?? null, tree.ascendancy ?? null, J(tree.nodes ?? []), tree.url ?? null, tree.notes ?? null);
+  if (tree) run('INSERT INTO passive_trees(owner_type, owner_id, tree_version, class_id, ascendancy, nodes_json, url, notes, stages_json) VALUES(?,?,?,?,?,?,?,?,?)', ownerType, ownerId, tree.treeVersion ?? null, tree.classId ?? null, tree.ascendancy ?? null, J(tree.nodes ?? []), tree.url ?? null, tree.notes ?? null, tree.stages?.length ? J(tree.stages) : null);
 }
 function loadTree(ownerType: string, ownerId: string): PassiveTree | undefined {
   const r = get('SELECT * FROM passive_trees WHERE owner_type = ? AND owner_id = ?', ownerType, ownerId);
   if (!r) return undefined;
-  return { ...(r.tree_version ? { treeVersion: r.tree_version } : {}), ...(r.class_id ? { classId: r.class_id } : {}), ...(r.ascendancy ? { ascendancy: r.ascendancy } : {}), nodes: P(r.nodes_json, []), ...(r.url ? { url: r.url } : {}), ...(r.notes ? { notes: r.notes } : {}) };
+  return { ...(r.tree_version ? { treeVersion: r.tree_version } : {}), ...(r.class_id ? { classId: r.class_id } : {}), ...(r.ascendancy ? { ascendancy: r.ascendancy } : {}), nodes: P(r.nodes_json, []), ...(r.url ? { url: r.url } : {}), ...(r.notes ? { notes: r.notes } : {}), ...(r.stages_json ? { stages: P(r.stages_json, []) } : {}) };
 }
 
 export function createCharacter(state: CharacterState, opts: { isDemo?: boolean; origin?: string; apiName?: string } = {}): string {

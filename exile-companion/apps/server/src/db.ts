@@ -56,7 +56,7 @@ CREATE TABLE IF NOT EXISTS support_gems (
 );
 CREATE TABLE IF NOT EXISTS passive_trees (
   id INTEGER PRIMARY KEY AUTOINCREMENT, owner_type TEXT NOT NULL, owner_id TEXT NOT NULL, tree_version TEXT, class_id TEXT, ascendancy TEXT,
-  nodes_json TEXT NOT NULL DEFAULT '[]', url TEXT, notes TEXT, UNIQUE(owner_type, owner_id)
+  nodes_json TEXT NOT NULL DEFAULT '[]', url TEXT, notes TEXT, stages_json TEXT, UNIQUE(owner_type, owner_id)
 );
 CREATE TABLE IF NOT EXISTS upgrade_recommendations (
   id TEXT PRIMARY KEY, character_id TEXT NOT NULL REFERENCES characters(id) ON DELETE CASCADE, build_id TEXT, slot TEXT NOT NULL, priority TEXT NOT NULL,
@@ -115,6 +115,8 @@ export function openDb(file?: string): DatabaseSync {
   db = new DatabaseSync(target);
   db.exec('PRAGMA journal_mode = WAL; PRAGMA foreign_keys = ON;');
   db.exec(SCHEMA);
+  // Spalten, die nach der ersten Fassung dazukamen (bestehende Datenbanken behalten ihre Daten).
+  if (!(db.prepare('PRAGMA table_info(passive_trees)').all() as { name: string }[]).some((c) => c.name === 'stages_json')) db.exec('ALTER TABLE passive_trees ADD COLUMN stages_json TEXT');
   return db;
 }
 

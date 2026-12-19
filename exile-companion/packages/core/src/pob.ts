@@ -170,12 +170,16 @@ export function importPob(codeOrXml: string, gd: GameData): PobImport {
   const spec = specs[Number(treeNode.activeSpec ?? 1) - 1] ?? specs[0];
   let tree: PassiveTree | undefined;
   if (spec) {
-    const nodes = String(spec.nodes ?? '').split(',').map((n) => Number(n)).filter((n) => Number.isFinite(n) && n > 0);
+    const nodesOf = (sp: any) => String(sp.nodes ?? '').split(',').map((n) => Number(n)).filter((n) => Number.isFinite(n) && n > 0);
+    const nodes = nodesOf(spec);
+    // Mehrere Bäume im Build (z. B. Stufen eines Guides) bleiben als Abschnitte erhalten.
+    const stages = specs.length > 1 ? specs.map((sp, i) => ({ title: String(sp.title ?? '').trim() || `Baum ${i + 1}`, nodes: nodesOf(sp) })).filter((st) => st.nodes.length) : undefined;
     tree = {
       treeVersion: spec.treeVersion ? String(spec.treeVersion) : undefined,
       classId: spec.classId !== undefined ? String(spec.classId) : undefined,
       ascendancy: build.ascendClassName && build.ascendClassName !== 'None' ? String(build.ascendClassName) : undefined,
       nodes,
+      stages: stages && stages.length > 1 ? stages : undefined,
       url: typeof spec.URL === 'string' ? spec.URL.trim() : spec.URL?.['#text']?.trim(),
     };
   }

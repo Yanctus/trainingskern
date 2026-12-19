@@ -5,4 +5,5 @@ export function loadRawGameData(): {
   gems: any[];
   tradeStats: any[];
   uniques: any[];
+  tree: any;
 };

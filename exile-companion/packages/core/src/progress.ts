@@ -197,10 +197,14 @@ export function buildProgress(state: CharacterState, target: TargetBuild | undef
     const tn = target?.tree?.nodes ?? [];
     const cn = new Set(state.tree?.nodes ?? []);
     if (tn.length && cn.size) {
+      // Ein Kriterium je Abschnitt des Ziel-Baums (mehrere PoB-Specs) – gezählt werden Abschnitte, keine Prozentwerte.
+      const stages = target!.tree!.stages?.length ? target!.tree!.stages : [{ title: 'Ziel-Baum', nodes: tn }];
+      const criteria: Criterion[] = stages.map((st) => {
+        const hit = st.nodes.filter((n) => cn.has(n)).length;
+        return { label: `Passive Tree: ${st.title}`, met: hit === st.nodes.length, detail: `${hit} von ${st.nodes.length} Punkten vergeben.` };
+      });
       const hit = tn.filter((n) => cn.has(n)).length;
-      const c = category('tree', 'Passive Tree', [], `${hit} von ${tn.length} Knoten des Ziel-Baums sind vergeben.`);
-      c.met = hit; c.total = tn.length; c.status = hit === tn.length ? 'complete' : hit === 0 ? 'open' : 'partial';
-      cats.push(c);
+      cats.push(category('tree', 'Passive Tree', criteria, `${hit} von ${tn.length} Punkten des Ziel-Baums sind vergeben.`));
     } else {
       cats.push(category('tree', 'Passive Tree', [], tn.length ? 'Nicht bewertbar: Der aktuelle Passivbaum ist nicht hinterlegt (Import über PoB oder API).' : 'Nicht bewertbar: Im Ziel-Build ist kein Passivbaum hinterlegt.'));
     }
@@ -250,7 +254,7 @@ export function buildTodos(state: CharacterState, target: TargetBuild | undefine
   if (target?.tree?.nodes.length && state.tree?.nodes.length) {
     const have = new Set(state.tree.nodes);
     const missing = target.tree.nodes.filter((n) => !have.has(n)).length;
-    if (missing) todos.push({ id: 'tree', priority: 'low', area: 'tree', title: `${missing} Knoten des Ziel-Passivbaums vergeben`, detail: 'Die Reihenfolge wird nicht bewertet.', link: '/ziel-build' });
+    if (missing) todos.push({ id: 'tree', priority: 'low', area: 'tree', title: `${missing} ${missing === 1 ? 'Punkt' : 'Punkte'} im Passive Tree vergeben`, detail: 'Welche Punkte fehlen, zeigt der Vergleich mit dem Ziel-Build.', link: '/ziel-build' });
   }
   const order = { critical: 0, high: 1, medium: 2, low: 3 } as const;
   return todos.sort((a, b) => order[a.priority] - order[b.priority]);

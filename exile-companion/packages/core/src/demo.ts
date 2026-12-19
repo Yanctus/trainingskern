@@ -159,6 +159,17 @@ const DEMO_STATS: Partial<Record<CoreStat, number>> = {
   str: 38, dex: 62, int: 173, fireRes: 91, coldRes: 68, lightningRes: 51, chaosRes: 12,
 };
 
+/**
+ * Erfundener Passive Tree für die Demo (Sorceress/Stormweaver, Baumversion 1_0): jeweils die dem Start nächstgelegenen
+ * größeren Knoten samt Weg – erzeugt aus den Baumdaten, keine Build-Empfehlung. Der Charakter hat einen Punkt abseits des Ziels.
+ */
+export const DEMO_TREE = {
+  version: '1_0',
+  current: [4739, 18845, 1755, 41965, 51184, 3242, 59636, 13769, 2254, 4748, 17973, 14666, 9642, 517, 61027, 29502, 36302, 22290, 32404, 5501, 22314, 22821, 3823, 45522, 64046, 51968, 51335, 15618, 57710, 58090, 34367, 48774, 21540, 27658, 13542, 4456, 4776, 14363, 61338, 32427, 62844, 18086, 42127, 41573, 24655, 34058, 36286, 14033, 34553, 41130, 8397, 31644, 8349, 56564, 42077, 40783, 15358, 10320, 41905, 12488, 49189, 55807],
+  early: [4739, 18845, 1755, 41965, 51184, 3242, 59636, 13769, 2254, 4748, 17973, 14666, 9642, 517, 61027, 29502, 36302, 22290, 32404, 5501, 22314, 22821, 3823, 45522, 64046, 51968, 51335, 15618, 57710, 58090, 34367, 48774, 21540, 27658, 13542, 4456, 4776, 14363, 61338, 32427, 62844, 18086, 42127, 41573, 24655, 34058, 36286, 14033, 34553, 41130, 8397, 31644, 8349, 56564, 42077, 40783, 15358, 10320, 41905, 14548, 59541, 3443, 55180, 28544, 8483, 34520, 23738, 24035, 60741, 33922, 12488, 49189, 13673, 61985],
+  endgame: [4739, 18845, 1755, 41965, 51184, 3242, 59636, 13769, 2254, 4748, 17973, 14666, 9642, 517, 61027, 29502, 36302, 22290, 32404, 5501, 22314, 22821, 3823, 45522, 64046, 51968, 51335, 15618, 57710, 58090, 34367, 48774, 21540, 27658, 13542, 4456, 4776, 14363, 61338, 32427, 62844, 18086, 42127, 41573, 24655, 34058, 36286, 14033, 34553, 41130, 8397, 31644, 8349, 56564, 42077, 40783, 15358, 10320, 41905, 14548, 59541, 3443, 55180, 28544, 8483, 34520, 23738, 24035, 60741, 33922, 45530, 17394, 49088, 63009, 37593, 46124, 63739, 11672, 48030, 62436, 3215, 41372, 6715, 116, 58115, 52241, 94, 65393, 2732, 16790, 17711, 46989, 33180, 60269, 47155, 35896, 17672, 11230, 47754, 23455, 49740, 55847, 55668, 29240, 57513, 10881, 33112, 11838, 31977, 4828, 19044, 12488, 49189, 13673, 61985, 29398, 18849, 44484, 42522],
+};
+
 export function buildDemoCharacter(gd: GameData, rules: GameRules): CharacterState {
   const items: Item[] = DEMO_ITEM_TEXTS.map((d) => {
     const it = parseItemText(d.text, gd, 'demo');
@@ -188,7 +199,7 @@ export function buildDemoCharacter(gd: GameData, rules: GameRules): CharacterSta
       sk('Mana Remnants', 15, []),
       sk('Blink', 14, [], { enabled: false, note: 'Derzeit deaktiviert – Spirit reicht nicht.' }),
     ],
-    tree: { treeVersion: undefined, nodes: [], notes: 'Im Demo-Charakter ist kein Passivbaum hinterlegt.' },
+    tree: { treeVersion: DEMO_TREE.version, nodes: DEMO_TREE.current, notes: 'Erfundene Punkteverteilung für die Demo.' },
   };
 }
 
@@ -225,6 +236,7 @@ export function buildDemoTarget(gd: GameData, rules: GameRules): TargetBuild {
       sk('Archmage', 20, []),
       sk('Mana Remnants', 20, []),
     ],
+    tree: { treeVersion: DEMO_TREE.version, nodes: DEMO_TREE.endgame, stages: [{ title: 'Bis Level 72', nodes: DEMO_TREE.early }, { title: 'Endgame', nodes: DEMO_TREE.endgame }] },
     notes: 'Frei erfundenes Demo-Ziel. Es zeigt, wie Soll/Ist-Vergleiche arbeiten – es ist keine Build-Empfehlung.',
   };
 }

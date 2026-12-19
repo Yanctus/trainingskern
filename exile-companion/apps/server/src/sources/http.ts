@@ -90,6 +90,9 @@ export function registerDataSources(gamedataMeta: any) {
   S({ key: 'poe-ninja', name: 'poe.ninja Economy API', kind: 'online', docsUrl: 'https://poe.ninja/docs/api',
     description: 'Wechselkurse der Currency für die Seite „Budget“. Abruf höchstens alle 30 Minuten, Ergebnis wird zwischengespeichert. In den Einstellungen aktivierbar.',
     verification: 'Abruf und Antwortformat der Currency-Übersicht wurden am 19.12.2026 für die Liga „Conquerors of Wraeclast“ live geprüft. Jede Antwort wird weiterhin validiert; passt sie nicht zum erwarteten Format, werden keine Kurse übernommen.' });
+  S({ key: 'build-sites', name: 'Build-Links (poe.ninja, pobb.in, Maxroll …)', kind: 'online', docsUrl: 'https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/blob/dev/src/Modules/BuildSiteTools.lua',
+    description: 'Fügst du einen Build-Link ein, holt die App den Path-of-Building-Code unter der Adresse, die auch Path of Building bei „Import from website“ nutzt. Ein Abruf je Link, zehn Minuten zwischengespeichert. Guide-Seiten ohne solche Adresse (z. B. Mobalytics) werden nie abgerufen.',
+    verification: 'Die Adressen stammen aus dem Quellcode von Path of Building PoE2. Ein Live-Abruf bei poe.ninja wurde am 19.12.2026 mit einer Bot-Prüfung beantwortet und nicht umgangen; die App bietet dann an, den Code selbst im Browser zu öffnen. Die übrigen Seiten sind nicht live geprüft.' });
   S({ key: 'trade-site', name: 'Offizielle Handelsseite (Deep-Link)', kind: 'browser', status: 'ok', docsUrl: 'https://www.pathofexile.com/trade2',
     description: 'Die App ruft keine Angebote ab. Sie bereitet Filter vor und öffnet auf Wunsch die Handelsseite in deinem Browser.',
     verification: 'Für vorbefüllte Links gibt es kein offiziell dokumentiertes Format; sie wurden nicht live geprüft. Zwei Formate aus Open-Source-Werkzeugen sind wählbar und standardmäßig ausgeschaltet; die Filter werden immer vollständig zum manuellen Übertragen angezeigt.' });

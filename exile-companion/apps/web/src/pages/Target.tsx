@@ -1,14 +1,15 @@
 // Ziel-Build: Builds verwalten (Import, Referenz-Link, von Hand), bearbeiten und je Slot mit der Ausrüstung vergleichen.
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { BookOpenText, Check, ImagePlus, Plus, Save, Trash2, X } from 'lucide-react';
+import { BookOpenText, Check, ExternalLink, ImagePlus, Plus, Save, Trash2, X } from 'lucide-react';
 import type * as C from '@exile/core';
+import { resolveBuildLink } from '@exile/core/buildLinks';
 import { api, transport, useAct, useAnalysis, type Analysis, type SlotComparison } from '../api.ts';
 import { useApp } from '../App.tsx';
 import { Badge, Button, Confirm, Delta, Dialog, Empty, Note, NumField, Page, Panel, Prov, Query, SelectField, Tabs, TextArea, TextField, fmt, fmtDate, useRun, useToast } from '../ui.tsx';
 import { DeltaTable, LinkBtn, itemTitle } from '../game.tsx';
 import { ProgressList } from './Dashboard.tsx';
-import { ScreenshotUpload } from './Import.tsx';
+import { ScreenshotUpload, type BuildLinkRef } from './Import.tsx';
 
 const STATUS: Record<string, { label: string; tone?: 'up' | 'warn' | 'down' }> = { match: { label: 'Ziel erreicht', tone: 'up' }, partial: { label: 'Teilweise', tone: 'warn' }, different: { label: 'Weicht ab', tone: 'down' }, missing: { label: 'Slot leer', tone: 'down' }, 'no-target': { label: 'Kein Ziel hinterlegt' } };
 const SOURCE: Record<string, string> = { pob: 'Path of Building', link: 'Referenz-Link', manual: 'Manuell', screenshot: 'Screenshot', guide: 'Aus Guide' };
@@ -144,7 +145,7 @@ function GuideDialog({ aiReady, onClose, onDraft }: { aiReady: boolean; onClose:
   const [content, setContent] = useState('');
   const [text, setText] = useState('');
   const [shots, setShots] = useState<File[]>([]);
-  const [result, setResult] = useState<{ buildId?: string; warnings: string[]; message?: string } | null>(null);
+  const [result, setResult] = useState<{ buildId?: string; warnings: string[]; message?: string; link?: BuildLinkRef; via?: { site: string } } | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
   const run = useRun();
   const toast = useToast();
@@ -153,15 +154,16 @@ function GuideDialog({ aiReady, onClose, onDraft }: { aiReady: boolean; onClose:
   const slug = /^https?:\/\//i.test(link.trim()) ? (link.trim().split(/[?#]/)[0]!.split('/').filter(Boolean).pop() ?? '') : '';
   const suggested = /[a-z]/i.test(slug) && !slug.includes('.') ? slug.replace(/%[0-9a-f]{2}/gi, ' ').split(/[-_]+/).filter(Boolean).map((w) => w[0]!.toUpperCase() + w.slice(1)).join(' ').slice(0, 80) : '';
   const buildName = name.trim() || suggested || undefined;
+  const buildLink = content.trim() ? null : resolveBuildLink(link);
   const linkError = link.trim() && !/^https?:\/\/\S+$/i.test(link.trim()) ? 'Bitte eine vollständige Adresse eintragen (https://…).' : null;
-  const imp = useAct(() => api(`/characters/${characterId}/builds/import`, { body: { content: content.trim() || link.trim(), name: buildName, sourceRef: content.trim() ? ref : undefined } }), { onDone: (r) => { setResult(r); if (r.buildId) toast(content.trim() ? 'Ziel-Build importiert.' : 'Link als Referenz gespeichert.'); if (r.buildId && !r.warnings.length) onClose(); } });
+  const imp = useAct(() => api(`/characters/${characterId}/builds/import`, { body: { content: content.trim() || link.trim(), name: buildName, sourceRef: content.trim() ? ref : undefined } }), { onDone: (r) => { setResult(r); if (r.buildId) toast(r.via ? `Ziel-Build von ${r.via.site} importiert.` : content.trim() ? 'Ziel-Build importiert.' : 'Link als Referenz gespeichert.'); if (r.buildId && !r.warnings.length) onClose(); } });
   const draft = useAct(async (useAi: boolean) => {
     if (shots.some((f) => f.size > 8 * 1024 * 1024)) throw new Error('Ein Bild ist größer als 8 MB.');
     const images = useAi && way === 'shots' ? await Promise.all(shots.map(async (f) => ({ mime: f.type, dataBase64: await toBase64(f) }))) : [];
     return api<Draft>(`/characters/${characterId}/builds/draft`, { body: { text: way === 'shots' ? '' : text, name: buildName, sourceRef: ref, useAi, images } });
   }, { refresh: 'none', onDone: onDraft });
   const steps: Record<GuideWay, string[]> = {
-    pob: ['Suche im Guide nach einem Knopf oder Link wie „Path of Building“, „PoB“ oder „Export“.', 'Kopiere den Code (eine lange Zeichenkette) oder den PoB-Link-Inhalt.', 'Füge ihn unten ein. Das ist der genaueste Weg: Items, Skills, Werte und Passive Tree kommen vollständig mit. „Importieren“ speichert den Ziel-Build sofort und macht ihn zum aktiven Ziel.'],
+    pob: ['Suche im Guide nach einem Knopf oder Link wie „Path of Building“, „PoB“ oder „Export“.', 'Kopiere den Code (eine lange Zeichenkette) oder den Build-Link dahinter, zum Beispiel poe.ninja/poe2/pob/….', 'Füge ihn unten ein. Das ist der genaueste Weg: Items, Skills, Werte und Passive Tree kommen vollständig mit. „Importieren“ speichert den Ziel-Build sofort und macht ihn zum aktiven Ziel.'],
     text: ['Markiere im Guide die Abschnitte zu Ausrüstung und Skills und kopiere sie (Strg+C).', 'Füge den Text unten ein – am besten eine Zeile je Slot, Item, Modifikator oder Skill.', 'Die App gleicht jede Zeile mit den Spieldaten ab und öffnet einen Entwurf, den du prüfst und speicherst.'],
     shots: ['Mache Screenshots der Guide-Abschnitte zu Ausrüstung und Skills (höchstens drei Bilder).', 'Claude liest sie aus; die App prüft alle Namen gegen die Spieldaten.', 'Du erhältst einen Entwurf, den du prüfst und speicherst. Nichts wird ungeprüft übernommen.'],
   };
@@ -170,20 +172,20 @@ function GuideDialog({ aiReady, onClose, onDraft }: { aiReady: boolean; onClose:
     <Dialog open onClose={onClose} title="Ziel-Build aus einem Guide übernehmen" wide
       footer={<>
         <Button onClick={onClose}>{result?.buildId ? 'Schließen' : 'Abbrechen'}</Button>
-        {way === 'pob' && <Button variant="primary" busy={imp.isPending} disabled={busy || !!linkError || !(content.trim() || link.trim()) || !!result?.buildId} onClick={() => run(imp.mutateAsync())}>{content.trim() ? 'Importieren' : 'Nur Link als Referenz speichern'}</Button>}
+        {way === 'pob' && <Button variant="primary" busy={imp.isPending} disabled={busy || !!linkError || !(content.trim() || link.trim()) || !!result?.buildId} onClick={() => run(imp.mutateAsync())}>{content.trim() || buildLink ? 'Importieren' : 'Nur Link als Referenz speichern'}</Button>}
         {way === 'text' && aiReady && <Button busy={draft.isPending && draft.variables === true} disabled={busy || !!linkError || !text.trim()} onClick={() => run(draft.mutateAsync(true))}>Mit Claude auslesen</Button>}
         {way === 'text' && <Button variant="primary" busy={draft.isPending && draft.variables === false} disabled={busy || !!linkError || !text.trim()} onClick={() => run(draft.mutateAsync(false))}>Entwurf erstellen</Button>}
         {way === 'shots' && <Button variant="primary" busy={draft.isPending} disabled={busy || !!linkError || !shots.length || !aiReady} onClick={() => run(draft.mutateAsync(true))}>Mit Claude auslesen</Button>}
       </>}>
       <div className="stack">
-        <Note>Exile Companion ruft keine Guide-Seiten ab – auch nicht, wenn du einen Link einträgst. Du bringst den Inhalt selbst mit; der Link bleibt als Referenz am Build.</Note>
+        <Note>Build-Links von poe.ninja, pobb.in oder Maxroll löst die App auf: Sie holt den Code über die Adresse, die auch Path of Building nutzt. Guide-Seiten wie Mobalytics ruft sie nicht ab – dort bringst du den Inhalt selbst mit, der Link bleibt als Referenz am Build.</Note>
         <div className="form-grid wide">
-          <TextField label="Link zum Guide (optional)" value={link} onChange={(v) => { setLink(v); setResult(null); }} placeholder="https://…" error={linkError} hint="Wird nur gespeichert, nie abgerufen." />
+          <TextField label="Link zum Guide (optional)" value={link} onChange={(v) => { setLink(v); setResult(null); }} placeholder="https://…" error={linkError} hint={buildLink ? `Build-Link von ${buildLink.site} erkannt – „Importieren“ holt den Code dahinter.` : 'Guide-Seiten werden nur als Referenz gespeichert, nie abgerufen.'} />
           <TextField label="Name des Ziel-Builds (optional)" value={name} onChange={setName} placeholder={suggested || undefined} hint={suggested && !name.trim() ? 'Vorschlag aus dem Link – du kannst ihn überschreiben.' : undefined} />
         </div>
         <Tabs label="Woher der Inhalt kommt" value={way} onChange={(w) => { setWay(w); setResult(null); }} tabs={[{ id: 'pob', label: 'PoB-Code aus dem Guide' }, { id: 'text', label: 'Text aus dem Guide' }, { id: 'shots', label: 'Screenshots' }]} />
         <ol className="howto">{steps[way].map((t, i) => <li key={i}><span className="step-mark" aria-hidden>{i + 1}</span><span>{t}</span></li>)}</ol>
-        {way === 'pob' && <TextArea label="Path-of-Building-Code oder PoB-XML" mono rows={6} value={content} onChange={(v) => { setContent(v); setResult(null); }} hint="Bietet der Guide keinen PoB-Code an, nimm den Reiter „Text aus dem Guide“." />}
+        {way === 'pob' && <TextArea label="Path-of-Building-Code, Build-Link oder PoB-XML" mono rows={6} value={content} onChange={(v) => { setContent(v); setResult(null); }} hint="Bietet der Guide keinen PoB-Code an, nimm den Reiter „Text aus dem Guide“." />}
         {way === 'text' && <TextArea label="Kopierter Text aus dem Guide" mono rows={10} value={text} onChange={setText} placeholder={'Helmet\nSkycrown Tiara\n+90 to maximum Life\n+35% to Lightning Resistance\n\nArc - Elemental Focus - Controlled Destruction\n\nMaximum Life: 2,400'} hint={aiReady ? '„Entwurf erstellen“ arbeitet nach festen Regeln und ohne Claude. „Mit Claude auslesen“ kommt auch mit Fließtext zurecht.' : 'Die App erkennt Slots, Unique-Namen, Basistypen, Modifikatoren, Skill- und Support-Gems. Fließtext bleibt unberührt und wird dir als „nicht zugeordnet“ gezeigt.'} />}
         {way === 'shots' && (
           aiReady ? (
@@ -195,6 +197,7 @@ function GuideDialog({ aiReady, onClose, onDraft }: { aiReady: boolean; onClose:
           ) : <Note tone="warn">Screenshots lassen sich nur mit Claude auslesen{transport.local ? ', und Claude ist in dieser Ansicht gerade nicht verfügbar' : ' – hinterlege dazu einen API-Schlüssel unter Einstellungen → KI-Assistent'}. Ohne Claude funktioniert der Reiter „Text aus dem Guide“.</Note>
         )}
         {result?.message && <Note tone="warn">{result.message}</Note>}
+        {result?.link && <div className="row tight"><a className="btn" href={result.link.rawUrl} target="_blank" rel="noreferrer noopener"><ExternalLink />Code bei {result.link.site} öffnen</a><span className="xs faint en">{result.link.rawUrl}</span></div>}
         {result?.buildId && <Note tone="ok">Ziel-Build gespeichert und aktiviert.</Note>}
         {result?.warnings.map((w, i) => <Note key={i} tone="warn">{w}</Note>)}
       </div>

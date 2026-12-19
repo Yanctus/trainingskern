@@ -323,3 +323,91 @@ Play it fast and stay mobile.`;
     expect(d.build.items.every((i) => i.mods.every((m) => m.text !== 'Play it fast and stay mobile.'))).toBe(true);
   });
 });
+
+describe('Passive Tree', () => {
+  // Kleiner Baum: Start 1 – 2 – 3(Notable) und 2 – 4 – 5(Keystone); 9 ist nicht verbunden; 20/21 gehören zur Ascendancy.
+  const data: C.TreeData = {
+    version: 'test', bounds: { minX: 0, minY: 0, maxX: 10, maxY: 10 },
+    classes: [{ name: 'Sorceress', start: 1, ascendancies: [{ name: 'Stormweaver', start: 20 }] }],
+    nodes: [
+      { id: 1, x: 0, y: 0, kind: 'classStart', name: 'Start', stats: [], out: [2, 20], classes: ['Sorceress'] },
+      { id: 2, x: 1, y: 0, kind: 'small', name: 'A', stats: ['+5 to Intelligence'], out: [3, 4] },
+      { id: 3, x: 2, y: 0, kind: 'notable', name: 'Big', stats: [], out: [] },
+      { id: 4, x: 1, y: 1, kind: 'small', name: 'B', stats: [], out: [5] },
+      { id: 5, x: 1, y: 2, kind: 'keystone', name: 'Key', stats: [], out: [] },
+      { id: 9, x: 9, y: 9, kind: 'small', name: 'Far', stats: [], out: [] },
+      { id: 20, x: 5, y: 5, kind: 'ascStart', name: 'Stormweaver', stats: [], out: [21], asc: 'Stormweaver' },
+      { id: 21, x: 5, y: 6, kind: 'notable', name: 'Asc', stats: [], out: [], asc: 'Stormweaver' },
+    ],
+  };
+  const ix = C.indexTree(data);
+
+  it('liefert die nächsten Punkte in vergebbarer Reihenfolge, das nächste größere Ziel zuerst', () => {
+    const plan = C.passivePlan(ix, [], [{ title: 'Ziel', nodes: [2, 3, 4, 5, 21] }], { className: 'Sorceress', ascendancy: 'Stormweaver' });
+    expect(plan.stageIndex).toBe(0);
+    expect(plan.stages[0]).toMatchObject({ total: 5, allocated: 0, missing: 5 });
+    expect(plan.next.map((s) => s.id)).toEqual([21, 2, 3, 4, 5]);
+    expect(plan.next[1]!.goal?.name).toBe('Big');
+    expect(plan.next.every((s) => s.connected)).toBe(true);
+    // Jeder Schritt grenzt an einen bereits vergebenen Punkt oder Startknoten.
+    const have = new Set([1, 20]);
+    for (const s of plan.next) { expect((ix.adj.get(s.id) ?? []).some((o) => have.has(o))).toBe(true); have.add(s.id); }
+  });
+
+  it('wählt den ersten offenen Abschnitt, zählt Abweichungen und rät nichts bei unverbundenen oder unbekannten Punkten', () => {
+    const stages = [{ title: 'Früh', nodes: [2, 3] }, { title: 'Endgame', nodes: [2, 3, 9, 777] }];
+    const plan = C.passivePlan(ix, [2, 3, 4], stages, { className: 'Sorceress' });
+    expect(plan.stageIndex).toBe(1);
+    expect(plan.stages.map((s) => s.missing)).toEqual([0, 1]);
+    expect(plan.next).toHaveLength(1);
+    expect(plan.next[0]).toMatchObject({ id: 9, connected: false });
+    expect(plan.extra).toEqual([4]);
+    expect(plan.unknown).toBe(1);
+    expect(plan.notes.join(' ')).toMatch(/anderen Patch/);
+    expect(C.passivePlan(ix, [2, 3], [{ title: 'Früh', nodes: [2, 3] }]).stageIndex).toBe(-1);
+  });
+
+  it('übernimmt mehrere Bäume eines PoB-Builds als Abschnitte', () => {
+    const xml = `<?xml version="1.0" encoding="UTF-8"?><PathOfBuilding2><Build level="40" className="Sorceress" ascendClassName="Stormweaver"></Build>
+<Tree activeSpec="2"><Spec title="Level 20" treeVersion="1_0" nodes="2,3"></Spec><Spec title="Endgame" treeVersion="1_0" nodes="2,3,4,5"></Spec></Tree></PathOfBuilding2>`;
+    const tree = C.importPob(xml, gd).character.tree;
+    expect(tree?.nodes).toEqual([2, 3, 4, 5]);
+    expect(tree?.stages?.map((s) => s.title)).toEqual(['Level 20', 'Endgame']);
+    expect(C.stagesOf(tree)).toHaveLength(2);
+  });
+});
+
+describe('Build-Links und echter Passive Tree', () => {
+  it('löst Build-Links zu den Code-Adressen auf, die Path of Building nutzt – und nichts anderes', () => {
+    expect(C.resolveBuildLink('https://poe.ninja/poe2/pob/2ef32')).toMatchObject({ site: 'poe.ninja', id: '2ef32', rawUrl: 'https://poe.ninja/poe2/pob/raw/2ef32' });
+    expect(C.resolveBuildLink('poe.ninja/poe2/pob/2ef32/')?.rawUrl).toBe('https://poe.ninja/poe2/pob/raw/2ef32');
+    expect(C.resolveBuildLink('pob2://poeninja/2ef32')?.rawUrl).toBe('https://poe.ninja/poe2/pob/raw/2ef32');
+    expect(C.resolveBuildLink('https://pobb.in/AbC_12-x')?.rawUrl).toBe('https://pobb.in/pob/AbC_12-x');
+    expect(C.resolveBuildLink('https://maxroll.gg/poe2/pob/ab12cd')?.rawUrl).toBe('https://maxroll.gg/poe2/api/pob/ab12cd');
+    expect(C.resolveBuildLink('https://mobalytics.gg/poe-2/builds/phylaris-duelist-swords')).toBeNull();
+    expect(C.resolveBuildLink('https://poe.ninja/poe2/builds/char/foo')).toBeNull();
+    expect(C.resolveBuildLink('https://poe.ninja/poe2/pob/../../etc')).toBeNull();
+    expect(C.resolveBuildLink('https://evil.example/poe.ninja/poe2/pob/2ef32')).toBeNull();
+    expect(C.resolveBuildLink('text mit https://poe.ninja/poe2/pob/2ef32 darin')).toBeNull();
+  });
+
+  it('plant den Demo-Baum auf den echten Baumdaten: gültige Reihenfolge, Abschnitte, Abweichung', async () => {
+    const { loadRawGameData } = await import('@exile/gamedata');
+    const ix = C.indexTree(loadRawGameData().tree as C.TreeData);
+    expect(ix.data.nodes.length).toBeGreaterThan(4000);
+    const stages = [{ title: 'Bis Level 72', nodes: C.DEMO_TREE.early }, { title: 'Endgame', nodes: C.DEMO_TREE.endgame }];
+    const who = { className: 'Sorceress', ascendancy: 'Stormweaver' };
+    const plan = C.passivePlan(ix, C.DEMO_TREE.current, stages, who);
+    expect(plan.unknown).toBe(0);
+    expect(plan.stageIndex).toBe(0);
+    expect(plan.extra).toHaveLength(1);
+    expect(plan.next.length).toBe(plan.stages[0]!.missing);
+    expect(plan.next.every((s) => s.connected)).toBe(true);
+    const cls = ix.data.classes.find((c) => c.name === 'Sorceress')!;
+    const have = new Set<number>([...C.DEMO_TREE.current, cls.start!, cls.ascendancies.find((a) => a.name === 'Stormweaver')!.start!]);
+    for (const s of plan.next) { expect((ix.adj.get(s.id) ?? []).some((o) => have.has(o))).toBe(true); have.add(s.id); }
+    // Nach dem ersten Abschnitt folgt der zweite.
+    const later = C.passivePlan(ix, [...C.DEMO_TREE.current, ...C.DEMO_TREE.early], stages, who);
+    expect(later.stageIndex).toBe(1);
+  });
+});

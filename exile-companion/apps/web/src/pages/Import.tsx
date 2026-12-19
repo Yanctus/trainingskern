@@ -1,14 +1,16 @@
 // Import: Text/Datei einfügen, prüfen (mit erkannter Änderung), dann übernehmen. Dazu offizielle API und Screenshots.
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { FileUp, ImageUp, RefreshCw } from 'lucide-react';
+import { ExternalLink, FileUp, ImageUp, RefreshCw } from 'lucide-react';
 import { transport } from '../api.ts';
 import type * as C from '@exile/core';
 import { api, useAct, type Bootstrap } from '../api.ts';
 import { Badge, Button, ErrorNote, Note, Panel, Segmented, Tabs, TextArea, fmtDate, useRun } from '../ui.tsx';
 import { ItemSheet } from '../game.tsx';
 
-interface ImportResult { kind: string; kindLabel: string; warnings: string[]; character?: C.CharacterState; items?: { item: C.Item; slot?: string }[]; diff?: C.StateDiff; applied: boolean; characterId?: string; message?: string; fetchedAt?: string; fromCache?: boolean; stale?: boolean }
+interface ImportResult { kind: string; kindLabel: string; warnings: string[]; character?: C.CharacterState; items?: { item: C.Item; slot?: string }[]; diff?: C.StateDiff; applied: boolean; characterId?: string; message?: string; fetchedAt?: string; fromCache?: boolean; stale?: boolean; link?: BuildLinkRef; via?: { site: string; pageUrl: string; fetchedAt: string; fromCache: boolean } }
+/** Build-Link, dessen Code die App nicht holen konnte: `rawUrl` ist die Adresse, unter der die Seite den Code bereitstellt. */
+export interface BuildLinkRef { site: string; pageUrl: string; rawUrl: string }
 
 export function DiffView({ diff }: { diff: C.StateDiff }) {
   if (!diff.hasChanges) return <Note>Keine Änderungen gegenüber dem gespeicherten Stand erkannt.</Note>;
@@ -39,8 +41,9 @@ export function DiffView({ diff }: { diff: C.StateDiff }) {
 function ResultView({ r }: { r: ImportResult }) {
   return (
     <div className="stack">
-      <div className="row tight"><Badge tone="gold">Erkannt: {r.kindLabel}</Badge>{r.fetchedAt && <Badge>API-Stand: {fmtDate(r.fetchedAt)}{r.fromCache ? ' (Cache)' : ''}{r.stale ? ' · veraltet' : ''}</Badge>}</div>
+      <div className="row tight"><Badge tone="gold">Erkannt: {r.kindLabel}</Badge>{r.fetchedAt && <Badge>API-Stand: {fmtDate(r.fetchedAt)}{r.fromCache ? ' (Cache)' : ''}{r.stale ? ' · veraltet' : ''}</Badge>}{r.via && <Badge>Code von {r.via.site}: {fmtDate(r.via.fetchedAt)}{r.via.fromCache ? ' (Cache)' : ''}</Badge>}</div>
       {r.message && <Note tone="warn">{r.message}</Note>}
+      {r.link && <div className="row tight"><a className="btn" href={r.link.rawUrl} target="_blank" rel="noreferrer noopener"><ExternalLink />Code bei {r.link.site} öffnen</a><span className="xs faint en">{r.link.rawUrl}</span></div>}
       {r.warnings.map((w, i) => <Note key={i} tone="warn">{w}</Note>)}
       {r.character && <p className="small">Charakter: <strong>{r.character.name}</strong> · Level {r.character.level} <span className="en" lang="en">{r.character.ascendancy || r.character.className}</span> · {r.character.items.length} Items · {r.character.skills.length} Skills</p>}
       {r.diff && <DiffView diff={r.diff} />}
@@ -84,7 +87,7 @@ export function ImportPanel({ boot, characterId, onDone, initial }: { boot: Boot
   return (
     <div className="stack">
       {characterId && <Segmented label="Ziel des Imports" value={mode} onChange={(m) => { setMode(m); setPreview(null); }} options={[{ value: 'update', label: 'Aktiven Charakter aktualisieren' }, { value: 'new', label: 'Als neuen Charakter anlegen' }]} />}
-      <TextArea label="Daten einfügen" mono rows={9} value={content} onChange={(v) => { setContent(v); setPreview(null); }} placeholder="Path-of-Building-Code, PoB-XML, Item-Text aus dem Spiel (Strg+C, mehrere Items durch Leerzeile getrennt), Charakter-JSON der offiziellen API oder ein Exile-Companion-Export" hint="Das Format wird automatisch erkannt. Build-Links werden nicht abgerufen – kopiere dort den PoB-Code." />
+      <TextArea label="Daten einfügen" mono rows={9} value={content} onChange={(v) => { setContent(v); setPreview(null); }} placeholder="Path-of-Building-Code oder Build-Link (z. B. poe.ninja/poe2/pob/…), PoB-XML, Item-Text aus dem Spiel (Strg+C, mehrere Items durch Leerzeile getrennt), Charakter-JSON der offiziellen API oder ein Exile-Companion-Export" hint="Das Format wird automatisch erkannt. Bei einem Build-Link von poe.ninja, pobb.in oder Maxroll holt die App den Code dahinter. Guide-Seiten wie Mobalytics ruft sie nicht ab." />
       <div className="row tight">
         <input ref={fileRef} type="file" accept=".json,.xml,.txt,application/json,text/plain,text/xml" hidden onChange={(e) => { readFile(e.target.files?.[0]); e.target.value = ''; }} />
         <Button icon={<FileUp />} onClick={() => fileRef.current?.click()}>Datei wählen (JSON, XML, TXT)</Button>
@@ -100,7 +103,7 @@ export function ImportPanel({ boot, characterId, onDone, initial }: { boot: Boot
 
 type Way = 'pob' | 'items' | 'account' | 'file';
 const WAYS: { id: Way; label: string; steps: string[] }[] = [
-  { id: 'pob', label: 'Code von poe.ninja', steps: ['Öffne deine Charakterseite auf poe.ninja und kopiere dort den PoB-Code. Oder erzeuge ihn in Path of Building (PoE2) unter „Import/Export Build“.', 'Füge den Code unten ein und klicke auf „Prüfen“ – oder drücke irgendwo in der App Strg+V.', 'Du siehst, was erkannt wurde und was sich ändern würde – übernommen werden Ausrüstung, Skills, Werte und Passive Tree. poe.ninja wird dabei nicht abgerufen.'] },
+  { id: 'pob', label: 'Code von poe.ninja', steps: ['Öffne deine Charakterseite auf poe.ninja und kopiere dort den PoB-Code. Oder erzeuge ihn in Path of Building (PoE2) unter „Import/Export Build“.', 'Füge den Code unten ein und klicke auf „Prüfen“ – oder drücke irgendwo in der App Strg+V. Statt des Codes geht auch der Link zum Build (poe.ninja/poe2/pob/…): Die App holt den Code dann über die Adresse, die auch Path of Building nutzt.', 'Du siehst, was erkannt wurde und was sich ändern würde – übernommen werden Ausrüstung, Skills, Werte und Passive Tree. Lehnt die Seite den Abruf ab, bekommst du die Adresse zum Selbst-Öffnen.'] },
   { id: 'items', label: 'Items kopieren', steps: ['Halte im Spiel die Maus über ein Item und drücke Strg+C.', 'Füge den Text unten ein. Mehrere Items trennst du mit einer Leerzeile.', 'Nach „Prüfen“ siehst du je Item den erkannten Slot – erst dann wird gespeichert.'] },
   { id: 'account', label: 'Konto', steps: ['Die offizielle Path-of-Exile-API erlaubt den Zugriff nur über eine bei Grinding Gear Games registrierte Anwendung (OAuth).', 'Trage deine Client-ID unter Einstellungen → Offizielle API ein und melde dich dort bei Path of Exile an.', 'Danach lädst du hier deine Charaktere und aktualisierst sie mit einem Klick. Ein Passwort gibst du nie in der App ein.'] },
   { id: 'file', label: 'Datei', steps: ['Hast du einen Export dieser App oder ein Charakter-JSON der offiziellen API, wähle die Datei unten aus.', 'Das Format wird automatisch erkannt.', 'Nach „Prüfen“ siehst du, was sich gegenüber dem gespeicherten Stand ändern würde.'] },
@@ -108,7 +111,7 @@ const WAYS: { id: Way; label: string; steps: string[] }[] = [
 
 /**
  * „So kommt dein Charakter in die App“: vier Wege, jeder mit seinen Schritten und dem passenden Eingabefeld.
- * Die App liest nichts aus dem Spiel aus und ruft keine fremden Seiten ab – der Charakter kommt über einen dieser Wege.
+ * Die App liest nichts aus dem Spiel aus – der Charakter kommt über einen dieser Wege. Abgerufen wird nur der Code hinter einem Build-Link.
  */
 export function ConnectWays({ boot, characterId, onDone, initial }: { boot: Bootstrap; characterId?: string; onDone?: (characterId: string) => void; initial?: Handover }) {
   const [way, setWay] = useState<Way>(initial ? 'pob' : boot.poe.connected ? 'account' : 'pob');

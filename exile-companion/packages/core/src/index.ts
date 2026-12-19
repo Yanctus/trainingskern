@@ -7,6 +7,8 @@ export * from './stats.ts';
 export * from './skills.ts';
 export * from './pob.ts';
 export * from './guide.ts';
+export * from './tree.ts';
+export * from './buildLinks.ts';
 export * from './apiImport.ts';
 export * from './diff.ts';
 export * from './trade.ts';

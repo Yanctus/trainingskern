@@ -94,18 +94,31 @@ Mit Claude gehen deine Frage und die dafür nötigen Charakterdaten an die Claud
 
 Die App liest nichts aus dem Spiel aus. Unter **Mein Charakter → Verbinden & aktualisieren** (und auf der Startseite) gibt es vier Wege, jeweils mit Schritt-für-Schritt-Anleitung:
 
-1. **Code von poe.ninja** – den PoB-Code von deiner Charakterseite auf poe.ninja oder aus Path of Building („Import/Export Build“) einfügen: Ausrüstung, Skills, Werte und Passive Tree. poe.ninja wird dabei nicht abgerufen.
+1. **Code von poe.ninja** – den PoB-Code von deiner Charakterseite auf poe.ninja oder aus Path of Building („Import/Export Build“) einfügen: Ausrüstung, Skills, Werte und Passive Tree. Statt des Codes geht auch ein **Build-Link** (siehe unten).
 2. **Items kopieren** – im Spiel `Strg`+`C` über einem Item, Text einfügen (mehrere Items durch Leerzeile getrennt).
 3. **Konto** – offizielle Path-of-Exile-API über OAuth. Dafür braucht es eine bei Grinding Gear Games registrierte Client-ID (Einstellungen → Offizielle API); nur in der lokalen Installation, nicht in der Browser-Ausgabe.
 4. **Datei** – App-Export oder Charakter-JSON der offiziellen API.
 
 Vor dem Speichern zeigt „Prüfen“ immer, was sich ändern würde.
 
+### Build-Links
+
+Einige Seiten stellen den Path-of-Building-Code eines Builds unter einer festen Adresse bereit – dieselbe, die Path of Building bei „Import from website“ abruft (`src/Modules/BuildSiteTools.lua`). Fügst du einen solchen Link ein (im Import, im Guide-Dialog oder mit `Strg`+`V` irgendwo in der App), holt die lokale App den Code dahinter:
+
+| Seite | Link | Code-Adresse |
+|---|---|---|
+| poe.ninja | `poe.ninja/poe2/pob/<id>` | `poe.ninja/poe2/pob/raw/<id>` |
+| pobb.in | `pobb.in/<id>` | `pobb.in/pob/<id>` |
+| Maxroll | `maxroll.gg/poe2/pob/<id>` | `maxroll.gg/poe2/api/pob/<id>` |
+| pob.codes, poe2db.tw, Pastebin, Rentry | wie in Path of Building | wie in Path of Building |
+
+Ein Abruf je Link, zehn Minuten zwischengespeichert, höchstens einer alle drei Sekunden je Seite. Antwortet die Seite mit einer Bot-Prüfung oder lehnt sie ab, wird das **nicht umgangen**: Die App zeigt die Code-Adresse zum Selbst-Öffnen im Browser. Die Quelle lässt sich unter Einstellungen → Datenquellen abschalten. In der Browser-Ausgabe (Artifact) sind Abrufe fremder Seiten nicht möglich – dort bleibt nur der Weg über die Code-Adresse.
+
 ### Ziel-Build aus einem Guide übernehmen
 
-Guide-Seiten (Mobalytics, Maxroll und andere) werden **nie abgerufen** – auch nicht, wenn ein Link eingetragen ist. Der Link bleibt als Referenz am Build; den Inhalt bringst du selbst mit (**Ziel-Build → Aus Guide übernehmen**):
+Guide-Seiten ohne feste Code-Adresse (zum Beispiel Mobalytics) werden **nie abgerufen** – auch nicht, wenn ein Link eingetragen ist. Der Link bleibt als Referenz am Build; den Inhalt bringst du selbst mit (**Ziel-Build → Aus Guide übernehmen**):
 
-1. **PoB-Code aus dem Guide** – der genaueste Weg, wenn der Guide einen Path-of-Building-Export anbietet.
+1. **PoB-Code oder Build-Link aus dem Guide** – der genaueste Weg, wenn der Guide einen Path-of-Building-Export oder einen Link zu poe.ninja, pobb.in oder Maxroll anbietet. Enthält der Export mehrere Bäume (etwa je Levelbereich), bleiben sie als Etappen des Passive Tree erhalten.
 2. **Text aus dem Guide** – kopierte Abschnitte zu Ausrüstung und Skills. Ein Regel-Parser (`packages/core/src/guide.ts`) gleicht jede Zeile mit den Spieldaten ab; nicht erkannte Zeilen werden unverändert aufgelistet und nicht geraten.
 3. **Screenshots** – optional mit Claude (falls eingerichtet): transkribiert nur, was im Material steht; Namen werden danach gegen die Spieldaten geprüft.
 
@@ -131,10 +144,11 @@ Daraus folgt:
 
 | Quelle | Nutzung | Prüfstand |
 |---|---|---|
-| Spieldaten aus [Path of Building (PoE2)](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2) | Modifikatoren mit Stufen, Basen, Gems, Trade-Stat-IDs; lokal eingebunden | aus dem Quellcode erzeugt, in Tests geprüft |
+| Spieldaten aus [Path of Building (PoE2)](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2) | Modifikatoren mit Stufen, Basen, Gems, Trade-Stat-IDs, Passive Tree (Knoten, Verbindungen, Klassenstarts); lokal eingebunden | aus dem Quellcode erzeugt, in Tests geprüft |
 | Manuell importierte Daten | Item-Text, PoB-Export, JSON, Screenshots, Handeingabe | immer verfügbar |
 | Offizielle Path-of-Exile-API (OAuth, PKCE) | Charakterliste und Charakterdaten | nach Dokumentation umgesetzt; **nicht live getestet** – setzt eine eigene, bei GGG registrierte Client-ID voraus |
 | poe.ninja Economy API | Wechselkurse der Währungen | standardmäßig aus; Abruf und Antwortformat der Currency-Übersicht am 19.12.2026 live geprüft; jede Antwort wird gegen ein Schema geprüft, sonst wird nichts übernommen |
+| Build-Links (poe.ninja, pobb.in, Maxroll u. a.) | Path-of-Building-Code hinter einem eingefügten Link | Adressen aus Path of Building übernommen; poe.ninja beantwortete den Testabruf am 19.12.2026 mit einer Bot-Prüfung, die nicht umgangen wird (dann Adresse zum Selbst-Öffnen); die übrigen Seiten **nicht live getestet** |
 | Offizielle Handelsseite | Öffnen der Suchseite deiner Liga | vorbefüllte Links sind **nicht offiziell dokumentiert**, nicht live geprüft und deshalb standardmäßig aus; die Filter stehen immer zum Übertragen daneben |
 | Patch Notes / Regeln | Resistenz-Caps, Charm-Slots, Waystones, Tablets, XP-Formel | je Regel ein Beleg-Status: belegt, Drittquelle oder widersprüchlich; in den Einstellungen änderbar |
 | Claude API | Formulierung der Assistenten-Antworten, Screenshot-Auswertung | optional |

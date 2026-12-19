@@ -9,6 +9,7 @@ import { HttpError } from './services.ts';
 import { setSecret, deleteSecret, secretInfo } from './crypto.ts';
 import * as poe from './sources/poeApi.ts';
 import { refreshRates } from './sources/ninja.ts';
+import { fetchBuildCode } from './sources/buildSites.ts';
 import { APP_VERSION } from './sources/http.ts';
 import { AI_SECRET, aiStatus, describeAiError, extractGuide, extractScreenshot } from './assistant/claude.ts';
 import { chat } from './assistant/chat.ts';
@@ -119,9 +120,16 @@ export function createApi(port: number): Router {
   }));
 
   // ---------------------------------------------------------------- Import
-  r.post('/import', h((req) => {
+  r.post('/import', h(async (req) => {
     const b = body(z.object({ content: z.string().min(1).max(4_000_000), mode: z.enum(['new', 'update']), characterId: z.string().optional(), dryRun: z.boolean().default(false), slots: z.record(z.string()).optional() }), req);
     if (b.mode === 'update') need(b.characterId && R.getCharacterMeta(b.characterId), 'Charakter');
+    // Build-Link (poe.ninja, pobb.in, Maxroll …): Code unter der Adresse holen, die auch Path of Building nutzt.
+    const link = C.resolveBuildLink(b.content);
+    if (link) {
+      const got = await fetchBuildCode(link);
+      if (!got.ok) return S.linkFailure(link, got.reason);
+      return { ...S.importContent({ ...(b as any), content: got.code, origin: `link:${link.site}` }), via: { site: link.site, pageUrl: link.pageUrl, fetchedAt: got.fetchedAt, fromCache: got.fromCache } };
+    }
     return S.importContent(b as any);
   }));
   r.post('/items/parse', h((req) => {
@@ -231,9 +239,16 @@ export function createApi(port: number): Router {
     if (b.activate) R.patchCharacterMeta(cid, { activeBuildId: buildId });
     return { buildId };
   }));
-  r.post('/characters/:id/builds/import', h((req) => {
+  r.post('/characters/:id/builds/import', h(async (req) => {
     const b = body(z.object({ content: z.string().min(1).max(4_000_000), name: z.string().max(120).optional(), sourceRef: z.string().max(500).optional() }), req);
-    return S.importTargetBuild(charId(req), b.content, b.name, b.sourceRef);
+    const id = charId(req);
+    const link = C.resolveBuildLink(b.content);
+    if (link) {
+      const got = await fetchBuildCode(link);
+      if (!got.ok) { const f = S.linkFailure(link, got.reason); return { warnings: [], message: f.message, link: f.link }; }
+      return { ...S.importTargetBuild(id, got.code, b.name, b.sourceRef || link.pageUrl), via: { site: link.site, pageUrl: link.pageUrl, fetchedAt: got.fetchedAt, fromCache: got.fromCache } };
+    }
+    return S.importTargetBuild(id, b.content, b.name, b.sourceRef);
   }));
   // Entwurf aus Guide-Material, das der Benutzer selbst kopiert hat. Die Guide-Seite wird nie abgerufen; gespeichert wird erst im Editor.
   r.post('/characters/:id/builds/draft', h(async (req) => {
@@ -358,6 +373,8 @@ export function createApi(port: number): Router {
   }));
 
   // ---------------------------------------------------------------- Spieldaten für die manuelle Eingabe
+  // Passive Tree (Knoten, Lage, Verbindungen) – ändert sich nur mit den Spieldaten.
+  r.get('/gamedata/tree', h(() => S.raw.tree));
   r.get('/gamedata/bases', h((req) => {
     const q = String(req.query.q ?? '').trim().toLowerCase();
     const cat = String(req.query.category ?? '');

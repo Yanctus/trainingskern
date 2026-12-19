@@ -7,6 +7,8 @@ import * as R from './repo.ts';
 
 export const raw = loadRawGameData();
 export const gd = new C.GameData(raw);
+/** Passive Tree mit Nachschlagetabellen (Daten aus Path of Building PoE2). */
+export const tree = C.indexTree(raw.tree as C.TreeData);
 
 export class HttpError extends Error {
   constructor(public status: number, message: string, public details?: unknown) { super(message); }
@@ -66,6 +68,8 @@ export function analysis(characterId: string) {
     target: target ? { id: c.buildId!, build: target } : null,
     builds: R.listBuilds(characterId).map((b) => ({ id: b.id, name: b.build.name, sourceType: b.build.sourceType, updatedAt: b.updatedAt })),
     comparison: target ? C.compareWithTarget(state, target, rules, gd) : [],
+    // Passive Tree: offene Punkte des Ziel-Builds in vergebbarer Reihenfolge (nur wenn der Ziel-Build einen Baum mitbringt).
+    passives: target?.tree && C.stagesOf(target.tree).length ? C.passivePlan(tree, state.tree?.nodes ?? [], C.stagesOf(target.tree), { className: state.className, ascendancy: state.ascendancy }) : null,
     optimizer: { needs: opt.needs, recommendations, skipped: opt.skipped, notes: opt.notes, scoring: C.SCORING_EXPLANATION },
     top3: open.slice(0, 3),
     progress,
@@ -166,6 +170,16 @@ export interface ImportResult {
   applied: boolean;
   characterId?: string;
   message?: string;
+  /** Build-Link, dessen Code nicht geholt werden konnte – der Benutzer kann ihn selbst öffnen und einfügen. */
+  link?: { site: string; pageUrl: string; rawUrl: string };
+  /** Der Inhalt wurde über einen Build-Link geholt. */
+  via?: { site: string; pageUrl: string; fetchedAt: string; fromCache: boolean };
+}
+
+/** Antwort, wenn der Code hinter einem Build-Link nicht geholt werden konnte. */
+export function linkFailure(link: C.BuildLink, reason: string): ImportResult {
+  return { kind: 'link', kindLabel: `Build-Link (${link.site})`, warnings: [], applied: false, link: { site: link.site, pageUrl: link.pageUrl, rawUrl: link.rawUrl },
+    message: `${reason} Öffne die Code-Adresse selbst im Browser, kopiere den gesamten Text und füge ihn hier ein.` };
 }
 const KIND_LABEL: Record<ImportKind, string> = { pob: 'Path of Building Export', 'api-json': 'Charakter-JSON der offiziellen API', 'app-json': 'Exile-Companion-Export', items: 'Item-Text', link: 'Build-Link', unknown: 'Unbekanntes Format' };
 
@@ -207,7 +221,7 @@ export function importContent(input: { content: string; mode: 'new' | 'update'; 
     return { ...base, message: 'Format nicht erkannt. Unterstützt werden: Path-of-Building-Code oder -XML, Item-Text aus dem Spiel (Strg+C), Charakter-JSON der offiziellen API und Exile-Companion-Exporte.' };
   }
   if (kind === 'link') {
-    return { ...base, message: 'Build-Links werden nicht abgerufen: Es gibt dafür keine dokumentierte Schnittstelle, und Seiten werden nicht ausgelesen. Öffne den Link, kopiere dort den Path-of-Building-Code und füge ihn hier ein. Als Referenz kannst du den Link im Ziel-Build hinterlegen.' };
+    return { ...base, message: `Diese Seite stellt keinen Path-of-Building-Code unter einer festen Adresse bereit und wird deshalb nicht abgerufen. Aufgelöst werden Build-Links von ${C.BUILD_LINK_SITES.join(', ')}. Bei Guide-Seiten wie Mobalytics: Kopiere dort den Path-of-Building-Code oder -Link und füge ihn hier ein. Als Referenz kannst du den Link im Ziel-Build hinterlegen.` };
   }
   const prevCtx = input.characterId ? ctx(input.characterId) : undefined;
   if (input.mode === 'update' && !prevCtx) throw new HttpError(400, 'Zum Aktualisieren muss ein Charakter gewählt sein.');
@@ -283,7 +297,7 @@ export function importTargetBuild(characterId: string, content: string, name?: s
   const { kind, json } = detect(content);
   const c = ctx(characterId);
   if (kind === 'link') {
-    const b: TargetBuild = { name: name || 'Referenz-Link', sourceType: 'link', sourceRef: content.trim(), targetStats: {}, items: [], skills: [], notes: 'Nur als Referenz gespeichert – Links werden nicht abgerufen. Für den Vergleich den PoB-Code des Builds importieren oder Zielwerte von Hand eintragen.' };
+    const b: TargetBuild = { name: name || 'Referenz-Link', sourceType: 'link', sourceRef: content.trim(), targetStats: {}, items: [], skills: [], notes: 'Nur als Referenz gespeichert – diese Seite stellt keinen Path-of-Building-Code unter einer festen Adresse bereit und wird nicht abgerufen. Für den Vergleich den PoB-Code oder einen Build-Link (poe.ninja, pobb.in, Maxroll) importieren oder Zielwerte von Hand eintragen.' };
     const id = R.saveBuild(undefined, characterId, b);
     if (!c.meta.activeBuildId) R.patchCharacterMeta(characterId, { activeBuildId: id });
     return { buildId: id, warnings: [b.notes!] };

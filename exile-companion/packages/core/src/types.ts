@@ -217,6 +217,8 @@ export interface PassiveTree {
   classId?: string;
   ascendancy?: string;
   nodes: number[];
+  /** Abschnitte eines Builds mit mehreren Bäumen (PoB-Specs, z. B. „Level 30“, „Endgame“), in der Reihenfolge des Builds. */
+  stages?: { title: string; nodes: number[] }[];
   weaponSet1Nodes?: number[];
   weaponSet2Nodes?: number[];
   url?: string;

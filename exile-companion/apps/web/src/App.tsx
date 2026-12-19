@@ -2,6 +2,7 @@
 import { createContext, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { NavLink, Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import { BookOpen, BookOpenText, ClipboardPaste, CornerDownLeft, FlaskConical, Map, Menu, MessageSquare, Search, X } from 'lucide-react';
+import { resolveBuildLink } from '@exile/core/buildLinks';
 import { api, transport, useAct, useBootstrap, type Bootstrap, type CharacterMeta } from './api.ts';
 import { Badge, Button, Empty, Loading, ErrorNote, PageBoundary, useAsk, useRun, useToast } from './ui.tsx';
 import { NAV, TABBAR } from './nav.tsx';
@@ -153,16 +154,18 @@ export function App() {
     return () => removeEventListener('keydown', onKey);
   }, []);
   // Ein im Spiel kopiertes Item lässt sich überall einfügen (außer in Eingabefeldern) und landet im Item-Vergleich;
-  // ein Path-of-Building-Code öffnet die Änderungsprüfung des Charakters (ohne Charakter: das Anlegen auf der Startseite).
+  // ein Path-of-Building-Code oder Build-Link (poe.ninja, pobb.in …) öffnet die Änderungsprüfung des Charakters (ohne Charakter: das Anlegen auf der Startseite).
   useEffect(() => {
     const onPaste = (e: ClipboardEvent) => {
       const t = e.target as HTMLElement | null;
       if (t && (t.closest('input, textarea, select, [contenteditable="true"]') || t.closest('dialog'))) return;
       const text = e.clipboardData?.getData('text') ?? '';
-      if (looksLikePob(text)) {
+      const link = resolveBuildLink(text);
+      if (link || looksLikePob(text)) {
         e.preventDefault();
+        const what = link ? `Build-Link von ${link.site}` : 'Path-of-Building-Code';
         nav(hasCharacter ? '/charakter' : '/', { state: { importText: text.trim() } });
-        toast(hasCharacter ? 'Path-of-Building-Code erkannt – prüfe die Änderungen, dann übernehmen.' : 'Path-of-Building-Code erkannt – prüfe das Ergebnis, dann den Charakter anlegen.');
+        toast(hasCharacter ? `${what} erkannt – prüfe die Änderungen, dann übernehmen.` : `${what} erkannt – prüfe das Ergebnis, dann den Charakter anlegen.`);
         return;
       }
       if (!hasCharacter || !looksLikeItem(text)) return;
