@@ -15,3 +15,4 @@ export * from './progress.ts';
 export * from './leveling.ts';
 export * from './farming.ts';
 export * from './demo.ts';
+export * from './compare.ts';
