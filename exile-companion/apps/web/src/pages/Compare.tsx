@@ -42,6 +42,8 @@ const usePobStatus = () => useQuery({ queryKey: ['pob-status'], queryFn: () => a
 const buildName = (b: NonNullable<PobStatus['build']>) => <>„{b.name}“{b.className || b.level != null ? <> ({b.ascendancy ?? b.className ? <span className="en" lang="en">{b.ascendancy ?? b.className}</span> : null}{(b.ascendancy ?? b.className) && b.level != null ? ', ' : ''}{b.level != null ? `Level ${b.level}` : ''})</> : null}</>;
 /** „1 Prozentpunkt“, „7 Prozentpunkte“. */
 const pp = (n: number | null | undefined) => `${fmt(n)} ${n === 1 ? 'Prozentpunkt' : 'Prozentpunkte'}`;
+/** „fehlt 1 Prozentpunkt“, „fehlen dir noch 7 Prozentpunkte“. */
+const short = (n: number | null | undefined, who = '') => `${n === 1 ? 'fehlt' : 'fehlen'}${who ? ` ${who}` : ''} ${pp(n)}`;
 
 /** Übernimmt, was Path of Building nach einer dort ausgelösten Suche an Treffern zeigt. Die App selbst sucht nicht. */
 function PobImportDialog({ onClose }: { onClose: () => void }) {
@@ -133,7 +135,7 @@ function PlanPanels({ pob, sims }: { pob: PobStatus | undefined; sims: PobSims }
           <>
             <Panel title={`Beste Kombination (${plan.combos.length})`} tip="Gesucht wird der günstigste Kauf, mit dem alle Elementar-Resistenzen am Cap stehen, ohne dass bei Attributen, Spirit oder Level eine neue Lücke entsteht. Stehen sie schon am Cap, zählt, was sonst am meisten offenen Bedarf abbaut. Gerechnet wird mit allen Angeboten, unabhängig vom gewählten Slot. Schaden fließt nicht ein.">
               <div className="stack">
-                <p className="small muted">{open.length ? <>Dir fehlen zusammen {pp(plan.baseline.resGap)}: {open.map((r, i) => <span key={r.key}>{i ? ', ' : ''}<span className="en" lang="en">{r.label}</span> {fmt(r.missing)}</span>)}.</> : 'Deine Elementar-Resistenzen stehen schon am Cap. Gezeigt wird, was sie dort hält und sonst offenen Bedarf abbaut.'} Geprüft: {fmt(plan.considered)} Kombinationen aus {fmt(candidates)} {candidates === 1 ? 'Angebot' : 'Angeboten'} in {fmt(plan.slots.length)} {plan.slots.length === 1 ? 'Slot' : 'Slots'}.</p>
+                <p className="small muted">{open.length ? <>Dir {short(plan.baseline.resGap, 'zusammen')}: {open.map((r, i) => <span key={r.key}>{i ? ', ' : ''}<span className="en" lang="en">{r.label}</span> {fmt(r.missing)}</span>)}.</> : 'Deine Elementar-Resistenzen stehen schon am Cap. Gezeigt wird, was sie dort hält und sonst offenen Bedarf abbaut.'} Geprüft: {fmt(plan.considered)} Kombinationen aus {fmt(candidates)} {candidates === 1 ? 'Angebot' : 'Angeboten'} in {fmt(plan.slots.length)} {plan.slots.length === 1 ? 'Slot' : 'Slots'}.</p>
                 {plan.notes.map((n, i) => <Note key={i} tone="warn">{n}</Note>)}
               {plan.combos.length > 0 && (
                 <div className="table-wrap"><table className="table">
@@ -141,7 +143,7 @@ function PlanPanels({ pob, sims }: { pob: PobStatus | undefined; sims: PobSims }
                   <tbody>{plan.combos.map((c) => (
                     <tr key={c.id} className={c.id === current?.id ? 'hl' : ''}>
                       <td><Button variant="ghost" size="sm" className="wrap" aria-pressed={c.id === current?.id} onClick={() => setSel(c.id)}><span className="en" lang="en">{comboTitle(c)}</span></Button>{c.id === top && <> <Badge tone="gold">{capped ? 'baut am meisten Bedarf ab' : 'günstigste Lösung'}</Badge></>}<div className="xs faint">{c.picks.map((p) => p.slotLabel).join(' · ')}</div></td>
-                      <td>{c.resGap === 0 ? <Badge tone="up">alle am Cap</Badge> : <Badge tone="warn">es fehlen {pp(c.resGap)}</Badge>}</td>
+                      <td>{c.resGap === 0 ? <Badge tone="up">alle am Cap</Badge> : <Badge tone="warn">es {short(c.resGap)}</Badge>}</td>
                       <td>{c.newIssues.length ? <Badge tone="down">{fmt(c.newIssues.length)}</Badge> : <span className="xs faint">keine</span>}</td>
                       <td className="r num nowrap">{costText(c.cost)}</td>
                       <td><BudgetBadge within={c.withinBudget} budget={plan.budget} /></td>
@@ -168,7 +170,7 @@ function PlanPanels({ pob, sims }: { pob: PobStatus | undefined; sims: PobSims }
                     <div className="stack">
                       {current.resistances.map((r) => { const before = plan.baseline.resistances.find((x) => x.key === r.key); return (
                         <Meter key={r.key} label={r.label} value={r.total} target={r.cap} max={Math.max(r.cap, r.total ?? 0)} unit=" %" tone={RES_TONE[r.key]}
-                          foot={r.total == null ? 'Wert unbekannt – im Charakterbogen eintragen.' : <>{before?.total != null && before.total !== r.total ? `Vorher ${fmt(before.total, ' %')}. ` : ''}{(r.missing ?? 0) > 0 ? <span className="down">Es fehlen {pp(r.missing)} bis zum Cap.</span> : (r.overcap ?? 0) > 0 ? `${pp(r.overcap)} über dem Cap.` : 'Genau am Cap.'}</>} />
+                          foot={r.total == null ? 'Wert unbekannt – im Charakterbogen eintragen.' : <>{before?.total != null && before.total !== r.total ? `Vorher ${fmt(before.total, ' %')}. ` : ''}{(r.missing ?? 0) > 0 ? <span className="down">Es {short(r.missing)} bis zum Cap.</span> : (r.overcap ?? 0) > 0 ? `${pp(r.overcap)} über dem Cap.` : 'Genau am Cap.'}</>} />
                       ); })}
                     </div>
                   </div>
@@ -219,7 +221,7 @@ function storedList(characterId: string): string[] | null {
 const ELEMENTAL = ['fireRes', 'coldRes', 'lightningRes'];
 const sameSet = (a: string[], b: string[]) => a.length === b.length && a.every((x) => b.includes(x));
 /** Ganze Prozent ab 10, darunter eine Nachkommastelle – genauer ist die Rechnung nicht. */
-const roundPct = (n: number) => (Math.abs(n) >= 10 ? Math.round(n) : Math.round(n * 10) / 10);
+const roundPct = (n: number) => Math.sign(n) * (Math.abs(n) >= 10 ? Math.round(Math.abs(n)) : Math.round(Math.abs(n) * 10) / 10);
 /** „A“, „A und B“, „A, B und C“ – Item-Namen bleiben englisch. */
 function Names({ names }: { names: string[] }) {
   return <>{names.map((n, i) => <span key={i}>{i ? (i === names.length - 1 ? ' und ' : ', ') : ''}<em className="en" lang="en">{n}</em></span>)}</>;
@@ -230,7 +232,7 @@ function ResVials({ before, after }: { before: C.ResistanceInfo[]; after: C.Resi
   const rows = ELEMENTAL.map((k) => ({ a: after.find((r) => r.key === k), b: before.find((r) => r.key === k) })).filter((x): x is { a: C.ResistanceInfo; b: C.ResistanceInfo | undefined } => !!x.a);
   const top = Math.max(...rows.map(({ a }) => a.cap)) / 0.8;
   const pct = (n: number | null | undefined) => `${Math.max(0, Math.min(100, ((n ?? 0) / top) * 100))}%`;
-  const say = ({ a, b }: (typeof rows)[number]) => (a.total == null ? `${a.label}: unbekannt` : `${a.label}: ${b?.total != null && b.total !== a.total ? `von ${fmt(b.total)} auf ` : ''}${fmt(a.total)} %, ${(a.missing ?? 0) > 0 ? `es fehlen ${pp(a.missing)}` : 'am Cap'}`);
+  const say = ({ a, b }: (typeof rows)[number]) => (a.total == null ? `${a.label}: unbekannt` : `${a.label}: ${b?.total != null && b.total !== a.total ? `von ${fmt(b.total)} auf ` : ''}${fmt(a.total)} %, ${(a.missing ?? 0) > 0 ? `es ${short(a.missing)}` : 'am Cap'}`);
   return (
     <div className="vials" role="img" aria-label={rows.map(say).join('; ')}>
       {rows.map(({ a, b }) => { const done = a.total != null && (a.missing ?? 0) === 0; const moved = b?.total != null && a.total != null && b.total !== a.total; const lost = moved && a.total! < b!.total!; return (
@@ -240,7 +242,7 @@ function ResVials({ before, after }: { before: C.ResistanceInfo[]; after: C.Resi
           </div>
           <div className="vial-value num">{a.total == null ? '?' : <>{done && <Check />}{fmt(a.total)} %</>}</div>
           <div className="vial-label en" lang="en">{a.label.replace(' Resistance', '')}</div>
-          <div className="vial-note">{a.total == null ? 'unbekannt' : <>{(a.missing ?? 0) > 0 ? `es fehlen ${pp(a.missing)}` : `Cap ${fmt(a.cap)} %`}{moved ? ` · vorher ${fmt(b!.total)} %` : ''}</>}</div>
+          <div className="vial-note">{a.total == null ? 'unbekannt' : <>{(a.missing ?? 0) > 0 ? `es ${short(a.missing)}` : `Cap ${fmt(a.cap)} %`}{moved ? ` · vorher ${fmt(b!.total)} %` : ''}</>}</div>
         </div>
       ); })}
     </div>
@@ -252,8 +254,8 @@ const RANK_LABEL: [string, string][] = [['FullDPS', 'Full DPS'], ['TotalEHP', 'E
 const SHOWN = 3;
 
 /** Die Alternativen eines Slots als Rangliste. Jede Zeile ist mit dem Rest der Einkaufsliste gerechnet. */
-function SlotRanking({ slot, listed, others, pob, pobResult, pobBusy, pobLocked, onPob, onToggle }: {
-  slot: C.ListSlot; listed: boolean; others: boolean; pob: boolean; pobResult: PobRank | undefined; pobBusy: boolean; pobLocked: boolean;
+function SlotRanking({ slot, listed, others, unknown, pob, pobResult, pobBusy, pobLocked, onPob, onToggle }: {
+  slot: C.ListSlot; listed: boolean; others: boolean; unknown: boolean; pob: boolean; pobResult: PobRank | undefined; pobBusy: boolean; pobLocked: boolean;
   onPob: (ids: string[]) => void; onToggle: (o: C.ListOption) => void;
 }) {
   const [all, setAll] = useState(false);
@@ -282,7 +284,7 @@ function SlotRanking({ slot, listed, others, pob, pobResult, pobBusy, pobLocked,
               </div>
               <div className="rank-bar" aria-hidden><div className="rank-fill" style={{ width: `${o.gainPct != null && o.gainPct > 0 ? Math.max(2, Math.min(100, o.gainPct)) : 0}%` }} /></div>
               <div className="rank-meta">
-                <span>{o.resGapAfter === 0 ? 'Elementar-Resistenzen danach am Cap' : `danach fehlen ${pp(o.resGapAfter)} bis zum Cap`}</span>
+                <span>{o.resGapAfter === 0 ? `${unknown ? 'eingetragene ' : ''}Elementar-Resistenzen danach am Cap` : `danach ${short(o.resGapAfter)} bis zum Cap`}</span>
                 <span className="num nowrap">{fmtPrice(o.price)}</span>
                 {o.newIssues.length > 0 && <span className="down">{o.newIssues.join(' · ')}</span>}
                 {p && (RANK_LABEL.some(([k]) => p.pct[k])
@@ -357,24 +359,27 @@ function Answer({ pob, sims, onAdd, onImport, onBuy, onDetails }: { pob: PobStat
         const slotOf = new Map(list.slots.flatMap((s) => s.options.map((o) => [o.candidateId, s.slot] as const)));
         const set = (next: string[], focus: string | null) => { focusAfter.current = focus; save(sameSet(next, recommended) ? null : next); };
         const current = () => latest.current ?? recommended;
-        const toggle = (o: C.ListOption) => set(current().includes(o.candidateId) ? current().filter((x) => x !== o.candidateId) : [...current().filter((x) => slotOf.get(x) !== o.slot), o.candidateId], o.candidateId);
+        // Was der Knopf zeigt, gilt: Ein zweiter Druck auf „Auf die Liste“, bevor die Antwort da ist, nimmt das Item nicht wieder herunter.
+        const toggle = (o: C.ListOption) => set(o.onList ? current().filter((x) => x !== o.candidateId) : [...current().filter((x) => slotOf.get(x) !== o.slot && x !== o.candidateId), o.candidateId], o.candidateId);
         const remove = (id: string) => { set(current().filter((x) => x !== id), id); if (!document.querySelector(`[data-rank="${id}"]`)) slipRef.current?.focus(); };
         const result = ids.length ? sims.result(ids) : undefined;
         const left = list.budget != null && list.withinBudget != null ? Math.round((list.budget - list.cost.inRef) * 100) / 100 : null;
         const capWord = unknown ? 'alle eingetragenen Elementar-Resistenzen' : 'alle Elementar-Resistenzen';
+        const stand = unknown ? 'Deine eingetragenen Elementar-Resistenzen stehen' : 'Deine Elementar-Resistenzen stehen';
         return (
           <Panel accent>
+            <p className="sr-only" role="status">{q.isFetching ? 'Die Einkaufsliste wird neu gerechnet.' : `Einkaufsliste: ${names.join(', ') || 'leer'}.${ids.length ? ` Summe ${costText(list.cost)}.` : ''}`}</p>
             <div className="answer" aria-busy={q.isFetching || undefined}>
               <div className="stack tight">
                 <div className="eyebrow">{!ids.length ? 'Nichts auf der Liste' : own ? 'Deine eigene Liste' : basis === 'covers' ? 'Deine beste Wahl' : basis === 'closest' ? 'Am nächsten dran' : 'Unser Vorschlag'}</div>
                 <h2 className="answer-title">{!ids.length
-                  ? own ? 'Deine Einkaufsliste ist leer.' : gap0 > 0 ? 'Keines deiner Angebote verkleinert die Lücke bei den Elementar-Resistenzen.' : 'Deine Elementar-Resistenzen stehen – und keines der Angebote baut offenen Bedarf ab.'
-                  : list.resGap > gap0 ? <>Mit <Names names={names} /> fehlen dir {pp(list.resGap)} bis zum Cap – {fmt(list.resGap - gap0)} mehr als heute.</>
-                  : list.resGap > 0 ? <>Mit <Names names={names} /> fehlen dir noch {pp(list.resGap)} bis zum Cap.</>
+                  ? own ? 'Deine Einkaufsliste ist leer.' : gap0 > 0 ? 'Keines deiner Angebote verkleinert die Lücke bei den Elementar-Resistenzen.' : `${stand} – und keines der Angebote baut offenen Bedarf ab.`
+                  : list.resGap > gap0 ? <>Mit <Names names={names} /> {short(list.resGap, 'dir')} bis zum Cap – {fmt(list.resGap - gap0)} mehr als heute.</>
+                  : list.resGap > 0 ? <>Mit <Names names={names} /> {short(list.resGap, 'dir noch')} bis zum Cap.</>
                   : gap0 > 0 ? (own ? <>Mit <Names names={names} /> stehen {capWord} am Cap.</> : <>Kauf <Names names={names} /> – dann stehen {capWord} am Cap.</>)
-                  : list.coveredPct != null && list.coveredPct > 0 ? <>Deine Elementar-Resistenzen stehen. Mit <Names names={names} /> deckst du {fmt(roundPct(list.coveredPct))} % deines offenen Bedarfs.</>
-                  : worse ? <>Deine Elementar-Resistenzen stehen. Mit <Names names={names} /> wäre aber mehr offen als heute.</>
-                  : <>Deine Elementar-Resistenzen stehen. Auf deiner Liste: <Names names={names} />.</>}</h2>
+                  : list.coveredPct != null && list.coveredPct > 0 ? <>{stand}. Mit <Names names={names} /> deckst du {fmt(roundPct(list.coveredPct))} % deines offenen Bedarfs.</>
+                  : worse ? <>{stand}. Mit <Names names={names} /> wäre aber mehr offen als heute.</>
+                  : <>{stand}. Auf deiner Liste: <Names names={names} />.</>}</h2>
                 <div className="row tight">
                   <p className="small muted">{own ? 'Du hast die Empfehlung geändert. Alles hier rechnet mit deiner Liste.'
                     : !ids.length ? 'Füge weitere Angebote ein, dann rechnet die App neu.'
@@ -382,7 +387,6 @@ function Answer({ pob, sims, onAdd, onImport, onBuy, onDetails }: { pob: PobStat
                     : `${basis === 'covers' ? 'Der günstigste Weg' : 'Der beste Weg'} – geprüft: ${fmt(considered)} ${considered === 1 ? 'Kombination' : 'Kombinationen'} aus ${fmt(candidates)} ${candidates === 1 ? 'Angebot' : 'Angeboten'}.`}</p>
                   {own && <Button size="sm" icon={<RotateCcw />} onClick={() => { save(null); slipRef.current?.focus(); }}>Empfehlung wiederherstellen</Button>}
                 </div>
-                <p className="sr-only" role="status">{q.isFetching ? 'Die Einkaufsliste wird neu gerechnet.' : `Einkaufsliste: ${names.join(', ') || 'leer'}.${ids.length ? ` Summe ${costText(list.cost)}.` : ''}`}</p>
               </div>
               {worse && <Note tone="warn">Mit dieser Liste wäre mehr offen als heute. Meist liegt das daran, dass ein heute getragenes Item etwas mitbringt, das dann fehlt.</Note>}
               {list.newIssues.length > 0 && <Note tone="warn">Achtung, diese Liste reißt neue Lücken: {list.newIssues.join(' · ')}</Note>}
@@ -449,7 +453,7 @@ function Answer({ pob, sims, onAdd, onImport, onBuy, onDetails }: { pob: PobStat
                 <div className="ranks">{list.slots.map((s) => {
                   const context = list.picks.filter((x) => x.slot !== s.slot).map((x) => x.candidateId);
                   const key = `${s.slot}|${simKey(context)}`;
-                  return <SlotRanking key={s.slot} slot={s} listed={list.picks.some((x) => x.slot === s.slot)} others={context.length > 0} pob={pobOn} pobResult={sims.rank(key)}
+                  return <SlotRanking key={s.slot} slot={s} listed={list.picks.some((x) => x.slot === s.slot)} others={context.length > 0} unknown={unknown} pob={pobOn} pobResult={sims.rank(key)}
                     pobBusy={sims.rankBusy(key)} pobLocked={sims.rankLocked} onPob={(options) => sims.startRank({ key, context, options })} onToggle={toggle} />;
                 })}</div>
               </div>
