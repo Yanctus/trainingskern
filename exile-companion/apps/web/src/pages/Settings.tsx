@@ -111,7 +111,7 @@ function PoeSettings({ boot, view }: { boot: Bootstrap; view: SettingsView | und
   );
 }
 
-const SWITCHABLE = ['poe-api', 'poe-ninja', 'anthropic'];
+const SWITCHABLE = ['poe-api', 'poe-ninja', 'anthropic', 'pob-bridge'];
 function rateLimitText(rl: unknown): string {
   if (!rl || typeof rl !== 'object') return '–';
   const e = Object.entries(rl as Record<string, unknown>).filter(([, v]) => v != null && v !== '');

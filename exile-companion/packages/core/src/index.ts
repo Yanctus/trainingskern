@@ -19,3 +19,4 @@ export * from './leveling.ts';
 export * from './farming.ts';
 export * from './demo.ts';
 export * from './compare.ts';
+export * from './plan.ts';

@@ -18,9 +18,11 @@ export interface Settings {
   poeClientId: string;
   poeContact: string;
   ninjaEnabled: boolean;
+  /** Verbindung zu Path of Building auf diesem Rechner (nur lokale Installation). */
+  pobEnabled: boolean;
 }
 export const DEFAULT_SETTINGS: Settings = {
-  tradeLinkMode: 'none', referenceCurrency: 'divine', aiModel: 'claude-opus-5-5', aiEnabled: true, poeClientId: '', poeContact: '', ninjaEnabled: false,
+  tradeLinkMode: 'none', referenceCurrency: 'divine', aiModel: 'claude-opus-5-5', aiEnabled: true, poeClientId: '', poeContact: '', ninjaEnabled: false, pobEnabled: false,
 };
 export const USER_ID = 'local';
 
@@ -325,15 +327,19 @@ export const getPurchase = (id: string) => { const r = get('SELECT * FROM purcha
 export const markPurchaseApplied = (id: string) => void run('UPDATE purchase_history SET applied = 1, simulated = 0 WHERE id = ?', id);
 export const deletePurchase = (id: string) => void run('DELETE FROM purchase_history WHERE id = ?', id);
 
-export interface CandidateRow { id: string; characterId: string; slot: string; item: Item; price: { amount: number; currency: string } | null; note: string | null; createdAt: string }
-const caRow = (r: any): CandidateRow => ({ id: r.id, characterId: r.character_id, slot: r.slot, item: P(r.item_json, undefined as any), price: P(r.price_json, null), note: r.note, createdAt: r.created_at });
+/** Woher ein Kandidat stammt, wenn er nicht von Hand eingetragen wurde. */
+export interface CandidateSource { kind: 'pob'; pobSlot: string; trader: string | null; whisper: string | null; tradeId: string | null; rank: number | null; league: string | null; at: string }
+export interface CandidateRow { id: string; characterId: string; slot: string; item: Item; price: { amount: number; currency: string } | null; note: string | null; source: CandidateSource | null; createdAt: string }
+const caRow = (r: any): CandidateRow => ({ id: r.id, characterId: r.character_id, slot: r.slot, item: P(r.item_json, undefined as any), price: P(r.price_json, null), note: r.note, source: P(r.source_json, null), createdAt: r.created_at });
 export const listCandidates = (characterId: string) => all('SELECT * FROM candidate_items WHERE character_id = ? ORDER BY created_at DESC, rowid DESC', characterId).map(caRow);
 export const getCandidate = (id: string) => { const r = get('SELECT * FROM candidate_items WHERE id = ?', id); return r ? caRow(r) : undefined; };
-export function addCandidate(characterId: string, slot: string, item: Item, price?: { amount: number; currency: string } | null, note?: string | null): CandidateRow {
+export function addCandidate(characterId: string, slot: string, item: Item, price?: { amount: number; currency: string } | null, note?: string | null, source?: CandidateSource | null): CandidateRow {
   const id = uid('ca');
-  run('INSERT INTO candidate_items(id, character_id, slot, item_json, price_json, note, created_at) VALUES(?,?,?,?,?,?,?)', id, characterId, slot, J(item), price ? J(price) : null, note ?? null, now());
+  run('INSERT INTO candidate_items(id, character_id, slot, item_json, price_json, note, source_json, created_at) VALUES(?,?,?,?,?,?,?,?)', id, characterId, slot, J(item), price ? J(price) : null, note ?? null, source ? J(source) : null, now());
   return getCandidate(id)!;
 }
+/** Entfernt die aus Path of Building übernommenen Kandidaten eines Slots (von Hand eingetragene bleiben). */
+export const deleteImportedCandidates = (characterId: string, slot: string) => void run('DELETE FROM candidate_items WHERE character_id = ? AND slot = ? AND source_json IS NOT NULL', characterId, slot);
 export function updateCandidate(id: string, patch: { slot?: string; price?: { amount: number; currency: string } | null; note?: string | null }) {
   if (patch.slot) run('UPDATE candidate_items SET slot = ? WHERE id = ?', patch.slot, id);
   if ('price' in patch) run('UPDATE candidate_items SET price_json = ? WHERE id = ?', patch.price ? J(patch.price) : null, id);
@@ -366,8 +372,9 @@ export const resolvePendingAction = (id: string, status: 'confirmed' | 'rejected
 // ------------------------------------------------------------------ Datenquellen
 export interface DataSourceRow { key: string; name: string; kind: string; description: string; verification: string; enabled: boolean; status: string; lastSuccessAt: string | null; lastCheckedAt: string | null; lastError: string | null; rateLimit: any; docsUrl: string | null }
 const dsRow = (r: any): DataSourceRow => ({ key: r.key, name: r.name, kind: r.kind, description: r.description, verification: r.verification, enabled: !!r.enabled, status: r.status, lastSuccessAt: r.last_success_at, lastCheckedAt: r.last_checked_at, lastError: r.last_error, rateLimit: P(r.rate_limit_json, null), docsUrl: r.docs_url });
-/** Zwei Quellen werden über die Einstellungen geschaltet – dort liegt die Wahrheit, nicht in der Tabelle. */
-const withSettings = (d: DataSourceRow): DataSourceRow => (d.key === 'poe-ninja' ? { ...d, enabled: getSettings().ninjaEnabled } : d.key === 'anthropic' ? { ...d, enabled: getSettings().aiEnabled } : d);
+/** Drei Quellen werden über die Einstellungen geschaltet – dort liegt die Wahrheit, nicht in der Tabelle. */
+const SETTING_OF: Record<string, 'ninjaEnabled' | 'aiEnabled' | 'pobEnabled'> = { 'poe-ninja': 'ninjaEnabled', anthropic: 'aiEnabled', 'pob-bridge': 'pobEnabled' };
+const withSettings = (d: DataSourceRow): DataSourceRow => (SETTING_OF[d.key] ? { ...d, enabled: getSettings()[SETTING_OF[d.key]!] } : d);
 export const listDataSources = () => all('SELECT * FROM data_sources ORDER BY rowid').map(dsRow).map(withSettings);
 export const getDataSource = (key: string) => { const r = get('SELECT * FROM data_sources WHERE key = ?', key); return r ? withSettings(dsRow(r)) : undefined; };
 export function upsertDataSource(d: { key: string; name: string; kind: string; description: string; verification: string; docsUrl?: string; status?: string }) {

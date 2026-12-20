@@ -10,6 +10,7 @@ import { setSecret, deleteSecret, secretInfo } from './crypto.ts';
 import * as poe from './sources/poeApi.ts';
 import { refreshRates } from './sources/ninja.ts';
 import { fetchBuildCode } from './sources/buildSites.ts';
+import * as pob from './sources/pobBridge.ts';
 import { APP_VERSION } from './sources/http.ts';
 import { AI_SECRET, aiStatus, describeAiError, extractGuide, extractScreenshot } from './assistant/claude.ts';
 import { chat } from './assistant/chat.ts';
@@ -227,6 +228,12 @@ export function createApi(port: number): Router {
   }));
   r.delete('/candidates/:id', h((req) => { R.deleteCandidate(id(req)); }));
   r.post('/characters/:id/candidates/:cid/purchase', h((req) => S.purchaseCandidate(charId(req), id(req, 'cid'), body(z.object({ mode: z.enum(['simulate', 'apply']) }), req).mode)));
+  r.get('/characters/:id/purchase-plan', h((req) => S.purchasePlan(charId(req))));
+  r.post('/characters/:id/shopping-list', h((req) => S.shoppingList(charId(req), body(z.object({ chosen: z.array(z.string().min(1).max(60)).max(24).nullable().default(null) }), req).chosen)));
+  r.get('/pob/status', h(() => S.pobStatus()));
+  r.post('/characters/:id/pob/rank', h((req) => { const b = body(z.object({ context: z.array(z.string().min(1).max(60)).max(16).default([]), options: z.array(z.string().min(1).max(60)).min(1).max(8) }), req); return S.pobRank(charId(req), b.context, b.options); }));
+  r.post('/characters/:id/pob/import', h((req) => S.importPobResults(charId(req), body(z.object({ limit: z.number().int().min(1).max(50).default(15) }), req).limit)));
+  r.post('/characters/:id/pob/simulate', h((req) => S.pobSimulate(charId(req), body(z.object({ candidateIds: z.array(z.string().min(1).max(60)).min(1).max(16) }), req).candidateIds)));
   r.post('/purchases/:id/apply', h((req) => S.applySimulatedPurchase(id(req))));
   r.delete('/purchases/:id', h((req) => { R.deletePurchase(id(req)); }));
 
@@ -393,7 +400,7 @@ export function createApi(port: number): Router {
   r.patch('/settings', h((req) => {
     const b = body(z.object({
       tradeLinkMode: z.enum(['q-param', 'path-gzip', 'none']), referenceCurrency: z.string().trim().min(1).max(24).transform((s) => s.toLowerCase()), aiModel: z.string().trim().regex(/^claude-[a-z0-9-]+$/, 'Modell-ID wie „claude-opus-5-5“').max(60),
-      aiEnabled: z.boolean(), poeClientId: z.string().trim().max(80), poeContact: z.string().trim().max(120), ninjaEnabled: z.boolean(),
+      aiEnabled: z.boolean(), poeClientId: z.string().trim().max(80), poeContact: z.string().trim().max(120), ninjaEnabled: z.boolean(), pobEnabled: z.boolean(),
     }).partial(), req);
     const s = R.saveSettings(b);
     if (b.ninjaEnabled !== undefined) R.setDataSourceEnabled('poe-ninja', b.ninjaEnabled);
@@ -410,10 +417,12 @@ export function createApi(port: number): Router {
     const key = id(req, 'key');
     need(R.getDataSource(key), 'Datenquelle');
     const enabled = body(z.object({ enabled: z.boolean() }), req).enabled;
+    if (!['poe-api', 'poe-ninja', 'anthropic', 'pob-bridge'].includes(key)) throw new HttpError(400, 'Diese Quelle ist lokal und lässt sich nicht abschalten.');
+    if (key === 'pob-bridge' && enabled && !pob.AVAILABLE) throw new HttpError(409, pob.UNAVAILABLE);
     R.setDataSourceEnabled(key, enabled);
-    if (!['poe-api', 'poe-ninja', 'anthropic'].includes(key)) throw new HttpError(400, 'Diese Quelle ist lokal und lässt sich nicht abschalten.');
     if (key === 'poe-ninja') R.saveSettings({ ninjaEnabled: enabled });
     if (key === 'anthropic') R.saveSettings({ aiEnabled: enabled });
+    if (key === 'pob-bridge') R.saveSettings({ pobEnabled: enabled });
     return R.listDataSources();
   }));
   r.get('/game-versions', h(() => R.listGameVersions()));

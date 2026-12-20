@@ -36,7 +36,7 @@ export async function api<T = any>(path: string, opts: { method?: string; body?:
 }
 
 // ---------------------------------------------------------------- Typen der Server-Antworten
-export interface Settings { tradeLinkMode: 'q-param' | 'path-gzip' | 'none'; referenceCurrency: string; aiModel: string; aiEnabled: boolean; poeClientId: string; poeContact: string; ninjaEnabled: boolean }
+export interface Settings { tradeLinkMode: 'q-param' | 'path-gzip' | 'none'; referenceCurrency: string; aiModel: string; aiEnabled: boolean; poeClientId: string; poeContact: string; ninjaEnabled: boolean; pobEnabled: boolean }
 export interface CharacterMeta { id: string; name: string; className: string; ascendancy: string; level: number; league: string; isDemo: boolean; origin: string; activeBuildId: string | null; targetLevel: number | null; assessment: C.SelfAssessment; apiName: string | null; createdAt: string; updatedAt: string }
 export interface DataSource { key: string; name: string; kind: string; description: string; verification: string; enabled: boolean; status: string; lastSuccessAt: string | null; lastCheckedAt: string | null; lastError: string | null; rateLimit: any; docsUrl: string | null }
 export interface GameVersion { id: string; version: string; patch: string | null; league: string; isActive: boolean; rules: C.GameRules; gamedata: any; updatedAt: string }
@@ -80,6 +80,14 @@ export interface ChatMessage { id: string; role: 'user' | 'assistant'; content: 
 export interface ChatCard { type: string; title: string; data: any; link?: string }
 
 // ---------------------------------------------------------------- Hooks
+/** Kaufplan über mehrere Slots samt Angaben zu den Angeboten (Verkäufer, Whisper), soweit sie aus Path of Building stammen. */
+export interface PurchasePlanView { plan: C.PurchasePlan; offers: Record<string, { trader: string | null; whisper: string | null; fromPob: boolean; hasText: boolean; league: string | null }>; candidates: number; league: string }
+type Offer = { trader: string | null; whisper: string | null; fromPob: boolean; hasText: boolean; league: string | null };
+export interface ShoppingListView { list: C.ShoppingList; recommended: string[]; basis: 'covers' | 'closest' | 'greedy'; considered: number; notes: string[]; offers: Record<string, Offer>; candidates: number; league: string }
+export interface PobRank { build: NonNullable<PobStatus['build']>; slot: string; withList: string[]; results: { candidateId: string; pct: Record<string, number | null>; unsupported: boolean }[]; missing: string[]; at: string }
+export interface PobStatus { available: boolean; enabled: boolean; reachable: boolean; version: string | null; build: { name: string; className: string | null; ascendancy: string | null; level: number | null } | null; error: string | null }
+export interface PobImport { imported: number; slots: { slot: string; slotLabel: string; pobSlot: string; imported: number; total: number }[]; notes: string[]; league: string | null; at: string }
+export interface PobSimulation { build: NonNullable<PobStatus['build']>; stats: Record<string, { before: number | null; after: number | null; pct: number | null }>; placed: { slot: string; item: string }[]; unsupported: { slot: string; lines: string[] }[]; missing: string[]; at: string }
 export const keys = {
   bootstrap: ['bootstrap'] as QueryKey,
   analysis: (id: string) => ['character', id, 'analysis'] as QueryKey,

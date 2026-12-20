@@ -4,6 +4,7 @@ import { loadRawGameData } from '@exile/gamedata';
 import * as C from '@exile/core';
 import type { CharacterState, Item, Price, SlotId, StateDiff, TargetBuild } from '@exile/core';
 import * as R from './repo.ts';
+import * as pob from './sources/pobBridge.ts';
 
 export const raw = loadRawGameData();
 export const gd = new C.GameData(raw);
@@ -443,6 +444,145 @@ export function applySimulatedPurchase(purchaseId: string) {
   const diff = equip(p.characterId, p.slot as SlotId, p.item, `Simulierter Kauf übernommen: „${p.itemName}“`, 'purchase');
   R.markPurchaseApplied(purchaseId);
   return { diff };
+}
+
+// ------------------------------------------------------------------ Kaufplan & Path of Building
+type Offer = { trader: string | null; whisper: string | null; fromPob: boolean; hasText: boolean; league: string | null };
+function planInput(characterId: string) {
+  const c = ctx(characterId);
+  const cands = R.listCandidates(characterId);
+  const b = budgetInfo(c);
+  const offers: Record<string, Offer> = {};
+  for (const x of cands) offers[x.id] = { trader: x.source?.trader ?? null, whisper: x.source?.whisper ?? null, fromPob: x.source?.kind === 'pob', hasText: !!x.item.rawText?.trim(), league: x.source?.league ?? null };
+  return { c, offers, count: cands.length, opts: { ref: b.ref, budget: b.holdings.length ? b.total.total : null },
+    cands: cands.map((x): C.PlanCandidate => ({ id: x.id, slot: x.slot as SlotId, item: x.item, price: x.price, priceInRef: priceInRef(x.price, c).priceInRef })) };
+}
+
+/** Beste Kombination aus den eingetragenen Kandidaten über alle Slots. */
+export function purchasePlan(characterId: string) {
+  const { c, cands, offers, count, opts } = planInput(characterId);
+  return { plan: C.planPurchases(c.state, cands, c.target, c.rules, opts), offers, candidates: count, league: c.league };
+}
+
+/**
+ * Einkaufsliste: rechnet die gewählten Kandidaten als Ganzes durch und bewertet jede Alternative mit dem Rest der Liste.
+ * Ohne eigene Wahl gilt die Empfehlung: der günstigste Weg ans Resistenz-Cap, sonst Schritt für Schritt, was am meisten offenen Bedarf abbaut.
+ */
+export function shoppingList(characterId: string, chosen: string[] | null) {
+  const { c, cands, offers, count, opts } = planInput(characterId);
+  const plan = C.planPurchases(c.state, cands, c.target, c.rules, { ...opts, limit: 1 });
+  const top = plan.baseline.resGap > 0 ? plan.combos[0] : undefined;
+  const recommended = top ? top.picks.map((p) => p.candidateId) : C.greedyShoppingList(c.state, cands, c.target, c.rules);
+  return {
+    list: C.simulateShoppingList(c.state, cands, c.target, c.rules, chosen ?? recommended, opts),
+    recommended, basis: top ? (top.covers ? 'covers' : 'closest') : 'greedy' as 'covers' | 'closest' | 'greedy',
+    considered: plan.considered, notes: plan.notes, offers, candidates: count, league: c.league,
+  };
+}
+
+const POB_SLOTS: Record<string, SlotId> = {
+  'Weapon 1': 'weapon1', 'Weapon 2': 'offhand1', 'Weapon 1 Swap': 'weapon2', 'Weapon 2 Swap': 'offhand2', Helmet: 'helmet', 'Body Armour': 'body', Gloves: 'gloves', Boots: 'boots',
+  Belt: 'belt', Amulet: 'amulet', 'Ring 1': 'ring1', 'Ring 2': 'ring2', 'Flask 1': 'lifeFlask', 'Flask 2': 'manaFlask', 'Charm 1': 'charm1', 'Charm 2': 'charm2', 'Charm 3': 'charm3',
+};
+const POB_SLOT_OF = Object.fromEntries(Object.entries(POB_SLOTS).map(([k, v]) => [v, k])) as Record<string, string>;
+
+export async function pobStatus() {
+  const src = R.getDataSource(pob.POB_KEY);
+  const base = { available: pob.AVAILABLE, enabled: pob.AVAILABLE && !!src?.enabled, reachable: false, version: null as string | null, build: null as pob.PobStatus['build'], error: null as string | null };
+  if (!base.enabled) return base;
+  try { const s = await pob.status(); return { ...base, reachable: true, version: s.version, build: s.build }; }
+  catch (e) { return { ...base, error: e instanceof HttpError ? e.message : 'Path of Building ist nicht erreichbar.' }; }
+}
+
+/**
+ * Übernimmt als Kandidaten, was Path of Building nach einer von dir dort ausgelösten Suche an Treffern anzeigt.
+ * Früher übernommene Treffer desselben Slots werden ersetzt, von Hand eingetragene Kandidaten bleiben.
+ */
+export async function importPobResults(characterId: string, limit: number) {
+  const c = ctx(characterId);
+  const data = await pob.tradeResults(limit);
+  const at = new Date().toISOString();
+  const slots: { slot: SlotId; slotLabel: string; pobSlot: string; imported: number; total: number }[] = [];
+  const skipped: string[] = [];
+  let unreadable = 0;
+  for (const row of data.rows) {
+    if (!row.results.length) continue;
+    const slot = POB_SLOTS[row.slot];
+    if (!slot) { skipped.push(`${row.label}: ${row.results.length} Treffer nicht übernommen – diesen Slot (z. B. Juwelen-Sockel) kennt der Kaufplan noch nicht.`); continue; }
+    const parsed: { item: Item; r: pob.PobTradeResult }[] = [];
+    for (const r of row.results) {
+      try {
+        const item = C.parsePobItemText(r.item, gd, 'pob');
+        if ((!item.baseType && !item.name) || (item.category === 'other' && !item.mods.length)) { unreadable++; continue; }
+        parsed.push({ item: { ...item, slot }, r });
+      } catch { unreadable++; }
+    }
+    if (!parsed.length) continue;
+    R.deleteImportedCandidates(characterId, slot);
+    // Rückwärts einfügen: die Liste zeigt neueste zuerst, so bleibt die Reihenfolge aus Path of Building erhalten.
+    for (const { item, r } of [...parsed].reverse()) {
+      const price = r.amount != null && r.amount > 0 && r.currency ? { amount: r.amount, currency: r.currency.trim().toLowerCase() } : null;
+      R.addCandidate(characterId, slot, item, price, `Aus Path of Building${r.trader ? ` · Verkäufer ${r.trader}` : ''}`.slice(0, 300),
+        { kind: 'pob', pobSlot: row.slot, trader: r.trader ?? null, whisper: r.whisper ?? null, tradeId: r.id ?? null, rank: r.rank ?? null, league: data.league, at });
+    }
+    slots.push({ slot, slotLabel: C.slotLabel(slot), pobSlot: row.slot, imported: parsed.length, total: row.total });
+  }
+  const notes = [...skipped];
+  if (unreadable) notes.push(unreadable === 1 ? '1 Treffer konnte nicht gelesen werden und fehlt.' : `${unreadable} Treffer konnten nicht gelesen werden und fehlen.`);
+  if (data.league && c.league && data.league.toLowerCase() !== c.league.toLowerCase()) notes.push(`Die Suche in Path of Building lief in der Liga „${data.league}“, dein Charakter steht hier in „${c.league}“.`);
+  if (!data.rows.some((r) => r.results.length)) notes.push('Path of Building zeigt gerade keine Treffer. Öffne dort „Trade for these items“ und starte je Slot die Suche.');
+  return { imported: slots.reduce((s, x) => s + x.imported, 0), slots, notes, league: data.league, at };
+}
+
+/** Lässt Path of Building durchrechnen, was sich mit diesen Kandidaten zusammen ändert. Bezugspunkt ist der dort geöffnete Build. */
+export async function pobSimulate(characterId: string, candidateIds: string[]) {
+  const cands = candidateIds.map((id) => R.getCandidate(id)).filter((x): x is R.CandidateRow => !!x && x.characterId === characterId);
+  if (cands.length !== candidateIds.length) throw notFound('Kandidat');
+  const usable = cands.filter((x) => x.item.rawText?.trim());
+  const missing = cands.filter((x) => !x.item.rawText?.trim()).map((x) => x.item.name || x.item.baseType || C.slotLabel(x.slot as SlotId));
+  if (!usable.length) throw new HttpError(400, 'Für diese Items liegt kein Item-Text vor – Path of Building kann sie so nicht rechnen.');
+  const state = await pob.status();
+  if (!state.build) throw new HttpError(409, 'In Path of Building ist kein Build geöffnet.');
+  const sim = await pob.simulate(usable.map((x) => ({ text: x.item.rawText!, slot: x.source?.pobSlot ?? POB_SLOT_OF[x.slot] })));
+  return { build: state.build, stats: sim.stats, placed: sim.placed, unsupported: sim.unsupported, missing, at: new Date().toISOString() };
+}
+
+const RANK_STATS = ['FullDPS', 'TotalEHP', 'Life', 'EnergyShield'] as const;
+/**
+ * Lässt Path of Building die Alternativen eines Slots einzeln durchrechnen – jeweils zusammen mit dem Rest der Einkaufsliste.
+ * Die Prozentwerte vergleichen „Rest der Liste + dieses Item“ mit „Rest der Liste“ im dort geöffneten Build.
+ */
+export async function pobRank(characterId: string, contextIds: string[], optionIds: string[]) {
+  const load = (ids: string[]) => {
+    const rows = ids.map((id) => R.getCandidate(id)).filter((x): x is R.CandidateRow => !!x && x.characterId === characterId);
+    if (rows.length !== ids.length) throw notFound('Kandidat');
+    return rows;
+  };
+  const options = load(optionIds);
+  const slot = options[0]!.slot;
+  if (options.some((x) => x.slot !== slot)) throw new HttpError(400, 'Die Alternativen müssen zum selben Slot gehören.');
+  const rest = load(contextIds).filter((x) => x.slot !== slot);
+  const name = (x: R.CandidateRow) => x.item.name || x.item.baseType || C.slotLabel(x.slot as SlotId);
+  const text = (x: R.CandidateRow) => ({ text: x.item.rawText!, slot: x.source?.pobSlot ?? POB_SLOT_OF[x.slot] });
+  const usable = (x: R.CandidateRow) => !!x.item.rawText?.trim();
+  const missing = [...rest, ...options].filter((x) => !usable(x)).map(name);
+  if (!options.some(usable)) throw new HttpError(400, 'Für diese Items liegt kein Item-Text vor – Path of Building kann sie so nicht rechnen.');
+  const state = await pob.status();
+  if (!state.build) throw new HttpError(409, 'In Path of Building ist kein Build geöffnet.');
+  const ctxItems = rest.filter(usable).map(text);
+  const base = ctxItems.length ? (await pob.simulate(ctxItems)).stats : null;
+  const results: { candidateId: string; pct: Record<string, number | null>; unsupported: boolean }[] = [];
+  for (const o of options.filter(usable)) {
+    const sim = await pob.simulate([...ctxItems, text(o)]);
+    const pct: Record<string, number | null> = {};
+    for (const k of RANK_STATS) {
+      const from = base ? base[k]?.after : sim.stats[k]?.before;
+      const to = sim.stats[k]?.after;
+      pct[k] = from != null && to != null && from > 0 ? Math.round((to / from - 1) * 1000) / 10 : null;
+    }
+    results.push({ candidateId: o.id, pct, unsupported: sim.unsupported.length > 0 });
+  }
+  return { build: state.build, slot, withList: rest.filter(usable).map(name), results, missing, at: new Date().toISOString() };
 }
 
 // ------------------------------------------------------------------ Trade

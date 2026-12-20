@@ -49,6 +49,8 @@ npm run typecheck
 | `EXILE_DATA_DIR` | Ordner für Datenbank und Schlüsseldatei (Standard `apps/server/data`) |
 | `EXILE_SECRET_KEY` | 32 Byte, Base64 – ersetzt die lokal erzeugte Schlüsseldatei für gespeicherte Zugangsdaten |
 | `ANTHROPIC_API_KEY` | Zugang zur Claude API, falls kein Schlüssel in den Einstellungen hinterlegt ist |
+| `POB_MCP_PORT` | Port der Brücke zu Path of Building (Standard 49100) |
+| `EXILE_POB_TOKEN_FILE` | Pfad zur Kennwortdatei der Brücke (Standard `%APPDATA%\pob-mcp\token`) |
 | `EXILE_CLAUDE_LOGIN=1` | Nutzt die Anmeldung aus `ant auth login` (siehe unten) |
 
 ### KI-Assistent (optional)
@@ -73,7 +75,7 @@ Mit Claude gehen deine Frage und die dafür nötigen Charakterdaten an die Claud
 | Ziel-Build | „Aus Guide übernehmen“ (PoB-Code, kopierter Text, Screenshots), Link als Referenz, manuelle Ziel-Builds; Vergleich je Slot mit Übergangs-Hinweisen |
 | Gear-Optimizer | Bewertung nach offenem Bedarf statt nach Stufenhöhe; Grund, Priorität, Mindestverbesserung, Nachteile, Kosten-Obergrenze, Trade-Filter |
 | Trade-Suche | Freitext → Filter (AND/COUNT/gewichtet, Budget, Level, Base, Rarity, Corrupted); Suchprofile |
-| Item-Vergleich | aktuell gegen Kandidaten, mehrere Angebote, Kaufempfehlung, „Kauf simulieren“ |
+| Item-Vergleich | Einkaufsliste mit Rangliste der Alternativen je Slot, aktuell gegen Angebot, Kaufempfehlung, beste Kombination über mehrere Slots, „Kauf simulieren“; lokal: Trefferlisten und Vorher/Nachher-Werte aus Path of Building |
 | Skills & Support Gems | Abgleich mit Ziel-Build, Spirit, Attribute, Weapon-Set-Zuordnung, To-dos |
 | Passive Tree | Karte des ganzen Baums (verschieben, zoomen), Punkte des Ziel-Builds je Etappe, nächste Punkte in vergebbarer Reihenfolge, Abweichungen |
 | Leveling / Farming | Waystone-Tier nach XP-Formel und Defensive, Tablets, Warnungen je Build, zehn Farming-Strategien, eigene Vorlagen |
@@ -136,6 +138,41 @@ Die Seite **Passive Tree** vergleicht deine vergebenen Punkte mit dem Baum des Z
 
 Der **Wegweiser** auf dem Dashboard führt Einsteiger der Reihe nach durch: Ausrüstung eintragen → Ziel-Build hinterlegen → Passive Tree → Skills → Ausrüstung verbessern → Budget. Er lässt sich ausblenden.
 
+### Beste Kombination und Path of Building anbinden
+
+Die Seite **Item-Vergleich** öffnet in der Ansicht **„Einfach“**:
+
+- **Eine Antwort** („Kauf … – dann stehen alle Elementar-Resistenzen am Cap“) und die Resistenzen vorher und nachher als Bild.
+- **Die Einkaufsliste:** vorbelegt mit der Empfehlung, mit Preis, Summe, Budget, „Whisper kopieren“ und „Gekauft“. Du kannst Angebote herunternehmen, tauschen und dazusetzen – die App rechnet die Liste jedes Mal als Ganzes neu. „Empfehlung wiederherstellen“ führt zurück. Die Liste merkt sich der Browser je Charakter.
+- **Alternativen je Slot als Rangliste:** oben das Angebot, das am besten passt, darunter die übrigen, jeweils mit einer Prozentzahl. Gerechnet wird immer **mit dem Rest der Einkaufsliste**: Was die Liste schon abdeckt, zählt für ein weiteres Item nicht mehr. Ein Angebot, das für sich allein auf Platz 2 steht, kann deshalb auf Platz 1 rücken, sobald woanders etwas auf der Liste steht („allein Platz 2“ zeigt den Unterschied).
+
+Tabellen, Einzelvergleich und simulierte Käufe liegen hinter **„Alle Details“**; die Wahl der Ansicht merkt sich der Browser.
+
+**Was die Prozentzahl bedeutet:** Sie ist der Anteil deines heute offenen Bedarfs, den das Angebot deckt – dieselben Punkte wie im Gear-Optimizer (fehlende Resistenzen, Attribute, Spirit und die Lücke zum Ziel-Build bei Life, Energy Shield, Mana, Armour und Evasion). Sie ist **keine Schadenszahl**. Ist nach dieser Rechnung nichts offen, zeigt die App keine Prozentzahl. Schaden und Effective Hit Pool in Prozent gibt es nur „laut Path of Building“ (siehe unten) – auf Knopfdruck auch je Slot für die Alternativen, ebenfalls zusammen mit dem Rest der Liste gerechnet.
+
+Dahinter rechnet die App aus allen eingetragenen Angeboten die **beste Kombination über mehrere Slots**: der günstigste Kauf, mit dem alle Elementar-Resistenzen am Cap stehen, ohne dass bei Attributen, Spirit oder Level eine neue Lücke entsteht. Stehen die Resistenzen schon, stellt sie die Liste Schritt für Schritt aus dem zusammen, was am meisten offenen Bedarf abbaut (`packages/core/src/plan.ts`). Schaden fließt dabei nicht ein. Das funktioniert überall, auch in der Browser-Ausgabe, mit von Hand eingetragenen Angeboten.
+
+In der **lokalen Installation unter Windows** kann die App zusätzlich mit Path of Building (PoE2) auf demselben Rechner sprechen:
+
+- **Trefferlisten übernehmen:** Du öffnest in Path of Building „Items“ → „Trade for these items“ und startest dort je Slot die Suche. Die App übernimmt, was Path of Building danach anzeigt (Item, Preis, Verkäufer, Whisper-Text), als Angebote.
+- **Vorher/Nachher laut Path of Building:** Für die Einkaufsliste, eine Kombination oder die Alternativen eines Slots rechnet Path of Building Full DPS, Effective Hit Pool, Life und Resistenzen durch – bezogen auf den dort geöffneten Build, der dabei unverändert bleibt.
+
+Was die App dabei **nicht** tut: Sie startet keine Suche, fragt die Handelsseite nicht ab, schreibt keine Verkäufer an und fasst die Anmeldung von Path of Building nicht an. Die Suche läuft allein in Path of Building mit dessen eigener, bei Grinding Gear Games registrierter Anmeldung.
+
+Einrichtung (einmalig):
+
+1. Die Brücke [poe2-pob-mcp](https://github.com/zediir/poe2-pob-mcp) (MIT, Antti Korhonen) nach deren Anleitung installieren. Für Exile Companion genügt `install.ps1 -NoHost`: Das legt die Brücken-Dateien im Ordner von Path of Building und ein Kennwort in `%APPDATA%\pob-mcp\token` an.
+2. Das Zusatzmodul von Exile Companion einrichten:
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File .\integrations\path-of-building\install.ps1
+   ```
+   Es kopiert `ExileCompanion.lua` und den Ordner `ExileCompanion` neben die Brücke und legt die Verknüpfung **„Path of Building (PoE2) + Exile Companion“** an. Dateien von Path of Building und der Brücke werden nicht verändert.
+3. Path of Building über diese Verknüpfung starten und in Exile Companion unter Einstellungen → Datenquellen **„Path of Building (lokale Verbindung)“** einschalten.
+
+Technik: Die Brücke lauscht nur auf `127.0.0.1:49100` (änderbar über `POB_MCP_PORT`) und verlangt bei jeder Anfrage das Kennwort aus der Datei. Das Zusatzmodul ergänzt genau ein Lese-Kommando (`exile_trade_results`), das die in Path of Building bereits geladenen Trefferlisten zurückgibt. Der Server von Exile Companion liest das Kennwort bei jeder Anfrage aus der Datei und speichert es nicht.
+
+**Prüfstand:** Das Zusatzmodul ist mit nachgestellten Daten unter LuaJIT getestet (`luajit test/trade_results_test.lua` im Ordner `integrations/path-of-building`), die Verbindung gegen eine nachgebaute Gegenstelle. **Gegen ein echtes Path of Building ist nichts davon geprüft**, auch `install.ps1` nicht. Die Brücke selbst ist ein fremdes Projekt, laut dessen README mit Path of Building PoE2 0.23.1 getestet; nach Updates von Path of Building kann das Zusatzmodul Anpassung brauchen. Juwelen-Sockel werden noch nicht übernommen.
+
 ## Ehrlichkeit der Zahlen
 
 Jeder Wert trägt eine Herkunft:
@@ -161,6 +198,7 @@ Daraus folgt:
 | Offizielle Path-of-Exile-API (OAuth, PKCE) | Charakterliste und Charakterdaten | nach Dokumentation umgesetzt; **nicht live getestet** – setzt eine eigene, bei GGG registrierte Client-ID voraus |
 | poe.ninja Economy API | Wechselkurse der Währungen | standardmäßig aus; Abruf und Antwortformat der Currency-Übersicht am 19.12.2026 live geprüft; jede Antwort wird gegen ein Schema geprüft, sonst wird nichts übernommen |
 | Build-Links (poe.ninja, pobb.in, Maxroll u. a.) | Path-of-Building-Code hinter einem eingefügten Link | Adressen aus Path of Building übernommen; poe.ninja beantwortete den Testabruf am 19.12.2026 mit einer Bot-Prüfung, die nicht umgangen wird (dann Adresse zum Selbst-Öffnen); die übrigen Seiten **nicht live getestet** |
+| Path of Building (lokale Verbindung) | Trefferlisten einer von dir in Path of Building ausgelösten Suche; Vorher/Nachher-Werte | optional, nur lokal unter Windows, standardmäßig aus; mit nachgestellten Daten geprüft, **nicht gegen ein echtes Path of Building**; jede Antwort wird gegen ein Schema geprüft |
 | Offizielle Handelsseite | Öffnen der Suchseite deiner Liga | vorbefüllte Links sind **nicht offiziell dokumentiert**, nicht live geprüft und deshalb standardmäßig aus; die Filter stehen immer zum Übertragen daneben |
 | Patch Notes / Regeln | Resistenz-Caps, Charm-Slots, Waystones, Tablets, XP-Formel | je Regel ein Beleg-Status: belegt, Drittquelle oder widersprüchlich; in den Einstellungen änderbar |
 | Claude API | Formulierung der Assistenten-Antworten, Screenshot-Auswertung | optional |

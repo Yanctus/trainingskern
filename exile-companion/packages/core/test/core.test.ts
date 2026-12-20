@@ -416,3 +416,138 @@ describe('Build-Links und echter Passive Tree', () => {
     expect(later.stageIndex).toBe(1);
   });
 });
+
+describe('Kaufplan über mehrere Slots', () => {
+  const item = (cls: string, base: string, name: string, mods: string[], level = 60) => C.parseItemText(`Item Class: ${cls}\nRarity: Rare\n${name}\n${base}\n--------\nRequirements:\nLevel: ${level}\n--------\nItem Level: 75\n--------\n${mods.join('\n')}`, gd);
+  const cand = (id: string, slot: C.SlotId, it: C.Item, divine: number | null): C.PlanCandidate => ({ id, slot, item: it, price: divine == null ? null : { amount: divine, currency: 'divine' }, priceInRef: divine });
+  const offers = () => [
+    cand('A', 'gloves', item('Gloves', 'Grim Gloves', 'Storm Grip', ['+45% to Lightning Resistance']), 4),
+    cand('C', 'gloves', item('Gloves', 'Grim Gloves', 'Half Grip', ['+40% to Lightning Resistance', '+10% to Cold Resistance']), 1),
+    cand('B', 'belt', item('Belts', 'Double Belt', 'Frost Cord', ['+19% to Fire Resistance', '+10% to Cold Resistance']), 1),
+    cand('E', 'belt', item('Belts', 'Double Belt', 'Thin Cord', ['+19% to Fire Resistance', '+8% to Cold Resistance']), 0.5),
+    cand('D', 'boots', item('Boots', 'Bound Sandals', 'Wide Step', ['+33% to Fire Resistance', '+21% to Cold Resistance', '+30% to Lightning Resistance']), 10),
+  ];
+
+  it('findet die günstigste Kombination, die alle Elementar-Resistenzen ans Cap bringt', () => {
+    const s = demo();
+    const before = JSON.stringify(s);
+    const plan = C.planPurchases(s, offers(), target(), rules, { ref: 'divine', budget: 6 });
+    expect(JSON.stringify(s)).toBe(before);
+    expect(plan.baseline.resGap).toBe(31); // Cold 7 + Lightning 24
+    expect(plan.considered).toBe(3 * 3 * 2 - 1);
+    const best = plan.combos[0]!;
+    expect(best.covers).toBe(true);
+    expect(best.picks.map((p) => p.candidateId).sort()).toEqual(['A', 'E']);
+    expect(best.cost.inRef).toBe(4.5);
+    expect(best.withinBudget).toBe(true);
+    expect(best.resistances.filter((r) => r.key !== 'chaosRes').every((r) => r.missing === 0)).toBe(true);
+    // Der vorher schon fehlende Spirit bleibt offen, gilt aber nicht als neue Lücke
+    expect(best.newIssues).toEqual([]);
+    expect(best.openIssues.some((t) => t.startsWith('Spirit'))).toBe(true);
+    // Deckende Kombinationen stehen vor nicht deckenden, günstigere vor teureren
+    const covering = plan.combos.filter((c) => c.covers);
+    expect(plan.combos.slice(0, covering.length).every((c) => c.covers)).toBe(true);
+    expect(covering.map((c) => c.cost.inRef)).toEqual([...covering.map((c) => c.cost.inRef)].sort((a, b) => a - b));
+    // Keine Kombination, die nur eine andere um weitere Käufe ergänzt, ohne bei den Resistenzen besser zu sein
+    const all = C.planPurchases(s, offers(), target(), rules, { ref: 'divine', limit: 30 }).combos;
+    for (const c of all) {
+      const ids = new Set(c.picks.map((p) => p.candidateId));
+      expect(all.some((k) => k !== c && k.picks.length < c.picks.length && k.picks.every((p) => ids.has(p.candidateId)) && k.resGap <= c.resGap && k.newIssues.length <= c.newIssues.length)).toBe(false);
+    }
+    expect(all.some((c) => c.picks.length > 1)).toBe(true);
+    // Nichts in der Auswahl ist schlechter als „nichts kaufen“
+    expect(all.every((c) => c.covers || c.resGap < 31)).toBe(true);
+    const useless = C.planPurchases(s, [cand('Z', 'belt', item('Belts', 'Double Belt', 'Bare Cord', ['+10 to maximum Life']), 1)], target(), rules, { ref: 'divine' });
+    expect(useless.combos).toEqual([]);
+    expect(useless.notes.join(' ')).toContain('verkleinert die Lücke');
+  });
+
+  it('wertet neue Lücken und fehlende Preise ehrlich: nicht tragbar ist keine Lösung, ohne Preis kein Budget-Urteil', () => {
+    const s = demo();
+    const tooHigh = cand('X', 'gloves', item('Gloves', 'Grim Gloves', 'Later Grip', ['+45% to Lightning Resistance', '+10% to Cold Resistance'], 99), 0.1);
+    const plan = C.planPurchases(s, [tooHigh], target(), rules, { ref: 'divine' });
+    expect(plan.combos[0]!.covers).toBe(false);
+    expect(plan.combos[0]!.newIssues.join(' ')).toContain('Level 99');
+    expect(plan.notes.join(' ')).toContain('Keine Kombination');
+
+    const noPrice = C.planPurchases(s, [...offers().filter((o) => o.id !== 'A'), cand('A', 'gloves', offers()[0]!.item, null)], target(), rules, { ref: 'divine', budget: 100, limit: 30 });
+    const withA = noPrice.combos.find((c) => c.picks.some((p) => p.candidateId === 'A'))!;
+    expect(withA.cost.unpriced).toBe(1);
+    expect(withA.withinBudget).toBeNull();
+    // Vollständig bepreiste, deckende Kombinationen stehen davor
+    expect(noPrice.combos[0]!.cost.unpriced).toBe(0);
+    expect(C.planPurchases(s, [], target(), rules, { ref: 'divine' }).combos).toEqual([]);
+  });
+
+  it('Einkaufsliste: bewertet jede Alternative mit dem Rest der Liste – die Rangfolge kippt, wenn woanders etwas auf der Liste steht', () => {
+    const s = demo();
+    const before = JSON.stringify(s);
+    const list = (ids: string[]) => C.simulateShoppingList(s, offers(), target(), rules, ids, { ref: 'divine', budget: 6 });
+    const gloves = (l: C.ShoppingList) => l.slots.find((x) => x.slot === 'gloves')!.options;
+
+    const empty = list([]);
+    expect(JSON.stringify(s)).toBe(before);
+    expect(empty.picks).toEqual([]);
+    expect(empty.coveredPct).toBe(0);
+    expect(empty.withinBudget).toBeNull();
+    expect(empty.baseline.needPoints).toBeGreaterThan(0);
+    // Für sich allein: „Half Grip“ deckt Lightning und einen Teil Cold, „Storm Grip“ nur Lightning
+    expect(gloves(empty).map((o) => o.candidateId)).toEqual(['C', 'A']);
+    expect(gloves(empty)[0]!.best).toBe(true);
+    expect(gloves(empty).every((o) => o.rank === o.soloRank && o.gainPct === o.soloPct && !o.onList)).toBe(true);
+    expect(gloves(empty)[0]!.gainPct).toBeCloseTo((gloves(empty)[0]!.gainPoints / empty.baseline.needPoints) * 100, 0);
+
+    // Steht ein Gürtel mit Cold Resistance auf der Liste, ist das Cold auf den Handschuhen nichts mehr wert – und kostet Lightning
+    const withBelt = list(['B']);
+    expect(withBelt.chosen).toEqual(['B']);
+    expect(gloves(withBelt).map((o) => o.candidateId)).toEqual(['A', 'C']);
+    expect(gloves(withBelt)[0]).toMatchObject({ candidateId: 'A', rank: 1, soloRank: 2, best: true, resGapAfter: 0 });
+    expect(gloves(withBelt)[1]!.gainPct).toBeLessThan(gloves(withBelt)[1]!.soloPct!);
+    expect(withBelt.slots.find((x) => x.slot === 'belt')!.options.find((o) => o.candidateId === 'B')!.onList).toBe(true);
+
+    // Die ganze Liste: Resistenzen, Kosten, Budget
+    const full = list(['A', 'E']);
+    expect(full.covers).toBe(true);
+    expect(full.resGap).toBe(0);
+    expect(full.cost.inRef).toBe(4.5);
+    expect(full.withinBudget).toBe(true);
+    expect(full.coveredPct).toBeGreaterThan(0);
+    expect(full.coveredPct).toBeLessThan(100); // Spirit und Ziel-Build bleiben offen
+    expect(full.remaining.some((n) => n.key === 'spirit')).toBe(true);
+    // Was die Liste schon deckt, bringt als weiteres Item nichts mehr – oder kostet sogar
+    expect(full.slots.find((x) => x.slot === 'boots')!.options[0]!.best).toBe(false);
+
+    // Unbekannte Kennungen fallen weg, je Slot gilt die letzte Wahl
+    expect(list(['nope', 'A', 'C']).chosen).toEqual(['C']);
+    expect(list(['A', 'D']).withinBudget).toBe(false);
+  });
+
+  it('Einkaufsliste: ohne offenen Bedarf gibt es keine Prozentwerte, und die schrittweise Liste nimmt nur, was etwas bringt', () => {
+    const s = demo();
+    const greedy = C.greedyShoppingList(s, offers(), target(), rules);
+    expect(greedy.length).toBeGreaterThan(0);
+    const l = C.simulateShoppingList(s, offers(), target(), rules, greedy, { ref: 'divine' });
+    expect(l.newIssues).toEqual([]);
+    expect(l.coveredPoints).toBeGreaterThan(0);
+    // Kein weiteres Item aus einem freien Slot würde die Liste noch verbessern
+    const free = l.slots.filter((x) => !x.options.some((o) => o.onList));
+    expect(free.every((x) => !x.options[0]!.best)).toBe(true);
+    expect(C.greedyShoppingList(s, [cand('Z', 'belt', item('Belts', 'Double Belt', 'Bare Cord', []), 1)], target(), rules)).toEqual([]);
+
+    // Stehen die Resistenzen schon am Cap, zeigt der Kaufplan nur, was sie dort hält und sonst Bedarf abbaut
+    const capped = offers().filter((o) => o.id === 'A' || o.id === 'E').reduce((st, o) => C.applySwap(st, o.slot, { ...o.item, slot: o.slot }, rules), s);
+    const plan = C.planPurchases(capped, [...offers(), cand('Z', 'ring1', item('Rings', 'Ruby Ring', 'Bare Loop', []), 1)], target(), rules, { ref: 'divine', limit: 30 });
+    expect(plan.baseline.resGap).toBe(0);
+    expect(plan.combos.every((c) => c.covers && c.score > 0)).toBe(true);
+    expect(plan.combos.map((c) => c.score)).toEqual([...plan.combos.map((c) => c.score)].sort((a, b) => b - a));
+    expect(plan.notes.join(' ')).not.toContain('verkleinert die Lücke');
+
+    // Ein Charakter ohne Ziel-Build, dessen Lücken wir nicht kennen: kein Bedarf → kein Prozentwert
+    const bare = { ...s, items: [], skills: [], stats: {} } as unknown as C.CharacterState;
+    const none = C.simulateShoppingList(bare, offers(), undefined, rules, ['A'], { ref: 'divine' });
+    if (none.baseline.needPoints === 0) {
+      expect(none.coveredPct).toBeNull();
+      expect(none.slots.every((x) => x.options.every((o) => o.gainPct === null))).toBe(true);
+    }
+  });
+});

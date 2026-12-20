@@ -6,8 +6,8 @@ import react from '@vitejs/plugin-react';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const shim = (name: string) => path.join(here, 'src/shims', name);
 const server = (file: string) => path.resolve(here, '../server/src', file);
-/** Zwei Module des Servers gibt es im Browser in eigener Fassung: die Schlüsselablage (speichert hier nichts) und den Zugang zu Claude (über die einbettende Seite statt über die API). */
-const REPLACED = new Map([[server('crypto.ts'), shim('secrets.ts')], [server('assistant/claude.ts'), shim('claude.ts')]]);
+/** Drei Module des Servers gibt es im Browser in eigener Fassung: die Schlüsselablage (speichert hier nichts), den Zugang zu Claude (über die einbettende Seite statt über die API) und die Verbindung zu Path of Building (gibt es im Browser nicht). */
+const REPLACED = new Map([[server('crypto.ts'), shim('secrets.ts')], [server('assistant/claude.ts'), shim('claude.ts')], [server('sources/pobBridge.ts'), shim('pobBridge.ts')]]);
 
 const replaceServerModules: Plugin = {
   name: 'exile-replace-server-modules',

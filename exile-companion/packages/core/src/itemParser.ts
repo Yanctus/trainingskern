@@ -26,7 +26,7 @@ function categoryFromClass(itemClass: string | undefined): ItemCategory | undefi
 }
 
 function parseRarity(s: string | undefined): Rarity {
-  const r = (s ?? '').toLowerCase();
+  const r = (s ?? '').trim().toLowerCase();
   if (r.startsWith('uni') || r === 'relic') return 'unique';
   if (r.startsWith('rar')) return 'rare';
   if (r.startsWith('mag')) return 'magic';

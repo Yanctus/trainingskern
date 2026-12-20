@@ -84,7 +84,7 @@ CREATE TABLE IF NOT EXISTS purchase_history (
 );
 CREATE TABLE IF NOT EXISTS candidate_items (
   id TEXT PRIMARY KEY, character_id TEXT NOT NULL REFERENCES characters(id) ON DELETE CASCADE, slot TEXT NOT NULL, item_json TEXT NOT NULL,
-  price_json TEXT, note TEXT, created_at TEXT NOT NULL
+  price_json TEXT, note TEXT, created_at TEXT NOT NULL, source_json TEXT
 );
 CREATE TABLE IF NOT EXISTS chat_messages (
   id TEXT PRIMARY KEY, character_id TEXT NOT NULL REFERENCES characters(id) ON DELETE CASCADE, role TEXT NOT NULL, content TEXT NOT NULL,
@@ -116,7 +116,11 @@ export function openDb(file?: string): DatabaseSync {
   db.exec('PRAGMA journal_mode = WAL; PRAGMA foreign_keys = ON;');
   db.exec(SCHEMA);
   // Spalten, die nach der ersten Fassung dazukamen (bestehende Datenbanken behalten ihre Daten).
-  if (!(db.prepare('PRAGMA table_info(passive_trees)').all() as { name: string }[]).some((c) => c.name === 'stages_json')) db.exec('ALTER TABLE passive_trees ADD COLUMN stages_json TEXT');
+  const addColumn = (table: string, column: string) => {
+    if (!(db!.prepare(`PRAGMA table_info(${table})`).all() as { name: string }[]).some((c) => c.name === column)) db!.exec(`ALTER TABLE ${table} ADD COLUMN ${column} TEXT`);
+  };
+  addColumn('passive_trees', 'stages_json');
+  addColumn('candidate_items', 'source_json');
   return db;
 }
 

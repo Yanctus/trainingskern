@@ -9,7 +9,7 @@ import { PRIORITY_LABEL, Badge, Button, Empty, Meter, Note, Orb, Page, Panel, Pr
 import { LinkBtn, RecCard } from '../game.tsx';
 
 const GUIDE_KEY = 'exile-companion:guide-hidden';
-const RES_TONE: Record<string, string> = { fireRes: 'fire', coldRes: 'cold', lightningRes: 'lightning', chaosRes: 'chaos' };
+export const RES_TONE: Record<string, string> = { fireRes: 'fire', coldRes: 'cold', lightningRes: 'lightning', chaosRes: 'chaos' };
 
 export function ProgressList({ progress }: { progress: ProgressCat[] }) {
   return (
