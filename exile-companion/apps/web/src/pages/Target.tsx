@@ -246,6 +246,49 @@ function Builds({ a }: { a: Analysis }) {
   );
 }
 
+const TYPE_FROM: Record<string, string> = { skill: 'vom Skill', weapon: 'von der Waffe', build: 'im Build hinzugefügt' };
+
+/** Was beim Schaden des Builds wirkt – abgelesen aus Hauptskill, Passive Tree und Items. Grundlage der Sortierung „Schaden“ im Item-Vergleich. */
+export function BuildProfilePanel({ profile }: { profile: C.BuildProfile }) {
+  const evidence = (d: C.ProfileDriver) => [d.treeNodes ? `${fmt(d.treeNodes)} Knoten im Passive Tree` : '', d.items ? num(d.items, 'Item', 'Items') : ''].filter(Boolean).join(' · ');
+  const used = profile.drivers.filter((d) => d.treeNodes || d.items);
+  const rest = profile.drivers.filter((d) => !d.treeNodes && !d.items);
+  const more = profile.ignored.length - 6;
+  return (
+    <Panel title="So funktioniert der Build" tip="Die App liest aus Hauptskill, Passive Tree und Items ab, welche Schadenswerte für den Build überhaupt wirken. Im Item-Vergleich sortiert das Ziel „Schaden“ danach. Wie stark ein Wert wirkt, rechnet nur Path of Building." actions={<LinkBtn to="/vergleich">Zum Item-Vergleich</LinkBtn>}>
+      {!profile.usable ? (
+        <div className="stack tight">
+          <Note tone="warn">{profile.notes[0] ?? 'Für diesen Build lässt sich nicht ablesen, welche Schadenswerte wirken.'}</Note>
+          <p className="small muted">Markiere unter <Link to="/skills">Skills & Support Gems</Link> deinen Hauptskill oder lade einen Ziel-Build mit Skills – dann leitet die App die Regeln daraus ab.</p>
+        </div>
+      ) : (
+        <div className="stack">
+          <div className="row tight">
+            <Badge tone="gold"><span className="en" lang="en">{profile.mainSkill!.name}</span></Badge>
+            <Badge><span className="en" lang="en">{profile.kindLabel}</span></Badge>
+            {profile.damageTypes.map((t) => <Badge key={t.type}><span className="en" lang="en">{t.label}</span> ({TYPE_FROM[t.from]})</Badge>)}
+            <Badge>{profile.basis === 'target' ? 'aus dem Ziel-Build' : 'aus deinem Charakter'}</Badge>
+          </div>
+          {profile.mainSkill!.supports.length > 0 && <p className="small muted">Support Gems: <span className="en" lang="en">{profile.mainSkill!.supports.join(' · ')}</span></p>}
+          <div className="grid c2">
+            <div className="stack tight">
+              <div className="item-section-title">Das wirkt auf deinen Schaden</div>
+              {used.length > 0 && <ul className="bullets up">{used.map((d) => <li key={d.key}><strong className="en" lang="en">{d.label}</strong>{d.applies === 'partial' ? ' (zählt halb)' : ''}<div className="xs muted">{d.why} · im Build: {evidence(d)}</div></li>)}</ul>}
+              {rest.length > 0 && <details className="small"><summary>{used.length ? `${num(rest.length, 'weiterer Wert, der wirken würde', 'weitere Werte, die wirken würden')} – der Build nutzt ${rest.length === 1 ? 'ihn' : 'sie'} bisher nicht` : num(rest.length, 'Wert, der wirkt', 'Werte, die wirken')}</summary><ul className="bullets">{rest.map((d) => <li key={d.key}><span className="en" lang="en">{d.label}</span>{d.applies === 'partial' ? ' (zählt halb)' : ''} <span className="xs muted">– {d.why}</span></li>)}</ul></details>}
+            </div>
+            <div className="stack tight">
+              <div className="item-section-title">Das bringt dem Build nichts</div>
+              <ul className="bullets down">{profile.ignored.slice(0, 6).map((d) => <li key={d.key}><span className="en" lang="en">{d.label}</span><div className="xs muted">{d.why}</div></li>)}</ul>
+              {more > 0 && <details className="small"><summary>{num(more, 'weiterer', 'weitere')}</summary><ul className="bullets down">{profile.ignored.slice(6).map((d) => <li key={d.key}><span className="en" lang="en">{d.label}</span> <span className="xs muted">– {d.why}</span></li>)}</ul></details>}
+            </div>
+          </div>
+          {profile.notes.map((n) => <Note key={n}>{n}</Note>)}
+        </div>
+      )}
+    </Panel>
+  );
+}
+
 export function TargetPage() {
   const { characterId, boot } = useApp();
   const labels = boot.statLabels;
@@ -256,6 +299,7 @@ export function TargetPage() {
         {(a) => (
           <>
             <Builds a={a} />
+            {!a.target && <BuildProfilePanel profile={a.buildProfile} />}
             {a.target && (
               <>
                 <div className="grid split">
@@ -278,6 +322,7 @@ export function TargetPage() {
                   </Panel>
                   <Panel title="Build-Fortschritt" tip="Jedes Kästchen ist ein konkretes, prüfbares Kriterium."><ProgressList progress={a.progress} /></Panel>
                 </div>
+                <BuildProfilePanel profile={a.buildProfile} />
                 <Panel title="Vergleich je Slot" flush>
                   <ul className="list">{a.comparison.filter((c) => c.status !== 'no-target' || c.current).map((c) => <SlotRow key={c.slot} c={c} />)}</ul>
                 </Panel>

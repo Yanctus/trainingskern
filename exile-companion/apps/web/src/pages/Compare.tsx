@@ -1,12 +1,12 @@
 // Item-Vergleich: links das aktuelle Item, rechts der Kandidat; mehrere Angebote vergleichen; beste Kombination über mehrere Slots; Kauf simulieren.
-import { useEffect, useRef, useState } from 'react';
-import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
+import { Fragment, useEffect, useRef, useState } from 'react';
+import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { ArrowLeftRight, Check, Download, ListPlus, Plus, RotateCcw, ShoppingCart, Trash2, X } from 'lucide-react';
 import type * as C from '@exile/core';
 import { api, useAct, useCharQuery, type Evaluation, type PobImport, type PobRank, type PobSimulation, type PobStatus, type PurchasePlanView, type ShoppingListView, type Snapshot } from '../api.ts';
 import { useApp } from '../App.tsx';
-import { Badge, Button, Confirm, CopyButton, Delta, Dialog, Empty, Meter, Note, Page, Panel, Query, Segmented, SelectField, TextField, currency, fmt, fmtDate, price as fmtPrice, signed, useAsk, useRun } from '../ui.tsx';
+import { Badge, Button, Confirm, CopyButton, Delta, Dialog, Empty, Meter, Note, Page, Panel, Prov, Query, Segmented, SelectField, TextField, currency, fmt, fmtDate, price as fmtPrice, signed, useAsk, useRun } from '../ui.tsx';
 import { EvaluationView, ItemInput, PriceInput, itemInputFilled, itemPayload, itemTitle, priceOf, type ItemInputValue, type PriceDraft } from '../game.tsx';
 import { RES_TONE } from './Dashboard.tsx';
 
@@ -218,6 +218,12 @@ const listKey = (characterId: string) => `exile-companion:shopping-list:${charac
 function storedList(characterId: string): string[] | null {
   try { const v: unknown = JSON.parse(localStorage.getItem(listKey(characterId)) ?? 'null'); return Array.isArray(v) && v.every((x) => typeof x === 'string') ? v : null; } catch { return null; }
 }
+const goalKey = (characterId: string) => `exile-companion:compare-goal:${characterId}`;
+const storedGoal = (characterId: string): C.Objective => { try { const v = localStorage.getItem(goalKey(characterId)); return v === 'damage' || v === 'rarity' ? v : 'needs'; } catch { return 'needs'; } };
+const GOALS: { value: C.Objective; label: React.ReactNode }[] = [{ value: 'needs', label: 'Lücken schließen' }, { value: 'damage', label: 'Schaden' }, { value: 'rarity', label: <span className="en" lang="en">Magic Find</span> }];
+const GOAL_LABEL = 'Worauf soll die App achten?';
+/** Prozentwerte tragen ihr Zeichen, Skill-Level und hinzugefügter Schaden nicht. */
+const effUnit = (key: string) => (/Inc$|More$|^extra|^attackExtra|^pen|^critDamageBonus$/.test(key) ? ' %' : '');
 const ELEMENTAL = ['fireRes', 'coldRes', 'lightningRes'];
 const sameSet = (a: string[], b: string[]) => a.length === b.length && a.every((x) => b.includes(x));
 /** Ganze Prozent ab 10, darunter eine Nachkommastelle – genauer ist die Rechnung nicht. */
@@ -254,12 +260,22 @@ const RANK_LABEL: [string, string][] = [['FullDPS', 'Full DPS'], ['TotalEHP', 'E
 const SHOWN = 3;
 
 /** Die Alternativen eines Slots als Rangliste. Jede Zeile ist mit dem Rest der Einkaufsliste gerechnet. */
-function SlotRanking({ slot, listed, others, unknown, pob, pobResult, pobBusy, pobLocked, onPob, onToggle }: {
-  slot: C.ListSlot; listed: boolean; others: boolean; unknown: boolean; pob: boolean; pobResult: PobRank | undefined; pobBusy: boolean; pobLocked: boolean;
+function SlotRanking({ slot, goal, blind, listed, others, unknown, pob, pobResult, pobBusy, pobLocked, onPob, onToggle }: {
+  slot: C.ListSlot; goal: C.Objective; blind: boolean; listed: boolean; others: boolean; unknown: boolean; pob: boolean; pobResult: PobRank | undefined; pobBusy: boolean; pobLocked: boolean;
   onPob: (ids: string[]) => void; onToggle: (o: C.ListOption) => void;
 }) {
   const [all, setAll] = useState(false);
-  const shown = all ? slot.options : slot.options.filter((o, i) => i < SHOWN || o.onList);
+  const dps = (o: C.ListOption) => pobResult?.results.find((r) => r.candidateId === o.candidateId)?.pct.FullDPS ?? null;
+  // Hat Path of Building für diesen Slot gerechnet, sortiert der Slot beim Ziel „Schaden“ nach dessen Full DPS: erst, was dort Schaden bringt,
+  // dann was nicht gerechnet wurde (in der bisherigen Reihenfolge), zuletzt was dort nichts bringt oder Schaden kostet. Angebote, die etwas kosten, bleiben hinten.
+  const byPob = goal === 'damage' && !!pobResult && slot.options.some((o) => dps(o) != null);
+  const clean = (o: C.ListOption) => !o.newIssues.length && o.resLoss === 0;
+  const tier = (o: C.ListOption) => { const d = dps(o); return d == null ? 1 : d > 0 ? 0 : 2; };
+  const options = byPob
+    ? [...slot.options].sort((a, b) => Number(clean(b)) - Number(clean(a)) || tier(a) - tier(b) || (dps(b) ?? 0) - (dps(a) ?? 0) || a.rank - b.rank).map((o, i) => ({ ...o, rank: i + 1, best: i === 0 && (dps(o) ?? 0) > 0 && clean(o) }))
+    : slot.options;
+  const uncounted = byPob && options.some((o) => dps(o) == null);
+  const shown = all ? options : options.filter((o, i) => i < SHOWN || o.onList);
   return (
     <section className="rank-slot">
       <div className="row between">
@@ -268,7 +284,22 @@ function SlotRanking({ slot, listed, others, unknown, pob, pobResult, pobBusy, p
       </div>
       <ol className="rank-list">{shown.map((o) => {
         const p = pobResult?.results.find((r) => r.candidateId === o.candidateId);
-        const moved = o.rank !== o.soloRank;
+        const moved = !byPob && o.rank !== o.soloRank;
+        const w = goal === 'damage' ? o.damage?.weapon ?? null : null;
+        const full = dps(o);
+        const guessed = !!w && (w.before?.provenance === 'estimated' || w.after?.provenance === 'estimated');
+        const idle = goal === 'damage' && !!o.damage?.inactiveSet;
+        // Die große Zahl rechts: je nach Ziel offener Bedarf, Schaden oder Rarity.
+        const metric: { value: number | null; text: string; caption: React.ReactNode; bar: number } = goal === 'rarity'
+          ? { value: o.rarity, text: signed(o.rarity, ' %'), caption: <span className="en" lang="en">Rarity of Items found</span>, bar: o.rarity * 2 }
+          : goal !== 'damage' ? { value: o.gainPct, text: o.gainPct == null ? '–' : signed(roundPct(o.gainPct), ' %'), caption: o.gainPct != null ? 'vom offenen Bedarf' : null, bar: o.gainPct ?? 0 }
+          : byPob && full != null ? { value: full, text: signed(full, ' %'), caption: <><span className="en" lang="en">Full DPS</span> laut PoB</>, bar: full }
+          : idle ? { value: null, text: '–', caption: 'nicht bewertet', bar: 0 }
+          : w?.pct != null ? { value: w.pct, text: signed(roundPct(w.pct), ' %'), caption: 'Waffenschaden', bar: w.pct }
+          : w?.after ? { value: w.before ? w.after.dps - w.before.dps : w.after.dps, text: fmt(Math.round(w.after.dps)), caption: 'Waffenschaden je Sekunde', bar: 0 }
+          : o.damage ? { value: o.damage.points, text: signed(o.damage.points), caption: 'Schadens-Punkte', bar: o.damage.points / 3 }
+          : { value: null, text: '–', caption: null, bar: 0 };
+        const costly = goal !== 'needs' && o.resLoss > 0;
         const act = o.onList ? 'Von der Liste nehmen' : listed ? 'Tauschen' : 'Auf die Liste';
         return (
           <li key={o.candidateId} className={`rank-row${o.best ? ' best' : ''}${o.onList ? ' on' : ''}`}>
@@ -280,28 +311,40 @@ function SlotRanking({ slot, listed, others, unknown, pob, pobResult, pobBusy, p
                 {o.onList && <Badge tone="up" icon={<Check />}>auf der Liste</Badge>}
                 {moved && <Badge tone={o.rank < o.soloRank ? 'ice' : undefined}>allein Platz {o.soloRank}</Badge>}
                 {o.newIssues.length > 0 && <Badge tone="down">{o.newIssues.length === 1 ? 'reißt eine Lücke' : `reißt ${fmt(o.newIssues.length)} Lücken`}</Badge>}
-                {o.gainPct == null && o.gainPoints < 0 && <Badge tone="down">macht es schlechter</Badge>}
+                {costly && <Badge tone="down">kostet Resistenz</Badge>}
+                {goal === 'needs' && o.gainPct == null && o.gainPoints < 0 && <Badge tone="down">macht es schlechter</Badge>}
               </div>
-              <div className="rank-bar" aria-hidden><div className="rank-fill" style={{ width: `${o.gainPct != null && o.gainPct > 0 ? Math.max(2, Math.min(100, o.gainPct)) : 0}%` }} /></div>
+              <div className="rank-bar" aria-hidden><div className="rank-fill" style={{ width: `${metric.bar > 0 ? Math.max(2, Math.min(100, metric.bar)) : 0}%` }} /></div>
               <div className="rank-meta">
+                {idle && <span>liegt im Waffenset, das dein Hauptskill nicht benutzt – nicht nach Schaden bewertet</span>}
+                {goal === 'damage' && o.damage && o.damage.parts.length > 0 && <span>zählt für deinen Build: {o.damage.parts.map((x, i) => <Fragment key={x.key}>{i ? ' · ' : ''}<span className="en" lang="en">{x.label}</span>{'\u00a0'}<span className={`num ${x.value > 0 ? 'up' : 'down'}`}>{signed(x.value, effUnit(x.key))}</span>{x.applies === 'partial' ? ' (zählt halb)' : ''}{x.unscaled ? ' (ohne Vergleichswert)' : ''}</Fragment>)}</span>}
+                {goal === 'damage' && o.damage && o.damage.ignored.length > 0 && <span>wirkt für deinen Build nicht: <span className="en" lang="en">{o.damage.ignored.map((x) => x.label).join(' · ')}</span></span>}
+                {goal === 'damage' && o.damage && o.damage.unrated.length > 0 && <span>nicht bewertet: <span className="en" lang="en">{o.damage.unrated.join(' · ')}</span></span>}
+                {goal === 'damage' && w?.before && w.after && <span>Waffenschaden je Sekunde: <span className="num">{fmt(Math.round(w.before.dps))}</span> → <span className="num">{fmt(Math.round(w.after.dps))}</span>{guessed ? <> <Prov p="estimated" /></> : null}</span>}
+                {goal === 'damage' && w?.after && !w.before && w.after.provenance === 'estimated' && <span>Waffenschaden <Prov p="estimated" /></span>}
+                {goal === 'damage' && w && !w.after && <span>Waffenschaden nicht ablesbar – die Punkte zählen nur die übrigen Werte</span>}
+                {goal !== 'needs' && !costly && o.gainPoints < 0 && <span className="down">damit wäre mehr offen als heute</span>}
                 <span>{o.resGapAfter === 0 ? `${unknown ? 'eingetragene ' : ''}Elementar-Resistenzen danach am Cap` : `danach ${short(o.resGapAfter)} bis zum Cap`}</span>
                 <span className="num nowrap">{fmtPrice(o.price)}</span>
                 {o.newIssues.length > 0 && <span className="down">{o.newIssues.join(' · ')}</span>}
                 {p && (RANK_LABEL.some(([k]) => p.pct[k])
-                  ? <span>laut Path of Building: {RANK_LABEL.filter(([k]) => p.pct[k]).map(([k, label], i) => <span key={k} className="nowrap">{i ? ' · ' : ''}<span className="en" lang="en">{label}</span> <span className={`num ${p.pct[k]! > 0 ? 'up' : 'down'}`}>{signed(p.pct[k]!, ' %')}</span></span>)}</span>
+                  ? <span>laut Path of Building: {RANK_LABEL.filter(([k]) => p.pct[k]).map(([k, label], i) => <Fragment key={k}>{i ? ' · ' : ''}<span className="en" lang="en">{label}</span>{'\u00a0'}<span className={`num ${p.pct[k]! > 0 ? 'up' : 'down'}`}>{signed(p.pct[k]!, ' %')}</span></Fragment>)}</span>
                   : <span>laut Path of Building keine Änderung an Schaden und Verteidigung</span>)}
               </div>
             </div>
             <div className="rank-side">
-              <span className="rank-gain"><span className={`rank-pct num ${o.gainPct == null || o.gainPct === 0 ? 'faint' : o.gainPct < 0 ? 'down' : o.newIssues.length ? 'warn' : 'up'}`}>{o.gainPct == null ? '–' : signed(roundPct(o.gainPct), ' %')}</span>{o.gainPct != null && <span className="xs faint">vom offenen Bedarf</span>}</span>
+              <span className="rank-gain"><span className={`rank-pct num ${!metric.value ? 'faint' : metric.value < 0 ? 'down' : o.newIssues.length || costly ? 'warn' : 'up'}`}>{metric.text}</span>{metric.caption && <span className="xs faint">{metric.caption}</span>}</span>
               <Button size="sm" variant={o.onList ? 'ghost' : 'default'} data-rank={o.candidateId} aria-label={`${act}: ${o.itemName}`} icon={o.onList ? <X /> : listed ? <ArrowLeftRight /> : <ListPlus />} onClick={() => onToggle(o)}>{act}</Button>
             </div>
           </li>
         );
       })}</ol>
-      {!slot.options.some((o) => o.gainPoints > 0) && <p className="xs faint">{others ? 'Mit dem Rest deiner Liste baut hier keines der Angebote offenen Bedarf ab.' : 'Hier baut keines der Angebote offenen Bedarf ab.'}</p>}
+      {!slot.options.some((o) => o.helps) && !byPob && !blind && <p className="xs faint">{goal === 'damage' ? 'Hier bringt keines der Angebote mehr Schadenswerte, die die App deinem Build zuordnen kann.'
+        : goal === 'rarity' ? <>Hier bringt keines der Angebote mehr <span className="en" lang="en">Rarity of Items found</span> als das Item, das du trägst.</>
+        : others ? 'Mit dem Rest deiner Liste baut hier keines der Angebote offenen Bedarf ab.' : 'Hier baut keines der Angebote offenen Bedarf ab.'}</p>}
+      {byPob && <p className="xs faint">Reihenfolge nach <span className="en" lang="en">Full DPS</span> laut Path of Building (PoB). Angebote, die eine Lücke reißen oder Resistenz kosten, stehen dahinter.{uncounted ? ' Angebote ohne Zahl von dort hat Path of Building nicht gerechnet – sie stehen vor denen, die dort nichts bringen.' : ''}</p>}
       <div className="row tight">
-        {slot.options.length > shown.length || all ? <Button size="sm" variant="ghost" aria-expanded={all} onClick={() => setAll(!all)}>{all ? 'Weniger zeigen' : `Alle ${fmt(slot.options.length)} zeigen`}</Button> : null}
+        {options.length > shown.length || all ? <Button size="sm" variant="ghost" aria-expanded={all} onClick={() => setAll(!all)}>{all ? 'Weniger zeigen' : `Alle ${fmt(options.length)} zeigen`}</Button> : null}
         {pob && <Button size="sm" variant="ghost" busy={pobBusy} disabled={pobLocked} aria-label={`${pobResult ? 'Schaden erneut rechnen' : 'Schaden laut Path of Building'}: ${slot.slotLabel}`} onClick={() => onPob(shown.slice(0, 8).map((o) => o.candidateId))}>{pobResult ? 'Schaden erneut rechnen' : 'Schaden laut Path of Building'}</Button>}
       </div>
       {pobResult && <p className="xs faint">Schaden und Verteidigung: gerechnet von Path of Building für den dort geöffneten Build {buildName(pobResult.build)}{pobResult.withList.length ? <>, zusammen mit <span className="en" lang="en">{pobResult.withList.join(', ')}</span></> : ''}.{pobResult.missing.length ? <> Ohne Item-Text nicht mitgerechnet: <span className="en" lang="en">{pobResult.missing.join(', ')}</span>.</> : ''}</p>}
@@ -317,8 +360,13 @@ function Answer({ pob, sims, onAdd, onImport, onBuy, onDetails }: { pob: PobStat
   const [chosen, setChosen] = useState<string[] | null>(() => storedList(characterId));
   // Zwei schnelle Klicks nacheinander bauen auf der zuletzt gewählten Liste auf, nicht auf der letzten Antwort des Servers.
   const latest = useRef(chosen);
-  useEffect(() => { const v = storedList(characterId); latest.current = v; setChosen(v); }, [characterId]);
-  const q = useCharQuery(characterId, 'shopping-list', () => api<ShoppingListView>(`/characters/${characterId}/shopping-list`, { body: { chosen } }), [chosen ? chosen.join('+') : 'auto']);
+  // Wonach sortiert wird: offene Lücken, Schaden nach dem Build-Profil oder Magic Find. Je Charakter gemerkt.
+  const [goal, setGoalState] = useState<C.Objective>(() => storedGoal(characterId));
+  useEffect(() => { const v = storedList(characterId); latest.current = v; setChosen(v); setGoalState(storedGoal(characterId)); }, [characterId]);
+  const setGoal = (g: C.Objective) => { setGoalState(g); try { localStorage.setItem(goalKey(characterId), g); } catch { /* ohne Speicher gilt die Wahl nur für diesen Besuch */ } };
+  const q = useCharQuery(characterId, 'shopping-list', () => api<ShoppingListView>(`/characters/${characterId}/shopping-list`, { body: { chosen, objective: goal } }), [chosen ? chosen.join('+') : 'auto', goal]);
+  // Was gewählt ist, zeigt der Umschalter sofort; alle Texte und Zahlen folgen dem Ziel, mit dem die gezeigte Liste gerechnet wurde.
+  const picked = goal;
   const save = (ids: string[] | null) => { latest.current = ids; setChosen(ids); try { if (ids) localStorage.setItem(listKey(characterId), JSON.stringify(ids)); else localStorage.removeItem(listKey(characterId)); } catch { /* ohne Speicher gilt die Liste nur für diesen Besuch */ } };
   // Gekaufte oder gelöschte Angebote fallen aus der gemerkten Liste; bleibt nichts übrig, gilt wieder die Empfehlung.
   const kept = q.data && !q.isPlaceholderData && !q.isFetching ? q.data.list.chosen : null;
@@ -337,7 +385,7 @@ function Answer({ pob, sims, onAdd, onImport, onBuy, onDetails }: { pob: PobStat
   const addButtons = <>{pob?.available && <Button icon={<Download />} onClick={onImport}>Aus Path of Building übernehmen</Button>}<Button icon={<Plus />} onClick={onAdd}>Angebot einfügen</Button></>;
   return (
     <Query q={q} label="Die beste Wahl wird gerechnet …">
-      {({ list, recommended, basis, considered, notes, offers, candidates }) => {
+      {({ list, recommended, basis, considered, notes, offers, candidates, profile, objective: goal }) => {
         if (!candidates) return (
           <Panel accent title="Einkaufsliste">
             <Empty icon={<ShoppingCart />} title="Noch keine Angebote" action={<div className="row tight">{addButtons}</div>}>Gib der App ein paar Angebote – sie sagt dir, welche zusammen deine Lücken am besten schließen.</Empty>
@@ -366,13 +414,27 @@ function Answer({ pob, sims, onAdd, onImport, onBuy, onDetails }: { pob: PobStat
         const left = list.budget != null && list.withinBudget != null ? Math.round((list.budget - list.cost.inRef) * 100) / 100 : null;
         const capWord = unknown ? 'alle eingetragenen Elementar-Resistenzen' : 'alle Elementar-Resistenzen';
         const stand = unknown ? 'Deine eingetragenen Elementar-Resistenzen stehen' : 'Deine Elementar-Resistenzen stehen';
+        const blind = goal === 'damage' && !profile.usable;
+        const rarityName = <span className="en" lang="en">Rarity of Items found</span>;
+        const magicFind = <span className="en" lang="en">Magic Find</span>;
+        const anyHelp = list.slots.some((x) => x.options.some((o) => o.helps));
+        const wd = goal === 'damage' ? list.weaponDamage : [];
         return (
           <Panel accent>
             <p className="sr-only" role="status">{q.isFetching ? 'Die Einkaufsliste wird neu gerechnet.' : `Einkaufsliste: ${names.join(', ') || 'leer'}.${ids.length ? ` Summe ${costText(list.cost)}.` : ''}`}</p>
             <div className="answer" aria-busy={q.isFetching || undefined}>
+              <div><div className="label">{GOAL_LABEL}</div><Segmented label={GOAL_LABEL} value={picked} onChange={setGoal} options={GOALS} /></div>
               <div className="stack tight">
-                <div className="eyebrow">{!ids.length ? 'Nichts auf der Liste' : own ? 'Deine eigene Liste' : basis === 'covers' ? 'Deine beste Wahl' : basis === 'closest' ? 'Am nächsten dran' : 'Unser Vorschlag'}</div>
-                <h2 className="answer-title">{!ids.length
+                <div className="eyebrow">{!ids.length ? 'Nichts auf der Liste' : own ? 'Deine eigene Liste' : goal === 'damage' ? 'Unser Vorschlag für mehr Schaden' : goal === 'rarity' ? <>Unser Vorschlag für mehr {magicFind}</> : basis === 'covers' ? 'Deine beste Wahl' : basis === 'closest' ? 'Am nächsten dran' : 'Unser Vorschlag'}</div>
+                <h2 className="answer-title">{goal !== 'needs' ? (
+                  blind ? (profile.mainSkill ? <>Der Hauptskill <em className="en" lang="en">{profile.mainSkill.name}</em> lässt sich nicht einordnen – ohne das gibt es keine Sortierung nach Schaden.</> : 'Für die Sortierung nach Schaden fehlt der Hauptskill.')
+                  : !ids.length ? (own ? 'Deine Einkaufsliste ist leer.'
+                    : goal === 'damage' ? (anyHelp ? 'Jedes Angebot mit mehr Schadenswerten für deinen Build reißt woanders eine Lücke oder kostet Resistenz.' : 'Keines deiner Angebote bringt mehr Schadenswerte, die die App deinem Build zuordnen kann.')
+                    : anyHelp ? <>Jedes Angebot mit mehr {rarityName} reißt woanders eine Lücke oder kostet Resistenz.</> : <>Keines deiner Angebote bringt mehr {rarityName}.</>)
+                  : own ? <>Auf deiner Liste: <Names names={names} />.</>
+                  : goal === 'damage' ? <>Für mehr Schaden mit <em className="en" lang="en">{profile.mainSkill?.name}</em>: <Names names={names} />.</>
+                  : <>Für mehr {magicFind}: <Names names={names} />.</>
+                ) : !ids.length
                   ? own ? 'Deine Einkaufsliste ist leer.' : gap0 > 0 ? 'Keines deiner Angebote verkleinert die Lücke bei den Elementar-Resistenzen.' : `${stand} – und keines der Angebote baut offenen Bedarf ab.`
                   : list.resGap > gap0 ? <>Mit <Names names={names} /> {short(list.resGap, 'dir')} bis zum Cap – {fmt(list.resGap - gap0)} mehr als heute.</>
                   : list.resGap > 0 ? <>Mit <Names names={names} /> {short(list.resGap, 'dir noch')} bis zum Cap.</>
@@ -382,12 +444,17 @@ function Answer({ pob, sims, onAdd, onImport, onBuy, onDetails }: { pob: PobStat
                   : <>{stand}. Auf deiner Liste: <Names names={names} />.</>}</h2>
                 <div className="row tight">
                   <p className="small muted">{own ? 'Du hast die Empfehlung geändert. Alles hier rechnet mit deiner Liste.'
+                    : blind ? 'Sobald der Hauptskill feststeht, sortiert die App hier nach Schaden.'
                     : !ids.length ? 'Füge weitere Angebote ein, dann rechnet die App neu.'
+                    : goal === 'damage' ? 'Je Slot das Angebot, das für deinen Build am meisten Schadenswerte mitbringt, ohne eine Lücke zu reißen oder eine Elementar-Resistenz unter das Cap zu ziehen. Das ist ein Ausgangspunkt – wie viel Schaden es wirklich bringt, rechnet nur Path of Building.'
+                    : goal === 'rarity' ? <>Je Slot das Angebot mit der meisten {rarityName}, das keine Lücke reißt und keine Elementar-Resistenz unter das Cap zieht.</>
                     : basis === 'greedy' ? 'Schritt für Schritt zusammengestellt: immer das Item, das mit dem Rest der Liste am meisten offenen Bedarf abbaut. Das ist ein guter Ausgangspunkt, nicht zwingend die beste denkbare Liste.'
                     : `${basis === 'covers' ? 'Der günstigste Weg' : 'Der beste Weg'} – geprüft: ${fmt(considered)} ${considered === 1 ? 'Kombination' : 'Kombinationen'} aus ${fmt(candidates)} ${candidates === 1 ? 'Angebot' : 'Angeboten'}.`}</p>
                   {own && <Button size="sm" icon={<RotateCcw />} onClick={() => { save(null); slipRef.current?.focus(); }}>Empfehlung wiederherstellen</Button>}
                 </div>
               </div>
+              {blind && <Note tone="warn">{profile.notes[0] ?? 'Für diesen Build lässt sich nicht ablesen, welche Schadenswerte wirken.'} Deshalb gibt es hier keine Schadens-Punkte.</Note>}
+              {goal !== 'needs' && gap0 > 0 && <Note>Bei deinen Elementar-Resistenzen {short(gap0)} bis zum Cap. Diese Sortierung schließt die Lücke nicht – dafür gibt es „Lücken schließen“.</Note>}
               {worse && <Note tone="warn">Mit dieser Liste wäre mehr offen als heute. Meist liegt das daran, dass ein heute getragenes Item etwas mitbringt, das dann fehlt.</Note>}
               {list.newIssues.length > 0 && <Note tone="warn">Achtung, diese Liste reißt neue Lücken: {list.newIssues.join(' · ')}</Note>}
               {notes.map((n, i) => <Note key={i} tone="warn">{n}</Note>)}
@@ -416,6 +483,9 @@ function Answer({ pob, sims, onAdd, onImport, onBuy, onDetails }: { pob: PobStat
                       ); })}</ol>
                       <div className="slip-total"><span className="item-section-title">Summe</span><span className="fact-value">{costText(list.cost)}</span></div>
                       <div className="row tight"><BudgetBadge within={list.withinBudget} budget={list.budget} />{list.withinBudget === true && left != null && <span className="xs faint">danach bleiben {fmt(left)} {currency(list.ref)}</span>}{list.withinBudget === false && <span className="xs faint">dein Budget: {fmt(list.budget)} {currency(list.ref)}</span>}</div>
+                      {wd.map((x) => <div key={x.slotLabel} className="row between nowrap"><span className="small">Waffenschaden je Sekunde{wd.length > 1 ? <> · <span className="en" lang="en">{x.itemName}</span></> : null}{x.after && (x.before?.provenance === 'estimated' || x.after.provenance === 'estimated') ? <> <Prov p="estimated" /></> : null}</span>{x.after ? <strong className={`num nowrap${x.before && x.after.dps < x.before.dps ? ' down' : ''}`}>{x.before ? `${fmt(Math.round(x.before.dps))} → ` : ''}{fmt(Math.round(x.after.dps))}</strong> : <span className="small muted">nicht ablesbar</span>}</div>)}
+                      {goal === 'damage' && list.damagePoints != null && <div className="row between nowrap"><span className="small">{wd.length ? 'Übrige Werte: Schadens-Punkte' : 'Schadens-Punkte gegenüber heute'}</span><strong className={`num${list.damagePoints < 0 ? ' down' : ''}`}>{signed(list.damagePoints)}</strong></div>}
+                      {goal === 'rarity' && <div className="row between nowrap"><span className="small">{rarityName} gegenüber heute</span><strong className={`num${list.rarity < 0 ? ' down' : ''}`}>{signed(list.rarity, ' %')}</strong></div>}
                       {list.coveredPct != null && (
                         <div className="stack tight">
                           <div className="row between"><span className="small">{worse ? 'Vergrößert deinen offenen Bedarf um' : 'Deckt von deinem offenen Bedarf'}</span><strong className={`num${worse ? ' down' : ''}`}>{fmt(roundPct(Math.abs(list.coveredPct)))} %</strong></div>
@@ -446,14 +516,31 @@ function Answer({ pob, sims, onAdd, onImport, onBuy, onDetails }: { pob: PobStat
               <div className="stack">
                 <div className="stack tight">
                   <div className="item-section-title">Alternativen je Slot</div>
-                  <p className="small muted">{need
+                  <p className="small muted">{goal === 'damage'
+                    ? (blind ? <>Ohne einen Hauptskill, den die App einordnen kann, gibt es keine Schadens-Punkte. Die Reihenfolge unten richtet sich deshalb nach offenem Bedarf und Preis – markiere unter <Link to="/skills">Skills & Support Gems</Link> deinen Hauptskill oder lade einen Ziel-Build.</>
+                      : <>Die Punkte zählen, was ein Item an Schadenswerten mitbringt, die für <strong className="en" lang="en">{profile.mainSkill?.name}</strong> (<span className="en" lang="en">{profile.kindLabel}</span>) wirken – gegenüber dem Item, das du heute trägst. 100 Punkte sind ein bestmöglicher Wert. Das ist keine DPS-Zahl: Wie stark ein Wert wirkt, rechnet nur Path of Building{pobOn ? ' – je Slot auf Knopfdruck' : ''}.</>)
+                    : goal === 'rarity'
+                    ? <>Die Zahl sagt, wie viel mehr {rarityName} ein Item mitbringt als das, das du heute trägst – direkt aus den Item-Texten. Der Balken ist bei 50 % voll. Angebote, die eine Lücke reißen oder eine Elementar-Resistenz unter das Cap ziehen, stehen hinten; ob sie das tun, hängt vom Rest deiner Liste ab.</>
+                    : need
                     ? <>Die Prozentzahl und ihr Balken sagen, wie viel von deinem heute offenen Bedarf – Resistenzen, Attribute, Spirit, Ziel-Build – ein Item deckt. Gerechnet wird immer mit dem Rest deiner Einkaufsliste: Setzt du woanders etwas auf die Liste, ordnet sich die Rangfolge neu. Eine negative Zahl heißt: Mit diesem Item wäre mehr offen als ohne. Schaden steckt nicht in der Zahl{pobOn ? ' – den rechnet auf Knopfdruck Path of Building.' : pob?.available ? ' – den rechnet Path of Building, sobald die Verbindung unter Einstellungen → Datenquellen eingeschaltet ist.' : '; den rechnet nur Path of Building.'}</>
                     : <>Nach dieser Rechnung ist bei dir nichts offen – darum gibt es keine Prozentzahl. Ob ein Item mehr Schaden bringt, rechnet nur Path of Building.</>}</p>
+                  {goal === 'damage' && !blind && (
+                    <details className="small"><summary>Wie die Punkte entstehen</summary>
+                      <ul className="bullets">
+                        <li>Grundlage ist dein <Link to="/ziel-build">Build-Profil</Link>, gelesen aus {profile.basis === 'target' ? <>dem Ziel-Build „{profile.buildName}“</> : 'dem, was dein Charakter gerade spielt'}. Werte, die für den Hauptskill nichts tun, bekommen keine Punkte.</li>
+                        <li>100 Punkte sind ein bestmöglicher Wert auf diesem Itemtyp. Kann der Wert dort nicht rollen, gilt der beste auf anderer Ausrüstung, zuletzt der beste im Spiel. Der Balken ist bei 300 Punkten voll.</li>
+                        <li>Bedingte Werte und Besonderheiten, die die App nicht einordnen kann, stehen als „nicht bewertet“ dabei – ohne Punkte.</li>
+                        <li>Bei Waffen eines Attack-Builds zählt zuerst der Schaden der Waffe selbst. Eine Prozentzahl gibt es nur, wenn beide Waffen mit ihren Eigenschaftszeilen vorliegen; sonst ist der Wert geschätzt.</li>
+                        {pobOn && <li>Rechnet Path of Building für einen Slot, sortiert sich dieser Slot nach dessen <span className="en" lang="en">Full DPS</span>. Der Vorschlag oben bleibt, wie er ist.</li>}
+                        <li>Angebote, die eine Lücke reißen oder eine Elementar-Resistenz unter das Cap ziehen, stehen hinten. Ob sie das tun, hängt vom Rest deiner Liste ab.</li>
+                      </ul>
+                    </details>
+                  )}
                 </div>
                 <div className="ranks">{list.slots.map((s) => {
                   const context = list.picks.filter((x) => x.slot !== s.slot).map((x) => x.candidateId);
                   const key = `${s.slot}|${simKey(context)}`;
-                  return <SlotRanking key={s.slot} slot={s} listed={list.picks.some((x) => x.slot === s.slot)} others={context.length > 0} unknown={unknown} pob={pobOn} pobResult={sims.rank(key)}
+                  return <SlotRanking key={s.slot} slot={s} goal={goal} blind={blind} listed={list.picks.some((x) => x.slot === s.slot)} others={context.length > 0} unknown={unknown} pob={pobOn} pobResult={sims.rank(key)}
                     pobBusy={sims.rankBusy(key)} pobLocked={sims.rankLocked} onPob={(options) => sims.startRank({ key, context, options })} onToggle={toggle} />;
                 })}</div>
               </div>

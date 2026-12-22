@@ -143,6 +143,9 @@ export interface ItemProps {
   charmSlots?: number;
   physMin?: number;
   physMax?: number;
+  /** Hinzugefügter Elementar- und Chaos-Schaden einer Waffe laut ihren Eigenschaftszeilen (Summe aller Arten). */
+  addedMin?: number;
+  addedMax?: number;
   aps?: number;
   critChance?: number;
 }

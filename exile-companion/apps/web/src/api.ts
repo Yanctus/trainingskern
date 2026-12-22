@@ -63,7 +63,7 @@ export interface Analysis {
   /** Nächste Punkte im Passive Tree je Etappe des Ziel-Builds; null ohne Ziel-Baum. */
   passives: C.PassivePlan | null;
   optimizer: { needs: C.Need[]; recommendations: Rec[]; skipped: { slot: string; slotLabel: string; reason: string }[]; notes: string[]; scoring: string[] };
-  top3: Rec[]; progress: ProgressCat[]; todos: Todo[]; skillIssues: C.SkillIssue[];
+  top3: Rec[]; progress: ProgressCat[]; todos: Todo[]; skillIssues: C.SkillIssue[]; buildProfile: C.BuildProfile;
   budget: { holdings: C.CurrencyHolding[]; rates: C.CurrencyRate[]; ref: string; total: BudgetTotal; league: string };
   lastChange: Snapshot | null; pendingActions: PendingAction[];
 }
@@ -83,7 +83,7 @@ export interface ChatCard { type: string; title: string; data: any; link?: strin
 /** Kaufplan über mehrere Slots samt Angaben zu den Angeboten (Verkäufer, Whisper), soweit sie aus Path of Building stammen. */
 export interface PurchasePlanView { plan: C.PurchasePlan; offers: Record<string, { trader: string | null; whisper: string | null; fromPob: boolean; hasText: boolean; league: string | null }>; candidates: number; league: string }
 type Offer = { trader: string | null; whisper: string | null; fromPob: boolean; hasText: boolean; league: string | null };
-export interface ShoppingListView { list: C.ShoppingList; recommended: string[]; basis: 'covers' | 'closest' | 'greedy'; considered: number; notes: string[]; offers: Record<string, Offer>; candidates: number; league: string }
+export interface ShoppingListView { list: C.ShoppingList; recommended: string[]; basis: 'covers' | 'closest' | 'greedy'; considered: number; notes: string[]; offers: Record<string, Offer>; candidates: number; league: string; objective: C.Objective; profile: C.BuildProfile }
 export interface PobRank { build: NonNullable<PobStatus['build']>; slot: string; withList: string[]; results: { candidateId: string; pct: Record<string, number | null>; unsupported: boolean }[]; missing: string[]; at: string }
 export interface PobStatus { available: boolean; enabled: boolean; reachable: boolean; version: string | null; build: { name: string; className: string | null; ascendancy: string | null; level: number | null } | null; error: string | null }
 export interface PobImport { imported: number; slots: { slot: string; slotLabel: string; pobSlot: string; imported: number; total: number }[]; notes: string[]; league: string | null; at: string }

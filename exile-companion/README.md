@@ -40,6 +40,18 @@ npm test
 npm run typecheck
 ```
 
+### Weitergeben: ein ZIP für andere
+
+```bash
+npm run package
+```
+
+Das baut die Oberfläche und schreibt `release/exile-companion-<Version>.zip`. Das Paket enthält nur, was zum Benutzen nötig ist: Server, Rechenkern, Spieldaten, die fertig gebaute Oberfläche, die Path-of-Building-Anbindung, eine kurze `LIESMICH.txt` und die Startdatei. **Nicht** enthalten sind deine Daten (`apps/server/data`), Schlüssel, `node_modules` und der Quelltext der Oberfläche (`scripts/package.mjs` nimmt nur eine feste Liste von Pfaden auf).
+
+Wer das Paket bekommt, braucht Node.js ab 22.13, entpackt das ZIP und startet unter Windows `Exile Companion starten.bat` (Mac/Linux: `node start.mjs`). Der erste Start lädt einmalig die Laufzeit-Abhängigkeiten per `npm install --omit=dev`, danach öffnet sich der Browser. Jede Person hat ihre eigenen Daten im eigenen Ordner; die App bleibt auf `127.0.0.1`.
+
+Prüfstand: Entpacken, Einrichtung und Start sind unter Linux durchgespielt. Die `.bat`-Datei selbst ist **nicht unter Windows ausgeführt** worden.
+
 ### Umgebungsvariablen (alle optional)
 
 | Variable | Wirkung |
@@ -148,9 +160,39 @@ Die Seite **Item-Vergleich** öffnet in der Ansicht **„Einfach“**:
 
 Tabellen, Einzelvergleich und simulierte Käufe liegen hinter **„Alle Details“**; die Wahl der Ansicht merkt sich der Browser.
 
-**Was die Prozentzahl bedeutet:** Sie ist der Anteil deines heute offenen Bedarfs, den das Angebot deckt – dieselben Punkte wie im Gear-Optimizer (fehlende Resistenzen, Attribute, Spirit und die Lücke zum Ziel-Build bei Life, Energy Shield, Mana, Armour und Evasion). Sie ist **keine Schadenszahl**. Ist nach dieser Rechnung nichts offen, zeigt die App keine Prozentzahl. Schaden und Effective Hit Pool in Prozent gibt es nur „laut Path of Building“ (siehe unten) – auf Knopfdruck auch je Slot für die Alternativen, ebenfalls zusammen mit dem Rest der Liste gerechnet.
+**Worauf die App achtet, stellst du oben um** (je Charakter gemerkt):
 
-Dahinter rechnet die App aus allen eingetragenen Angeboten die **beste Kombination über mehrere Slots**: der günstigste Kauf, mit dem alle Elementar-Resistenzen am Cap stehen, ohne dass bei Attributen, Spirit oder Level eine neue Lücke entsteht. Stehen die Resistenzen schon, stellt sie die Liste Schritt für Schritt aus dem zusammen, was am meisten offenen Bedarf abbaut (`packages/core/src/plan.ts`). Schaden fließt dabei nicht ein. Das funktioniert überall, auch in der Browser-Ausgabe, mit von Hand eingetragenen Angeboten.
+| Ziel | Rangfolge | Zahl in der Rangliste |
+| --- | --- | --- |
+| **Lücken schließen** | was am meisten offenen Bedarf abbaut | Anteil am offenen Bedarf in Prozent |
+| **Schaden** | was für deinen Build am meisten Schadenswerte mitbringt | **Schadens-Punkte**; bei Waffen eines Attack-Builds der Schaden der Waffe selbst; nach „Laut Path of Building rechnen“ die Full-DPS-Änderung von dort |
+| **Magic Find** | am meisten `Rarity of Items found` | Unterschied zum heutigen Item in Prozentpunkten |
+
+Bei „Schaden“ und „Magic Find“ stehen Angebote hinten, die eine neue Lücke reißen oder eine Elementar-Resistenz unter das Cap ziehen – ob sie das tun, hängt vom Rest der Einkaufsliste ab. Der Vorschlag nimmt je Slot das beste Angebot, das nichts davon tut.
+
+### Build-Profil: was für deinen Build beim Schaden wirkt
+
+Nicht jeder Build braucht dasselbe: Einem Spell bringt Attack Speed nichts, einem Schwert-Build kein Cast Speed, einem Minion-Build nur, was den Minions gilt. Die App hinterlegt dafür **keine festen Regeln je Build**, sondern liest sie aus dem geladenen Build ab (`packages/core/src/buildProfile.ts`) – aus dem Ziel-Build, wenn er Skills hat, sonst aus dem, was der Charakter gerade spielt:
+
+- **Hauptskill** (im Import markiert; fehlt die Markierung, der Skill mit den meisten Support Gems – als Annahme gekennzeichnet) und seine Art laut Spieldaten: Attack, Spell oder Minion.
+- **Schadensarten:** die des Skills, bei Attacks zusätzlich die der Waffe, dazu alles, was Items und Passive Tree hinzufügen.
+- **Je Schadenswert ein Urteil mit Begründung:** wirkt, zählt halb (z. B. `increased Fire Damage` in einem Build, der mehrere Schadensarten mischt, oder `Accuracy`, solange die Trefferchance unbekannt ist) oder wirkt nicht. Als Beleg steht dabei, wie oft der Build den Wert im Passive Tree und auf Items nimmt.
+
+Die Seite **Ziel-Build** zeigt das Profil unter „So funktioniert der Build“.
+
+**Schadens-Punkte** zählen, was ein Item an wirkenden Schadenswerten mitbringt, gegenüber dem Item im selben Slot: Wert ÷ bestmöglicher Wert × 100, bei „zählt halb“ die Hälfte. 100 Punkte sind also ein bestmöglicher Wert. Der Maßstab ist der beste Wert dieses Modifikators auf dem Itemtyp; kann er dort nicht rollen, der eines verwandten Werts (allgemeiner „increased Damage“ misst sich am Wert für eine einzelne Schadensart), dann der beste auf anderer Ausrüstung und zuletzt der beste im Spiel. Jewels messen sich nur an Jewels. Das ist **keine DPS-Zahl und kein Prozentwert**: Wie stark ein Wert bei deinem Build durchschlägt, hängt von allem anderen ab und wird nur von Path of Building gerechnet. Sicher ist nur die Frage davor – ob ein Wert überhaupt wirkt –, und genau die beantwortet das Profil.
+
+Grenzen, die die Oberfläche auch so ausweist:
+
+- **Nicht jede Zeile ist eingeordnet.** Bedingte Werte („while …“, „per …“, „against …“) und Besonderheiten von Uniques bekommen keine Punkte und stehen beim Angebot als „nicht bewertet“.
+- **Conversion** (Schaden einer Art in eine andere) erkennt die App nicht.
+- **Krit-Zeilen und Penetration einer Waffe** gelten nur für Attacks mit dieser Waffe. Sie stecken weder im Waffenschaden noch in den Punkten und stehen bei einem Attack-Build als „nicht bewertet“ dabei.
+- **Dauer, Wirkungsbereich, Abklingzeit und Kosten** sind kein Schaden und werden beim Ziel „Schaden“ nicht erwähnt.
+- **Waffen eines Attack-Builds:** Zuerst zählt der Schaden der Waffe selbst. Eine Prozentzahl gibt es nur, wenn beide Waffen mit ihren Eigenschaftszeilen vorliegen (aus dem Spiel kopiert). Fehlen sie – etwa bei Items aus einem Path-of-Building-Import –, wird aus Basis, Modifikatoren und Qualität geschätzt, als „geschätzt“ gekennzeichnet und ohne Prozentzahl gezeigt. Der Waffenschaden steckt nicht in den Schadens-Punkten der Liste.
+- **Zweites Waffenset:** Ein Angebot für das Set, das der Hauptskill nicht benutzt, wird nicht nach Schaden bewertet.
+- **Accuracy** richtet sich nach der Trefferchance deines Charakters laut Path of Building; ist sie unbekannt, zählt Accuracy halb.
+
+Dahinter rechnet die App aus allen eingetragenen Angeboten die **beste Kombination über mehrere Slots**: der günstigste Kauf, mit dem alle Elementar-Resistenzen am Cap stehen, ohne dass bei Attributen, Spirit oder Level eine neue Lücke entsteht. Stehen die Resistenzen schon, stellt sie die Liste Schritt für Schritt aus dem zusammen, was am meisten offenen Bedarf abbaut (`packages/core/src/plan.ts`). Beim Ziel „Lücken schließen“ fließt Schaden dabei nicht ein. Das funktioniert überall, auch in der Browser-Ausgabe, mit von Hand eingetragenen Angeboten.
 
 In der **lokalen Installation unter Windows** kann die App zusätzlich mit Path of Building (PoE2) auf demselben Rechner sprechen:
 
@@ -184,7 +226,7 @@ Jeder Wert trägt eine Herkunft:
 
 Daraus folgt:
 
-- **Keine DPS-Werte.** Eine Schadenssimulation (Skills, Passivbaum, Gegnerwerte) ist nicht Teil der App. Offensive Verbesserungen erscheinen als Summen der betroffenen Modifikatoren.
+- **Keine DPS-Werte.** Eine Schadenssimulation (Skills, Passivbaum, Gegnerwerte) ist nicht Teil der App. Offensive Verbesserungen erscheinen als Summen der betroffenen Modifikatoren und als Schadens-Punkte (siehe „Build-Profil“) – Prozentwerte für Schaden nur „laut Path of Building“ oder als Schaden der Waffe selbst, aus ihrem Item-Text gerechnet.
 - **Keine erfundenen Preise.** Preise stammen von dir oder aus einer Quelle mit Zeitstempel. Die „Kosten-Obergrenze“ einer Empfehlung ist ein Limit für deine Suche, abgeleitet aus deinem Budget – keine Marktschätzung.
 - **Keine Live-Angebote.** Die App erstellt Filter; gesucht und gekauft wird von dir auf der offiziellen Handelsseite.
 - **Fortschritt als erfüllte Kriterien** („3 von 4“), nicht als Prozentzahl.
@@ -215,12 +257,14 @@ npm run gamedata:build
 
 ```
 packages/core       Berechnungslogik ohne Ein-/Ausgabe: Item-Parser, Werte, Vergleich, Optimizer,
-                    Trade-Filter, Budget, Fortschritt, Leveling, Farming, Importformate, Demo-Daten
+                    Kaufplan, Build-Profil, Trade-Filter, Budget, Fortschritt, Leveling, Farming,
+                    Importformate, Demo-Daten
 packages/gamedata   Spieldaten als JSON + Erzeugungsskript
 apps/server         Express-API auf 127.0.0.1, SQLite (node:sqlite), Dienste, Quell-Adapter,
                     OAuth, verschlüsselte Zugangsdaten, Assistent (Claude oder lokale Regeln)
 apps/web            React-Oberfläche; spricht nur mit /api
 apps/artifact       Browser-Ausgabe: dieselbe Oberfläche und Server-Logik in einem Bündel, ohne Server
+distribution        Startdatei und LIESMICH für das Paket zum Weitergeben (scripts/package.mjs)
 ```
 
 Die KI ersetzt die Berechnungslogik nicht: Der Assistent ruft dieselben Funktionen auf wie die Oberfläche und erklärt deren Ergebnis. Die Werkzeug-Schleife läuft im eigenen Server, damit Charakterdaten lokal bleiben und Änderungen erst nach deiner Bestätigung gespeichert werden.

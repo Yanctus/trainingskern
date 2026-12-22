@@ -18,7 +18,8 @@
     "test": "vitest run",
     "build:artifact": "npm run build -w @exile/artifact",
     "typecheck": "tsc --noEmit -p packages/core && tsc --noEmit -p apps/server && tsc --noEmit -p apps/web && tsc --noEmit -p apps/artifact",
-    "gamedata:build": "node packages/gamedata/scripts/build.mjs && node packages/gamedata/scripts/tree.mjs"
+    "gamedata:build": "node packages/gamedata/scripts/build.mjs && node packages/gamedata/scripts/tree.mjs",
+    "package": "npm run build && node scripts/package.mjs"
   },
   "devDependencies": {
     "concurrently": "^9.1.0",

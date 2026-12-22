@@ -61,6 +61,11 @@ function applyProperty(key: string, value: string, props: ItemProps, item: Parti
       if (m) { props.physMin = Number(m[1]); props.physMax = Number(m[2]); }
       return true;
     }
+    // Hinzugefügter Schaden einer Waffe („Elemental Damage: 5-9, 3-8“) – Eigenschaft, kein Modifikator.
+    case 'fire damage': case 'cold damage': case 'lightning damage': case 'chaos damage': case 'elemental damage': {
+      for (const m of value.matchAll(/(\d+)\s*-\s*(\d+)/g)) { props.addedMin = (props.addedMin ?? 0) + Number(m[1]); props.addedMax = (props.addedMax ?? 0) + Number(m[2]); }
+      return true;
+    }
     case 'sockets': item.sockets = value.trim().split(/\s+/).filter(Boolean).length; return true;
     case 'levelreq': (item.requirements ??= {}).level = num(value); return true;
     default: return false;

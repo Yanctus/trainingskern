@@ -222,12 +222,12 @@ export class GameData {
     };
   }
 
-  /** Alle Modifikator-Familien, die auf einem Item mit diesen Tags rollen können (bis Itemlevel). */
-  rollableFamilies(tags: string[], maxItemLevel = 100, origin = 'item'): ModFamily[] {
+  /** Alle Modifikator-Familien, die auf einem Item mit diesen Tags rollen können (bis Itemlevel). Ohne Tags: alle Familien der Herkunft. */
+  rollableFamilies(tags: string[] | null, maxItemLevel = 100, origin = 'item'): ModFamily[] {
     const out: ModFamily[] = [];
     for (const [group, members] of this.modsByGroup) {
       const usable = members
-        .filter((m) => m.mod.origin === origin && m.mod.level <= maxItemLevel && this.canRoll(m.mod, tags))
+        .filter((m) => m.mod.origin === origin && m.mod.level <= maxItemLevel && (!tags || this.canRoll(m.mod, tags)))
         .sort((a, b) => a.mod.level - b.mod.level);
       if (!usable.length) continue;
       const top = usable[usable.length - 1]!;

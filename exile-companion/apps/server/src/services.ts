@@ -76,6 +76,7 @@ export function analysis(characterId: string) {
     progress,
     todos: C.buildTodos(state, target, open, rules, gd),
     skillIssues: C.analyzeSkills(state, target, gd),
+    buildProfile: buildProfile(c),
     budget: budgetInfo(c),
     lastChange: snapshots[0] ?? null,
     pendingActions: R.listPendingActions(characterId),
@@ -464,19 +465,28 @@ export function purchasePlan(characterId: string) {
   return { plan: C.planPurchases(c.state, cands, c.target, c.rules, opts), offers, candidates: count, league: c.league };
 }
 
+/** Build-Profil: was beim Schaden des Builds wirkt – aus dem Ziel-Build, sonst aus dem, was der Charakter gerade spielt. */
+export function buildProfile(c: Ctx): C.BuildProfile {
+  return C.deriveBuildProfile(C.profileInput(c.state, c.target), gd, tree);
+}
+
 /**
  * Einkaufsliste: rechnet die gewählten Kandidaten als Ganzes durch und bewertet jede Alternative mit dem Rest der Liste.
- * Ohne eigene Wahl gilt die Empfehlung: der günstigste Weg ans Resistenz-Cap, sonst Schritt für Schritt, was am meisten offenen Bedarf abbaut.
+ * Ohne eigene Wahl gilt die Empfehlung. Ziel „Lücken schließen“: der günstigste Weg ans Resistenz-Cap, sonst Schritt für Schritt,
+ * was am meisten offenen Bedarf abbaut. Ziel „Schaden“ oder „Magic Find“: je Slot das beste Angebot, das keine Lücke reißt.
  */
-export function shoppingList(characterId: string, chosen: string[] | null) {
+export function shoppingList(characterId: string, chosen: string[] | null, objective: C.Objective = 'needs') {
   const { c, cands, offers, count, opts } = planInput(characterId);
+  const profile = buildProfile(c);
+  const mode: C.RankMode = { objective, profile, gd };
   const plan = C.planPurchases(c.state, cands, c.target, c.rules, { ...opts, limit: 1 });
-  const top = plan.baseline.resGap > 0 ? plan.combos[0] : undefined;
-  const recommended = top ? top.picks.map((p) => p.candidateId) : C.greedyShoppingList(c.state, cands, c.target, c.rules);
+  const top = objective === 'needs' && plan.baseline.resGap > 0 ? plan.combos[0] : undefined;
+  const recommended = top ? top.picks.map((p) => p.candidateId) : C.greedyShoppingList(c.state, cands, c.target, c.rules, mode);
   return {
-    list: C.simulateShoppingList(c.state, cands, c.target, c.rules, chosen ?? recommended, opts),
+    list: C.simulateShoppingList(c.state, cands, c.target, c.rules, chosen ?? recommended, { ...opts, mode }),
     recommended, basis: top ? (top.covers ? 'covers' : 'closest') : 'greedy' as 'covers' | 'closest' | 'greedy',
-    considered: plan.considered, notes: plan.notes, offers, candidates: count, league: c.league,
+    considered: plan.considered, notes: objective === 'needs' ? plan.notes : plan.notes.filter((n) => /nicht eingetragen/.test(n)), offers, candidates: count, league: c.league,
+    objective, profile,
   };
 }
 

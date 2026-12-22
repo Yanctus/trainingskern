@@ -551,3 +551,243 @@ describe('Kaufplan über mehrere Slots', () => {
     }
   });
 });
+
+describe('Build-Profil und Sortierung nach Ziel', () => {
+  const tree = C.indexTree(loadRawGameData().tree as C.TreeData);
+  const item = (cls: string, base: string, name: string, mods: string[], head = '') => C.parseItemText(`Item Class: ${cls}\nRarity: Rare\n${name}\n${base}\n--------\n${head}Requirements:\nLevel: 60\n--------\nItem Level: 80\n--------\n${mods.join('\n')}`, gd);
+  const cand = (id: string, slot: C.SlotId, it: C.Item, divine = 1): C.PlanCandidate => ({ id, slot, item: it, price: { amount: divine, currency: 'divine' }, priceInRef: divine });
+  const withMain = (name: string, extra: Partial<C.SkillSetup> = {}) => { const s = demo(); s.skills = [C.enrichSkill(C.newSkill(name, { level: 18, isMain: true, ...extra }), gd)]; return s; };
+  const profileOf = (s: C.CharacterState, t?: C.TargetBuild) => C.deriveBuildProfile(C.profileInput(s, t), gd, tree);
+  const keys = (p: C.BuildProfile) => ({ on: p.drivers.map((d) => d.key), off: p.ignored.map((d) => d.key) });
+
+  it('leitet aus dem Hauptskill ab, welche Schadenswerte wirken', () => {
+    // Spell (Demo-Ziel: Arc): Attack-Werte tun nichts, fremde Elemente auch nicht
+    const spell = profileOf(demo(), target());
+    expect(spell).toMatchObject({ usable: true, kind: 'spell', basis: 'target' });
+    expect(spell.mainSkill).toMatchObject({ name: 'Arc', assumed: false });
+    expect(spell.damageTypes.map((d) => d.type)).toEqual(['lightning']);
+    expect(keys(spell).on).toEqual(expect.arrayContaining(['spellDamageInc', 'castSpeedInc', 'lightningDamageInc', 'lightningSpellSkillLevel', 'spellSkillLevel', 'elementalDamageInc']));
+    expect(keys(spell).off).toEqual(expect.arrayContaining(['attackSpeedInc', 'attackDamageInc', 'accuracy', 'fireDamageInc', 'physDamageInc', 'minionDamageInc', 'fireSpellSkillLevel', 'meleeSkillLevel', 'flatFireAttack']));
+    // Der Build nimmt Spell Damage im Baum – das steht als Beleg im Profil
+    expect(spell.drivers.find((d) => d.key === 'spellDamageInc')!.treeNodes).toBeGreaterThan(0);
+
+    // Attack mit Schwert: Spell-Werte tun nichts, Attack Speed und Melee-Level wirken
+    const attack = profileOf(withMain('Cyclone'));
+    expect(attack).toMatchObject({ usable: true, kind: 'attack', basis: 'character' });
+    expect(attack.damageTypes).toEqual([{ type: 'physical', label: 'Physical', from: 'weapon' }]);
+    expect(attack).toMatchObject({ kindLabel: 'Attack', mainSkill: { weaponSet: 'both' } });
+    expect(keys(attack).on).toEqual(expect.arrayContaining(['attackSpeedInc', 'attackDamageInc', 'physDamageInc', 'meleeSkillLevel', 'critChanceInc', 'flatColdAttack', 'extraFire']));
+    expect(keys(attack).off).toEqual(expect.arrayContaining(['castSpeedInc', 'spellDamageInc', 'spellSkillLevel', 'lightningSpellSkillLevel', 'minionSkillLevel', 'fireDamageInc', 'projectileSkillLevel']));
+    expect(attack.drivers.find((d) => d.key === 'physDamageInc')!.applies).toBe('full');
+    // Trefferchance unbekannt: Accuracy zählt halb; bei 100 % laut Path of Building gar nicht
+    expect(attack.drivers.find((d) => d.key === 'accuracy')!.applies).toBe('partial');
+    const capped = withMain('Cyclone');
+    capped.customStats = [{ key: 'HitChance', label: 'Hit Chance', value: 100, unit: '%', category: 'offense', provenance: 'exact' }];
+    expect(keys(profileOf(capped)).off).toContain('accuracy');
+    // Es zählt die Trefferchance des Charakters, nicht die eines importierten Ziel-Builds
+    const t = target();
+    t.skills = capped.skills;
+    t.targetCustomStats = capped.customStats;
+    const mine = withMain('Cyclone');
+    mine.customStats = [{ key: 'HitChance', label: 'Hit Chance', value: 82, unit: '%', category: 'offense', provenance: 'exact' }];
+    expect(profileOf(mine, t).drivers.find((d) => d.key === 'accuracy')).toMatchObject({ applies: 'full' });
+    expect(profileOf(withMain('Cyclone'), t).drivers.find((d) => d.key === 'accuracy')).toMatchObject({ applies: 'partial' });
+
+    // Fügt der Build Feuerschaden hinzu, mischt er Schadensarten – Werte für eine einzelne Art zählen dann halb
+    const mixed = withMain('Cyclone');
+    // Schreibweise wie in den Spieldaten: „Fire damage to Attacks“
+    mixed.items = [...mixed.items.filter((i) => i.slot !== 'gloves'), { ...item('Gloves', 'Grim Gloves', 'Ember Grip', ['Adds 10 to 20 Fire damage to Attacks']), slot: 'gloves' }];
+    const m = profileOf(mixed);
+    expect(m.damageTypes.map((d) => d.type)).toEqual(['physical', 'fire']);
+    expect(m.drivers.find((d) => d.key === 'fireDamageInc')!.applies).toBe('partial');
+    expect(m.drivers.find((d) => d.key === 'physDamageInc')!.applies).toBe('partial');
+
+    // Minions: nur Minion-Werte
+    const minion = profileOf(withMain('Skeletal Sniper'));
+    expect(minion.kind).toBe('minion');
+    expect(keys(minion).on.sort()).toEqual(['minionDamageInc', 'minionSkillLevel']);
+
+    // Ohne markierten Hauptskill: der Skill mit den meisten Supports, als Annahme gekennzeichnet; Auren zählen nicht
+    const guess = demo();
+    guess.skills = [C.enrichSkill(C.newSkill('Herald of Ash'), gd), C.enrichSkill(C.newSkill('Cyclone', { supports: [{ name: 'Rapid Attacks I' }] }), gd)];
+    expect(profileOf(guess).mainSkill).toMatchObject({ name: 'Cyclone', assumed: true });
+    // Unbekannter Hauptskill oder keine Skills: kein Profil, keine Bewertung
+    expect(profileOf(withMain('Kein echter Skill'))).toMatchObject({ usable: false, kind: 'unknown' });
+    const none = demo(); none.skills = [];
+    expect(profileOf(none)).toMatchObject({ usable: false, mainSkill: null });
+  });
+
+  it('vergibt Schadens-Punkte nur für Werte, die für den Build wirken', () => {
+    const attack = profileOf(withMain('Cyclone'));
+    const speed = item('Gloves', 'Grim Gloves', 'Swift Grip', ['14% increased Attack Speed', '25% increased Critical Hit Chance']);
+    const caster = item('Gloves', 'Grim Gloves', 'Mage Grip', ['20% increased Cast Speed', '40% increased Spell Damage']);
+    const a = C.damageFit(attack, speed, gd);
+    expect(a.points).toBeGreaterThan(100);
+    expect(a.parts.map((p) => p.key).sort()).toEqual(['attackSpeedInc', 'critChanceInc']);
+    expect(a.parts.every((p) => p.points > 0 && p.points <= 150)).toBe(true);
+    const c = C.damageFit(attack, caster, gd);
+    expect(c.points).toBe(0);
+    expect(c.ignored.map((x) => x.key).sort()).toEqual(['castSpeedInc', 'spellDamageInc']);
+    // Derselbe Handschuh ist für einen Spell-Build genau umgekehrt zu lesen
+    const spell = profileOf(demo(), target());
+    expect(C.damageFit(spell, caster, gd).points).toBeGreaterThan(0);
+    expect(C.damageFit(spell, speed, gd).ignored.map((x) => x.key)).toContain('attackSpeedInc');
+    // Vergleich mit dem heutigen Item: nur der Unterschied zählt
+    const d = C.damageDelta(attack, speed, { ...speed, mods: speed.mods.filter((x) => !/Critical/.test(x.text)) }, gd);
+    expect(d.points).toBeLessThan(0);
+    expect(d.parts).toHaveLength(1);
+    expect(d.parts[0]).toMatchObject({ key: 'critChanceInc', value: -25 });
+    expect(d.weapon).toBeNull();
+    // Ohne Profil keine Punkte
+    expect(C.damageFit(profileOf(withMain('Kein echter Skill')), speed, gd)).toEqual({ points: 0, parts: [], ignored: [], unrated: [] });
+
+    // Punkte hängen an der Höhe des Werts – auch wenn er auf diesem Itemtyp gar nicht rollen kann (dann am besten Wert im Spiel)
+    const lvl = (n: number) => C.damageFit(spell, item('Rings', 'Gold Ring', 'Loop', [`+${n} to Level of all Lightning Spell Skills`]), gd);
+    expect(lvl(1).points).toBeGreaterThan(0);
+    expect(lvl(3).points).toBeGreaterThan(lvl(1).points);
+    expect(lvl(1).parts[0]!.unscaled).toBeUndefined();
+    const weak = C.damageFit(attack, item('Gloves', 'Grim Gloves', 'Weak Grip', ['3% increased Attack Damage']), gd);
+    const strong = C.damageFit(attack, item('Gloves', 'Grim Gloves', 'Strong Grip', ['16% increased Attack Speed']), gd);
+    expect(weak.points).toBeLessThan(strong.points / 2);
+    // Auch Werte, die nur über besondere Wege auf Items kommen, haben einen Vergleichswert – nichts zählt pauschal
+    for (const line of ['12% increased Elemental Damage', 'Gain 10% of Damage as Extra Chaos Damage', 'Damage Penetrates 5% Elemental Resistances']) {
+      const part = C.damageFit(spell, item('Rings', 'Gold Ring', 'Odd Loop', [line]), gd).parts[0]!;
+      expect(part.points).toBeGreaterThan(0);
+      expect(part.unscaled).toBeUndefined();
+    }
+
+    // Attack-Zeilen in der Schreibweise der Spieldaten und für Attacks eigene Crit-Werte zählen
+    const quiver = C.damageFit(attack, item('Gloves', 'Grim Gloves', 'Hunter Grip', ['Adds 9 to 15 Fire damage to Attacks', '30% increased Critical Hit Chance for Attacks', '25% increased Critical Damage Bonus for Attack Damage']), gd);
+    expect(quiver.parts.map((p) => p.key).sort()).toEqual(['attackCritChanceInc', 'attackCritDamageInc', 'flatFireAttack']);
+    expect(C.damageFit(spell, item('Gloves', 'Grim Gloves', 'Hunter Grip', ['30% increased Critical Hit Chance for Attacks']), gd).ignored.map((x) => x.key)).toEqual(['attackCritChanceInc']);
+    // „Attack and Cast Speed“ wirkt für beide Arten – gezählt wird die Hälfte, die zum Build gehört
+    const both = item('Gloves', 'Grim Gloves', 'Quick Grip', ['8% increased Attack and Cast Speed']);
+    expect(C.damageFit(attack, both, gd).parts.map((p) => p.key)).toEqual(['attackSpeedInc']);
+    expect(C.damageFit(spell, both, gd).parts.map((p) => p.key)).toEqual(['castSpeedInc']);
+    // Was nach Schaden aussieht, aber nicht eingeordnet werden kann, steht unter „nicht bewertet“ – ohne Punkte
+    const odd = C.damageFit(attack, item('Gloves', 'Grim Gloves', 'Odd Grip', ['20% increased Damage with Bow Skills', '+40 to maximum Life', '10% of Damage taken Recouped as Life']), gd);
+    expect(odd).toMatchObject({ points: 0, parts: [], unrated: ['20% increased Damage with Bow Skills'] });
+  });
+
+  it('rechnet den Schaden einer Waffe aus dem Item-Text und nähert ihn sonst aus Basis und Modifikatoren', () => {
+    const mods = ['Adds 20 to 40 Physical Damage', '80% increased Physical Damage', 'Adds 5 to 9 Fire Damage', '10% increased Attack Speed'];
+    const exact = item('Two Hand Swords', 'Corroded Longsword', 'Edge', mods, 'Physical Damage: 52-97 (augmented)\nFire Damage: 5-9 (augmented)\nCritical Hit Chance: 5.00%\nAttacks per Second: 1.43 (augmented)\n--------\n');
+    // Die Eigenschaftszeile „Fire Damage“ ist kein Modifikator
+    expect(exact.mods.map((x) => x.template)).not.toContain('Fire Damage: ##');
+    expect(exact.mods).toHaveLength(4);
+    // (52+97)/2 + (5+9)/2 = 81,5 · 1,43
+    expect(C.weaponDps(exact, gd)).toEqual({ dps: 116.5, aps: 1.43, provenance: 'calculated' });
+    const rough = C.weaponDps(item('Two Hand Swords', 'Corroded Longsword', 'Edge', mods), gd)!;
+    expect(rough.provenance).toBe('estimated');
+    expect(Math.abs(rough.dps - 116.5)).toBeLessThan(1);
+    expect(C.weaponDps(item('Gloves', 'Grim Gloves', 'Grip', ['+10 to maximum Life']), gd)).toBeNull();
+    // Nur bei Waffen eines Attack-Builds gibt es den Vergleich
+    // Elementarschaden steht in der Eigenschaftszeile – auch ohne passenden Modifikator (z. B. durch eine Rune)
+    expect(C.weaponDps(item('Two Hand Swords', 'Corroded Longsword', 'Rune Edge', [], 'Physical Damage: 10-20\nElemental Damage: 5-9 (augmented), 3-7 (augmented)\nAttacks per Second: 2.00\n--------\n'), gd)).toEqual({ dps: 54, aps: 2, provenance: 'calculated' });
+    const better = item('Two Hand Swords', 'Corroded Longsword', 'Keen Edge', mods, 'Physical Damage: 60-110 (augmented)\nFire Damage: 5-9 (augmented)\nAttacks per Second: 1.50 (augmented)\n--------\n');
+    const w = C.damageDelta(profileOf(withMain('Cyclone')), exact, better, gd).weapon!;
+    expect(w.before!.dps).toBe(116.5);
+    expect(w.after!.dps).toBe(138);
+    expect(w.pct).toBe(18.5);
+    expect(C.damageDelta(profileOf(demo(), target()), exact, better, gd).weapon).toBeNull();
+    // Ist eine Seite nur geschätzt, gibt es beide Werte, aber keine Prozentzahl
+    const guess = C.damageDelta(profileOf(withMain('Cyclone')), item('Two Hand Swords', 'Corroded Longsword', 'Edge', mods), better, gd).weapon!;
+    expect(guess).toMatchObject({ pct: null, before: { provenance: 'estimated' }, after: { provenance: 'calculated' } });
+    // Ein Angebot für das Waffenset, das der Hauptskill nicht benutzt, wird nicht nach Schaden bewertet
+    const set1 = profileOf(withMain('Cyclone', { weaponSet: 1 }));
+    expect(C.damageDelta(set1, undefined, better, gd, 'weapon2')).toMatchObject({ inactiveSet: true, points: 0, weapon: null });
+    expect(C.damageDelta(set1, exact, better, gd, 'weapon1')).toMatchObject({ inactiveSet: false, weapon: { pct: 18.5 } });
+  });
+
+  it('sortiert die Rangliste nach dem gewählten Ziel und stellt dazu eine Liste zusammen', () => {
+    const s = withMain('Cyclone');
+    const profile = profileOf(s);
+    const offers = [
+      cand('RES', 'gloves', item('Gloves', 'Grim Gloves', 'Storm Grip', ['+45% to Lightning Resistance'])),
+      cand('DMG', 'gloves', item('Gloves', 'Grim Gloves', 'Swift Grip', ['14% increased Attack Speed', '25% increased Critical Hit Chance', '+37% to Lightning Resistance'])),
+      cand('MF', 'gloves', item('Gloves', 'Grim Gloves', 'Lucky Grip', ['20% increased Rarity of Items found', '+37% to Lightning Resistance'])),
+      cand('CAST', 'gloves', item('Gloves', 'Grim Gloves', 'Mage Grip', ['20% increased Cast Speed', '+37% to Lightning Resistance'])),
+    ];
+    const order = (objective: C.Objective) => C.simulateShoppingList(s, offers, undefined, rules, [], { ref: 'divine', mode: { objective, profile, gd } }).slots[0]!.options;
+    expect(order('needs')[0]!.candidateId).toBe('RES');
+    const dmg = order('damage');
+    expect(dmg[0]).toMatchObject({ candidateId: 'DMG', best: true });
+    expect(dmg[0]!.damage!.points).toBeGreaterThan(100);
+    // Cast Speed bringt dem Attack-Build nichts: keine Punkte, als wirkungslos ausgewiesen
+    const cast = dmg.find((o) => o.candidateId === 'CAST')!;
+    expect(cast.damage!.points).toBe(0);
+    expect(cast.damage!.ignored.map((x) => x.key)).toEqual(['castSpeedInc']);
+    const mf = order('rarity');
+    expect(mf[0]).toMatchObject({ candidateId: 'MF', best: true, rarity: 20 });
+    expect(mf.filter((o) => o.best)).toHaveLength(1);
+
+    // Ein Angebot, das eine Resistenz unter das Cap zieht, steht hinter denen, die nichts kosten – bis der Rest der Liste den Verlust auffängt
+    const capped = withMain('Cyclone');
+    capped.items = capped.items.map((i) => (i.slot === 'gloves' ? { ...item('Gloves', 'Grim Gloves', 'Old Grip', ['+31% to Lightning Resistance', '+7% to Cold Resistance']), slot: 'gloves' as C.SlotId } : i));
+    capped.stats.lightningRes = { value: 75, provenance: 'exact' };
+    capped.stats.coldRes = { value: 75, provenance: 'exact' };
+    const list = [
+      cand('GLASS', 'gloves', item('Gloves', 'Grim Gloves', 'Glass Grip', ['16% increased Attack Speed', '30% increased Critical Hit Chance'])),
+      cand('SAFE', 'gloves', item('Gloves', 'Grim Gloves', 'Safe Grip', ['6% increased Attack Speed', '+31% to Lightning Resistance', '+7% to Cold Resistance'])),
+      cand('BELT', 'belt', item('Belts', 'Double Belt', 'Storm Cord', ['+40% to Lightning Resistance', '+10% to Cold Resistance'])),
+    ];
+    const mode: C.RankMode = { objective: 'damage', profile: profileOf(capped), gd };
+    const alone = C.simulateShoppingList(capped, list, undefined, rules, [], { ref: 'divine', mode }).slots.find((x) => x.slot === 'gloves')!.options;
+    expect(alone.map((o) => o.candidateId)).toEqual(['SAFE', 'GLASS']);
+    expect(alone[1]!.resLoss).toBe(38);
+    expect(alone[1]!.damage!.points).toBeGreaterThan(alone[0]!.damage!.points);
+    const withBelt = C.simulateShoppingList(capped, list, undefined, rules, ['BELT'], { ref: 'divine', mode });
+    const gloves = withBelt.slots.find((x) => x.slot === 'gloves')!.options;
+    expect(gloves.map((o) => o.candidateId)).toEqual(['GLASS', 'SAFE']);
+    expect(gloves[0]).toMatchObject({ resLoss: 0, best: true, rank: 1, soloRank: 2 });
+    // Der Vorschlag nach Schaden nimmt nichts, was Resistenz kostet; die Punkte der Liste sind die Summe ihrer Items
+    const greedy = C.greedyShoppingList(capped, list, undefined, rules, mode);
+    expect(greedy).toEqual(['SAFE']);
+    const both = C.simulateShoppingList(capped, list, undefined, rules, ['BELT', 'GLASS'], { ref: 'divine', mode });
+    expect(both).toMatchObject({ objective: 'damage', rarity: 0, resGap: withBelt.resGap });
+    expect(both.damagePoints).toBe(gloves[0]!.damage!.points);
+    expect(both.weaponDamage).toEqual([]);
+    expect(gloves.map((o) => o.helps)).toEqual([true, true]);
+    // Steht eine Waffe auf der Liste, trägt die Liste deren eigenen Schaden vorher und nachher – er steckt nicht in den Punkten
+    const head = 'Physical Damage: 60-110 (augmented)\nAttacks per Second: 1.50 (augmented)\n--------\n';
+    const sword = cand('SWORD', 'weapon1', item('Two Hand Swords', 'Corroded Longsword', 'Keen Edge', [], head), 4);
+    const armed = C.simulateShoppingList(capped, [...list, sword], undefined, rules, ['SWORD'], { ref: 'divine', mode });
+    expect(armed.weaponDamage).toHaveLength(1);
+    expect(armed.weaponDamage[0]!.after).toMatchObject({ dps: 127.5, provenance: 'calculated' });
+    // Nach Magic Find schlägt die App nichts vor, wenn kein Angebot Rarity bringt
+    expect(C.greedyShoppingList(capped, list, undefined, rules, { objective: 'rarity', profile: mode.profile, gd })).toEqual([]);
+    // Ohne ableitbares Profil gibt es keine Schadens-Punkte – und keinen Vorschlag nach Schaden
+    const blind: C.RankMode = { objective: 'damage', profile: profileOf(withMain('Kein echter Skill')), gd };
+    expect(C.simulateShoppingList(capped, list, undefined, rules, [], { ref: 'divine', mode: blind }).damagePoints).toBeNull();
+    expect(C.greedyShoppingList(capped, list, undefined, rules, blind)).toEqual([]);
+  });
+
+  it('misst Werte am passenden Maßstab und benennt, was sie nicht einordnet', () => {
+    const arc = profileOf(demo(), target());
+    const cyc = profileOf(withMain('Cyclone'));
+    const pts = (p: C.BuildProfile, it: C.Item) => C.damageFit(p, it, gd);
+    // Allgemeiner Elementarschaden rollt auf Ausrüstung nicht – sein Maßstab ist dort der Wert einer einzelnen Schadensart, nicht der kleine Jewel-Wert
+    const ele = pts(arc, item('Gloves', 'Sombre Gloves', 'A', ['12% increased Elemental Damage'])).parts[0]!;
+    const light = pts(arc, item('Rings', 'Gold Ring', 'B', ['12% increased Lightning Damage'])).parts[0]!;
+    expect(ele.points).toBe(light.points);
+    expect(ele.points).toBeLessThan(50);
+    // Krit-Zeilen einer Waffe wirken nur für Attacks mit dieser Waffe: keine Punkte, beim Attack-Build als „nicht bewertet“ genannt
+    const mace = item('One Hand Maces', 'Wooden Club', 'C', ['+25% to Critical Damage Bonus', '30% increased Critical Hit Chance']);
+    expect(pts(arc, mace)).toMatchObject({ points: 0, parts: [], unrated: [] });
+    expect(pts(cyc, mace)).toMatchObject({ points: 0, parts: [] });
+    expect(pts(cyc, mace).unrated).toHaveLength(2);
+    // „Attack and Cast Speed“: der wirkende Teil zählt, der andere ist kein eigener Punkt „wirkt nicht“
+    const both = pts(cyc, item('Rings', 'Gold Ring', 'D', ['12% increased Attack and Cast Speed']));
+    expect(both.parts.map((x) => x.key)).toEqual(['attackSpeedInc']);
+    expect(both.ignored).toEqual([]);
+    // Verteidigung und fremde Minion-Zeilen sind kein „nicht bewertet“; bedingter Schaden ist es
+    const body = item('Body Armours', 'Vile Robe', 'E', ['Hits against you have 45% reduced Critical Damage Bonus', 'Prevent +12% of Damage from Deflected Hits', 'Minions have 20% increased Critical Hit Chance']);
+    expect(pts(arc, body).unrated).toEqual([]);
+    const cond = item('Rings', 'Gold Ring', 'F', ['Attacks have added Physical damage equal to 3% of maximum Life', '20% increased Magnitude of Poison you inflict', '20% increased Damage while Leeching', '+30 to maximum Life']);
+    expect(pts(cyc, cond).unrated).toHaveLength(3);
+    // Unvollständiger Item-Text (Modifikator nennt Fire Damage, die Eigenschaftszeile fehlt) ist keine reine Rechnung mehr
+    const weapon = (lines: string[]) => C.parseItemText(`Item Class: One Hand Maces\nRarity: Rare\nG\nWooden Club\n--------\nOne Hand Mace\n${lines.join('\n')}\n--------\nItem Level: 80\n--------\nAdds 10 to 20 Fire Damage`, gd);
+    expect(C.weaponDps(weapon(['Physical Damage: 100-200', 'Attacks per Second: 1.30']), gd)).toMatchObject({ dps: 214.5, provenance: 'estimated' });
+    expect(C.weaponDps(weapon(['Physical Damage: 100-200', 'Fire Damage: 10-20', 'Attacks per Second: 1.30']), gd)).toMatchObject({ dps: 214.5, provenance: 'calculated' });
+  });
+});

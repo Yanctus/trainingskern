@@ -229,7 +229,7 @@ export function createApi(port: number): Router {
   r.delete('/candidates/:id', h((req) => { R.deleteCandidate(id(req)); }));
   r.post('/characters/:id/candidates/:cid/purchase', h((req) => S.purchaseCandidate(charId(req), id(req, 'cid'), body(z.object({ mode: z.enum(['simulate', 'apply']) }), req).mode)));
   r.get('/characters/:id/purchase-plan', h((req) => S.purchasePlan(charId(req))));
-  r.post('/characters/:id/shopping-list', h((req) => S.shoppingList(charId(req), body(z.object({ chosen: z.array(z.string().min(1).max(60)).max(24).nullable().default(null) }), req).chosen)));
+  r.post('/characters/:id/shopping-list', h((req) => { const b = body(z.object({ chosen: z.array(z.string().min(1).max(60)).max(24).nullable().default(null), objective: z.enum(['needs', 'damage', 'rarity']).default('needs') }), req); return S.shoppingList(charId(req), b.chosen, b.objective); }));
   r.get('/pob/status', h(() => S.pobStatus()));
   r.post('/characters/:id/pob/rank', h((req) => { const b = body(z.object({ context: z.array(z.string().min(1).max(60)).max(16).default([]), options: z.array(z.string().min(1).max(60)).min(1).max(8) }), req); return S.pobRank(charId(req), b.context, b.options); }));
   r.post('/characters/:id/pob/import', h((req) => S.importPobResults(charId(req), body(z.object({ limit: z.number().int().min(1).max(50).default(15) }), req).limit)));

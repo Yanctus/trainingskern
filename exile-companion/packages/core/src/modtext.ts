@@ -90,7 +90,11 @@ export type EffectKey =
   | 'chaosSpellSkillLevel' | 'physSpellSkillLevel' | 'minionSkillLevel' | 'meleeSkillLevel'
   | 'projectileSkillLevel' | 'attackSkillLevel'
   | 'extraFire' | 'extraCold' | 'extraLightning' | 'extraChaos'
-  | 'flatFireAttack' | 'flatColdAttack' | 'flatLightningAttack' | 'flatPhysAttack' | 'flatChaosAttack';
+  | 'flatFireAttack' | 'flatColdAttack' | 'flatLightningAttack' | 'flatPhysAttack' | 'flatChaosAttack'
+  | 'critDamageBonus' | 'attackCritChanceInc' | 'attackCritDamageInc' | 'elementalAttackDamageInc' | 'projectileDamageInc'
+  | 'flatFireSpell' | 'flatColdSpell' | 'flatLightningSpell'
+  | 'attackExtraFire' | 'attackExtraCold' | 'attackExtraLightning'
+  | 'penFire' | 'penCold' | 'penLightning' | 'penElemental';
 
 export const EFFECT_LABELS: Record<string, string> = {
   life: 'Maximum Life', mana: 'Maximum Mana', energyShield: 'Energy Shield', armour: 'Armour', evasion: 'Evasion',
@@ -119,6 +123,14 @@ export const EFFECT_LABELS: Record<string, string> = {
   flatFireAttack: 'Fire Damage to Attacks (Ø)', flatColdAttack: 'Cold Damage to Attacks (Ø)',
   flatLightningAttack: 'Lightning Damage to Attacks (Ø)', flatPhysAttack: 'Physical Damage to Attacks (Ø)',
   flatChaosAttack: 'Chaos Damage to Attacks (Ø)',
+  critDamageBonus: 'Critical Damage Bonus', attackCritChanceInc: 'increased Critical Hit Chance for Attacks',
+  attackCritDamageInc: 'increased Critical Damage Bonus for Attack Damage',
+  elementalAttackDamageInc: 'increased Elemental Damage with Attacks', projectileDamageInc: 'increased Projectile Damage',
+  flatFireSpell: 'Fire Damage to Spells (Ø)', flatColdSpell: 'Cold Damage to Spells (Ø)', flatLightningSpell: 'Lightning Damage to Spells (Ø)',
+  attackExtraFire: 'Attacks Gain Damage as Extra Fire Damage', attackExtraCold: 'Attacks Gain Damage as Extra Cold Damage',
+  attackExtraLightning: 'Attacks Gain Damage as Extra Lightning Damage',
+  penFire: 'Damage Penetrates Fire Resistance', penCold: 'Damage Penetrates Cold Resistance',
+  penLightning: 'Damage Penetrates Lightning Resistance', penElemental: 'Damage Penetrates Elemental Resistances',
 };
 
 export const OFFENSE_KEYS: EffectKey[] = [
@@ -128,6 +140,9 @@ export const OFFENSE_KEYS: EffectKey[] = [
   'lightningSpellSkillLevel', 'chaosSpellSkillLevel', 'physSpellSkillLevel', 'minionSkillLevel', 'meleeSkillLevel',
   'projectileSkillLevel', 'attackSkillLevel', 'extraFire', 'extraCold', 'extraLightning', 'extraChaos',
   'flatFireAttack', 'flatColdAttack', 'flatLightningAttack', 'flatPhysAttack', 'flatChaosAttack', 'accuracy',
+  'critDamageBonus', 'attackCritChanceInc', 'attackCritDamageInc', 'elementalAttackDamageInc', 'projectileDamageInc',
+  'flatFireSpell', 'flatColdSpell', 'flatLightningSpell', 'attackExtraFire', 'attackExtraCold', 'attackExtraLightning',
+  'penFire', 'penCold', 'penLightning', 'penElemental',
 ];
 export const DEFENSE_EXTRA_KEYS: EffectKey[] = [
   'maxFireRes', 'maxColdRes', 'maxLightningRes', 'maxChaosRes', 'block', 'stunThreshold', 'lifeRegen',
@@ -147,6 +162,7 @@ const ATTR: Record<string, CoreStat> = { Strength: 'str', Dexterity: 'dex', Inte
 type Rule = [RegExp, (m: RegExpExecArray, v: number[]) => Effect[]];
 const avg = (v: number[]) => ((v[0] ?? 0) + (v[1] ?? v[0] ?? 0)) / 2;
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+const typeName = (s: string) => cap(s.toLowerCase());
 
 /** Regeln für globale Modifikatoren. Reihenfolge: spezifisch vor allgemein. */
 const RULES: Rule[] = [
@@ -223,10 +239,21 @@ const RULES: Rule[] = [
     /^Gain #% of Damage as Extra (Fire|Cold|Lightning|Chaos) Damage$/,
     (m, v) => [{ key: `extra${m[1]!}` as EffectKey, value: v[0]! }],
   ],
+  // Die Spieldaten schreiben „Fire damage to Attacks“ klein, kopierte Items teils groß – beides gilt.
   [
-    /^Adds # to # (Fire|Cold|Lightning|Physical|Chaos) Damage to Attacks$/,
-    (m, v) => [{ key: `flat${m[1] === 'Physical' ? 'Phys' : m[1]!}Attack` as EffectKey, value: avg(v) }],
+    /^Adds # to # (Fire|Cold|Lightning|Physical|Chaos) Damage to Attacks$/i,
+    (m, v) => [{ key: `flat${typeName(m[1]!) === 'Physical' ? 'Phys' : typeName(m[1]!)}Attack` as EffectKey, value: avg(v) }],
   ],
+  [/^Adds # to # (Fire|Cold|Lightning) Damage to Spells$/i, (m, v) => [{ key: `flat${typeName(m[1]!)}Spell` as EffectKey, value: avg(v) }]],
+  [/^Attacks Gain #% of Damage as Extra (Fire|Cold|Lightning) Damage$/i, (m, v) => [{ key: `attackExtra${typeName(m[1]!)}` as EffectKey, value: v[0]! }]],
+  [/^Damage Penetrates #% (Fire|Cold|Lightning) Resistance$/i, (m, v) => [{ key: `pen${typeName(m[1]!)}` as EffectKey, value: v[0]! }]],
+  [/^Damage Penetrates #% Elemental Resistances$/i, (_m, v) => [{ key: 'penElemental', value: v[0]! }]],
+  [/^#% to Critical Damage Bonus$/, (_m, v) => [{ key: 'critDamageBonus', value: v[0]! }]],
+  [/^#% increased Critical Hit Chance for Attacks$/, (_m, v) => [{ key: 'attackCritChanceInc', value: v[0]! }]],
+  [/^#% increased Critical Damage Bonus for Attack Damage$/, (_m, v) => [{ key: 'attackCritDamageInc', value: v[0]! }]],
+  [/^#% increased Elemental Damage with Attacks$/, (_m, v) => [{ key: 'elementalAttackDamageInc', value: v[0]! }]],
+  [/^#% increased Projectile Damage$/, (_m, v) => [{ key: 'projectileDamageInc', value: v[0]! }]],
+  [/^#% increased Attack and Cast Speed$/, (_m, v) => [{ key: 'attackSpeedInc', value: v[0]! }, { key: 'castSpeedInc', value: v[0]! }]],
 ];
 
 const ARMOUR_CATEGORIES: ItemCategory[] = ['helmet', 'body', 'gloves', 'boots', 'shield', 'focus', 'buckler'];
@@ -234,7 +261,7 @@ const ARMOUR_CATEGORIES: ItemCategory[] = ['helmet', 'body', 'gloves', 'boots', 
 /** Templates, die auf Rüstungsteilen lokal wirken und bereits in den Item-Eigenschaften stecken. */
 const LOCAL_ARMOUR = /^(# to (maximum Energy Shield|Armour|Evasion Rating)|#% increased (Energy Shield|Armour|Evasion Rating|Armour and Evasion|Armour and Energy Shield|Evasion and Energy Shield|Armour, Evasion and Energy Shield))$/;
 /** Templates, die auf Waffen lokal wirken. */
-const LOCAL_WEAPON = /^(Adds # to # (Fire|Cold|Lightning|Physical|Chaos) Damage|#% increased Physical Damage|#% increased Attack Speed|#% to Critical Hit Chance|# to Accuracy Rating)$/;
+const LOCAL_WEAPON = /^(Adds # to # (Fire|Cold|Lightning|Physical|Chaos) Damage|#% increased Physical Damage|#% increased Attack Speed|#% to Critical Hit Chance|#% increased Critical Hit Chance|#% to Critical Damage Bonus|# to Accuracy Rating|Attacks with this Weapon Penetrate #% \w+ Resistance)$/i;
 
 export function isLocalMod(template: string, category: ItemCategory): boolean {
   if (ARMOUR_CATEGORIES.includes(category)) return LOCAL_ARMOUR.test(template);

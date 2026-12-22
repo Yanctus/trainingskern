@@ -5,6 +5,8 @@
 // Ablauf: Erst werden alle Kombinationen mit den additiven Werten (Resistenzen, Attribute, Spirit, Preis)
 // vorsortiert, dann die besten vollständig simuliert. Die App ruft dafür keine Angebote ab – sie rechnet mit dem,
 // was als Kandidat eingetragen ist.
+import { damageDelta, rarityDelta, type BuildProfile, type DamageDelta } from './buildProfile.ts';
+import type { GameData } from './gamedata.ts';
 import { computeNeeds } from './optimizer.ts';
 import { applySwap, attributeNeeds, itemEffects, resistances, spiritInfo, type ResistanceInfo } from './stats.ts';
 import { slotLabel, type CharacterState, type GameRules, type Item, type Price, type SlotId, type TargetBuild } from './types.ts';
@@ -227,6 +229,11 @@ export function planPurchases(
 // dabei mit dem Rest der Liste bewertet: Was die Liste schon abdeckt, zählt für sie nicht mehr. So kann ein Item, das für
 // sich allein auf Platz 2 steht, auf Platz 1 rücken, sobald woanders etwas auf der Liste steht.
 
+/** Wonach die Rangliste sortiert: offenen Bedarf schließen, Schaden nach dem Build-Profil oder „Rarity of Items found“. */
+export type Objective = 'needs' | 'damage' | 'rarity';
+export const OBJECTIVES: Objective[] = ['needs', 'damage', 'rarity'];
+export interface RankMode { objective: Objective; profile?: BuildProfile | null; gd?: GameData }
+
 export interface ListOption {
   candidateId: string;
   slot: SlotId;
@@ -239,10 +246,18 @@ export interface ListOption {
   gainPct: number | null;
   /** Fehlende Prozentpunkte der Elementar-Resistenzen mit diesem Item und dem Rest der Liste. */
   resGapAfter: number;
+  /** Prozentpunkte, um die dieses Item die Lücke bei den Elementar-Resistenzen vergrößert (mit dem Rest der Liste gerechnet). */
+  resLoss: number;
   /** Lücken, die dieses Item zusätzlich zum Rest der Liste reißt. */
   newIssues: string[];
+  /** Schadens-Punkte nach dem Build-Profil gegenüber dem heutigen Item; null, wenn kein Profil ableitbar ist. */
+  damage: DamageDelta | null;
+  /** Unterschied bei „Rarity of Items found“ gegenüber dem heutigen Item, in Prozentpunkten. */
+  rarity: number;
+  /** Bringt das Angebot beim gewählten Ziel etwas? */
+  helps: boolean;
   onList: boolean;
-  /** Platz 1 des Slots, baut Bedarf ab und reißt keine Lücke. */
+  /** Platz 1 des Slots, bringt beim gewählten Ziel etwas und reißt keine Lücke. */
   best: boolean;
   rank: number;
   /** Platz und Anteil ohne den Rest der Liste – jedes Item für sich. */
@@ -275,6 +290,13 @@ export interface ShoppingList {
   cost: PlanCombo['cost'];
   covers: boolean;
   withinBudget: boolean | null;
+  objective: Objective;
+  /** Schadens-Punkte der ganzen Liste gegenüber heute; null, wenn kein Build-Profil ableitbar ist. */
+  damagePoints: number | null;
+  /** Je Waffe eines Attack-Builds auf der Liste: ihr eigener Schaden vorher und nachher (after null = nicht ablesbar). Er steckt nicht in den Punkten. */
+  weaponDamage: (NonNullable<DamageDelta['weapon']> & { slotLabel: string; itemName: string })[];
+  /** „Rarity of Items found“ der ganzen Liste gegenüber heute, in Prozentpunkten. */
+  rarity: number;
   slots: ListSlot[];
   ref: string;
   budget: number | null;
@@ -284,25 +306,50 @@ const pctOf = (points: number, base: number) => (base > 0 ? round1((points / bas
 const nameOf = (i: Item | undefined) => (i ? i.name || i.baseType : null);
 const wear = (state: CharacterState, cands: PlanCandidate[], rules: GameRules) => cands.reduce((s, c) => applySwap(s, c.slot, { ...c.item, slot: c.slot }, rules), state);
 
-interface Rated { cand: PlanCandidate; gain: number; resGapAfter: number; newIssues: string[] }
-/** Bewertet die Kandidaten eines Slots vor dem Hintergrund eines Zustands und sortiert: ohne neue Lücke zuerst, dann nach abgebautem Bedarf, dann nach Preis. */
-function rate(ctx: CharacterState, cands: PlanCandidate[], target: TargetBuild | undefined, rules: GameRules): Rated[] {
+interface Rated { cand: PlanCandidate; gain: number; resGapAfter: number; resLoss: number; newIssues: string[]; damage: DamageDelta | null; rarity: number }
+const NEEDS: RankMode = { objective: 'needs' };
+const byPrice = (a: Rated, b: Rated) => (a.cand.priceInRef ?? Number.POSITIVE_INFINITY) - (b.cand.priceInRef ?? Number.POSITIVE_INFINITY)
+  || (a.cand.item.name || a.cand.item.baseType).localeCompare(b.cand.item.name || b.cand.item.baseType);
+/** Bei Waffen eines Attack-Builds entscheidet zuerst der Schaden der Waffe selbst; Angebote ohne lesbaren Wert stehen dahinter. */
+const weaponAfter = (r: Rated) => r.damage?.weapon?.after?.dps ?? -1;
+/** Bringt das Angebot beim gewählten Ziel etwas? */
+function helps(r: Rated, objective: Objective): boolean {
+  if (objective === 'rarity') return r.rarity > 0;
+  if (objective === 'damage') { const w = r.damage?.weapon; return w?.before && w.after ? w.after.dps > w.before.dps : (r.damage?.points ?? 0) > 0 || (!!w?.after && !w.before); }
+  return r.gain > 0;
+}
+/**
+ * Bewertet die Kandidaten eines Slots vor dem Hintergrund eines Zustands und sortiert nach dem gewählten Ziel.
+ * Immer zuerst: ohne neue Lücke. Bei „Schaden“ und „Magic Find“ danach: ohne Verlust bei den Elementar-Resistenzen –
+ * ob ein Item Resistenz kostet, hängt vom Rest der Liste ab, deshalb ordnet sich auch hier die Rangfolge mit der Liste neu.
+ */
+function rate(ctx: CharacterState, cands: PlanCandidate[], target: TargetBuild | undefined, rules: GameRules, mode: RankMode = NEEDS): Rated[] {
   const before = needPoints(ctx, target, rules);
+  const gapBefore = resGapOf(resistances(ctx, rules));
   const known = new Set(issuesOf(ctx).map(issueKey));
-  return cands.map((cand) => {
+  const rated = cands.map((cand): Rated => {
     const after = applySwap(ctx, cand.slot, { ...cand.item, slot: cand.slot }, rules);
-    return { cand, gain: round1(before - needPoints(after, target, rules)), resGapAfter: resGapOf(resistances(after, rules)), newIssues: issuesOf(after).filter((t) => !known.has(issueKey(t))) };
-  }).sort((a, b) =>
-    Number(a.newIssues.length > 0) - Number(b.newIssues.length > 0)
-    || b.gain - a.gain
-    || (a.cand.priceInRef ?? Number.POSITIVE_INFINITY) - (b.cand.priceInRef ?? Number.POSITIVE_INFINITY)
-    || (a.cand.item.name || a.cand.item.baseType).localeCompare(b.cand.item.name || b.cand.item.baseType));
+    const current = ctx.items.find((i) => i.slot === cand.slot);
+    const resGapAfter = resGapOf(resistances(after, rules));
+    return {
+      cand, gain: round1(before - needPoints(after, target, rules)), resGapAfter, resLoss: round1(Math.max(0, resGapAfter - gapBefore)),
+      newIssues: issuesOf(after).filter((t) => !known.has(issueKey(t))),
+      damage: mode.profile?.usable && mode.gd ? damageDelta(mode.profile, current, cand.item, mode.gd, cand.slot) : null,
+      rarity: rarityDelta(current, cand.item),
+    };
+  });
+  const broken = (a: Rated, b: Rated) => Number(a.newIssues.length > 0) - Number(b.newIssues.length > 0);
+  if (mode.objective === 'needs') return rated.sort((a, b) => broken(a, b) || b.gain - a.gain || byPrice(a, b));
+  const costly = (a: Rated, b: Rated) => Number(a.resLoss > 0) - Number(b.resLoss > 0);
+  if (mode.objective === 'rarity') return rated.sort((a, b) => broken(a, b) || costly(a, b) || b.rarity - a.rarity || b.gain - a.gain || byPrice(a, b));
+  return rated.sort((a, b) => broken(a, b) || costly(a, b) || weaponAfter(b) - weaponAfter(a) || (b.damage?.points ?? 0) - (a.damage?.points ?? 0) || b.gain - a.gain || byPrice(a, b));
 }
 
 export function simulateShoppingList(
   state: CharacterState, candidates: PlanCandidate[], target: TargetBuild | undefined, rules: GameRules, chosenIds: string[],
-  opts: { ref: string; budget?: number | null } = { ref: 'divine' },
+  opts: { ref: string; budget?: number | null; mode?: RankMode } = { ref: 'divine' },
 ): ShoppingList {
+  const mode = opts.mode ?? NEEDS;
   const byId = new Map(candidates.map((c) => [c.id, c]));
   const perSlot = new Map<SlotId, PlanCandidate>();
   for (const id of chosenIds) { const c = byId.get(id); if (c) perSlot.set(c.slot, c); } // je Slot gilt die letzte Wahl
@@ -322,20 +369,22 @@ export function simulateShoppingList(
   const inRef = round1(chosen.reduce((s, c) => s + (c.priceInRef ?? 0), 0));
   const complete = chosen.every((c) => c.priceInRef !== null);
 
+  const deltas = mode.profile?.usable && mode.gd ? chosen.map((c) => damageDelta(mode.profile!, state.items.find((i) => i.slot === c.slot), c.item, mode.gd!, c.slot)) : null;
   const slotIds = [...new Set(candidates.map((c) => c.slot))].sort();
   const slots: ListSlot[] = slotIds.map((slot) => {
     const cands = candidates.filter((c) => c.slot === slot);
-    const solo = rate(state, cands, target, rules);
+    const solo = rate(state, cands, target, rules, mode);
     const rest = chosen.filter((c) => c.slot !== slot);
-    const ranked = rest.length ? rate(wear(state, rest, rules), cands, target, rules) : solo;
+    const ranked = rest.length ? rate(wear(state, rest, rules), cands, target, rules, mode) : solo;
     return {
       slot, slotLabel: slotLabel(slot), current: nameOf(state.items.find((i) => i.slot === slot)),
       options: ranked.map((r, i) => {
         const s = solo.findIndex((x) => x.cand.id === r.cand.id);
         return {
           candidateId: r.cand.id, slot, itemName: nameOf(r.cand.item)!, price: r.cand.price, priceInRef: r.cand.priceInRef,
-          gainPoints: r.gain, gainPct: pctOf(r.gain, baseNeed), resGapAfter: r.resGapAfter, newIssues: r.newIssues,
-          onList: perSlot.get(slot)?.id === r.cand.id, best: i === 0 && r.gain > 0 && !r.newIssues.length, rank: i + 1,
+          gainPoints: r.gain, gainPct: pctOf(r.gain, baseNeed), resGapAfter: r.resGapAfter, resLoss: r.resLoss, newIssues: r.newIssues,
+          damage: r.damage, rarity: r.rarity, helps: helps(r, mode.objective), onList: perSlot.get(slot)?.id === r.cand.id,
+          best: i === 0 && helps(r, mode.objective) && !r.newIssues.length && (mode.objective === 'needs' || r.resLoss === 0), rank: i + 1,
           soloRank: s + 1, soloPct: pctOf(solo[s]!.gain, baseNeed),
         };
       }),
@@ -352,21 +401,43 @@ export function simulateShoppingList(
     cost: { inRef, ref: opts.ref, unconverted: chosen.filter((c) => c.price && c.priceInRef === null).map((c) => c.price!), unpriced: chosen.filter((c) => !c.price).length },
     covers: resGap === 0 && newIssues.length === 0,
     withinBudget: opts.budget == null || !complete || !chosen.length ? null : inRef <= opts.budget,
+    objective: mode.objective,
+    // Punkte und Rarity hängen nur am jeweiligen Slot – die Liste ist die Summe ihrer Items.
+    damagePoints: deltas ? deltas.reduce((sum, d) => sum + d.points, 0) : null,
+    weaponDamage: deltas ? deltas.flatMap((d, i) => (d.weapon ? [{ slotLabel: slotLabel(chosen[i]!.slot), itemName: chosen[i]!.item.name || chosen[i]!.item.baseType, ...d.weapon }] : [])) : [],
+    rarity: round1(chosen.reduce((sum, c) => sum + rarityDelta(state.items.find((i) => i.slot === c.slot), c.item), 0)),
     slots, ref: opts.ref, budget: opts.budget ?? null,
   };
 }
 
 /**
- * Schrittweise beste Liste: immer das Item dazunehmen, das mit der bisherigen Liste am meisten offenen Bedarf abbaut,
- * ohne eine Lücke zu reißen. Ein Ausgangspunkt für den Fall, dass die Resistenzen schon stehen – nicht zwingend die beste denkbare Liste.
+ * Schrittweise beste Liste: immer das Item dazunehmen, das mit der bisherigen Liste beim gewählten Ziel am meisten bringt,
+ * ohne eine Lücke zu reißen – bei „Schaden“ und „Magic Find“ auch ohne eine Elementar-Resistenz unter das Cap zu ziehen.
+ * Ein Ausgangspunkt, nicht zwingend die beste denkbare Liste.
  */
-export function greedyShoppingList(state: CharacterState, candidates: PlanCandidate[], target: TargetBuild | undefined, rules: GameRules): string[] {
+export function greedyShoppingList(state: CharacterState, candidates: PlanCandidate[], target: TargetBuild | undefined, rules: GameRules, mode: RankMode = NEEDS): string[] {
   const chosen: PlanCandidate[] = [];
-  for (;;) {
-    const used = new Set(chosen.map((c) => c.slot));
-    const top = rate(wear(state, chosen, rules), candidates.filter((c) => !used.has(c.slot)), target, rules)[0];
-    if (!top || top.gain <= 0 || top.newIssues.length) break;
-    chosen.push(top.cand);
+  if (mode.objective === 'needs') {
+    for (;;) {
+      const used = new Set(chosen.map((c) => c.slot));
+      const top = rate(wear(state, chosen, rules), candidates.filter((c) => !used.has(c.slot)), target, rules, mode)[0];
+      if (!top || top.gain <= 0 || top.newIssues.length) break;
+      chosen.push(top.cand);
+    }
+    return chosen.map((c) => c.id);
+  }
+  // Schaden und Rarity hängen nur am jeweiligen Slot: je Slot das beste Angebot, das nichts kostet. Mehrere Durchgänge,
+  // weil ein Item mit Resistenz-Überschuss ein anderes erst möglich machen kann.
+  const slots = [...new Set(candidates.map((c) => c.slot))].sort();
+  for (let added = true; added;) {
+    added = false;
+    for (const slot of slots) {
+      if (chosen.some((c) => c.slot === slot)) continue;
+      const top = rate(wear(state, chosen, rules), candidates.filter((c) => c.slot === slot), target, rules, mode)[0];
+      if (!top || !helps(top, mode.objective) || top.newIssues.length || top.resLoss > 0) continue;
+      chosen.push(top.cand);
+      added = true;
+    }
   }
   return chosen.map((c) => c.id);
 }
