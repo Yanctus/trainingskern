@@ -284,6 +284,8 @@ function globalReferences(gd: GameData): { gear: Refs; all: Refs } {
       const top = f.tiers[f.tiers.length - 1];
       if (!top) continue;
       f.templates.forEach((tpl, i) => {
+        // Was auf Waffen lokal wirkt, ist kein Maßstab für denselben Wortlaut auf anderen Items.
+        if (isLocalMod(tpl.replace(/^\+/, ''), 'weapon')) return;
         for (const e of effectsOf(tpl, (top.ranges[i] ?? []).map((r) => r[1]), 'other')) if (all[e.key] == null) rare[e.key] = Math.max(rare[e.key] ?? 0, e.value);
       });
     }
@@ -339,7 +341,7 @@ export function damageFit(profile: BuildProfile, item: Item | undefined, gd: Gam
     if (isLocalMod(m.template, item.category)) { if (item.category === 'weapon' && profile.kind === 'attack' && LOCAL_WEAPON_UNRATED.test(m.template)) out.unrated.push(m.text); continue; }
     if (effectsOf(m.template, m.values.length ? m.values : [1], item.category).length) continue;
     // Minion-Zeilen tun für einen Build ohne Minions nichts – sie sind kein offener Punkt.
-    if (profile.kind !== 'minion' && /^Minions? /i.test(m.template)) continue;
+    if (profile.kind !== 'minion' && /\bMinions?\b/i.test(m.template)) continue;
     if (looksOffensive(m.template)) out.unrated.push(m.text);
   }
   // Eine Zeile wie „Attack and Cast Speed“ liefert zwei Werte. Wirkt einer davon, ist der andere kein eigener Punkt „wirkt nicht“.
