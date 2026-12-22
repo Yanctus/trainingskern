@@ -1,0 +1,180 @@
+/* Theme: der einzige Ort für gemeinsame Werte. Seiten und Komponenten verwenden nur diese Variablen. */
+:root {
+  /* Flächen – warmes Obsidian, zum Gold hin getönt */
+  --bg: #0f0d0b;
+  --bg-sunken: #0a0908;
+  --surface: #171411;
+  --surface-raised: #201c17;
+  --surface-hover: #2a251e;
+  --line: #2b2620;
+  --line-strong: #473e32;
+  --glass: rgb(15 13 11 / 0.72);
+  --scrim: rgb(5 4 3 / 0.66);
+  --sheen: rgb(255 238 204 / 0.05);
+
+  /* Text – Pergament */
+  --text: #f2eadb;
+  --text-muted: #b5aa94;
+  --text-faint: #968c79;
+  --on-gold: #1b1406;
+
+  /* Akzente */
+  --gold: #d2a54a;
+  --gold-bright: #f2d38d;
+  --gold-dim: #8f743d;
+  --gold-deep: #b98a32;
+  --gold-wash: rgb(210 165 74 / 0.1);
+  --gold-glow: rgb(210 165 74 / 0.3);
+  --ice: #93d2e8;
+  --ice-dim: #5796b2;
+  --ice-wash: rgb(147 210 232 / 0.1);
+  --aura-gold: rgb(210 165 74 / 0.13);
+  --aura-ice: rgb(87 150 178 / 0.1);
+  /* Stimmung der Seite: zwei Lichter und die Farbe der Funken – je Klasse des aktiven Charakters anders (siehe unten) */
+  --aura-a: var(--aura-gold);
+  --aura-b: var(--aura-ice);
+  --ember: #f2d38d;
+  --ember-2: #93d2e8;
+  --spot: rgb(255 238 204 / 0.055);
+  --star-line: rgb(242 211 141 / 0.34);
+  --star-line-dim: rgb(181 170 148 / 0.14);
+  --numeral: rgb(242 211 141 / 0.2);
+  --tilt: 7deg;
+  --tilt-depth: 900px;
+  --glass-edge: rgb(255 255 255 / 0.22);
+  --glass-shade: rgb(0 0 0 / 0.42);
+
+  /* Bedeutung */
+  --up: #6fce97;
+  --up-wash: rgb(111 206 151 / 0.12);
+  --down: #ec7a72;
+  --down-wash: rgb(236 122 114 / 0.12);
+  --warn: #e8b45c;
+  --warn-wash: rgb(232 180 92 / 0.12);
+
+  /* Spielbegriffe */
+  --fire: #ee8f5e;
+  --cold: var(--ice);
+  --lightning: #ecd767;
+  --chaos: #bf8fe8;
+  --life: #e26672;
+  --mana: #7896ee;
+  --es: var(--ice);
+  --spirit: #dccea4;
+  --rarity-normal: #cfcbc0;
+  --rarity-magic: #95a9f6;
+  --rarity-rare: #f0dc78;
+  --rarity-unique: #e08f4c;
+
+  /* Abstände – Basis 4 */
+  --s-hair: 2px;
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 20px;
+  --s6: 24px;
+  --s8: 32px;
+  --s10: 40px;
+  --s12: 48px;
+  --s16: 64px;
+  --s20: 80px;
+
+  /* Radien, Linien, Schatten */
+  --r1: 6px;
+  --r2: 10px;
+  --r3: 16px;
+  --r4: 24px;
+  --r-full: 999px;
+  --shadow-1: 0 1px 0 var(--sheen) inset, 0 1px 2px rgb(0 0 0 / 0.5), 0 8px 24px -12px rgb(0 0 0 / 0.6);
+  --shadow-2: 0 1px 0 var(--sheen) inset, 0 24px 64px -8px rgb(0 0 0 / 0.75), 0 4px 12px rgb(0 0 0 / 0.5);
+  --shadow-lift: 0 1px 0 var(--sheen) inset, 0 16px 32px -16px rgb(0 0 0 / 0.85);
+  --shadow-gold: 0 1px 0 rgb(255 255 255 / 0.3) inset, 0 8px 24px -8px var(--gold-glow);
+  --shadow-gold-strong: 0 1px 0 rgb(255 255 255 / 0.4) inset, 0 12px 32px -8px var(--gold);
+  --blur-sm: 6px;
+  --blur-md: 14px;
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .95 0 0 0 0 .85 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --grain-opacity: 0.055;
+
+  /* Schrift */
+  --font-display: 'Fraunces Variable', 'Iowan Old Style', Georgia, serif;
+  --font-text: 'Hanken Grotesk Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, 'SF Mono', Menlo, monospace;
+  --fs-2xs: 0.6875rem;
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.8438rem;
+  --fs-md: 0.9688rem;
+  --fs-lg: 1.1875rem;
+  --fs-xl: 1.5rem;
+  --fs-2xl: 2.5rem;
+  --fs-hero: clamp(3rem, 7.4vw, 6.5rem);
+  --fs-name: clamp(2.5rem, 4.6vw, 4.5rem);
+  --fs-title: clamp(2.25rem, 3.4vw, 3.25rem);
+  --fs-numeral: clamp(11rem, 24vw, 21rem);
+  --lh-flat: 1;
+  --lh-tight: 1.15;
+  --lh-text: 1.55;
+  --track-caps: 0.14em;
+  --track-snug: -0.01em;
+  --track-tight: -0.02em;
+  --track-display: -0.03em;
+
+  /* Maße */
+  --nav-w: 248px;
+  --drawer-w: min(304px, 86vw);
+  --dock-w: 408px;
+  --content-max: 1320px;
+  --control-h: 40px;
+  --control-h-sm: 32px;
+  --tabbar-h: 64px;
+  --w-xs: 88px;
+  --w-sm: 120px;
+  --w-md: 152px;
+  --w-lg: 220px;
+  --w-field: 184px;
+  --w-xl: 320px;
+  --w-2xl: 420px;
+  --scroll-sm: 240px;
+  --sky-w: 440px;
+  --sky-size: min(var(--sky-w), 100%);
+  --sky-size-lg: min(560px, 100%);
+  --sky-card-h: 132px;
+  --tree-h: clamp(360px, 64vh, 720px);
+  --hit: 32px;
+  --hit-sm: 24px;
+  --star: 22px;
+  --star-lg: 30px;
+  --star-sm: 15px;
+  --orb-size: 116px;
+  --vial-w: 48px;
+  --vial-h: 152px;
+  --rank-col: 440px;
+  --rule-w: 72px;
+  --hero-min: min(680px, 78vh);
+  --palette-w: min(640px, calc(100vw - 32px));
+  --palette-h: min(420px, 56vh);
+  --chat-page-h: calc(100vh - 248px);
+  --bp-compact: 1100px;
+
+  /* Bewegung */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --t-fast: 140ms;
+  --t-med: 260ms;
+  --t-slow: 900ms;
+  --t-draw: 2200ms;
+  --t-drift: 90s;
+  --t-wave: 7s;
+  --t-pulse: 2.6s;
+  --stagger: 60ms;
+}
+
+/* Stimmung je Klasse: nur die beiden Lichter und die Funken wechseln, alle übrigen Farben bleiben. */
+[data-aura='Warrior'], [data-aura='Duelist'] { --aura-a: rgb(226 104 62 / 0.15); --aura-b: rgb(210 165 74 / 0.09); --ember: #f0a070; --ember-2: #f2d38d; }
+[data-aura='Sorceress'] { --aura-a: rgb(120 150 238 / 0.14); --aura-b: rgb(147 210 232 / 0.11); --ember: #a9c4ff; --ember-2: #ecd767; }
+[data-aura='Witch'] { --aura-a: rgb(191 143 232 / 0.13); --aura-b: rgb(111 206 151 / 0.07); --ember: #cfa8f0; --ember-2: #8fd6ac; }
+[data-aura='Ranger'], [data-aura='Druid'] { --aura-a: rgb(111 206 151 / 0.11); --aura-b: rgb(210 165 74 / 0.1); --ember: #a8e0bd; --ember-2: #f2d38d; }
+[data-aura='Huntress'] { --aura-a: rgb(232 180 92 / 0.14); --aura-b: rgb(87 178 170 / 0.1); --ember: #f2c97a; --ember-2: #8fd6cf; }
+[data-aura='Monk'] { --aura-a: rgb(147 210 232 / 0.13); --aura-b: rgb(120 150 238 / 0.09); --ember: #b7e3f2; --ember-2: #d9d3ff; }
+[data-aura='Mercenary'] { --aura-a: rgb(185 138 50 / 0.14); --aura-b: rgb(150 160 176 / 0.09); --ember: #d9b56a; --ember-2: #c5cbd6; }
+[data-aura='Shadow'] { --aura-a: rgb(120 110 200 / 0.13); --aura-b: rgb(236 122 114 / 0.07); --ember: #b3a8f0; --ember-2: #f0a8a2; }

@@ -1,0 +1,57 @@
+EXILE COMPANION
+Persönlicher Build-, Gear- und Einkaufs-Assistent für Path of Exile 2.
+Läuft nur auf deinem eigenen Rechner. Kein offizielles Produkt von Grinding Gear Games.
+
+
+SO STARTEST DU
+
+1. Node.js installieren, Version 22.13 oder neuer: https://nodejs.org (die LTS-Version genügt).
+2. Dieses ZIP vollständig entpacken – nicht aus dem ZIP heraus starten.
+3. Windows: Doppelklick auf „Exile Companion starten.bat“.
+   Mac / Linux: im entpackten Ordner ein Terminal öffnen und   node start.mjs   eingeben.
+
+Beim ersten Start lädt die App einmalig die benötigten Programmteile aus dem Internet (npm),
+das dauert etwa eine Minute. Danach öffnet sich der Browser auf http://127.0.0.1:4317.
+Das schwarze Fenster offen lassen – wer es schließt, beendet die App.
+
+Windows fragt bei Dateien aus dem Internet eventuell nach, ob du sie wirklich ausführen willst.
+Die Startdatei ist eine kurze Textdatei; du kannst sie vorher mit dem Editor ansehen.
+
+
+ERSTE SCHRITTE
+
+- „Demo ansehen“ zeigt die App mit einem Beispielcharakter. Der Demo-Modus ist gekennzeichnet
+  und lässt sich jederzeit beenden.
+- Eigenen Charakter laden: unter „Mein Charakter“ einen Path-of-Building-Code einfügen
+  (auch der Code von poe.ninja funktioniert) oder Items einzeln aus dem Spiel kopieren (Strg+C).
+- Ziel-Build laden: unter „Ziel-Build“ den Build-Code eines Guides einfügen.
+  Die App liest daraus ab, wie der Build funktioniert, und sortiert Angebote danach.
+- Item-Vergleich: Angebote einfügen, oben das Ziel wählen
+  (Lücken schließen / Schaden / Magic Find) – die App stellt eine Einkaufsliste zusammen.
+
+
+DEINE DATEN
+
+Alles, was du einträgst, liegt nur auf deinem Rechner im Ordner „apps/server/data“.
+Die App ist nur von diesem Rechner aus erreichbar (127.0.0.1). Dieses Paket enthält keine Daten
+der Person, von der du es bekommen hast.
+Neue Version: neues ZIP entpacken und den Ordner „apps/server/data“ aus dem alten Ordner hineinkopieren.
+
+
+WAS DIE APP NICHT TUT
+
+- Sie fragt die Handelsseite nicht ab und zeigt keine Live-Angebote. Angebote und Preise trägst du selbst ein.
+- Sie kauft nichts, schreibt niemanden an und greift nicht in das Spiel ein.
+- Sie erfindet keine DPS-Zahlen. „Schadens-Punkte“ sagen, wie viel ein Item an Werten mitbringt,
+  die für deinen Build wirken. Wie viel Schaden es wirklich bringt, rechnet nur Path of Building.
+
+
+OPTIONAL
+
+- Path of Building anbinden (nur Windows, Ordner „integrations/path-of-building“): noch nicht an einer
+  echten Path-of-Building-Installation erprobt. Anleitung in der README.md.
+- KI-Assistent: mit eigenem Anthropic-API-Schlüssel unter „Einstellungen“. Ohne Schlüssel antwortet
+  ein eingebauter Assistent nach festen Regeln.
+
+Die README.md beschreibt alles ausführlich. Die Entwickler-Befehle dort (npm run dev, build, test)
+gelten für den vollständigen Quelltext, nicht für dieses Paket.
