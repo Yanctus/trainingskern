@@ -805,4 +805,11 @@ VereinsKern: Platz, Bewegung und Ton werden dort live von trainingskern.de gelad
 Titel, Beschreibung, Aufbau und Coaching liegen als Kopie im zugewiesenen Plan; neu holt man sie dort mit „Neuen Stand holen“
 (gleiche Woche bleibt). Das betrifft hier nur UE-237.
 
-Nur Verdacht, einzeln ansehen (kleiner Versatz oder Pass startet ohne Spieler direkt am Ball, 43 Einheiten): UE-002, UE-010, UE-021, UE-032, UE-037, UE-042, UE-045, UE-077, UE-086, UE-095, UE-111, UE-121, UE-132, UE-146, UE-158, UE-163, UE-181, UE-196, UE-220, UE-221, UE-222, UE-228, UE-232, UE-245, UE-248, UE-269, UE-273, UE-278, UE-279, UE-303, UE-314, UE-322, UE-341, UE-349, UE-357, UE-384, UE-425, UE-434, UE-471, UE-511, UE-512, UE-522, UE-530.
+Die 43 Verdachtsfälle einzeln angesehen (26.12.2026): 27 korrigiert, 16 sind richtig so.
+Korrigiert: UE-010, UE-032, UE-037, UE-042, UE-045, UE-095, UE-111, UE-121, UE-132, UE-146, UE-181, UE-196, UE-221, UE-228, UE-232,
+UE-248, UE-273, UE-303, UE-314, UE-322, UE-341, UE-357, UE-434, UE-471, UE-511, UE-522, UE-530.
+Mit dem App-Code zusätzlich gefunden und korrigiert: UE-030, UE-102, UE-174, UE-389.
+Richtig so, bitte nicht „reparieren": Trainer oder Werfer nimmt einen Ersatzball neben sich (UE-158, UE-163, UE-220, UE-222, UE-245, UE-269,
+UE-279, UE-349, UE-384, UE-425, UE-442), Abpraller von Pfosten, Wand oder Hütchen (UE-077, UE-273, UE-278, UE-349), getroffener Zielball oder
+Ball vom Hütchen (UE-021, UE-512), Ball rollt nach dem Hütchen weiter (UE-002), Ball kommt von der Seite ohne zweiten Trainer (UE-086).
+Geprüft: Datenbank 0 Abweichungen, keine andere Einheit und keine Aufnahme verändert, Linien und Regeln wie vorher, App-Code: kein Ball startet zu früh.

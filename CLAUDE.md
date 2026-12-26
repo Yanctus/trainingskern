@@ -91,9 +91,9 @@ Der Nutzer ist Norman (Vereinskern). Der App-Code liegt in Base44, nicht in dies
   Neue Einheiten bemaßen jede Zonentiefe gleich mit (nie über dem Feld, sonst verdecken Figuren in 3D die Zahl).
 - Zuruf (10.12.2026): Bewegung `ruf` zeigt eine Sprechblase über dem Trainer (Farbe, Zahl, Kommando, Pfiff);
   in 63 Einheiten eingetragen. Neue Einheiten mit Zurufen bekommen sie gleich mit (`ruf()` in bau/hilfe.py).
-- Ballprüfung (26.12.2026): UE-237 neu gezeichnet, 21 weitere Einheiten korrigiert (Ball startete vor dem Zuspiel). In `moves` steht ein
+- Ballprüfung (26.12.2026): UE-237 neu gezeichnet, 52 weitere Einheiten korrigiert (Ball startete vor dem Zuspiel). In `moves` steht ein
   Pass mit `after` immer direkt hinter der Bewegung, auf die er wartet; wer passt, läuft erst danach los. Neue Einheiten mit
-  `werkzeuge/ballpruefung.mjs` prüfen. 43 kleine Verdachtsfälle offen (BERICHT.md).
+  `werkzeuge/ballpruefung.mjs` prüfen. Alle Verdachtsfälle erledigt; 18 gewollte Funde stehen in BERICHT.md.
 - VereinsKern lädt Platz und Ton live, kopiert aber die Texte in den zugewiesenen Plan (dort „Neuen Stand holen“).
 - Ton (Stand 9.12. plus U18+): 300 Einheiten sichtbar mit Ton, 228 warten auf Ton
   (123 + 73 neue U18+ + 32 Aufwärmen), 15 ohne Ton ausgeblendet.
