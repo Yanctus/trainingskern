@@ -790,22 +790,19 @@ Geprüft: 0 Abweichungen in der Datenbank, Linien und Regeln 0 Funde, Abspielcod
 echter Abspieler auf der Live-Seite mit im Browser getauschten Daten.
 
 Neues Werkzeug `ballpruefung.mjs`: findet Pässe, die sich überholen, und Pässe ohne Spieler am Ball.
-Noch offen, wartet auf Normans OK. Ball startet mindestens 0,2 s zu früh (15 Einheiten):
 
-- UE-035 Vom Flügel nach innen ziehen: Grundform 5: Ball b1 startet 0.22 s zu früh (überholt sich)
-- UE-044 Im Paar pressen: Zwei jagen fünf: Grundform 5: Ball b1 startet 0.23 s zu früh (überholt sich)
-- UE-085 Knallbonbon-Rennen: Grundform 4: Ball b10 startet 0.83 s zu früh (überholt sich)
-- UE-113 Stürmer löst sich und trifft: Grundform 3: Ball b1 startet 0.56 s zu früh (überholt sich) ; Grundform 3: Pass b1 startet ohne Spieler am Ball (nächster n9 7.5)
-- UE-116 Abschluss, dann sofort zurück: Grundform 1: Ball b2 startet 1.44 s zu früh (überholt sich) ; Grundform 1: Pass b2 startet ohne Spieler am Ball (nächster r6 9.8)
-- UE-123 Dribbeln in drei Bahnen: Grundform 3: Ball b2 startet 2.06 s zu früh (überholt sich) ; Grundform 3: Pass b2 startet ohne Spieler am Ball (nächster r6 9.5) ; Grundform 2: Ball b3 startet 2.83 s zu früh (überholt sich) ; Grundform 2: Pass b3 startet ohne Spieler am Ball (nächster d2 12.1)
-- UE-139 Direktpass und Koordination: Grundform 2: Ball b9 startet 0.32 s zu früh (überholt sich) ; Grundform 2: Pass b9 startet ohne Spieler am Ball (nächster n5 7.4) ; Grundform 2: Ball b6 startet 0.33 s zu früh (überholt sich) ; Grundform 2: Pass b6 startet ohne Spieler am Ball (nächster r12 7.6)
-- UE-231 Stangensprint und Hechtkopfball: Grundform 5: Ball b3 startet 0.49 s zu früh (überholt sich) ; Grundform 5: Pass b3 startet ohne Spieler am Ball (nächster r9 5.0)
-- UE-235 Passmuster von hinten heraus: Grundform 1: Pass b1 startet ohne Spieler am Ball (nächster n5 10.3) ; Grundform 2: Pass b1 startet ohne Spieler am Ball (nächster n10 8.4) ; Grundform 3: Pass b1 startet ohne Spieler am Ball (nächster n7 13.2) ; Steigerung 1: Ball b1 startet 0.40 s zu früh (überholt sich) ; Steigerung 3: Ball b1 startet 0.50 s zu früh (überholt sich) ; Steigerung 3: Pass b1 startet ohne Spieler am Ball (nächster n7 12.6)
-- UE-246 Dritter Mann ins Zwei gegen Zwei: Coaching-Punkt 2: Ball b1 startet 0.59 s zu früh (überholt sich) ; Coaching-Punkt 2: Pass b1 startet ohne Spieler am Ball (nächster n11 9.3)
-- UE-309 Passfolge im Vier-Drei-Drei: Grundform 2: Pass b1 startet ohne Spieler am Ball (nächster n5 10.2) ; Grundform 2: Ball b1 startet 0.75 s zu früh (überholt sich) ; Grundform 4: Pass b1 startet ohne Spieler am Ball (nächster n11 9.1) ; Grundform 4: Ball b1 startet 0.69 s zu früh (überholt sich) ; Steigerung 2: Pass b1 startet ohne Spieler am Ball (nächster n5 10.2) ; Steigerung 2: Ball b1 startet 0.75 s zu früh (überholt sich)
-- UE-313 Nach Ballverlust ins freie Rondo: Grundform 4: Ball b startet 0.36 s zu früh (überholt sich) ; Grundform 4: Pass b startet ohne Spieler am Ball (nächster r16 4.2)
-- UE-396 Dritter Mann in die Tiefe: Grundform 4: Ball b1 startet 1.31 s zu früh (überholt sich) ; Grundform 4: Pass b1 startet ohne Spieler am Ball (nächster r16 10.5) ; Steigerung 4: Ball b1 startet 0.48 s zu früh (überholt sich) ; Steigerung 4: Pass b1 startet ohne Spieler am Ball (nächster k2 5.8)
-- UE-401 Passfolge mit Seitenwechsel: Coaching-Punkt 2: Ball b1 startet 0.24 s zu früh (überholt sich)
-- UE-531 Funino mit umgedrehten Toren: Steigerung 2: Ball b1 startet 0.58 s zu früh (überholt sich) ; Steigerung 2: Pass b1 startet ohne Spieler am Ball (nächster r6 7.1)
+Erledigt mit Normans OK (26.12.2026): 21 Einheiten, in denen der Ball mindestens 0,2 s zu früh startete.
+Aus der ersten Liste (15): UE-035, UE-044, UE-085, UE-113, UE-116, UE-123, UE-139, UE-231, UE-235, UE-246, UE-309, UE-313, UE-396, UE-401, UE-531.
+Mit dem echten Abspielcode zusätzlich gefunden (6, Übungen mit Drehen oder Abnehmen, die `ballpruefung.mjs` auslässt):
+UE-025, UE-053, UE-334, UE-342, UE-343, UE-387.
+Geändert nur Reihenfolge und Zeiten der Bewegungen: Der Pass steht direkt hinter dem Dribbling oder Zuspiel, zu dem er gehört,
+und wer passt, läuft erst nach dem Abspiel los. Sprechtexte, Wege und Aufnahmen unverändert.
+Geprüft: Datenbank zurückgelesen (0 Abweichungen, keine andere Einheit geändert, Ton gleich), Linien und Regeln wie vorher,
+Abspielcode der App über 548 Einheiten: kein Versatz mehr über 0,17 s (13 kleine Reste, mit bloßem Auge kaum zu sehen).
+Neues Werkzeug `ballpruefung-app.mjs` (genau, läuft in der Base44-Sandbox).
+
+VereinsKern: Platz, Bewegung und Ton werden dort live von trainingskern.de geladen (`/einbetten/<id>`), Korrekturen sind sofort da.
+Titel, Beschreibung, Aufbau und Coaching liegen als Kopie im zugewiesenen Plan; neu holt man sie dort mit „Neuen Stand holen“
+(gleiche Woche bleibt). Das betrifft hier nur UE-237.
 
 Nur Verdacht, einzeln ansehen (kleiner Versatz oder Pass startet ohne Spieler direkt am Ball, 43 Einheiten): UE-002, UE-010, UE-021, UE-032, UE-037, UE-042, UE-045, UE-077, UE-086, UE-095, UE-111, UE-121, UE-132, UE-146, UE-158, UE-163, UE-181, UE-196, UE-220, UE-221, UE-222, UE-228, UE-232, UE-245, UE-248, UE-269, UE-273, UE-278, UE-279, UE-303, UE-314, UE-322, UE-341, UE-349, UE-357, UE-384, UE-425, UE-434, UE-471, UE-511, UE-512, UE-522, UE-530.
