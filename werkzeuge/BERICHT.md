@@ -965,3 +965,9 @@ Im Code heißt die Altersklasse weiter „Amateure“, auf den Plan-Seiten steht
 | 40 | Alle Mann gegen den Ball | Verteidigen | UE-518 | UE-236 | UE-355 | UE-315 |
 | 41 | Das Spiel kontrollieren | Passspiel | UE-303 | UE-060 | UE-384 | UE-435 |
 | 42 | Den Deckel drauf machen | Torschuss | UE-496 | UE-343 | UE-227 | UE-381 |
+
+### Altersklassen im Katalog (26.12.2026)
+
+79 Übungen aus dem A- und dem Herren-Plan waren nur bis B-Jugend markiert. Sie haben jetzt zusätzlich „A-Jugend“ und „Amateure“
+und den Bereich U18+ (bei UE-006 fehlte nur U18+). Damit sind alle Übungen beider Pläne auch im Katalog-Filter ihrer Altersklasse.
+Der Katalog filtert nach `age_groups`; `altersbereiche` nutzt der App-Code nicht.
