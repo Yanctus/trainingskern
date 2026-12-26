@@ -988,5 +988,7 @@ nur Daten, Ton bleibt gültig, alle 554 vorher/nachher verglichen, keine Abweich
 
 Fehlalarme, nicht wieder melden: Spieler mit `team: "t"` und `label: "D"` sind Dummys (Dummy.jsx zeichnet sie als Puppe);
 UE-216, 123, 098 mit 8 + 9 + 8 m ergeben genau 25 m.
-Offen: Ton mit Rückennummern in 278 Einheiten, davon 117 mit altem Ton zu neuem Text (nur Norman nimmt auf);
-UE-295 zeichnet in der zweiten Fassung drei Dummys als Stangen.
+Offen: Ton mit Rückennummern in 278 Einheiten, davon 117 mit altem Ton zu neuem Text (nur Norman nimmt auf).
+Danach korrigiert: Steigerung von UE-295 und UE-095, je drei Dummys waren als Stangen gezeichnet; bei UE-095 unterer Dummy der zweiten Reihe
+von y 46 auf 48,5 (Pass ging durch die Figur) und „6 weitere Dummys für die Steigerung“ in der Materialliste.
+UE-095 zeigt nur eine der zwei Bahnen, deshalb zwei statt vier Dummys: richtig so.
