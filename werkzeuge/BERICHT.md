@@ -972,3 +972,21 @@ Im Code heißt die Altersklasse weiter „Amateure“, auf den Plan-Seiten steht
 und den Bereich U18+ (bei UE-006 fehlte nur U18+). Damit sind alle Übungen beider Pläne auch im Katalog-Filter ihrer Altersklasse.
 Der Katalog filtert nach `age_groups`; `altersbereiche` nutzt der App-Code nicht.
 UE-090 „Doppelpass-Stationen“ hat zusätzlich die fehlende „B-Jugend“ bekommen.
+
+## Durchsicht aller Übungen: Material, Rollenwechsel, Maße (26.12.2026)
+
+Frage von Norman: Fällt bei den Übungen noch etwas auf, was nicht gut angezeigt oder erklärt ist? Nach seinem Ja korrigiert (51 Einheiten,
+nur Daten, Ton bleibt gültig, alle 554 vorher/nachher verglichen, keine Abweichung):
+
+- Material (17): Minitore, die nur die Steigerung braucht, stehen jetzt in der Liste („2 Minitore für die Steigerung“, bei vorhandenen
+  Minitoren „1 weiteres Minitor …“): UE-025 034 068 102 154 163 169 197 215 229 246 295 373 374 428 455 467.
+- Rollenwechsel (17), im vierten Aufbau-Punkt ergänzt („Wertung und Wechsel: …“; der Aufbau hat immer genau vier Punkte):
+  UE-036 047 071 147 152 171 217 311 314 315 351 361 394 412 454 464 484.
+- Maße (19): Text und Zeichnung nennen dieselbe Zahl, gleich große Zonen haben dasselbe Maß:
+  UE-110 126 162 169 183 189 310 313 342 345 354 364 380 383 394 412 434 450 484.
+- UE-206: Positionsnamen statt „zwei, fünf, sechs und drei“. UE-178: 9 statt 8 Spieler (8 Läufer und ein Springer).
+
+Fehlalarme, nicht wieder melden: Spieler mit `team: "t"` und `label: "D"` sind Dummys (Dummy.jsx zeichnet sie als Puppe);
+UE-216, 123, 098 mit 8 + 9 + 8 m ergeben genau 25 m.
+Offen: Ton mit Rückennummern in 278 Einheiten, davon 117 mit altem Ton zu neuem Text (nur Norman nimmt auf);
+UE-295 zeichnet in der zweiten Fassung drei Dummys als Stangen.

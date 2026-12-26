@@ -97,6 +97,8 @@ Der Nutzer ist Norman (Vereinskern). Der App-Code liegt in Base44, nicht in dies
 - Ballprüfung (26.12.2026): UE-237 neu gezeichnet, 52 weitere Einheiten korrigiert (Ball startete vor dem Zuspiel). In `moves` steht ein
   Pass mit `after` immer direkt hinter der Bewegung, auf die er wartet; wer passt, läuft erst danach los. Neue Einheiten mit
   `werkzeuge/ballpruefung.mjs` prüfen. Alle Verdachtsfälle erledigt; 18 gewollte Funde stehen in BERICHT.md.
+- Durchsicht (26.12.2026): 51 Einheiten korrigiert (Minitore der Steigerung in der Materialliste, Rollenwechsel im vierten Aufbau-Punkt,
+  Maße in Text und Zeichnung gleich). Neue Einheiten bekommen das gleich mit. BERICHT.md, Abschnitt „Durchsicht aller Übungen“.
 - VereinsKern lädt Platz und Ton live, kopiert aber die Texte in den zugewiesenen Plan (dort „Neuen Stand holen“).
 - Ton (Stand 9.12. plus U18+): 300 Einheiten sichtbar mit Ton, 228 warten auf Ton
   (123 + 73 neue U18+ + 32 Aufwärmen), 15 ohne Ton ausgeblendet.
