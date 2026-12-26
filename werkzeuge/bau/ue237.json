@@ -20,12 +20,12 @@
  "players_min": 4,
  "players_max": 4,
  "field_size": "14 x 14 m",
- "description": "Ein Aufwärmen mit Pass und Pressing um ein kleines Viereck. Vier Spieler passen sich den Ball zu, und nach dem Pass durchs Viereck läuft der Passgeber sofort hinterher und presst. Der Annehmende nimmt den Ball nach außen mit, weg vom Druck, und spielt quer weiter. Nach einem Doppelpass in der Mitte geht es von vorn los, und jeder ist eine Station weiter.",
+ "description": "Ein Aufwärmen mit Pass und Pressing rund um ein kleines Viereck. Der Pass geht mitten durchs Viereck, und der Passgeber sprintet sofort hinterher und presst. Der Annehmende nimmt den Ball außen am Viereck vorbei mit, weg vom Druck, und spielt quer durchs Viereck weiter. Nach einem Doppelpass in der Mitte geht es von vorn los, und jeder ist eine Station weiter.",
  "organisation": [
-  "Aufbauen: Ein Feld von 14 mal 14 Metern, in der Mitte ein kleines Viereck von knapp 4 mal 4 Metern aus vier Hütchen.",
-  "Verteilen: Vier Spieler: einer oben rechts mit Ball, einer oben, einer unten und einer rechts. Weitere Gruppen bekommen ein eigenes Feld. Der Trainer steht links mit Bällen.",
-  "Ablauf: Pass nach oben und hinterherlaufen. Der Spieler oben spielt direkt durchs Viereck nach unten und presst sofort. Unten den Ball nach außen mitnehmen, quer nach rechts passen, dann Doppelpass mit dem Spieler in der Mitte.",
-  "Wechsel: Jeder folgt seinem Weg auf die nächste Station. Nach dem Doppelpass startet der Spieler oben rechts die nächste Runde."
+  "Aufbauen: Ein Feld von 14 mal 14 Metern, in der Mitte ein Viereck von 5 mal 5 Metern aus vier Hütchen.",
+  "Verteilen: Vier Spieler stehen außen ums Viereck: einer oben rechts mit Ball, einer oben, einer unten und einer rechts. Weitere Gruppen bekommen ein eigenes Feld. Der Trainer steht links mit Bällen.",
+  "Ablauf: Von oben rechts kommt der Pass nach oben. Der Spieler oben spielt direkt durchs Viereck nach unten, sprintet hinterher und presst im Viereck. Unten den Ball außen am Viereck vorbei mitnehmen und quer durchs Viereck nach rechts passen. Danach in die Mitte laufen und mit dem Spieler rechts einen Doppelpass spielen.",
+  "Wechsel: Jeder rückt eine Station weiter: von oben rechts nach oben, von oben nach unten, von unten über die Mitte nach rechts und von rechts nach oben rechts. Dort startet die nächste Runde."
  ],
  "organisation_show": [
   "lines",
@@ -54,27 +54,34 @@
     "y": 5,
     "w": 50,
     "h": 50
+   },
+   {
+    "type": "zone",
+    "x": 41,
+    "y": 21,
+    "w": 18,
+    "h": 18
    }
   ],
   "cones": [
    {
-    "x": 43.5,
-    "y": 23.5,
+    "x": 41,
+    "y": 21,
     "color": "orange"
    },
    {
-    "x": 56.5,
-    "y": 23.5,
+    "x": 59,
+    "y": 21,
     "color": "orange"
    },
    {
-    "x": 43.5,
-    "y": 36.5,
+    "x": 41,
+    "y": 39,
     "color": "orange"
    },
    {
-    "x": 56.5,
-    "y": 36.5,
+    "x": 59,
+    "y": 39,
     "color": "orange"
    }
   ],
@@ -82,7 +89,7 @@
    {
     "id": "n10",
     "team": "a",
-    "x": 62,
+    "x": 68,
     "y": 16,
     "label": "10"
    },
@@ -97,7 +104,7 @@
     "id": "n8",
     "team": "a",
     "x": 50,
-    "y": 48,
+    "y": 47,
     "label": "8"
    },
    {
@@ -118,8 +125,8 @@
   "balls": [
    {
     "id": "b1",
-    "x": 62.6,
-    "y": 16.6
+    "x": 67,
+    "y": 17.6
    },
    {
     "id": "s1",
@@ -140,19 +147,19 @@
      {
       "who": "b1",
       "to": [
-       50.6,
-       12.6
+       50.8,
+       13.4
       ],
       "type": "pass"
      },
      {
       "who": "n10",
       "to": [
-       58,
-       8
+       59,
+       11
       ],
       "type": "lauf",
-      "delay": 0.2
+      "delay": 0.25
      }
     ]
    },
@@ -164,15 +171,15 @@
       "who": "n8",
       "to": [
        50,
-       31
+       28
       ],
       "type": "blick"
      },
      {
       "who": "b1",
       "to": [
-       50.6,
-       48.6
+       50.4,
+       48.4
       ],
       "type": "pass",
       "after": true
@@ -180,11 +187,20 @@
      {
       "who": "n9",
       "to": [
-       48,
-       40
+       50,
+       33
       ],
       "type": "lauf",
-      "delay": 0.2
+      "delay": 1.1
+     },
+     {
+      "who": "n10",
+      "to": [
+       50,
+       12
+      ],
+      "type": "lauf",
+      "delay": 1.5
      }
     ]
    },
@@ -195,20 +211,40 @@
      {
       "who": "n8",
       "to": [
-       40,
-       49
+       38,
+       43
       ],
       "type": "dribbling",
       "ball": "b1"
      },
      {
+      "who": "n8",
+      "to": [
+       34,
+       32
+      ],
+      "type": "dribbling",
+      "after": true,
+      "ball": "b1"
+     },
+     {
       "who": "b1",
       "to": [
-       72.6,
-       33.6
+       70.8,
+       34.2
       ],
       "type": "pass",
+      "delay": 0.1,
       "after": true
+     },
+     {
+      "who": "n9",
+      "to": [
+       45,
+       37
+      ],
+      "type": "lauf",
+      "delay": 0.3
      }
     ]
    },
@@ -220,35 +256,45 @@
       "who": "n8",
       "to": [
        50,
-       30
+       31
       ],
       "type": "lauf"
      },
      {
       "who": "b1",
       "to": [
-       50.6,
-       30.6
+       51.4,
+       32.2
       ],
       "type": "pass",
-      "delay": 0.4
-     },
-     {
-      "who": "n7",
-      "to": [
-       64,
-       21
-      ],
-      "type": "lauf",
-      "after": true
+      "delay": 0.6
      },
      {
       "who": "b1",
       "to": [
-       64.6,
-       21.6
+       67,
+       17.6
       ],
       "type": "pass",
+      "delay": 0.25,
+      "after": true
+     },
+     {
+      "who": "n7",
+      "to": [
+       68,
+       16
+      ],
+      "type": "lauf",
+      "delay": 0.75
+     },
+     {
+      "who": "n9",
+      "to": [
+       50,
+       47
+      ],
+      "type": "lauf",
       "delay": 0.2
      }
     ]
@@ -268,11 +314,12 @@
      {
       "who": "b1",
       "to": [
-       58.6,
-       8.6
+       50.8,
+       13.4
       ],
       "type": "pass",
-      "delay": 0.3
+      "delay": 0.2,
+      "after": true
      }
     ]
    }
@@ -291,6 +338,13 @@
     "x2": 83,
     "y2": 55,
     "text": "14 m"
+   },
+   {
+    "x1": 41,
+    "y1": 18.4,
+    "x2": 59,
+    "y2": 18.4,
+    "text": "5 × 5 m"
    }
   ]
  },
@@ -305,7 +359,7 @@
      {
       "id": "n10",
       "team": "a",
-      "x": 62,
+      "x": 68,
       "y": 16,
       "label": "10"
      },
@@ -320,7 +374,7 @@
       "id": "n8",
       "team": "a",
       "x": 50,
-      "y": 48,
+      "y": 47,
       "label": "8"
      },
      {
@@ -341,8 +395,8 @@
     "balls": [
      {
       "id": "b1",
-      "x": 50.6,
-      "y": 12.6
+      "x": 50.8,
+      "y": 13.4
      },
      {
       "id": "s1",
@@ -364,15 +418,15 @@
         "who": "n8",
         "to": [
          50,
-         31
+         28
         ],
         "type": "blick"
        },
        {
         "who": "b1",
         "to": [
-         50.6,
-         48.6
+         50.4,
+         48.4
         ],
         "type": "pass",
         "after": true
@@ -380,11 +434,11 @@
        {
         "who": "n9",
         "to": [
-         48,
-         38
+         50,
+         33
         ],
         "type": "lauf",
-        "delay": 0.2
+        "delay": 1.1
        }
       ]
      },
@@ -395,20 +449,30 @@
        {
         "who": "n8",
         "to": [
-         40,
-         49
+         38,
+         43
         ],
         "type": "dribbling",
+        "ball": "b1"
+       },
+       {
+        "who": "n8",
+        "to": [
+         34,
+         32
+        ],
+        "type": "dribbling",
+        "after": true,
         "ball": "b1"
        },
        {
         "who": "n9",
         "to": [
          45,
-         42
+         37
         ],
         "type": "lauf",
-        "delay": 0.2
+        "delay": 0.3
        }
       ]
      },
@@ -419,8 +483,8 @@
        {
         "who": "b1",
         "to": [
-         72.6,
-         33.6
+         70.8,
+         34.2
         ],
         "type": "pass"
        }
@@ -433,35 +497,35 @@
    "label": "Steigerung",
    "say": "Und jetzt die Steigerung: Größeres Viereck, andere Richtung.",
    "title": "Größer, andersherum",
-   "text": "Das Viereck wird größer, und es geht in die andere Richtung, also über links. Der pressende Spieler muss jetzt weiter laufen und noch schneller hinterher sein.",
+   "text": "Das Viereck wird größer (8 mal 8 Meter), und es geht in die andere Richtung, also über links. Der pressende Spieler muss jetzt weiter laufen und noch schneller hinterher sein.",
    "board": {
     "players": [
      {
       "id": "n7",
       "team": "a",
-      "x": 35,
-      "y": 10,
+      "x": 30,
+      "y": 12,
       "label": "7"
      },
      {
       "id": "n10",
       "team": "a",
       "x": 50,
-      "y": 8,
+      "y": 8.5,
       "label": "10"
      },
      {
       "id": "n9",
       "team": "a",
       "x": 50,
-      "y": 52,
+      "y": 51,
       "label": "9"
      },
      {
       "id": "n8",
       "team": "a",
-      "x": 28,
-      "y": 31,
+      "x": 28.5,
+      "y": 30,
       "label": "8"
      },
      {
@@ -475,8 +539,8 @@
     "balls": [
      {
       "id": "b1",
-      "x": 35.6,
-      "y": 10.6
+      "x": 31,
+      "y": 13.4
      },
      {
       "id": "s1",
@@ -497,19 +561,19 @@
        {
         "who": "b1",
         "to": [
-         50.6,
-         8.6
+         49.2,
+         10
         ],
         "type": "pass"
        },
        {
         "who": "n7",
         "to": [
-         43,
-         6
+         42,
+         9
         ],
         "type": "lauf",
-        "delay": 0.2
+        "delay": 0.25
        }
       ]
      },
@@ -520,19 +584,28 @@
        {
         "who": "b1",
         "to": [
-         50.6,
-         52.6
+         49.8,
+         52.4
         ],
         "type": "pass"
        },
        {
         "who": "n10",
         "to": [
-         54,
-         40
+         50,
+         37
         ],
         "type": "lauf",
         "delay": 0.2
+       },
+       {
+        "who": "n7",
+        "to": [
+         50,
+         8.5
+        ],
+        "type": "lauf",
+        "delay": 0.7
        }
       ]
      },
@@ -543,48 +616,121 @@
        {
         "who": "n9",
         "to": [
-         60,
-         53
+         66.5,
+         48
         ],
         "type": "dribbling",
         "ball": "b1"
        },
        {
+        "who": "n9",
+        "to": [
+         70,
+         36
+        ],
+        "type": "dribbling",
+        "after": true,
+        "ball": "b1"
+       },
+       {
         "who": "b1",
         "to": [
-         28.6,
-         31.6
+         29.8,
+         31.2
         ],
         "type": "pass",
+        "delay": 0.1,
         "after": true
+       },
+       {
+        "who": "n10",
+        "to": [
+         57,
+         41
+        ],
+        "type": "lauf",
+        "delay": 0.3
        }
       ]
      }
     ],
+    "lines": [
+     {
+      "type": "rect",
+      "x": 25,
+      "y": 5,
+      "w": 50,
+      "h": 50
+     },
+     {
+      "type": "zone",
+      "x": 41,
+      "y": 21,
+      "w": 18,
+      "h": 18
+     },
+     {
+      "type": "zone",
+      "x": 35.7,
+      "y": 15.7,
+      "w": 28.6,
+      "h": 28.6
+     }
+    ],
     "cones": [
      {
-      "x": 38.5,
-      "y": 18.5,
+      "x": 35.7,
+      "y": 15.7,
       "color": "orange",
       "id": "h1"
      },
      {
-      "x": 61.5,
-      "y": 18.5,
+      "x": 64.3,
+      "y": 15.7,
       "color": "orange",
       "id": "h2"
      },
      {
-      "x": 38.5,
-      "y": 41.5,
+      "x": 35.7,
+      "y": 44.3,
       "color": "orange",
       "id": "h3"
      },
      {
-      "x": 61.5,
-      "y": 41.5,
+      "x": 64.3,
+      "y": 44.3,
       "color": "orange",
       "id": "h4"
+     }
+    ],
+    "dims": [
+     {
+      "x1": 25,
+      "y1": 58.6,
+      "x2": 75,
+      "y2": 58.6,
+      "text": "14 m"
+     },
+     {
+      "x1": 83,
+      "y1": 5,
+      "x2": 83,
+      "y2": 55,
+      "text": "14 m"
+     },
+     {
+      "x1": 41,
+      "y1": 18.4,
+      "x2": 59,
+      "y2": 18.4,
+      "text": "5 × 5 m"
+     },
+     {
+      "x1": 35.7,
+      "y1": 13,
+      "x2": 64.3,
+      "y2": 13,
+      "text": "8 × 8 m"
      }
     ]
    }

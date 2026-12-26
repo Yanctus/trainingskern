@@ -776,3 +776,36 @@ Passzählen („Pass eins und zwei“), UE-260 „Acht oben“ (gemeint ist die 
 
 runden.js für UE-525…535: erledigt am 12.12.2026. Alle 11 Zeilen eingetragen, eslint 0 Fehler, Build fehlerfrei,
 Font-Prüfung ohne Fund, Checkpoint 6b1cec58ba33ddedeb3c2d26 (Commit 55c23c0). Wirkt erst, wenn Norman in Base44 veröffentlicht.
+
+## UE-237 neu gezeichnet, Ballprüfung über alle Einheiten (26.12.2026)
+
+Norman: Bild passt nicht zum Text, gepresst wird nicht im Viereck, Pässe werden falsch gezeigt. Mit dem Original-Video (WU-34) verglichen.
+Gefunden und behoben (nur Laufwege, Feldzeichnung und Aufbautext; Sprechtexte unverändert, Aufnahmen gültig):
+- Doppelpass: Der Rückpass startete 0,8 s vor dem Zuspiel, der Ball sprang. Jetzt kommt er danach (`after`).
+- Pass durchs Viereck: Der Passgeber lief los, bevor der Ball weg war. Jetzt läuft er erst nach dem Abspiel.
+- Gepresst wurde unterhalb des Vierecks. Jetzt presst er im Viereck bis zur Kante, der Querpass geht durchs Viereck.
+- Am Rundenende standen zwei Spieler nicht auf der nächsten Station. Jetzt rückt jeder richtig weiter.
+- Viereck als farbige Fläche mit Maß (5 × 5 m statt „knapp 4“, Steigerung 8 × 8 m), Wechsel und Ablauf genauer beschrieben.
+Geprüft: 0 Abweichungen in der Datenbank, Linien und Regeln 0 Funde, Abspielcode der App (jeder Pass startet und endet beim Spieler),
+echter Abspieler auf der Live-Seite mit im Browser getauschten Daten.
+
+Neues Werkzeug `ballpruefung.mjs`: findet Pässe, die sich überholen, und Pässe ohne Spieler am Ball.
+Noch offen, wartet auf Normans OK. Ball startet mindestens 0,2 s zu früh (15 Einheiten):
+
+- UE-035 Vom Flügel nach innen ziehen: Grundform 5: Ball b1 startet 0.22 s zu früh (überholt sich)
+- UE-044 Im Paar pressen: Zwei jagen fünf: Grundform 5: Ball b1 startet 0.23 s zu früh (überholt sich)
+- UE-085 Knallbonbon-Rennen: Grundform 4: Ball b10 startet 0.83 s zu früh (überholt sich)
+- UE-113 Stürmer löst sich und trifft: Grundform 3: Ball b1 startet 0.56 s zu früh (überholt sich) ; Grundform 3: Pass b1 startet ohne Spieler am Ball (nächster n9 7.5)
+- UE-116 Abschluss, dann sofort zurück: Grundform 1: Ball b2 startet 1.44 s zu früh (überholt sich) ; Grundform 1: Pass b2 startet ohne Spieler am Ball (nächster r6 9.8)
+- UE-123 Dribbeln in drei Bahnen: Grundform 3: Ball b2 startet 2.06 s zu früh (überholt sich) ; Grundform 3: Pass b2 startet ohne Spieler am Ball (nächster r6 9.5) ; Grundform 2: Ball b3 startet 2.83 s zu früh (überholt sich) ; Grundform 2: Pass b3 startet ohne Spieler am Ball (nächster d2 12.1)
+- UE-139 Direktpass und Koordination: Grundform 2: Ball b9 startet 0.32 s zu früh (überholt sich) ; Grundform 2: Pass b9 startet ohne Spieler am Ball (nächster n5 7.4) ; Grundform 2: Ball b6 startet 0.33 s zu früh (überholt sich) ; Grundform 2: Pass b6 startet ohne Spieler am Ball (nächster r12 7.6)
+- UE-231 Stangensprint und Hechtkopfball: Grundform 5: Ball b3 startet 0.49 s zu früh (überholt sich) ; Grundform 5: Pass b3 startet ohne Spieler am Ball (nächster r9 5.0)
+- UE-235 Passmuster von hinten heraus: Grundform 1: Pass b1 startet ohne Spieler am Ball (nächster n5 10.3) ; Grundform 2: Pass b1 startet ohne Spieler am Ball (nächster n10 8.4) ; Grundform 3: Pass b1 startet ohne Spieler am Ball (nächster n7 13.2) ; Steigerung 1: Ball b1 startet 0.40 s zu früh (überholt sich) ; Steigerung 3: Ball b1 startet 0.50 s zu früh (überholt sich) ; Steigerung 3: Pass b1 startet ohne Spieler am Ball (nächster n7 12.6)
+- UE-246 Dritter Mann ins Zwei gegen Zwei: Coaching-Punkt 2: Ball b1 startet 0.59 s zu früh (überholt sich) ; Coaching-Punkt 2: Pass b1 startet ohne Spieler am Ball (nächster n11 9.3)
+- UE-309 Passfolge im Vier-Drei-Drei: Grundform 2: Pass b1 startet ohne Spieler am Ball (nächster n5 10.2) ; Grundform 2: Ball b1 startet 0.75 s zu früh (überholt sich) ; Grundform 4: Pass b1 startet ohne Spieler am Ball (nächster n11 9.1) ; Grundform 4: Ball b1 startet 0.69 s zu früh (überholt sich) ; Steigerung 2: Pass b1 startet ohne Spieler am Ball (nächster n5 10.2) ; Steigerung 2: Ball b1 startet 0.75 s zu früh (überholt sich)
+- UE-313 Nach Ballverlust ins freie Rondo: Grundform 4: Ball b startet 0.36 s zu früh (überholt sich) ; Grundform 4: Pass b startet ohne Spieler am Ball (nächster r16 4.2)
+- UE-396 Dritter Mann in die Tiefe: Grundform 4: Ball b1 startet 1.31 s zu früh (überholt sich) ; Grundform 4: Pass b1 startet ohne Spieler am Ball (nächster r16 10.5) ; Steigerung 4: Ball b1 startet 0.48 s zu früh (überholt sich) ; Steigerung 4: Pass b1 startet ohne Spieler am Ball (nächster k2 5.8)
+- UE-401 Passfolge mit Seitenwechsel: Coaching-Punkt 2: Ball b1 startet 0.24 s zu früh (überholt sich)
+- UE-531 Funino mit umgedrehten Toren: Steigerung 2: Ball b1 startet 0.58 s zu früh (überholt sich) ; Steigerung 2: Pass b1 startet ohne Spieler am Ball (nächster r6 7.1)
+
+Nur Verdacht, einzeln ansehen (kleiner Versatz oder Pass startet ohne Spieler direkt am Ball, 43 Einheiten): UE-002, UE-010, UE-021, UE-032, UE-037, UE-042, UE-045, UE-077, UE-086, UE-095, UE-111, UE-121, UE-132, UE-146, UE-158, UE-163, UE-181, UE-196, UE-220, UE-221, UE-222, UE-228, UE-232, UE-245, UE-248, UE-269, UE-273, UE-278, UE-279, UE-303, UE-314, UE-322, UE-341, UE-349, UE-357, UE-384, UE-425, UE-434, UE-471, UE-511, UE-512, UE-522, UE-530.
