@@ -813,3 +813,155 @@ Richtig so, bitte nicht „reparieren": Trainer oder Werfer nimmt einen Ersatzba
 UE-279, UE-349, UE-384, UE-425, UE-442), Abpraller von Pfosten, Wand oder Hütchen (UE-077, UE-273, UE-278, UE-349), getroffener Zielball oder
 Ball vom Hütchen (UE-021, UE-512), Ball rollt nach dem Hütchen weiter (UE-002), Ball kommt von der Seite ohne zweiten Trainer (UE-086).
 Geprüft: Datenbank 0 Abweichungen, keine andere Einheit und keine Aufnahme verändert, Linien und Regeln wie vorher, App-Code: kein Ball startet zu früh.
+
+## Saisonpläne B-Jugend, A-Jugend und Herren (26.12.2026)
+
+Drei neue Pläne mit je 42 Wochen, ein Training pro Woche, Aufbau 15-30-15-30 (Aufwärmen, Spielform, Übungsform, Spielform).
+Je Plan 168 verschiedene Übungen, keine doppelt, keine ausgeblendet, kein Einzel- oder Torwarttraining, keine „Taktik“.
+Jeder erste Block hat den Fokus „Erwärmung“. A-Jugend und Herren teilen 125 Übungen, B- und A-Jugend 112.
+Vorbereitung: B Wochen 1–3 und 25–27, A 1–5 und 25–28, Herren 1–6 und 25–28. Winterpause nach Woche 24 („Pause einlegen“).
+Der Aufbau 15-30-15-30 kommt vom DFB (Trainingsphilosophie Deutschland, D- bis A-Junioren). Die Reihenfolge der Wochenthemen ist
+eine eigene, der DFB gibt dafür keine Vorgabe, die sich finden ließ. Für Herren gibt es keine eigene DFB-Quelle, dort gilt derselbe Aufbau.
+Nicht verwendet, weil Wettlauf oder Duell nacheinander: UE-323, UE-329, UE-406, UE-414.
+Im Code heißt die Altersklasse weiter „Amateure“, auf den Plan-Seiten steht „Herren“ (`altersName`, `teamName` in einheitMeta.js).
+
+### B-Jugend (`6b2fff45315369d042d78a93`)
+
+| Woche | Titel | Thema | Aufwärmen | Spielform | Übungsform | Spielform |
+|---|---|---|---|---|---|---|
+| 1 | Rein in die Saison | Passspiel | UE-303 | UE-395 | UE-300 | UE-327 |
+| 2 | Tempo aufnehmen | Umschalten | UE-522 | UE-347 | UE-299 | UE-330 |
+| 3 | Zweikampf und Antritt | 1 gegen 1 | UE-498 | UE-306 | UE-335 | UE-006 |
+| 4 | Offen zum Spiel stehen | Ballannahme | UE-505 | UE-367 | UE-353 | UE-387 |
+| 5 | Von hinten herausspielen | Zusammenspiel | UE-508 | UE-311 | UE-371 | UE-234 |
+| 6 | Mutig ins Duell | 1 gegen 1 | UE-495 | UE-383 | UE-168 | UE-378 |
+| 7 | Gemeinsam anlaufen | Verteidigen | UE-518 | UE-230 | UE-355 | UE-341 |
+| 8 | Schnell zum Abschluss | Torschuss | UE-494 | UE-222 | UE-210 | UE-343 |
+| 9 | Kopf schneller als Beine | Umschalten | UE-521 | UE-370 | UE-220 | UE-310 |
+| 10 | Der dritte Mann | Zusammenspiel | UE-502 | UE-316 | UE-416 | UE-410 |
+| 11 | Die Kette hält zusammen | Verteidigen | UE-519 | UE-320 | UE-302 | UE-400 |
+| 12 | Den Ball laufen lassen | Passspiel | UE-312 | UE-060 | UE-384 | UE-163 |
+| 13 | Über außen durchbrechen | Zusammenspiel | UE-509 | UE-232 | UE-388 | UE-350 |
+| 14 | Sofort nachsetzen | Umschalten | UE-511 | UE-174 | UE-313 | UE-354 |
+| 15 | Den Steilpass sehen | Passspiel | UE-506 | UE-164 | UE-357 | UE-402 |
+| 16 | Als Verteidiger gewinnen | 1 gegen 1 | UE-499 | UE-148 | UE-195 | UE-135 |
+| 17 | Die Mitte dicht machen | Verteidigen | UE-516 | UE-360 | UE-203 | UE-307 |
+| 18 | Annehmen unter Druck | Ballannahme | UE-524 | UE-188 | UE-213 | UE-391 |
+| 19 | Den Sechser finden | Zusammenspiel | UE-510 | UE-171 | UE-398 | UE-336 |
+| 20 | Erst kombinieren, dann treffen | Torschuss | UE-514 | UE-301 | UE-245 | UE-228 |
+| 21 | Mit Tempo kontern | Umschalten | UE-321 | UE-393 | UE-304 | UE-381 |
+| 22 | Die Seite wechseln | Passspiel | UE-501 | UE-241 | UE-405 | UE-408 |
+| 23 | Flanken verteidigen | Verteidigen | UE-497 | UE-308 | UE-368 | UE-348 |
+| 24 | Überzahl ausspielen | Zusammenspiel | UE-515 | UE-403 | UE-404 | UE-358 |
+| 25 | Neustart nach der Pause | Passspiel | UE-523 | UE-359 | UE-328 | UE-385 |
+| 26 | Zusammen Druck machen | Verteidigen | UE-496 | UE-315 | UE-334 | UE-325 |
+| 27 | Antritt und Abschluss | Torschuss | UE-513 | UE-397 | UE-322 | UE-372 |
+| 28 | Das Pressing überspielen | Zusammenspiel | UE-503 | UE-317 | UE-161 | UE-337 |
+| 29 | Die Falle am Flügel | Verteidigen | UE-507 | UE-340 | UE-418 | UE-314 |
+| 30 | Aufdrehen zwischen den Reihen | Ballannahme | UE-344 | UE-200 | UE-176 | UE-377 |
+| 31 | Duell vor dem Tor | 1 gegen 1 | UE-493 | UE-098 | UE-181 | UE-201 |
+| 32 | Umschalten in Wellen | Umschalten | UE-520 | UE-150 | UE-172 | UE-345 |
+| 33 | Hinter die Kette kommen | Passspiel | UE-500 | UE-342 | UE-382 | UE-162 |
+| 34 | Als Block verschieben | Verteidigen | UE-517 | UE-361 | UE-193 | UE-412 |
+| 35 | Der Zehner macht das Spiel | Zusammenspiel | UE-309 | UE-364 | UE-363 | UE-352 |
+| 36 | Treffen, wenn es zählt | Torschuss | UE-512 | UE-159 | UE-227 | UE-211 |
+| 37 | Den Ball sofort zurück | Umschalten | UE-346 | UE-374 | UE-375 | UE-236 |
+| 38 | Tempo auf dem Flügel | Zusammenspiel | UE-401 | UE-415 | UE-194 | UE-351 |
+| 39 | Die Tiefe absichern | Verteidigen | UE-392 | UE-380 | UE-205 | UE-394 |
+| 40 | Mit wenigen Kontakten | Zusammenspiel | UE-090 | UE-389 | UE-338 | UE-305 |
+| 41 | Hoch pressen, hoch gewinnen | Verteidigen | UE-504 | UE-362 | UE-339 | UE-218 |
+| 42 | Alles zusammen am Ball | Passspiel | UE-376 | UE-160 | UE-409 | UE-221 |
+
+### A-Jugend (`6b2fff45315369d042d78a94`)
+
+| Woche | Titel | Thema | Aufwärmen | Spielform | Übungsform | Spielform |
+|---|---|---|---|---|---|---|
+| 1 | Auftakt mit Ball | Passspiel | UE-523 | UE-163 | UE-328 | UE-426 |
+| 2 | Zweikämpfe annehmen | 1 gegen 1 | UE-499 | UE-378 | UE-128 | UE-421 |
+| 3 | Belastung mit Köpfchen | Umschalten | UE-376 | UE-479 | UE-299 | UE-428 |
+| 4 | Laufen für die anderen | Verteidigen | UE-516 | UE-340 | UE-491 | UE-385 |
+| 5 | Abschluss mit schweren Beinen | Torschuss | UE-514 | UE-397 | UE-423 | UE-372 |
+| 6 | Klare Wege im Aufbau | Zusammenspiel | UE-508 | UE-429 | UE-398 | UE-171 |
+| 7 | Das Signal zum Pressing | Verteidigen | UE-519 | UE-236 | UE-472 | UE-315 |
+| 8 | Zwischen den Reihen nach vorn | Passspiel | UE-501 | UE-316 | UE-434 | UE-456 |
+| 9 | Sechs Sekunden Jagd | Umschalten | UE-511 | UE-174 | UE-313 | UE-487 |
+| 10 | Strafraum besetzen, Tor machen | Torschuss | UE-513 | UE-232 | UE-227 | UE-343 |
+| 11 | Kompakt im Zentrum | Verteidigen | UE-373 | UE-438 | UE-193 | UE-156 |
+| 12 | Ballbesitz mit Ziel | Passspiel | UE-507 | UE-060 | UE-384 | UE-395 |
+| 13 | Duelle entscheiden Spiele | 1 gegen 1 | UE-493 | UE-098 | UE-168 | UE-306 |
+| 14 | Drei Pässe bis zum Tor | Umschalten | UE-521 | UE-453 | UE-220 | UE-466 |
+| 15 | Ablegen und durchstarten | Zusammenspiel | UE-515 | UE-410 | UE-463 | UE-389 |
+| 16 | Raus aus der Kette | Verteidigen | UE-498 | UE-476 | UE-418 | UE-411 |
+| 17 | Flügel überladen | Zusammenspiel | UE-510 | UE-415 | UE-469 | UE-351 |
+| 18 | Der erste Kontakt nach vorn | Ballannahme | UE-505 | UE-436 | UE-353 | UE-387 |
+| 19 | Immer einen Schritt voraus | Umschalten | UE-346 | UE-370 | UE-149 | UE-347 |
+| 20 | Hohes Pressing auflösen | Zusammenspiel | UE-090 | UE-481 | UE-371 | UE-234 |
+| 21 | Den Strafraum verteidigen | Verteidigen | UE-504 | UE-308 | UE-368 | UE-450 |
+| 22 | Zwischen Sechser und Kette | Zusammenspiel | UE-503 | UE-364 | UE-449 | UE-365 |
+| 23 | Den Gegner lenken | Verteidigen | UE-517 | UE-360 | UE-477 | UE-361 |
+| 24 | Überzahl erkennen | Zusammenspiel | UE-502 | UE-403 | UE-404 | UE-358 |
+| 25 | Rhythmus zurückholen | Passspiel | UE-312 | UE-435 | UE-300 | UE-424 |
+| 26 | Intensität hochfahren | Umschalten | UE-522 | UE-310 | UE-420 | UE-330 |
+| 27 | Gemeinsam Meter machen | Verteidigen | UE-518 | UE-341 | UE-334 | UE-325 |
+| 28 | Scharf auf das erste Spiel | Torschuss | UE-496 | UE-305 | UE-322 | UE-425 |
+| 29 | Den Aufbau zustellen | Verteidigen | UE-500 | UE-454 | UE-355 | UE-314 |
+| 30 | Geduld und Tempowechsel | Passspiel | UE-303 | UE-471 | UE-339 | UE-443 |
+| 31 | Eng am Ball bleiben | Umschalten | UE-520 | UE-374 | UE-375 | UE-492 |
+| 32 | Der Pass hinter die Abwehr | Passspiel | UE-506 | UE-478 | UE-357 | UE-402 |
+| 33 | Kette und Sechser | Verteidigen | UE-392 | UE-243 | UE-302 | UE-400 |
+| 34 | Angriffe über außen | Zusammenspiel | UE-445 | UE-458 | UE-388 | UE-480 |
+| 35 | Aufdrehen im Gedränge | Ballannahme | UE-524 | UE-430 | UE-461 | UE-391 |
+| 36 | Offenes Spiel beherrschen | Umschalten | UE-344 | UE-448 | UE-486 | UE-345 |
+| 37 | Durchsetzen vor dem Tor | 1 gegen 1 | UE-497 | UE-006 | UE-179 | UE-135 |
+| 38 | Aufbau mit Varianten | Zusammenspiel | UE-509 | UE-442 | UE-452 | UE-482 |
+| 39 | Tief stehen, schnell treffen | Umschalten | UE-321 | UE-238 | UE-304 | UE-484 |
+| 40 | Spitze lässt sich fallen | Zusammenspiel | UE-401 | UE-464 | UE-363 | UE-352 |
+| 41 | Klatschen, drehen, durch | Zusammenspiel | UE-309 | UE-441 | UE-416 | UE-475 |
+| 42 | Die Saison mit Toren beenden | Torschuss | UE-512 | UE-301 | UE-439 | UE-468 |
+
+### Herren (`6b2fff45315369d042d78a95`)
+
+| Woche | Titel | Thema | Aufwärmen | Spielform | Übungsform | Spielform |
+|---|---|---|---|---|---|---|
+| 1 | Trainingsauftakt | Passspiel | UE-376 | UE-471 | UE-300 | UE-424 |
+| 2 | Grundlage mit Ball | Umschalten | UE-522 | UE-370 | UE-420 | UE-421 |
+| 3 | Gemeinsam laufen | Verteidigen | UE-517 | UE-218 | UE-334 | UE-325 |
+| 4 | Robust im Zweikampf | 1 gegen 1 | UE-499 | UE-378 | UE-335 | UE-135 |
+| 5 | Tempo und Abschluss | Torschuss | UE-512 | UE-468 | UE-326 | UE-330 |
+| 6 | Abläufe finden | Zusammenspiel | UE-515 | UE-311 | UE-452 | UE-425 |
+| 7 | Hinten sicher stehen | Verteidigen | UE-497 | UE-432 | UE-193 | UE-399 |
+| 8 | Ruhig von hinten raus | Zusammenspiel | UE-503 | UE-470 | UE-371 | UE-336 |
+| 9 | Druck über die Flügel | Zusammenspiel | UE-445 | UE-415 | UE-140 | UE-351 |
+| 10 | Ballgewinn und ab | Umschalten | UE-521 | UE-238 | UE-304 | UE-393 |
+| 11 | Chancen nutzen | Torschuss | UE-514 | UE-301 | UE-439 | UE-397 |
+| 12 | Gemeinsam draufgehen | Verteidigen | UE-519 | UE-362 | UE-339 | UE-314 |
+| 13 | Ball und Gegner laufen lassen | Passspiel | UE-507 | UE-359 | UE-409 | UE-443 |
+| 14 | Flanken klären | Verteidigen | UE-498 | UE-450 | UE-386 | UE-348 |
+| 15 | Der Ball in die Spitze | Passspiel | UE-501 | UE-310 | UE-382 | UE-456 |
+| 16 | Hin und zurück | Umschalten | UE-520 | UE-345 | UE-149 | UE-347 |
+| 17 | Die Viererkette | Verteidigen | UE-493 | UE-242 | UE-302 | UE-366 |
+| 18 | Den freien Mann nutzen | Zusammenspiel | UE-090 | UE-390 | UE-404 | UE-474 |
+| 19 | Räume eng machen | Verteidigen | UE-504 | UE-412 | UE-477 | UE-490 |
+| 20 | Lösungen gegen Pressing | Zusammenspiel | UE-502 | UE-429 | UE-398 | UE-337 |
+| 21 | Den Zweikampf gewinnen | 1 gegen 1 | UE-312 | UE-098 | UE-168 | UE-306 |
+| 22 | Nachsetzen als Mannschaft | Umschalten | UE-508 | UE-487 | UE-486 | UE-354 |
+| 23 | Flanken mit Plan | Zusammenspiel | UE-401 | UE-383 | UE-489 | UE-465 |
+| 24 | Das Spiel verlagern | Passspiel | UE-500 | UE-408 | UE-405 | UE-369 |
+| 25 | Zurück aus der Winterpause | Passspiel | UE-373 | UE-163 | UE-328 | UE-426 |
+| 26 | Die Beine wecken | Umschalten | UE-344 | UE-479 | UE-299 | UE-428 |
+| 27 | Wieder zusammen arbeiten | Verteidigen | UE-516 | UE-454 | UE-491 | UE-327 |
+| 28 | Bereit für die Rückrunde | Torschuss | UE-513 | UE-232 | UE-423 | UE-372 |
+| 29 | Den Gegner früh stören | Verteidigen | UE-523 | UE-340 | UE-472 | UE-440 |
+| 30 | Mit einem Pass durch die Linie | Passspiel | UE-506 | UE-342 | UE-434 | UE-478 |
+| 31 | Aus der Ordnung kontern | Umschalten | UE-346 | UE-453 | UE-220 | UE-466 |
+| 32 | Sauber annehmen, schnell weiter | Ballannahme | UE-524 | UE-367 | UE-324 | UE-377 |
+| 33 | Der eigene Strafraum | Verteidigen | UE-505 | UE-308 | UE-368 | UE-350 |
+| 34 | Zehner und Neuner im Spiel | Zusammenspiel | UE-510 | UE-364 | UE-449 | UE-464 |
+| 35 | Den Vorsprung verteidigen | Verteidigen | UE-392 | UE-307 | UE-418 | UE-451 |
+| 36 | Einfach und schnell | Zusammenspiel | UE-309 | UE-441 | UE-447 | UE-475 |
+| 37 | Wach bis zum Abpfiff | Umschalten | UE-321 | UE-448 | UE-375 | UE-492 |
+| 38 | Durchbruch zur Grundlinie | Zusammenspiel | UE-511 | UE-458 | UE-469 | UE-480 |
+| 39 | Aufbau bis ins letzte Drittel | Zusammenspiel | UE-509 | UE-473 | UE-388 | UE-317 |
+| 40 | Alle Mann gegen den Ball | Verteidigen | UE-518 | UE-236 | UE-355 | UE-315 |
+| 41 | Das Spiel kontrollieren | Passspiel | UE-303 | UE-060 | UE-384 | UE-435 |
+| 42 | Den Deckel drauf machen | Torschuss | UE-496 | UE-343 | UE-227 | UE-381 |

@@ -68,6 +68,9 @@ Der Nutzer ist Norman (Vereinskern). Der App-Code liegt in Base44, nicht in dies
 
 - Live: „Saisonplan E-Jugend – 1 Training pro Woche" `6b181031e00aeacf4624d3af` und
   „Saisonplan D-Jugend – 1 Training pro Woche" `6b181031e00aeacf4624d3b0` (je 42 Wochen).
+- Live seit 26.12.2026: „Saisonplan B-Jugend" `6b2fff45315369d042d78a93`, „Saisonplan A-Jugend" `6b2fff45315369d042d78a94` und
+  „Saisonplan Herren" `6b2fff45315369d042d78a95` (je „– 1 Training pro Woche", 42 Wochen). Altersklasse in der Datenbank „Amateure",
+  auf den Plan-Seiten „Herren" (`altersName` in einheitMeta.js). Wochen und Übungen: werkzeuge/BERICHT.md.
 - Ausgeblendet: alte Saisonpläne E `6b040218358632543aff31b0` und D `6b040221bd8f8c77cf85e05f`.
   Drei Abos hängen noch am alten E-Plan; neu erzeugen erst nach dem Code-Umbau und mit OK.
 - Weitere Pläne: 6 Wochen Ballspaß (F), 6 Wochen Spielverständnis (D), 8 Wochen Grundlagen (E),
