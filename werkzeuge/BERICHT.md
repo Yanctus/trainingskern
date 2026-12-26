@@ -971,3 +971,4 @@ Im Code heißt die Altersklasse weiter „Amateure“, auf den Plan-Seiten steht
 79 Übungen aus dem A- und dem Herren-Plan waren nur bis B-Jugend markiert. Sie haben jetzt zusätzlich „A-Jugend“ und „Amateure“
 und den Bereich U18+ (bei UE-006 fehlte nur U18+). Damit sind alle Übungen beider Pläne auch im Katalog-Filter ihrer Altersklasse.
 Der Katalog filtert nach `age_groups`; `altersbereiche` nutzt der App-Code nicht.
+UE-090 „Doppelpass-Stationen“ hat zusätzlich die fehlende „B-Jugend“ bekommen.
