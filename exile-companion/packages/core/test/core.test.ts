@@ -762,6 +762,97 @@ describe('Build-Profil und Sortierung nach Ziel', () => {
     expect(C.greedyShoppingList(capped, list, undefined, rules, blind)).toEqual([]);
   });
 
+  it('Gear-Optimizer: hält Schadenswerte des Builds in der Suche, tauscht keine nicht bewertbaren Uniques und sortiert nach geringstem Verlust', () => {
+    const st = withMain('Cyclone');
+    st.stats.lightningRes = { value: 51, provenance: 'exact' };
+    const put = (slot: C.SlotId, it: C.Item) => { st.items = st.items.filter((i) => i.slot !== slot); st.items.push({ ...it, slot }); };
+    put('gloves', item('Gloves', 'Grim Gloves', 'Swift Grip', ['+2 to Level of all Projectile Skills', 'Adds 1 to 67 Lightning damage to Attacks', '16% increased Attack Speed', '34% increased Critical Hit Chance', '20% increased Cast Speed']));
+    const belt = item('Belts', 'Utility Belt', 'Odd Cord', ['Legacy of Silver']);
+    put('belt', { ...belt, rarity: 'unique' });
+    const profile = profileOf(st);
+    expect(profile.kind).toBe('attack');
+
+    const r = C.optimize({ state: st, rules, gd, profile });
+    // Ein Unique mit nicht bewertbarer Wirkung wird nicht zum Tausch vorgeschlagen – mit Begründung
+    expect(r.recommendations.some((x) => x.slot === 'belt')).toBe(false);
+    expect(r.skipped.find((x) => x.slot === 'belt')!.reason).toMatch(/Unique.*nicht bewerten/);
+
+    const g = r.recommendations.find((x) => x.slot === 'gloves')!;
+    // Die nötigen Werte belegen alle drei Suffixe: Der Prefix-Schadenswert bleibt Pflicht, für die beiden Suffix-Werte ist kein Platz
+    expect(g.profile.filter((x) => x.affix === 'suffix')).toHaveLength(3);
+    const counts = g.tradeFilter.groups.filter((x) => x.type === 'count');
+    expect(counts).toHaveLength(1);
+    expect(counts[0]!.min).toBe(1);
+    // „Adds # to #“ wird über den Mittelwert verglichen (34 → mindestens 80 % = 28); Cast Speed und Projectile-Level wirken für Cyclone nicht
+    expect(counts[0]!.filters.map((f) => [f.text, f.min])).toEqual([['Adds # to # Lightning damage to Attacks', 28]]);
+    // Skill-Level bleiben voll, alles andere mindestens 80 % (aufgerundet)
+    expect(C.keepMinimum('# to Level of all Projectile Skills', [2])).toBe(2);
+    expect(C.keepMinimum('# to Level of all Melee Skills', [5])).toBe(5);
+    expect(C.keepMinimum('#% increased Attack Speed', [16])).toBe(13);
+    expect(C.keepMinimum('#% increased Attack Speed', [5])).toBe(4);
+    expect(g.keeps.join(' ')).toMatch(/\(Prefixe\) – Pflicht.*Adds 1 to 67 Lightning damage to Attacks/);
+    expect(g.downsides.join(' ')).toMatch(/Kein Suffix mehr frei neben den nötigen Werten: „16% increased Attack Speed“, „34% increased Critical Hit Chance“/);
+    // Ein Verlust steht einmal da, nicht zusätzlich als eigene Zeile mit Zahl
+    expect(g.downsides.filter((d) => /Attack Speed/.test(d))).toHaveLength(1);
+    // Was die Suche festhält, steht nicht als Verlust da – was sie nicht festhalten kann, schon
+    expect(g.sideEffects.some((d) => d.key === 'flatLightningAttack')).toBe(false);
+    expect(g.downsides.join(' ')).toMatch(/Level of all Projectile Skills: -2/);
+    const q = C.toTradeQuery(g.tradeFilter) as { query: { stats: { type: string; value?: { min?: number }; filters: unknown[] }[] } };
+    expect(q.query.stats.find((x) => x.type === 'count')).toMatchObject({ value: { min: 1 } });
+
+    // „Lockerer suchen“ wirkt auch auf die Schadenswerte: verlangte die Gruppe nur einen Wert, entfällt sie
+    expect(C.relaxFilter(g.tradeFilter).groups.some((x) => x.type === 'count' && /Schadenswerte/.test(x.label ?? ''))).toBe(false);
+    const two = C.relaxFilter({ ...C.emptyFilter('Standard'), groups: [{ type: 'and', filters: [] }, { type: 'count', min: 3, label: 'Schadenswerte für deinen Build (Prefixe) – alle 3', filters: counts[0]!.filters.concat(counts[0]!.filters, counts[0]!.filters) }] });
+    expect(two.groups.find((x) => x.type === 'count')).toMatchObject({ min: 2, label: 'Schadenswerte für deinen Build (Prefixe) – mindestens 2 von 3' });
+    // Mehrfaches Lockern: ein Label, ein Hinweis
+    const again = C.relaxFilter(two);
+    expect(again.groups.find((x) => x.type === 'count')).toMatchObject({ min: 1, label: 'Schadenswerte für deinen Build (Prefixe) – mindestens 1 von 3' });
+    expect(again.notes.filter((n) => /COUNT-Gruppen darf ein Wert mehr fehlen/.test(n))).toHaveLength(1);
+    const plainLabel = C.relaxFilter({ ...C.emptyFilter('Standard'), groups: [{ type: 'count', min: 3, label: 'mindestens 3 von 4', filters: Array(4).fill(counts[0]!.filters[0]!) }] });
+    expect(plainLabel.groups[0]!.label).toBe('mindestens 2 von 4');
+    expect(C.keepMinimum('#% increased Attack Speed', [0.42])).toBe(0.42);
+
+    // Zeilen eines Uniques, die es auf seltenen Items dieser Art nicht gibt, werden nicht zur Pflicht
+    const uni = withMain('Cyclone');
+    uni.stats.lightningRes = { value: 51, provenance: 'exact' };
+    uni.items = uni.items.filter((i) => i.slot !== 'ring2');
+    uni.items.push({ ...item('Rings', 'Ruby Ring', 'Odd Loop', ['20% increased Critical Hit Chance', '12% increased Attack Speed', '+30 to maximum Life']), rarity: 'unique', slot: 'ring2' });
+    const ur = C.optimize({ state: uni, rules, gd, profile: profileOf(uni) }).recommendations.find((x) => x.slot === 'ring2');
+    if (ur) {
+      expect(ur.tradeFilter.groups.some((x) => x.type === 'count')).toBe(false);
+      expect(ur.keeps.join(' ')).not.toMatch(/Pflicht/);
+      expect(ur.downsides.join(' ')).toMatch(/laut Spieldaten nicht als Prefix oder Suffix vorhanden/);
+      expect(ur.loss).toBeGreaterThanOrEqual(20);
+    }
+    expect(gd.affixOnItem('#% increased Attack Speed', gd.itemTags('Ruby Ring', 'ring'))).toBeUndefined();
+    expect(gd.affixOnItem('#% increased Attack Speed', gd.itemTags('Grim Gloves', 'gloves'))).toBe('suffix');
+
+    // „Kritisch“ nur, wenn der Tausch eine heute bestehende Blocker-Lücke verkleinert – nicht, wenn er sie bloß nicht vergrößert
+    const lowInt = demo();
+    const helm = lowInt.items.find((i) => i.slot === 'helmet');
+    const intNeed = () => C.computeNeeds(lowInt, undefined, rules).find((n) => n.key === 'int');
+    if (helm && !intNeed()) {
+      const had = lowInt.stats.int!.value ?? 0;
+      for (let drop = 5; drop <= had && !intNeed(); drop += 5) lowInt.stats.int = { value: had - drop, provenance: 'exact' };
+    }
+    for (const rec of C.optimize({ state: lowInt, rules, gd }).recommendations) {
+      if (rec.priority !== 'critical') continue;
+      const before = new Map(C.computeNeeds(lowInt, undefined, rules).filter((n) => n.blocker).map((n) => [n.key, n.gap]));
+      expect(rec.expected.some((d) => before.has(d.key)) || rec.kind === 'empty-slot').toBe(true);
+    }
+
+    // Ohne Profil bleibt alles wie bisher: keine Schadenswerte in der Suche
+    const plain = C.optimize({ state: st, rules, gd }).recommendations.find((x) => x.slot === 'gloves')!;
+    expect(plain.tradeFilter.groups.some((x) => x.type === 'count')).toBe(false);
+    expect(plain.keeps.join(' ')).not.toMatch(/Schadenswerte/);
+
+    // Bei gleicher Priorität steht vorn, wobei am wenigsten verloren geht
+    for (const pr of ['critical', 'high', 'medium', 'low'] as const) {
+      const losses = r.recommendations.filter((x) => x.priority === pr).map((x) => x.loss);
+      expect(losses).toEqual([...losses].sort((a, b) => a - b));
+    }
+  });
+
   it('misst Werte am passenden Maßstab und benennt, was sie nicht einordnet', () => {
     const arc = profileOf(demo(), target());
     const cyc = profileOf(withMain('Cyclone'));

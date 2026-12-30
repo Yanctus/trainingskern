@@ -15,7 +15,7 @@ const recBrief = (r: C.UpgradeRecommendation & { status?: string }) => ({
   id: r.id, slot: r.slotLabel, title: r.title, priority: r.priority, score: r.score, status: r.status ?? 'open', reasons: r.reasons,
   search_profile: r.profile.map((p) => `${p.text}${p.essential ? ' (zwingend)' : ''}`),
   expected_minimum: r.expected.map((d) => `${d.label} ${d.delta > 0 ? '+' : ''}${d.delta} (${d.provenance === 'calculated' ? 'berechnet' : 'geschätzt'})`),
-  downsides: r.downsides, still_open: r.stillOpen, not_calculated: r.unknowns, required_level: r.requiredLevel, cost: r.cost.note,
+  search_keeps: r.keeps ?? [], downsides: r.downsides, still_open: r.stillOpen, not_calculated: r.unknowns, required_level: r.requiredLevel, cost: r.cost.note,
 });
 const itemBrief = (i: C.Item) => ({ slot: i.slot ? C.slotLabel(i.slot) : undefined, name: i.name, base: i.baseType, rarity: i.rarity, item_level: i.itemLevel, requirements: i.requirements, properties: i.props, mods: i.mods.map((m) => `${m.text}${m.kind !== 'explicit' ? ` (${m.kind})` : ''}${m.tier ? ` [Stufe ${m.tier.rank}/${m.tier.of}]` : ''}`), purchase_price: i.purchasePrice });
 const evalBrief = (e: ReturnType<typeof S.evaluate>) => ({

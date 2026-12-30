@@ -5,11 +5,12 @@
 //  • Bedarf zuerst: fehlende Resistenzen, Attribute, Spirit und Abstände zu den Zielwerten des Ziel-Builds.
 //  • Ein Item wird als Ganzes ersetzt – was das aktuelle Item liefert, geht verloren und wird gegengerechnet.
 //  • Keine DPS-Zahlen: Offensive wird nur über fehlende Ziel-Modifikatoren bewertet.
+import type { BuildProfile } from './buildProfile.ts';
 import type { GameData, ModFamily } from './gamedata.ts';
 import { newId } from './itemParser.ts';
 import { EFFECT_LABELS, effectsOf, fillTemplate, isLocalMod, type EffectKey } from './modtext.ts';
 import { attributeNeeds, itemEffects, resistances, simulateSwap, spiritInfo, type StatDelta } from './stats.ts';
-import { emptyFilter, statFilter, tradeCategory, type TradeFilterSpec, type TradeIntent } from './trade.ts';
+import { emptyFilter, keepMinimum, statFilter, tradeCategory, type TradeFilterSpec, type TradeIntent } from './trade.ts';
 import {
   STAT_LABELS, slotLabel,
   type CharacterState, type GameRules, type Item, type ItemCategory, type ItemMod, type Provenance, type SlotId, type TargetBuild, type TargetItem,
@@ -46,8 +47,11 @@ export const SCORING_EXPLANATION: string[] = [
   `Fehlender Modifikator des Ziel-Items im Slot: bis ${de(SCORING.targetModMissing)} Punkte.`,
   `Leerer Slot: ${de(SCORING.emptySlot)} Punkte zusätzlich.`,
   'Vom Ergebnis wird abgezogen, was das aktuelle Item zu denselben Bedarfen bereits beiträgt.',
-  `Priorität: „Kritisch“ wenn ein Blocker gelöst wird, „Hoch“ ab ${de(SCORING.priorityHigh)}, „Mittel“ ab ${de(SCORING.priorityMedium)} Punkten, sonst „Niedrig“.`,
+  `Priorität: „Kritisch“ wenn der Tausch einen heute bestehenden Blocker verkleinert, „Hoch“ ab ${de(SCORING.priorityHigh)}, „Mittel“ ab ${de(SCORING.priorityMedium)} Punkten, sonst „Niedrig“.`,
   'Schaden (DPS) wird nicht geschätzt. Offensive Verbesserungen entstehen nur aus Modifikatoren des Ziel-Builds.',
+  'Schadenswerte des aktuellen Items, die für deinen Build wirken, bleiben in der Suche: mit mindestens 80 % des heutigen Werts (Skill-Level voll), so viele, wie neben den nötigen Werten als Prefix und Suffix auf ein Item passen. Nicht festhalten lässt sich, was es auf seltenen Items dieser Art laut Spieldaten nicht gibt (etwa Zeilen eines Uniques) oder was auf der Handelsseite keine Kennung hat.',
+  'Uniques, deren Wirkung die App nicht bewerten kann, werden ohne Vorgabe aus einem Ziel-Build nicht zum Tausch vorgeschlagen.',
+  'Bei gleicher Priorität steht der Tausch vorn, bei dem am wenigsten verloren geht. Gezählt wird: neu gerissene Anforderungen am stärksten, dann Schadenswerte, die fehlen oder fehlen können, dann nicht bewertbare Zeilen, dann schlechtere Einzelwerte, zuletzt Runen, die neu gesockelt werden müssen.',
 ];
 
 export interface Need {
@@ -145,6 +149,10 @@ export interface UpgradeRecommendation {
   levelNote?: string;
   cost: { cap: number | null; currency: string; basis: 'budget' | 'user' | 'none'; note: string };
   tradeFilter: TradeFilterSpec;
+  /** Was die Suche vom aktuellen Item festhält: Verteidigung des Items und Schadenswerte, die für den Build wirken. */
+  keeps: string[];
+  /** Wie viel bei diesem Tausch verloren geht (kleiner = weniger). Bei gleicher Priorität steht der kleinste Verlust vorn. */
+  loss: number;
 }
 
 const GEAR_SLOTS: { slot: SlotId; category: ItemCategory }[] = [
@@ -255,6 +263,8 @@ export interface OptimizerInput {
   rules: GameRules;
   gd: GameData;
   league?: string;
+  /** Build-Profil: Damit hält die Suche Schadenswerte fest, die für den Build wirken. Ohne Profil bleiben sie unberücksichtigt. */
+  profile?: BuildProfile;
 }
 
 export interface OptimizerResult {
@@ -296,6 +306,13 @@ function recommendSlot(input: OptimizerInput, slot: SlotId, fallbackCategory: It
     return { rec: uniqueRecommendation(input, slot, category, current, tItem, league) };
   }
 
+  // Ein Unique, dessen Wirkung die App nicht bewerten kann (Mageblood, Kalandra's Touch …), gegen ein Item mit etwas Resistenz
+  // zu tauschen, wäre geraten. Ohne Vorgabe aus einem Ziel-Build gibt es dafür keinen Vorschlag.
+  if (!intent && !tItem && current?.rarity === 'unique') {
+    const special = current.mods.filter((m) => m.kind === 'explicit' && !isLocalMod(m.template, category) && effectsOf(m.template, m.values.length ? m.values : [1], category).length === 0);
+    if (special.length) return { skipped: `„${current.name || current.baseType}“ ist ein Unique mit ${special.length === 1 ? 'einer Wirkung' : 'Wirkungen'}, die die App nicht bewerten kann (z. B. „${special[0]!.text}“). Sie schlägt deshalb keinen Tausch vor.` };
+  }
+
   const without = simulateSwap(state, slot, undefined, rules).after;
   const globalNeeds = computeNeeds(without, target, rules);
   const needs: Need[] = [...globalNeeds, ...targetModNeeds(undefined, tItem, category, globalNeeds)];
@@ -333,6 +350,35 @@ function recommendSlot(input: OptimizerInput, slot: SlotId, fallbackCategory: It
     for (const [key, c] of best.used) remaining.get(key)!.left -= c;
   }
 
+  // Schadenswerte des aktuellen Items, die für den Build wirken, bleiben in der Suche – so viele, wie neben den nötigen Werten auf ein Item passen.
+  const drives = new Set<EffectKey>(!intent && input.profile?.usable ? input.profile.drivers.map((d) => d.key) : []);
+  const keepMods: ItemMod[] = [];
+  for (const m of current?.mods ?? []) {
+    if (m.kind !== 'explicit' || usedTemplates.has(m.template) || isLocalMod(m.template, category) || keepMods.some((k) => k.template === m.template)) continue;
+    if (effectsOf(m.template, m.values.length ? m.values : [1], category).some((e) => drives.has(e.key) && e.value > 0)) keepMods.push(m);
+  }
+  // Festhalten lässt sich nur, was auf einem seltenen Item dieser Art stehen kann und auf der Handelsseite eine Kennung hat.
+  const keepFilter = (m: ItemMod) => statFilter(gd, m.template, { min: keepMinimum(m.template, m.values), hash: m.tradeHash, reason: 'wirkt für deinen Build' });
+  // Was auf dem eigenen seltenen Item steht, gibt es auf seltenen Items – auch wenn es dort nur über einen Sonderweg hinkommt. Zeilen eines Uniques nicht.
+  const affixOf = (m: ItemMod) => gd.affixOnItem(m.template, tags) ?? (current?.rarity !== 'unique' ? m.affix : undefined);
+  const offClass = keepMods.filter((m) => !affixOf(m));
+  const noId = keepMods.filter((m) => !offClass.includes(m) && !keepFilter(m).id);
+  const searchable = keepMods.filter((m) => !offClass.includes(m) && !noId.includes(m));
+  // Wie viele davon passen neben den nötigen Werten noch auf ein Item – getrennt nach Prefix und Suffix.
+  // Rüstungsteile brauchen ihre Prefixe auch für den verlangten Defensivwert: bis zu zwei bleiben dafür frei.
+  const defencePrefixes = ARMOUR.has(category) ? Math.min(2, new Set((current?.mods ?? []).filter((m) => m.kind === 'explicit' && isLocalMod(m.template, category)).map((m) => m.template)).size) : 0;
+  const free = { prefix: Math.max(0, rules.maxPrefixes - counts.prefix - defencePrefixes), suffix: Math.max(0, rules.maxSuffixes - counts.suffix) };
+  const keepGroups = (['prefix', 'suffix'] as const).map((affix) => {
+    const mods = searchable.filter((m) => affixOf(m) === affix);
+    return { affix, mods, min: Math.min(mods.length, free[affix]) };
+  });
+  const keepMin = keepGroups.reduce((n, g) => n + g.min, 0);
+  const modKeys = (m: ItemMod) => effectsOf(m.template, m.values.length ? m.values : [1], category).map((e) => e.key as string);
+  const keptKeys = new Set<string>(keepGroups.filter((g) => g.min > 0).flatMap((g) => g.mods.flatMap(modKeys)));
+  /** Schadenswerte, die die Suche gar nicht festhalten kann – ihr Verlust wird einmal genannt und einmal gezählt. */
+  const unkeptKeys = new Set<string>([...offClass, ...noId, ...keepGroups.filter((g) => g.min === 0).flatMap((g) => g.mods)].flatMap(modKeys).filter((k) => !keptKeys.has(k)));
+  const keeps: string[] = [];
+
   const breakdown: UpgradeRecommendation['scoreBreakdown'] = [];
   let newPoints = 0;
   for (const n of needs) {
@@ -359,6 +405,7 @@ function recommendSlot(input: OptimizerInput, slot: SlotId, fallbackCategory: It
         breakdown.push({ label: `${STAT_LABELS[key]} (Item-Basiswert)`, points: Math.round(pts * 10) / 10, detail: `Filter verlangt mind. ${cur + gain} statt ${cur} auf dem Item (+${Math.round(SCORING.defenceImprovement * 100)} %) · Schätzung` });
       } else {
         equipment[short] = { min: Math.round(cur * 0.9) };
+        keeps.push(`${STAT_LABELS[key]}: mindestens ${de(Math.round(cur * 0.9))} auf dem Item (heute ${de(cur)}).`);
       }
     }
   }
@@ -377,20 +424,49 @@ function recommendSlot(input: OptimizerInput, slot: SlotId, fallbackCategory: It
   const hyp = hypotheticalItem(slot, category, current, picks, baseType);
   const sim = simulateSwap(state, slot, hyp, rules);
   const expected = sim.deltas.filter((d) => d.delta > 0).map((d) => ({ ...d, note: `Mindestwert bei erfülltem Filter · ${d.note ?? ''}`.trim() }));
-  const sideEffects = sim.deltas.filter((d) => d.delta < 0);
+  // Was die Suche festhält, ist kein Verlust – das Such-Profil selbst enthält diese Werte nur nicht.
+  const sideEffects = sim.deltas.filter((d) => d.delta < 0 && !keptKeys.has(d.key));
   const downsides: string[] = [];
-  for (const d of sideEffects) downsides.push(`${d.label}: ${d.delta}${/Res/.test(d.key) || /Inc|Speed/.test(d.key) ? '%' : ''} gegenüber dem aktuellen Item`);
+  const quote = (mods: ItemMod[]) => mods.map((m) => `„${m.text}“`).join(', ');
+  const these = (mods: ItemMod[]) => (mods.length === 1 ? 'diesen Schadenswert' : 'diese Schadenswerte');
+  for (const g of keepGroups) {
+    if (!g.mods.length) continue;
+    const kind = g.affix === 'prefix' ? 'Prefix' : 'Suffix';
+    if (g.min === 0) { downsides.push(`Kein ${kind} mehr frei neben den nötigen Werten: ${quote(g.mods)} – ${these(g.mods)} hält die Suche nicht fest.`); continue; }
+    const all = g.min === g.mods.length;
+    keeps.push(`Schadenswerte für deinen Build (${kind}e) – ${all ? 'Pflicht' : `mindestens ${g.min} von ${g.mods.length}`}, mit mindestens 80 % des heutigen Werts (Skill-Level voll): ${quote(g.mods)}.`);
+    if (!all) downsides.push(`Bis zu ${g.mods.length - g.min} der ${g.mods.length} ${kind}-Schadenswerte können fehlen: Neben den nötigen Werten passen nicht alle auf ein Item.`);
+  }
+  if (offClass.length) downsides.push(`${current?.rarity === 'unique' ? 'Auf seltenen Items dieser Art laut Spieldaten nicht als Prefix oder Suffix vorhanden' : 'Laut Spieldaten weder als Prefix noch als Suffix dieser Item-Art einzuordnen'}: ${quote(offClass)} – ${these(offClass)} hält die Suche nicht fest.`);
+  if (noId.length) downsides.push(`Ohne Kennung auf der Handelsseite: ${quote(noId)} – ${these(noId)} kann die Suche nicht festhalten; beim Angebot selbst prüfen.`);
+  for (const d of sideEffects) if (!unkeptKeys.has(d.key)) downsides.push(`${d.label}: ${d.delta}${pct(d.key)} gegenüber dem aktuellen Item`);
   const failedBefore = new Set(simulateSwap(state, slot, current, rules).requirements.filter((x) => !x.ok).map((x) => x.label));
   const stillOpen: string[] = [];
   for (const r of sim.requirements.filter((x) => !x.ok)) {
     if (failedBefore.has(r.label)) stillOpen.push(`${r.label}: ${r.detail}`);
     else downsides.push(`Nach dem Tausch nicht mehr erfüllt – ${r.label}: ${r.detail}`);
   }
-  const lost = (current?.mods ?? []).filter((m) => m.kind === 'explicit' && !usedTemplates.has(m.template) && effectsOf(m.template, m.values, category).length === 0 && !isLocalMod(m.template, category));
-  for (const m of lost) downsides.push(`Entfällt: „${m.text}“ (Auswirkung nicht bewertbar)`);
+  const lost = (current?.mods ?? []).filter((m) => (m.kind === 'explicit' || m.kind === 'enchant') && !usedTemplates.has(m.template) && effectsOf(m.template, m.values, category).length === 0 && !isLocalMod(m.template, category));
+  for (const m of lost) downsides.push(`Entfällt: ${m.kind === 'enchant' ? 'Verzauberung ' : ''}„${m.text}“ (Auswirkung nicht bewertbar)`);
+  // Werte, die das aktuelle Item liefert, die die Simulation aber nicht als Zahl ausweist (z. B. Rarity of Items found)
+  const curE = itemEffects(current), hypE = itemEffects(hyp);
+  let unlisted = 0;
+  for (const [key, v] of Object.entries(curE) as [EffectKey, number][]) {
+    const diff = (hypE[key] ?? 0) - v;
+    if (diff >= 0 || keptKeys.has(key) || unkeptKeys.has(key) || sim.deltas.some((d) => d.key === key)) continue;
+    unlisted++;
+    downsides.push(`${EFFECT_LABELS[key] ?? key}: ${de(Math.round(diff * 10) / 10)}${pct(key)} gegenüber dem aktuellen Item`);
+  }
   if (current?.runes?.length) downsides.push(`Runen im aktuellen Item (${current.runes.join(', ')}) müssen neu gesockelt werden.`);
 
-  const solved = needs.filter((n) => n.blocker && n.gap - remaining.get(n.key)!.left > 0);
+  // Dringend ist nur, was heute wirklich fehlt und durch den Tausch kleiner wird – nicht, was erst beim Ablegen des aktuellen Items fehlen würde.
+  const actual = new Map(computeNeeds(state, target, rules).map((n) => [n.key, n]));
+  const afterGap = new Map(computeNeeds(sim.after, target, rules).map((n) => [n.key, n.gap]));
+  const improves = (key: string) => { const a = actual.get(key); return !!a && (afterGap.get(key) ?? 0) < a.gap; };
+  const solved = needs.filter((n) => n.blocker && improves(n.key));
+  const broken = sim.requirements.filter((x) => !x.ok && !failedBefore.has(x.label)).length;
+  const loss = broken * 100 + (keepMods.length - keepMin) * 10 + lost.length * 5 + (sideEffects.filter((d) => !unkeptKeys.has(d.key)).length + unlisted) * 2 + (current?.runes?.length ? 1 : 0);
+  const mirror = /^ring[12]$/.test(slot) ? state.items.find((i) => i.slot !== slot && /^ring[12]$/.test(i.slot ?? '') && i.mods.some((m) => /^Reflects opposite Ring$/i.test(m.template))) : undefined;
   const priority: UpgradeRecommendation['priority'] = solved.length ? 'critical' : score >= SCORING.priorityHigh ? 'high' : score >= SCORING.priorityMedium ? 'medium' : 'low';
 
   // Harte Anforderungen: Spirit, Attribute und Elementar-Resistenzen (auch der Erhalt dessen, was das aktuelle Item liefert) sowie ausdrückliche Wünsche
@@ -422,10 +498,16 @@ function recommendSlot(input: OptimizerInput, slot: SlotId, fallbackCategory: It
     const local = isLocalMod(pm.template, category);
     filter.groups[0]!.filters.push({ ...statFilter(gd, pm.template, { min: pm.min, hash: pm.tradeHash, local, reason: pm.covers }), essential: pm.essential });
   }
-  filter.notes.push('Mindestwerte: die niedrigste Stufe, die den offenen Bedarf deckt – höchstens die zweithöchste für dein Level tragbare Stufe. Liefert die Suche zu wenig, „Lockerer suchen“ verschiebt alle nicht zwingenden Filter in eine COUNT-Gruppe.');
+  for (const g of keepGroups) {
+    if (g.min === 0) continue;
+    filter.groups.push({
+      type: 'count', min: g.min, label: `Schadenswerte für deinen Build (${g.affix === 'prefix' ? 'Prefixe' : 'Suffixe'}) – ${g.min === g.mods.length ? (g.min === 1 ? 'Pflicht' : `alle ${g.min}`) : `mindestens ${g.min} von ${g.mods.length}`}`,
+      filters: g.mods.map(keepFilter),
+    });
+  }
+  filter.notes.push('Mindestwerte: die niedrigste Stufe, die den offenen Bedarf deckt – höchstens die zweithöchste für dein Level tragbare Stufe. Liefert die Suche zu wenig: „Lockerer suchen“ verschiebt alle nicht zwingenden Filter in eine COUNT-Gruppe und verlangt von den Schadenswerten einen weniger.');
 
   // Begründung: echte Bedarfe des Charakters zuerst; was nur beim Wegfall des aktuellen Items entstünde, gilt als „halten“
-  const actual = new Map(computeNeeds(state, target, rules).map((n) => [n.key, n]));
   const reasons: string[] = [];
   const keep: string[] = [];
   let mainNeed: { label: string; points: number; blocker: boolean } | undefined;
@@ -433,7 +515,7 @@ function recommendSlot(input: OptimizerInput, slot: SlotId, fallbackCategory: It
     const covered = n.gap - remaining.get(n.key)!.left;
     if (covered <= 0) continue;
     const a = actual.get(n.key);
-    if (a || n.category === 'target-mod') {
+    if ((a && improves(n.key)) || n.category === 'target-mod') {
       reasons.push(`${n.label}: ${(a ?? n).reason}`);
       const pts = Math.min(covered, (a ?? n).gap) * n.pointsPerUnit;
       if (!mainNeed || (n.blocker && !mainNeed.blocker) || (n.blocker === mainNeed.blocker && pts > mainNeed.points)) mainNeed = { label: n.label, points: pts, blocker: n.blocker };
@@ -448,13 +530,14 @@ function recommendSlot(input: OptimizerInput, slot: SlotId, fallbackCategory: It
   const unknowns = ['Schaden/DPS: nicht berechnet.'];
   if (state.multipliers.lifeInc === null && expected.some((d) => d.key === 'life')) unknowns.push('„increased maximum Life“ des Charakters unbekannt – Life-Zuwachs ist eine Untergrenze.');
   if (ARMOUR.has(category)) unknowns.push('Basis-Defensivwerte des neuen Items: angenommen wie beim aktuellen Item, real abhängig vom Angebot.');
+  if (mirror) unknowns.push(`„${mirror.name || mirror.baseType}“ spiegelt diesen Ring. Die Spiegelung rechnet die App nicht mit – was dieser Ring bringt oder verliert, zählt im Spiel doppelt.`);
 
   return {
     rec: {
       id: newId('rec'), slot, slotLabel: slotLabel(slot), kind: !current ? 'empty-slot' : transitional ? 'transition' : 'needs', priority, score, scoreBreakdown: breakdown,
       title: !current ? `${slotLabel(slot)} besetzen` : transitional ? `${slotLabel(slot)}: Übergangsitem bis Level ${tLevel}` : `${slotLabel(slot)} ersetzen${mainNeed ? ` – ${mainNeed.label}` : ''}`,
       reasons, currentItem: current ? { name: current.name || current.baseType, baseType: current.baseType } : undefined,
-      profile, expected, sideEffects, downsides, stillOpen, unknowns,
+      profile, expected, sideEffects, downsides, stillOpen, unknowns, keeps, loss,
       requiredLevel: intent?.maxRequiredLevel ?? state.level,
       levelNote: transitional ? `Das Ziel-Item „${tItem!.name || tItem!.baseType}“ ist erst ab Level ${tLevel} tragbar. Bis dahin lohnt nur ein günstiges Übergangsitem.` : undefined,
       cost: { cap: null, currency: 'divine', basis: 'none', note: 'Keine Marktdaten für seltene Items – es gibt keine belastbare Preisschätzung. Im Budget-Manager wird eine Obergrenze zugewiesen.' },
@@ -470,6 +553,7 @@ function uniqueRecommendation(input: OptimizerInput, slot: SlotId, category: Ite
   const mods: ItemMod[] = tItem.mods.map((m) => ({ kind: 'explicit', text: m.text, template: m.template, values: m.min !== undefined ? [m.min] : [] }));
   const hyp: Item = { id: newId('hyp'), slot, name: tItem.name!, baseType: tItem.baseType ?? '', category, rarity: 'unique', requirements: { level: tItem.requiredLevel }, props: { ...(tItem.props ?? {}) }, mods, origin: 'manual' };
   const sim = simulateSwap(state, slot, hyp, rules);
+  const failedBefore = new Set(simulateSwap(state, slot, current, rules).requirements.filter((x) => !x.ok).map((x) => x.label));
   const cat = tradeCategory(category, base?.type, base?.subType);
   const filter = emptyFilter(league);
   filter.name = tItem.name;
@@ -488,15 +572,19 @@ function uniqueRecommendation(input: OptimizerInput, slot: SlotId, category: Ite
     profile: [],
     expected: sim.deltas.filter((d) => d.delta > 0).map((d) => ({ ...d, provenance: 'estimated' as Provenance, note: 'Werte des Ziel-Items aus dem Ziel-Build; das gekaufte Exemplar kann anders gerollt sein.' })),
     sideEffects: sim.deltas.filter((d) => d.delta < 0),
-    downsides: [...sim.deltas.filter((d) => d.delta < 0).map((d) => `${d.label}: ${d.delta}`), ...sim.requirements.filter((r) => !r.ok).map((r) => `Nach dem Tausch nicht erfüllt – ${r.label}: ${r.detail}`)],
+    downsides: [...sim.deltas.filter((d) => d.delta < 0).map((d) => `${d.label}: ${d.delta}${pct(d.key)}`), ...sim.requirements.filter((r) => !r.ok).map((r) => `Nach dem Tausch nicht erfüllt – ${r.label}: ${r.detail}`)],
     stillOpen: [],
     unknowns: ['Schaden/DPS: nicht berechnet.', 'Besondere Effekte des Uniques werden nicht simuliert.'],
     requiredLevel: tItem.requiredLevel ?? 0,
     levelNote: usable ? undefined : `Noch nicht tragbar (Level ${state.level} / ${tItem.requiredLevel}).`,
     cost: { cap: null, currency: 'divine', basis: 'none', note: 'Preis unbekannt – keine Marktdaten hinterlegt.' },
-    tradeFilter: filter,
+    tradeFilter: filter, keeps: [],
+    loss: sim.requirements.filter((r) => !r.ok && !failedBefore.has(r.label)).length * 100 + sim.deltas.filter((d) => d.delta < 0).length * 2,
   };
 }
+
+/** Werte, die in Prozent angegeben werden. */
+const pct = (key: string) => (/Res|Inc$|Speed|More$|Extra|^extra|^pen|^rarity$|^block$|^critDamageBonus$/.test(key) ? '%' : '');
 
 const PRIORITY_ORDER = { critical: 0, high: 1, medium: 2, low: 3 } as const;
 
@@ -512,7 +600,7 @@ export function optimize(input: OptimizerInput): OptimizerResult {
     if (rec) recommendations.push(rec);
     else skipped.push({ slot, slotLabel: slotLabel(slot), reason: why ?? 'Keine Empfehlung.' });
   }
-  recommendations.sort((a, b) => PRIORITY_ORDER[a.priority] - PRIORITY_ORDER[b.priority] || b.score - a.score);
+  recommendations.sort((a, b) => PRIORITY_ORDER[a.priority] - PRIORITY_ORDER[b.priority] || a.loss - b.loss || b.score - a.score);
   const notes: string[] = [];
   if (!input.target) notes.push('Kein Ziel-Build hinterlegt: Bewertet werden nur Resistenzen, Attribute und Spirit. Mit einem Ziel-Build kommen Life/Energy Shield-Ziele und Ziel-Modifikatoren hinzu.');
   const unknownStats = (['fireRes', 'coldRes', 'lightningRes', 'spirit', 'str', 'dex', 'int'] as const).filter((k) => input.state.stats[k]?.value === null || input.state.stats[k]?.value === undefined);

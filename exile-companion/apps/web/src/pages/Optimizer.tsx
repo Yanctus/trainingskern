@@ -46,7 +46,7 @@ export function OptimizerPage() {
   const loaded = !!q.data;
   useEffect(() => { if (focus && loaded) { setOpen(focus); document.getElementById(`rec-${focus}`)?.scrollIntoView({ block: 'start', behavior: 'smooth' }); } }, [focus, loaded]);
   return (
-    <Page title="Gear-Optimizer" sub="Bewertet jeden Slot danach, was deinem Charakter gerade fehlt – nicht nach möglichst hohen Stufen. Jede Empfehlung nennt Grund, erwartete Mindestverbesserung, Nachteile und was nicht berechnet werden kann.">
+    <Page title="Gear-Optimizer" sub="Bewertet jeden Slot danach, was deinem Charakter gerade fehlt – nicht nach möglichst hohen Stufen. Bei gleicher Priorität steht vorn, wobei du am wenigsten verlierst. Jede Empfehlung nennt Grund, erwartete Mindestverbesserung, Nachteile und was nicht berechnet werden kann.">
       <Query q={q} label="Ausrüstung wird bewertet …">
         {(a) => {
           const recs = a.optimizer.recommendations.filter((r) => r.status === show);

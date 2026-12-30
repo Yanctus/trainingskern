@@ -44,7 +44,7 @@ export function budgetInfo(c: Ctx) {
 export function analysis(characterId: string) {
   const c = ctx(characterId);
   const { state, target, rules } = c;
-  const opt = C.optimize({ state, target, rules, gd, league: c.league });
+  const opt = C.optimize({ state, target, rules, gd, league: c.league, profile: buildProfile(c) });
   const rows = R.syncRecommendations(characterId, c.buildId, opt.recommendations);
   const recommendations = rows.map((r) => ({ ...r.rec, status: r.status }));
   const open = recommendations.filter((r) => r.status === 'open');

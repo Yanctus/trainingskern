@@ -201,6 +201,7 @@ export function RecCard({ rec, rank, compact, actions, children }: { rec: Rec | 
             <div className="item-section-title">Such-Profil</div>
             <div className="chips">{rec.profile.map((p) => <Tip key={p.template} text={<>{p.covers}<br />{p.tierNote}{p.essential ? <><br />Zwingend – bleibt auch bei gelockerter Suche Pflicht.</> : null}</>}><span className={`chip en${p.essential ? ' essential' : ''}`}>{p.text}</span></Tip>)}</div>
           </div>
+          {(rec.keeps?.length ?? 0) > 0 && <div><div className="item-section-title">Das hält die Suche fest</div><ul className="bullets">{rec.keeps.map((d, i) => <li key={i}>{d}</li>)}</ul></div>}
           {rec.sideEffects.length > 0 && <div><div className="item-section-title">Auswirkungen auf andere Werte</div><div className="chips">{rec.sideEffects.map((d) => <span key={d.key} className="chip"><span className="en" lang="en">{d.label}</span><Delta value={d.delta} higherIsBetter={d.higherIsBetter} /></span>)}</div></div>}
           {rec.downsides.length > 0 && <div><div className="item-section-title">Nachteile</div><ul className="bullets down">{rec.downsides.map((d, i) => <li key={i}>{d}</li>)}</ul></div>}
           {rec.stillOpen.length > 0 && <div><div className="item-section-title">Bleibt danach offen</div><ul className="bullets">{rec.stillOpen.map((d, i) => <li key={i}>{d}</li>)}</ul></div>}

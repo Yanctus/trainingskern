@@ -106,18 +106,38 @@ const rangeObj = (r: Range | undefined) => {
   return Object.keys(o).length ? o : undefined;
 };
 
-/** Lockert einen Filter: nicht zwingende AND-Filter wandern in eine COUNT-Gruppe, in der einer fehlen darf. */
+/**
+ * Lockert einen Filter: Nicht zwingende AND-Filter wandern in eine COUNT-Gruppe, in der einer fehlen darf.
+ * In schon vorhandenen COUNT-Gruppen darf einer mehr fehlen; verlangte eine Gruppe nur einen Wert, entfällt sie.
+ */
 export function relaxFilter(spec: TradeFilterSpec): TradeFilterSpec {
   const out: TradeFilterSpec = structuredClone(spec);
+  const notes: string[] = [];
+  let loosened = false;
+  out.groups = out.groups.filter((g) => {
+    if (g.type !== 'count') return true;
+    const n = g.filters.filter((f) => !f.disabled).length;
+    const min = Math.min(g.min ?? 1, n);
+    loosened = true;
+    if (min <= 1) return false;
+    g.min = min - 1;
+    if (g.label) {
+      const base = g.label.replace(/(?:^| – )(?:mindestens \d+ von \d+|alle \d+|Pflicht)$/, '');
+      g.label = `${base ? `${base} – ` : ''}mindestens ${min - 1} von ${n}`;
+    }
+    return true;
+  });
+  if (loosened) notes.push('Gelockert: In den COUNT-Gruppen darf ein Wert mehr fehlen; eine Gruppe, die nur einen Wert verlangte, entfällt.');
   const and = out.groups.find((g) => g.type === 'and');
-  if (!and) return out;
-  const optional = and.filters.filter((f) => !f.essential && !f.disabled);
-  if (optional.length < 2) return out;
-  and.filters = and.filters.filter((f) => f.essential || f.disabled);
-  out.groups.push({ type: 'count', min: optional.length - 1, label: `mindestens ${optional.length - 1} von ${optional.length}`, filters: optional });
+  const optional = and ? and.filters.filter((f) => !f.essential && !f.disabled) : [];
+  if (and && optional.length >= 2) {
+    and.filters = and.filters.filter((f) => f.essential || f.disabled);
+    out.groups.push({ type: 'count', min: optional.length - 1, label: `mindestens ${optional.length - 1} von ${optional.length}`, filters: optional });
+    notes.push('Gelockert: Nicht zwingende Modifikatoren stehen in einer COUNT-Gruppe; die erwarteten Mindestwerte gelten dann nicht mehr vollständig.');
+  }
   out.groups = out.groups.filter((g) => g.filters.length > 0);
   if (!out.groups.length) out.groups = [{ type: 'and', filters: [] }];
-  out.notes = [...out.notes, 'Gelockert: Nicht zwingende Modifikatoren stehen in einer COUNT-Gruppe; die erwarteten Mindestwerte gelten dann nicht mehr vollständig.'];
+  out.notes = [...out.notes, ...notes.filter((n) => !out.notes.includes(n))];
   return out;
 }
 
@@ -286,6 +306,20 @@ export function statFilterForKey(gd: GameData, key: EffectKey, opts: { min?: num
   return statFilter(gd, template, opts);
 }
 
+/** Der Wert, mit dem die Handelsseite eine Zeile vergleicht: bei „Adds # to #“ der Mittelwert beider Zahlen, sonst die erste Zahl. */
+export function tradeValue(template: string, values: number[]): number | undefined {
+  if (!values.length) return undefined;
+  return values.length >= 2 && /# to #/.test(template) ? (values[0]! + values[1]!) / 2 : values[0]!;
+}
+
+/** Mindestwert „etwa so gut wie heute“: mindestens der Anteil `tolerance` des heutigen Werts (aufgerundet); Skill-Level bleiben voll. */
+export function keepMinimum(template: string, values: number[], tolerance = 0.8): number | undefined {
+  const v = tradeValue(template, values);
+  if (v === undefined) return undefined;
+  if (/Level of/.test(template) || v <= 0) return v;
+  return Math.min(v, Math.ceil(v * tolerance - 1e-9));
+}
+
 /** Filter für „genau dieses Item nochmal / ähnlich“: Kategorie + alle expliziten Mods mit ~Wert. */
 export function filterFromItem(item: Item, gd: GameData, league: string, tolerance = 0.8): TradeFilterSpec {
   const base = gd.findBase(item.baseType);
@@ -303,7 +337,7 @@ export function filterFromItem(item: Item, gd: GameData, league: string, toleran
   for (const mod of item.mods.filter((m) => m.kind === 'explicit')) {
     const local = /Energy Shield|Armour|Evasion/.test(mod.template) && ['helmet', 'body', 'gloves', 'boots', 'shield', 'focus', 'buckler'].includes(item.category);
     const f = statFilter(gd, mod.template, { hash: mod.tradeHash, local });
-    if (mod.values.length) f.min = Math.floor(mod.values[0]! * tolerance);
+    if (mod.values.length) f.min = keepMinimum(mod.template, mod.values, tolerance);
     spec.groups[0]!.filters.push(f);
   }
   return spec;

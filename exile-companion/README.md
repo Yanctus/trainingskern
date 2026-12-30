@@ -85,7 +85,7 @@ Mit Claude gehen deine Frage und die dafür nötigen Charakterdaten an die Claud
 | Mein Charakter | Import (Item-Text, Path-of-Building-Export, JSON der offiziellen API, App-Export, Datei), manuelle Eingabe, Screenshots, „Charakter aktualisieren“ mit Änderungserkennung |
 | Equipment | alle Slots inkl. Weapon Sets, Charms, Jewels, Flasks; Modifikator-Stufen, Auswirkung je Item, Tauschen, gespeicherte Stände |
 | Ziel-Build | „Aus Guide übernehmen“ (PoB-Code, kopierter Text, Screenshots), Link als Referenz, manuelle Ziel-Builds; Vergleich je Slot mit Übergangs-Hinweisen |
-| Gear-Optimizer | Bewertung nach offenem Bedarf statt nach Stufenhöhe; Grund, Priorität, Mindestverbesserung, Nachteile, Kosten-Obergrenze, Trade-Filter |
+| Gear-Optimizer | Bewertung nach offenem Bedarf statt nach Stufenhöhe; Grund, Priorität, Mindestverbesserung, Nachteile, Kosten-Obergrenze, Trade-Filter. Die Suche hält Energy Shield/Armour/Evasion des Items und die Schadenswerte fest, die für den Build wirken; bei gleicher Priorität steht der Tausch mit dem geringsten Verlust vorn |
 | Trade-Suche | Freitext → Filter (AND/COUNT/gewichtet, Budget, Level, Base, Rarity, Corrupted); Suchprofile |
 | Item-Vergleich | Einkaufsliste mit Rangliste der Alternativen je Slot, aktuell gegen Angebot, Kaufempfehlung, beste Kombination über mehrere Slots, „Kauf simulieren“; lokal: Trefferlisten und Vorher/Nachher-Werte aus Path of Building |
 | Skills & Support Gems | Abgleich mit Ziel-Build, Spirit, Attribute, Weapon-Set-Zuordnung, To-dos |
@@ -295,6 +295,11 @@ Daten sind nach Spielversion, Patch und Liga versioniert; Regeln lassen sich je 
 ## Grenzen
 
 - Jewels, Charms und Flasks werden angezeigt und verwaltet, vom Optimizer aber nicht automatisch bewertet.
+- Der Optimizer schlägt keinen Tausch für ein Unique vor, dessen Wirkung die App nicht bewerten kann (z. B. Mageblood, Kalandra's Touch) – außer ein Ziel-Build gibt den Slot vor.
+- Schadenswerte in der Suche: Festgehalten wird nur, was das Build-Profil als wirksam erkennt, mit mindestens 80 % des heutigen Werts (aufgerundet; Skill-Level voll, „Adds # to #“ über den Mittelwert) und nur so viele, wie neben den nötigen Werten als Prefix bzw. Suffix auf ein Item passen; bei Rüstungsteilen bleiben bis zu zwei Prefixe für den verlangten Defensivwert frei. Nicht festhalten lässt sich, was es auf seltenen Items dieser Art laut Spieldaten nicht gibt (etwa Zeilen eines Uniques) oder was auf der Handelsseite keine Kennung hat. Was nicht festgehalten wird, steht unter „Nachteile“. „Lockerer suchen“ verlangt von den Schadenswerten einen weniger.
+- „Geringster Verlust“ ist eine Zählung, kein Schadenswert: neu gerissene Anforderungen zählen am stärksten, dann Schadenswerte, die fehlen oder fehlen können, dann nicht bewertbare Zeilen, dann schlechtere Einzelwerte, zuletzt Runen, die neu gesockelt werden müssen.
+- „Kritisch“ ist eine Empfehlung nur, wenn der Tausch eine heute bestehende Blocker-Lücke verkleinert – nicht, wenn das Such-Profil bloß ersetzt, was das aktuelle Item schon liefert.
+- Spiegelt ein Ring den anderen („Reflects opposite Ring“), rechnet die App die Spiegelung nicht mit und weist darauf hin.
 - Der Passivbaum wird als Knotenliste und Notiz gespeichert, nicht simuliert.
 - Clear Speed und Schaden gehen als deine eigene Einschätzung in Leveling- und Farming-Empfehlungen ein.
 - Einige Endgame-Regeln (Waystone-Tier → Area Level, Tablet-Slots) stammen aus Drittquellen oder sind widersprüchlich belegt; sie sind in den Einstellungen so gekennzeichnet und dort korrigierbar.

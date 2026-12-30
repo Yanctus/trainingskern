@@ -222,6 +222,16 @@ export class GameData {
     };
   }
 
+  /** Kann diese Zeile auf einem Item mit diesen Tags als Modifikator stehen – und als Prefix oder Suffix? Über alle Herkünfte; nichts, wenn nicht. */
+  affixOnItem(template: string, tags: string[]): 'prefix' | 'suffix' | undefined {
+    for (const members of this.modsByGroup.values()) {
+      for (const m of members) {
+        if ((m.mod.t === 'P' || m.mod.t === 'S') && m.lines.some((l) => l.template === template) && this.canRoll(m.mod, tags)) return m.mod.t === 'P' ? 'prefix' : 'suffix';
+      }
+    }
+    return undefined;
+  }
+
   /** Alle Modifikator-Familien, die auf einem Item mit diesen Tags rollen können (bis Itemlevel). Ohne Tags: alle Familien der Herkunft. */
   rollableFamilies(tags: string[] | null, maxItemLevel = 100, origin = 'item'): ModFamily[] {
     const out: ModFamily[] = [];
